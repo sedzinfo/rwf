@@ -578,7 +578,7 @@ plot_daily<-ggplot(daily, aes(x = date)) +
   scale_fill_gradientn(colours = plot_colours, name = "Max °C") +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   geom_hline(yintercept = 0, color = "white", linewidth = 0.4, linetype = "dashed") +
-  labs(title = string_aes(station),
+  labs(title = str_aes(station),
        subtitle = "Daily",
        x = NULL, y = "Temperature (°C)",
        caption = "Source: NOAA ISD via rnoaa") +
@@ -593,7 +593,7 @@ plot_monthly<-ggplot(month, aes(x = month_date)) +
   scale_color_gradientn(colours = plot_colours, name = "Max °C") +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   geom_hline(yintercept = 0, color = "white", linewidth = 0.4, linetype = "dashed") +
-  labs(title = string_aes(station),
+  labs(title = str_aes(station),
        subtitle = "Monthly",
        x = NULL, y = "Temperature (°C)",
        caption = "Source: NOAA ISD via rnoaa") +

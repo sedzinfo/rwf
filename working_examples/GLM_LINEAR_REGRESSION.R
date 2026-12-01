@@ -10,7 +10,7 @@ SCATTERPLOT
 #' @param coord_equal if TRUE axes maintain equal scale
 #' @param all_orders if TRUE the order of combination is considered
 #' @param combinations dataframe if not NULL user can provide a dataframe for variable combinations for x and y axis . First column represents x and second column represents y
-#' @param string_aes if TRUE string_aes function is used for names
+#' @param string_aes if TRUE str_aes function is used for names
 #' @param title Plot title
 #' @import ggplot2 foreach doSNOW
 #' @importFrom parallel makeCluster stopCluster
@@ -43,7 +43,7 @@ plot_scatterplot<-function(df,method=lm,formula=y~x,base_size=10,coord_equal=FAL
     tempdata<-tempdata[complete.cases(tempdata),]
     if(nrow(tempdata)>=2) {
       if(string_aes)
-        names(tempdata)<-string_aes(names(tempdata))
+        names(tempdata)<-str_aes(names(tempdata))
       pearsonr<-stats::cor(tempdata[,1],tempdata[,2],use="pairwise")
       model<-lm(tempdata[,2]~tempdata[,1])
       model_coef<-coef(model)
