@@ -57,28 +57,18 @@ install.packages("pak")   # once
 pak::pak("url::https://github.com/sedzinfo/rwf/releases/download/latest/rwf_0.1.0.tar.gz")
 ```
 
-#### From a clone of the repository, with Git LFS
+#### From a clone of the repository
 
-Use this path when you want the whole repository, including the files outside the package
-that are tracked by [Git LFS](https://git-lfs.com), such as the raw data in `data/` and the
-archived packages in `working_functions/PACKAGES/`. The package and its datasets install
-completely with the commands above, without Git LFS.
+Use this path when you want the whole repository, including the files outside the package,
+such as the raw data in `data/` and the archived packages in `working_functions/PACKAGES/`.
 
-**1. Install [Git](https://git-scm.com/downloads) and Git LFS**, once per computer. Git for Windows includes Git LFS; on macOS run `brew install git-lfs`, on Ubuntu or Debian `sudo apt install git-lfs`, or use the installer from [git-lfs.com](https://git-lfs.com). Then turn it on:
+**1. Install [Git](https://git-scm.com/downloads)**, once per computer.
 
-```bash
-git lfs install
-```
-
-**2. Clone the repository and download the LFS files:**
+**2. Clone the repository:**
 
 ```bash
 git clone https://github.com/sedzinfo/rwf.git
-cd rwf
-git lfs pull
 ```
-
-`git lfs ls-files` lists the files in Git LFS. If you cloned before installing Git LFS, they are small pointer files: run `git lfs install` and `git lfs pull` to download them.
 
 **3. Install the package from the clone:**
 
@@ -87,7 +77,7 @@ install.packages("pak")   # once
 pak::local_install("path/to/rwf/rwf")
 ```
 
-To update it later, run `git pull` and `git lfs pull` in the clone, and install again.
+To update it later, run `git pull` in the clone, and install again.
 
 ## Usage
 

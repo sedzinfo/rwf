@@ -1,3 +1,21 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:f7aadaeab4fcb8456a91c623fc818994fcfa1d30037cc58103a74d86a2b3ca6d
-size 325
+"Fert","Water","Yield"
+"A","High",27.4
+"A","High",33.6
+"A","High",29.8
+"A","High",35.2
+"A","High",33
+"B","High",34.8
+"B","High",27
+"B","High",30.2
+"B","High",30.8
+"B","High",26.4
+"A","Low",32
+"A","Low",32.2
+"A","Low",26
+"A","Low",33.4
+"A","Low",26.4
+"B","Low",26.8
+"B","Low",23.2
+"B","Low",29.4
+"B","Low",19.4
+"B","Low",23.8

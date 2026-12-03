@@ -205,22 +205,16 @@ apt_install ca-certificates curl
 
 log "Installing R and system libraries"
 packages=(r-base r-base-dev "${SYSTEM_PACKAGES[@]}")
-# git-lfs may already be installed outside apt (e.g. in /usr/local/bin)
-command -v git-lfs >/dev/null || packages+=(git-lfs)
 (( LATEX )) && packages+=("${LATEX_PACKAGES[@]}")
 apt_install "${packages[@]}"
 
 log "Configuring Java for R (rJava, openNLP)"
 run "${SUDO[@]}" R CMD javareconf
 
-log "Enabling Git LFS for your user (rwf/data is stored in LFS)"
-run git lfs install
-
 (( SYSTEM_ONLY )) || install_r_packages
 
 log "Done"
 cat <<EOF
 Next steps, from $SCRIPT_DIR:
-  git lfs pull     # fetch the package data if rwf/data holds small pointer files
   make build       # install rwf itself (runs devinstall.R)
 EOF
