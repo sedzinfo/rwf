@@ -1,7 +1,7 @@
 # Bubble plots for pairwise cross-tabulations
 
 Creates a bubble (point) plot for each pair of categorical variables
-where point size encodes cell frequency and point colour encodes the
+where point size encodes cell frequency and point color encodes the
 levels of the first variable. Variable pairs can be supplied explicitly
 via `combinations`, or generated automatically from all unique pairs
 within `factor_index`. A progress bar is displayed during computation.

@@ -1,6 +1,6 @@
 # Percentage of outliers at three z-score thresholds
 
-Z-standardises `vector` and counts the percentage of observations whose
+Z-standardizes `vector` and counts the percentage of observations whose
 absolute z-score exceeds 1.96, 2.58, and 3.29, corresponding
 approximately to the 95 %, 99 %, and 99.9 % tails of the normal
 distribution. Designed to be applied across columns with `sapply`.
@@ -16,7 +16,7 @@ outlier_summary(vector)
 - vector:
 
   Numeric vector. Missing values are removed before the
-  z-standardisation and the counts.
+  z-standardization and the counts.
 
 ## Value
 
@@ -41,7 +41,7 @@ vector <- generate_missing(rnorm(50), missing = 10)
 df <- generate_missing(mtcars[, 1:2], missing = 10)
 outlier_summary(vector)
 #>   abs_z_1.96 abs_z_2.58 abs_z_3.29
-#> 1      2.5 %        0 %        0 %
+#> 1      7.5 %        0 %        0 %
 data.frame(sapply(mtcars, outlier_summary))
 #>               mpg cyl disp     hp   drat     wt   qsec  vs  am gear   carb
 #> abs_z_1.96 6.25 % 0 %  0 % 3.12 % 3.12 % 9.38 % 3.12 % 0 % 0 %  0 % 6.25 %

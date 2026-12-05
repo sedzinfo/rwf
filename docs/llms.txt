@@ -41,13 +41,7 @@ installs the packages rwf needs.
 
 #### From R-universe (recommended)
 
-``` r
-
-install.packages(
-  "rwf",
-  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
-)
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"rwf"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
 
 [R-universe](https://sedzinfo.r-universe.dev/rwf) builds rwf from this
 repository after every change, ready to install on Windows, macOS and
@@ -55,11 +49,7 @@ Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-``` r
-
-install.packages("pak")   # once
-pak::pak("sedzinfo/rwf/rwf")
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/rwf/rwf"``)`
 
 #### From the release tarball
 
@@ -67,64 +57,31 @@ The [latest
 release](https://github.com/sedzinfo/rwf/releases/tag/latest) has the
 source tarball and the PDF manual, rebuilt from `main` on every change:
 
-``` r
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/rwf/releases/download/latest/rwf_0.1.0.tar.gz"``)`
 
-install.packages("pak")   # once
-pak::pak("url::https://github.com/sedzinfo/rwf/releases/download/latest/rwf_0.1.0.tar.gz")
-```
-
-#### From a clone of the repository, with Git LFS
+#### From a clone of the repository
 
 Use this path when you want the whole repository, including the files
-outside the package that are tracked by [Git LFS](https://git-lfs.com),
-such as the raw data in `data/` and the archived packages in
-`working_functions/PACKAGES/`. The package and its datasets install
-completely with the commands above, without Git LFS.
+outside the package, such as the raw data in `data/` and the archived
+packages in `working_functions/PACKAGES/`.
 
-**1. Install [Git](https://git-scm.com/downloads) and Git LFS**, once
-per computer. Git for Windows includes Git LFS; on macOS run
-`brew install git-lfs`, on Ubuntu or Debian `sudo apt install git-lfs`,
-or use the installer from [git-lfs.com](https://git-lfs.com). Then turn
-it on:
+**1. Install [Git](https://git-scm.com/downloads)**, once per computer.
 
-``` bash
-git lfs install
-```
-
-**2. Clone the repository and download the LFS files:**
+**2. Clone the repository:**
 
 ``` bash
 git clone https://github.com/sedzinfo/rwf.git
-cd rwf
-git lfs pull
 ```
-
-`git lfs ls-files` lists the files in Git LFS. If you cloned before
-installing Git LFS, they are small pointer files: run `git lfs install`
-and `git lfs pull` to download them.
 
 **3. Install the package from the clone:**
 
-``` r
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/rwf/rwf"``)`
 
-install.packages("pak")   # once
-pak::local_install("path/to/rwf/rwf")
-```
-
-To update it later, run `git pull` and `git lfs pull` in the clone, and
-install again.
+To update it later, run `git pull` in the clone, and install again.
 
 ## Usage
 
-``` r
-
-library(rwf)
-x <- df_insurance[, c("age", "bmi", "charges")]
-correlations <- report_correlation(x, scatterplot = FALSE)
-correlations$r_lower   # also the p values, confidence intervals, sample sizes, ...
-report_correlation(x, scatterplot = FALSE, file = "correlations")
-# saves the tables in correlations.xlsx and the plot in correlations_corrplot.pdf
-```
+[`library`](https://rdrr.io/r/base/library.html)`(`[`rwf`](https://sedzinfo.github.io/rwf/)`)`` ``x`` ``<-`` ``df_insurance``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"bmi"``, ``"charges"``)``]`` ``correlations`` ``<-`` `[`report_correlation`](https://sedzinfo.github.io/rwf/reference/report_correlation.md)`(``x``, scatterplot ``=`` ``FALSE``)`` ``correlations``$``r_lower`` ``# also the p values, confidence intervals, sample sizes, ...`` `[`report_correlation`](https://sedzinfo.github.io/rwf/reference/report_correlation.md)`(``x``, scatterplot ``=`` ``FALSE``, file ``=`` ``"correlations"``)`` ``# saves the tables in correlations.xlsx and the plot in correlations_corrplot.pdf`
 
 Most `report_*` functions take a `file` argument in the same way. Every
 function has a [help page](https://sedzinfo.github.io/rwf/reference/)
@@ -414,7 +371,7 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
 - [`cdf()`](https://sedzinfo.github.io/rwf/reference/cdf.md) : Check
   dataframe
 - [`cdff()`](https://sedzinfo.github.io/rwf/reference/cdff.md) : Check
-  dataframe (optimised)
+  dataframe (optimized)
 - [`cfa_icc_index()`](https://sedzinfo.github.io/rwf/reference/cfa_icc_index.md)
   : index of items to convert from lavaan to thurstonian order for
   analysis
@@ -662,6 +619,13 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
   in blocks and see how much more variance each block explains, as the
   change in R².
 
+- [Item response theory
+  reports](https://sedzinfo.github.io/rwf/articles/GLM_IRT.md):
+
+  Item response theory reports with rwf: test information and expected
+  score curves, and a full report of a mirt model with its coefficients,
+  local independence and fit.
+
 - [Thurstonian item response
   theory](https://sedzinfo.github.io/rwf/articles/GLM_IRT_T.md):
 
@@ -675,13 +639,6 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
   Unidimensional IRT from scratch in base R with rwf: the item response
   function, item and test information for the 1PL, 2PL and 3PL models,
   and Newton-Raphson ability estimates.
-
-- [Item response theory
-  reports](https://sedzinfo.github.io/rwf/articles/GLM_IRT.md):
-
-  Item response theory reports with rwf: test information and expected
-  score curves, and a full report of a mirt model with its coefficients,
-  local independence and fit.
 
 - [Kruskal–Wallis
   test](https://sedzinfo.github.io/rwf/articles/GLM_KRUSKAL_WALLIS.md):

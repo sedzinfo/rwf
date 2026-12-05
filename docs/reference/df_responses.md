@@ -137,9 +137,9 @@ noted.
 
 - **Science and technology**: Interest in science and technology
 
-- **Theatre**: Interest in theatre
+- **Theatre**: Interest in theater
 
-- **Fun with friends**: Enjoyment of socialising with friends
+- **Fun with friends**: Enjoyment of socializing with friends
 
 - **Adrenaline sports**: Interest in adrenaline sports
 
@@ -159,13 +159,13 @@ noted.
 
 - **Rats**: Fear of rats
 
-- **Ageing**: Fear of ageing
+- **Ageing**: Fear of aging
 
 - **Dangerous dogs**: Fear of dangerous dogs
 
 - **Fear of public speaking**: Fear of public speaking
 
-- **Smoking**: Smoking behaviour / attitude
+- **Smoking**: Smoking behavior / attitude
 
 - **Alcohol**: Alcohol consumption / attitude
 
@@ -173,7 +173,7 @@ noted.
 
 - **Daily events**: Attitude toward planning daily events
 
-- **Prioritising workload**: Ability to prioritise workload
+- **Prioritising workload**: Ability to prioritize workload
 
 - **Writing notes**: Habit of writing notes
 
@@ -181,7 +181,7 @@ noted.
 
 - **Thinking ahead**: Tendency to think ahead
 
-- **Final judgement**: Tendency to make final judgements
+- **Final judgement**: Tendency to make final judgments
 
 - **Reliability**: Self-rated reliability
 
@@ -288,7 +288,7 @@ noted.
 
 - **Finances**: Self-rated financial management
 
-- **Shopping centres**: Attitude toward shopping centres
+- **Shopping centres**: Attitude toward shopping centers
 
 - **Branded clothing**: Attitude toward branded clothing
 

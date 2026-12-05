@@ -1,6 +1,6 @@
 # Get the file path of the currently running script
 
-Returns the normalised absolute path of the R script that is currently
+Returns the normalized absolute path of the R script that is currently
 executing. The function tries the following methods in order:
 
 1.  The `--file=` command-line argument (set when running via
@@ -25,7 +25,7 @@ get_fwd()
 
 ## Value
 
-A character string containing the normalised absolute path of the
+A character string containing the normalized absolute path of the
 current script, or an empty string (`""`) if the path cannot be
 determined.
 

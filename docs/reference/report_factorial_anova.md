@@ -63,7 +63,7 @@ Piaskowski, 2026).
 - dv:
 
   Character vector with the names of the dependent variables. Each one
-  is analysed separately.
+  is analyzed separately.
 
 - wid:
 

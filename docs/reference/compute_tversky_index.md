@@ -1,6 +1,6 @@
 # Compute the Tversky index
 
-Computes the Tversky index between two sets, a generalisation of the
+Computes the Tversky index between two sets, a generalization of the
 Jaccard and Sørensen–Dice similarity coefficients. The index measures
 the overlap between `x` and `y` relative to their differences, weighted
 by `alpha` and `beta`.
@@ -67,7 +67,7 @@ compute_tversky_index(x, y)
 compute_tversky_index(x, y, alpha = 1, beta = 1)
 #> [1] 0.6
 
-# asymmetric: penalise x-only elements more heavily
+# asymmetric: penalize x-only elements more heavily
 compute_tversky_index(x, y, alpha = 0.9, beta = 0.1)
 #> [1] 0.75
 

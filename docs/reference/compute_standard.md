@@ -2,7 +2,7 @@
 
 Transforms a numeric vector into one of several standard score formats,
 including z-scores, T-scores, stens, stanines, percentiles, and others.
-Can operate on raw scores or pre-standardised z-scores.
+Can operate on raw scores or pre-standardized z-scores.
 
 ## Usage
 
@@ -36,7 +36,7 @@ compute_standard(vector, mean = 0, sd = 1, type = "z", input = "non_standard")
 
   `"uz"`
 
-  : Unstandardise: convert z-scores back to raw scores using supplied
+  : Unstandardize: convert z-scores back to raw scores using supplied
     `mean` and `sd`.
 
   `"sten"`
@@ -53,11 +53,11 @@ compute_standard(vector, mean = 0, sd = 1, type = "z", input = "non_standard")
 
   `"center"`
 
-  : Mean-centred scores.
+  : Mean-centered scores.
 
   `"center_reversed"`
 
-  : Reversed mean-centred scores.
+  : Reversed mean-centered scores.
 
   `"percent"`
 
@@ -86,7 +86,7 @@ compute_standard(vector, mean = 0, sd = 1, type = "z", input = "non_standard")
 - input:
 
   Character. Whether `vector` contains raw scores (`"non_standard"`) or
-  already-standardised z-scores (`"standard"`). Default is
+  already-standardized z-scores (`"standard"`). Default is
   `"non_standard"`.
 
 ## Value

@@ -271,7 +271,7 @@
 - [`cdf()`](https://sedzinfo.github.io/rwf/reference/cdf.md) : Check
   dataframe
 - [`cdff()`](https://sedzinfo.github.io/rwf/reference/cdff.md) : Check
-  dataframe (optimised)
+  dataframe (optimized)
 - [`cfa_icc_index()`](https://sedzinfo.github.io/rwf/reference/cfa_icc_index.md)
   : index of items to convert from lavaan to thurstonian order for
   analysis

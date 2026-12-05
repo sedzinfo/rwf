@@ -42,11 +42,11 @@ plot_cfa_gg(
 
 - color_latent:
 
-  Fill colour for latent variable nodes
+  Fill color for latent variable nodes
 
 - color_observed:
 
-  Fill colour for observed variable nodes
+  Fill color for observed variable nodes
 
 - ...:
 

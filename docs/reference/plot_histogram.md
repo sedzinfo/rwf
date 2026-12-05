@@ -50,11 +50,11 @@ plot_histogram(
 
 - fill:
 
-  Fill colour of the histogram bars. Default is `"gray25"`.
+  Fill color of the histogram bars. Default is `"gray25"`.
 
 - color:
 
-  Outline colour of the histogram bars. Default is `"gray50"`.
+  Outline color of the histogram bars. Default is `"gray50"`.
 
 - ylab:
 

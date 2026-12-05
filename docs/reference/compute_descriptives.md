@@ -21,7 +21,7 @@ compute_descriptives(df, dv, iv = NULL, file = NULL)
 - dv:
 
   Integer vector of column indices identifying the dependent
-  (continuous) variables to summarise.
+  (continuous) variables to summarize.
 
 - iv:
 

@@ -18,7 +18,7 @@ plot_acf(df, lag.max = length(df), base_size = 10, title = "")
 
 - df:
 
-  A `ts` object containing the time series to analyse.
+  A `ts` object containing the time series to analyze.
 
 - lag.max:
 
@@ -46,7 +46,7 @@ A `ggplot` object with three free-scale facets:
 
 - Covariance:
 
-  Autocovariance function — the un-normalised version of the ACF.
+  Autocovariance function — the un-normalized version of the ACF.
 
 - Partial.Correlation:
 

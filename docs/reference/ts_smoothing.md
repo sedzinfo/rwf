@@ -4,7 +4,7 @@ Plots a time series and overlays a family of smoothed curves using a
 chosen smoothing method. For bandwidth-based methods (`"kernel"`,
 `"lowess"`, `"splines"`, `"default"`), a sequence of bandwidth or span
 values from `start` to `stop` is swept and each curve is drawn in a
-different rainbow colour, making it easy to visually select an
+different rainbow color, making it easy to visually select an
 appropriate smoothing level. `"polynomial"` and `"linear"` ignore the
 bandwidth sequence and fit regression-based trend lines instead. The
 function uses base R graphics and produces a plot as a side effect.
@@ -83,8 +83,8 @@ ts_smoothing(
 
   `"polynomial"`
 
-  : Fits a centred cubic polynomial trend with and without seasonal (cos
-    / sin) terms via [`lm()`](https://rdrr.io/r/stats/lm.html).
+  : Fits a centered cubic polynomial trend with and without seasonal
+    (cos / sin) terms via [`lm()`](https://rdrr.io/r/stats/lm.html).
 
   `"linear"`
 

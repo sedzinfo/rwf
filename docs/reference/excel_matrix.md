@@ -3,7 +3,7 @@
 Creates a new worksheet in an openxlsx workbook, writes the data, and
 applies formatting via
 [`excel_generic_format`](https://sedzinfo.github.io/rwf/reference/excel_generic_format.md).
-Optionally adds a red-yellow-green colour scale for value ranges and
+Optionally adds a red-yellow-green color scale for value ranges and
 highlights the diagonal cells in red, which is useful for correlation
 matrices.
 
@@ -59,9 +59,9 @@ excel_matrix(
 
 - conditional_formatting:
 
-  Logical. If `TRUE`, applies a red-yellow-green colour scale to all
-  data cells, where low values are red, mid values yellow, and high
-  values green. Default is `FALSE`.
+  Logical. If `TRUE`, applies a red-yellow-green color scale to all data
+  cells, where low values are red, mid values yellow, and high values
+  green. Default is `FALSE`.
 
 - diagonal:
 

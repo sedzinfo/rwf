@@ -78,7 +78,7 @@ A named list with the following elements:
 
 - result_total:
 
-  Scale-level statistics including raw alpha, standardised alpha,
+  Scale-level statistics including raw alpha, standardized alpha,
   Guttman's Lambda 6, average inter-item correlation, signal-to-noise
   ratio, mean, SD, Kaiser criterion, and alpha classification.
 

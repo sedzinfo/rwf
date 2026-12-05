@@ -1,6 +1,6 @@
 # Convert a string to proper case
 
-Capitalises the first character and lowercases the rest of each element.
+Capitalizes the first character and lowercases the rest of each element.
 
 ## Usage
 

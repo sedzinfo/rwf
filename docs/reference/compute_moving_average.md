@@ -22,13 +22,13 @@ compute_moving_average(df, w)
 - w:
 
   Integer half-window size. The total window width is `2w + 1`. For
-  example, `w = 5` averages 11 consecutive rows centred on each
+  example, `w = 5` averages 11 consecutive rows centered on each
   observation.
 
 ## Value
 
 A data frame with the same dimensions and column names as `df` where
-each value has been replaced by its centred moving average.
+each value has been replaced by its centered moving average.
 
 ## Examples
 

@@ -29,13 +29,13 @@ str_aes(
 
 - proper:
 
-  Logical. If `TRUE`, capitalises the first letter and lowercases the
+  Logical. If `TRUE`, capitalizes the first letter and lowercases the
   rest of each string. Default is `TRUE`.
 
 ## Value
 
 A character vector of the same length as `vector` with separators
-replaced, whitespace normalised, and optional proper casing.
+replaced, whitespace normalized, and optional proper casing.
 
 ## Examples
 

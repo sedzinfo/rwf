@@ -1,10 +1,10 @@
 # Multitrait-multimethod (MTMM) matrix plot
 
-Visualises a Campbell-Fiske multitrait-multimethod matrix as a faceted
+Visualizes a Campbell-Fiske multitrait-multimethod matrix as a faceted
 tile plot. For each trait-method combination the function computes a
 scale score (row mean of items), calculates Cronbach's alpha (shown on
 the diagonal), and correlates all scale scores across traits and
-methods. Each cell is colour-coded by its MTMM classification, making it
+methods. Each cell is color-coded by its MTMM classification, making it
 easy to evaluate convergent and discriminant validity at a glance.
 
 ## Usage
@@ -44,7 +44,7 @@ plot_mtmm(df, key, method, subject, title = "")
 
 A `ggplot` object showing a faceted tile plot where rows and columns
 correspond to traits, facets correspond to method pairs, cell values are
-correlations (or alpha on the diagonal), and fill colour encodes one of
+correlations (or alpha on the diagonal), and fill color encodes one of
 four MTMM relationship types:
 
 - monotrait-monomethod (reliability):

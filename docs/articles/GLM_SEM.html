@@ -50,9 +50,9 @@
     <li><a class="dropdown-item" href="../articles/GLM_EFA.html">Exploratory factor analysis</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_FRIEDMAN.html">Friedman test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_HLR.html">Hierarchical linear regression</a></li>
+    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_T.html">Thurstonian item response theory</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_U.html">Unidimensional IRT from scratch</a></li>
-    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_KRUSKAL_WALLIS.html">Kruskal–Wallis test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LINEAR_REGRESSION.html">Linear regression</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LOGISTIC_REGRESSION.html">Logistic regression</a></li>
@@ -178,7 +178,7 @@ node placement via <code>igraph</code>.</p>
 <p><code>what = "eq"</code> labels each loading with its parameter
 label, so loadings constrained to be equal (sharing the same label) are
 easy to spot; loadings without a label show their estimate. It needs a
-model with labelled parameters. Here the loadings of X2 and X3 are
+model with labeled parameters. Here the loadings of X2 and X3 are
 constrained to be equal (<code>a</code>), and so are those of X5 and X6
 (<code>b</code>):</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
@@ -193,7 +193,7 @@ constrained to be equal (<code>a</code>), and so are those of X5 and X6
 </h3>
 <p><code>label_size</code> and <code>edge_label_size</code> set the text
 size of the node and path labels; <code>color_latent</code> and
-<code>color_observed</code> set the fill colour of the latent and
+<code>color_observed</code> set the fill color of the latent and
 observed nodes:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_cfa_gg.html">plot_cfa_gg</a></span><span class="op">(</span><span class="va">fit</span>, what <span class="op">=</span> <span class="st">"std"</span>, layout <span class="op">=</span> <span class="st">"tree"</span>,</span>
@@ -208,8 +208,8 @@ observed nodes:</p>
 of <code>layout</code> × <code>what</code> in one call and returns them
 as a named list — useful for quickly picking the clearest arrangement
 for a report. The three <code>eq</code> diagrams are only produced for
-models with labelled parameters, so <code>fit</code> gives 6 diagrams
-and <code>fit_eq</code> gives all 9:</p>
+models with labeled parameters, so <code>fit</code> gives 6 diagrams and
+<code>fit_eq</code> gives all 9:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">all_plots</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plot_cfa.html">plot_cfa</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="va">all_plots_eq</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plot_cfa.html">plot_cfa</a></span><span class="op">(</span><span class="va">fit_eq</span><span class="op">)</span></span></code></pre></div>

@@ -20,7 +20,7 @@ compute_aggregate(df, iv, file = NULL)
 - df:
 
   A data frame containing the variables of interest. All numeric columns
-  that are not listed in `iv` are summarised.
+  that are not listed in `iv` are summarized.
 
 - iv:
 

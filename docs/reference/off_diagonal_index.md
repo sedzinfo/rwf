@@ -1,7 +1,7 @@
 # Row and column indices around the diagonal of a square matrix
 
 For each diagonal position `i` of a `length` x `length` matrix, returns
-the indices of the diagonal cell and of its two neighbours in the same
+the indices of the diagonal cell and of its two neighbors in the same
 row: the cell to the right (just above the diagonal, column `i + 1`) and
 the cell to the left (just below the diagonal, column `i - 1`).
 
