@@ -50,9 +50,9 @@
     <li><a class="dropdown-item" href="../articles/GLM_EFA.html">Exploratory factor analysis</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_FRIEDMAN.html">Friedman test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_HLR.html">Hierarchical linear regression</a></li>
+    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_T.html">Thurstonian item response theory</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_U.html">Unidimensional IRT from scratch</a></li>
-    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_KRUSKAL_WALLIS.html">Kruskal–Wallis test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LINEAR_REGRESSION.html">Linear regression</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LOGISTIC_REGRESSION.html">Logistic regression</a></li>
@@ -180,14 +180,14 @@ normal.</p>
 <p>One <code>ggplot2</code> histogram per numeric variable, with the
 number of observations, mean, SD and median in the caption.
 <code>bins</code> equal-width bins cover the range of the data;
-<code>ggplot2</code> centres the first and last bins on the minimum and
+<code>ggplot2</code> centers the first and last bins on the minimum and
 maximum, so the bin width is:</p>
 <p><span class="math display">w=\frac{x_{(n)}-x_{(1)}}{\text{bins}-1}</span></p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible</a></span><span class="op">(</span><span class="fu"><a href="../reference/plot_multiplot.html">plot_multiplot</a></span><span class="op">(</span>plotlist <span class="op">=</span> <span class="fu"><a href="../reference/plot_histogram.html">plot_histogram</a></span><span class="op">(</span>df <span class="op">=</span> <span class="va">df</span>, bins <span class="op">=</span> <span class="fl">30</span><span class="op">)</span>, cols <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-2.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-3.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-4.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
 <p><code>xlims</code> fixes the x-axis range, <code>fill</code> and
-<code>color</code> set the bar colours:</p>
+<code>color</code> set the bar colors:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_histogram.html">plot_histogram</a></span><span class="op">(</span>df <span class="op">=</span> <span class="va">df</span><span class="op">$</span><span class="va">skewed</span>, bins <span class="op">=</span> <span class="fl">20</span>, xlims <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">60</span><span class="op">)</span>, fill <span class="op">=</span> <span class="st">"steelblue"</span>, color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
 <p><img src="EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-2.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
@@ -348,8 +348,8 @@ freedom are subtracted for the estimated mean and SD.</p>
 <div class="section level2">
 <h2 id="plot_outlier">plot_outlier<a class="anchor" aria-label="anchor" href="#plot_outlier"></a>
 </h2>
-<p>One dot plot per numeric variable with outliers coloured and labelled
-by row name. Dashed lines show the centre and the two cut-offs.
+<p>One dot plot per numeric variable with outliers colored and labeled
+by row name. Dashed lines show the center and the two cut-offs.
 <code>method</code> selects the rule:</p>
 <table class="table">
 <colgroup>
@@ -360,7 +360,7 @@ by row name. Dashed lines show the centre and the two cut-offs.
 <thead><tr class="header">
 <th><code>method</code></th>
 <th>Outlier when</th>
-<th>Centre line</th>
+<th>Center line</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
