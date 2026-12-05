@@ -50,7 +50,7 @@ A named list of \code{ggplot} objects, one per variable pair. Each
 }
 \description{
 Creates a bubble (point) plot for each pair of categorical
-  variables where point size encodes cell frequency and point colour
+  variables where point size encodes cell frequency and point color
   encodes the levels of the first variable. Variable pairs can be supplied
   explicitly via \code{combinations}, or generated automatically from all
   unique pairs within \code{factor_index}. A progress bar is displayed

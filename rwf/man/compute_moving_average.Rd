@@ -11,12 +11,12 @@ compute_moving_average(df, w)
 be numeric.}
 
 \item{w}{Integer half-window size. The total window width is \code{2w + 1}.
-For example, \code{w = 5} averages 11 consecutive rows centred on each
+For example, \code{w = 5} averages 11 consecutive rows centered on each
 observation.}
 }
 \value{
 A data frame with the same dimensions and column names as \code{df}
-  where each value has been replaced by its centred moving average.
+  where each value has been replaced by its centered moving average.
 }
 \description{
 Smooths every numeric column of a data frame by replacing each

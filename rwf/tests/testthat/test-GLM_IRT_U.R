@@ -2,7 +2,7 @@
 # helpers
 ##########################################################################################
 # A mirt model whose 4PL item parameters are fixed to known values (no estimation).
-# The rwf parameterisation P = g + (i - g) / (1 + exp(-D a (theta - b))) maps to the
+# The rwf parameterization P = g + (i - g) / (1 + exp(-D a (theta - b))) maps to the
 # mirt slope-intercept form with a1 = D a and d = -D a b.
 fixed_mirt_4pl <- function(a, b, g = rep(0, length(a)), u = rep(1, length(a)), D = 1) {
   withr::local_seed(1)

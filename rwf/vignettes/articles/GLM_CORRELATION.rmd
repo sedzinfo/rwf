@@ -55,7 +55,7 @@ All four estimate the correlation between the *latent continuous* variables assu
 
 ## Correlation Matrix Plot
 
-`plot_corrplot` draws a correlation matrix as a colour-coded, annotated heatmap — only the lower triangle is shown (the matrix is symmetric, so the upper triangle is redundant).
+`plot_corrplot` draws a correlation matrix as a color-coded, annotated heatmap — only the lower triangle is shown (the matrix is symmetric, so the upper triangle is redundant).
 
 ```{r plot_corrplot,fig.width=8,fig.height=8,dev='png',fig.retina=2}
 plot_corrplot(stats::cor(mtcars), title = "mtcars correlation matrix")

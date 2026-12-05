@@ -9,7 +9,7 @@
 #'   independent variable levels. Results can be exported to an Excel file.
 #' @param df A data frame containing the variables of interest.
 #' @param dv Integer vector of column indices identifying the dependent
-#'   (continuous) variables to summarise.
+#'   (continuous) variables to summarize.
 #' @param iv Integer vector of column indices identifying the independent
 #'   (grouping) variables used to stratify the output. When \code{NULL}
 #'   (default) the statistics are computed on the full sample.
@@ -108,7 +108,7 @@ compute_descriptives <- function(df, dv, iv = NULL, file = NULL) {
 #'   long format where each row corresponds to one statistic for one group
 #'   combination. Results can be exported to an Excel file.
 #' @param df A data frame containing the variables of interest. All numeric
-#'   columns that are not listed in \code{iv} are summarised.
+#'   columns that are not listed in \code{iv} are summarized.
 #' @param iv Integer vector of column indices identifying the grouping
 #'   variables used to stratify the output.
 #' @param file Character string naming the output Excel file (without
@@ -387,7 +387,7 @@ compute_crosstable <- function(df, factor_index = NULL, combinations = NULL) {
 ##########################################################################################
 #' @title Bubble plots for pairwise cross-tabulations
 #' @description Creates a bubble (point) plot for each pair of categorical
-#'   variables where point size encodes cell frequency and point colour
+#'   variables where point size encodes cell frequency and point color
 #'   encodes the levels of the first variable. Variable pairs can be supplied
 #'   explicitly via \code{combinations}, or generated automatically from all
 #'   unique pairs within \code{factor_index}. A progress bar is displayed

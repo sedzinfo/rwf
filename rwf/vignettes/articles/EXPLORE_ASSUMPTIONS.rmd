@@ -67,7 +67,7 @@ plot_normality_diagnostics(df = df, title = "Simulated data")
 
 ## plot_histogram
 
-One `ggplot2` histogram per numeric variable, with the number of observations, mean, SD and median in the caption. `bins` equal-width bins cover the range of the data; `ggplot2` centres the first and last bins on the minimum and maximum, so the bin width is:
+One `ggplot2` histogram per numeric variable, with the number of observations, mean, SD and median in the caption. `bins` equal-width bins cover the range of the data; `ggplot2` centers the first and last bins on the minimum and maximum, so the bin width is:
 
 $$w=\frac{x_{(n)}-x_{(1)}}{\text{bins}-1}$$
 
@@ -75,7 +75,7 @@ $$w=\frac{x_{(n)}-x_{(1)}}{\text{bins}-1}$$
 invisible(plot_multiplot(plotlist = plot_histogram(df = df, bins = 30), cols = 3))
 ```
 
-`xlims` fixes the x-axis range, `fill` and `color` set the bar colours:
+`xlims` fixes the x-axis range, `fill` and `color` set the bar colors:
 
 ```{r plot_histogram_options,fig.width=5,fig.height=4}
 plot_histogram(df = df$skewed, bins = 20, xlims = c(0, 60), fill = "steelblue", color = "white")[[1]]
@@ -153,9 +153,9 @@ With `file`, the results are also written to a `.log` file and an `.xlsx` file i
 
 ## plot_outlier
 
-One dot plot per numeric variable with outliers coloured and labelled by row name. Dashed lines show the centre and the two cut-offs. `method` selects the rule:
+One dot plot per numeric variable with outliers colored and labeled by row name. Dashed lines show the center and the two cut-offs. `method` selects the rule:
 
-| `method` | Outlier when | Centre line |
+| `method` | Outlier when | Center line |
 |---|---|---|
 | `"mean"` | $\left\lvert x_i-\bar{x}\right\rvert>2s$ | $\bar{x}$ |
 | `"median"` | $\left\lvert x_i-M\right\rvert>2\,\dfrac{MAD}{0.6745}$, with $MAD=\operatorname{median}_i\left\lvert x_i-M\right\rvert$ | $M$ |

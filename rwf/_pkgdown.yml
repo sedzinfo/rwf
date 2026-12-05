@@ -10,12 +10,12 @@ repo:
 template:
   bootstrap: 5
   bootswatch: flatly
-  math-rendering: katex   # renders the \eqn and \deqn maths of the help pages
+  math-rendering: katex   # renders the \eqn and \deqn math of the help pages
   includes:
     # cookie banner and Google Analytics, shared by every site under sedzinfo.github.io (consent.js in that repository)
     after_body: '<script src="/consent.js" defer></script>'
   # end of the meta description of the pages pkgdown leaves without one (reference, article and
-  # news indexes, authors, licence, 404): "<page title> – <package>: <tagline>", written by
+  # news indexes, authors, license, 404): "<page title> – <package>: <tagline>", written by
   # pkgdown/templates/in-header.html; the other pages keep their own description
   params:
     tagline: "Statistical reporting and visualization for common methods"

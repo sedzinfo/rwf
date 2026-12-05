@@ -48,7 +48,7 @@ plot_trees_xgboost<-function(model,train,file="xgboost") {
     xgboost_trees<-xgboost::xgb.plot.multi.trees(model=model,feature_names=colnames(train),features_keep=10,fill=TRUE,use.names=FALSE)
   } else {
     # xgboost >= 3 takes the feature names from the model and no longer accepts feature_names,
-    # fill or use.names; a model without names is labelled with the columns of train on a copy
+    # fill or use.names; a model without names is labeled with the columns of train on a copy
     if (length(xgboost::getinfo(model,"feature_name"))==0 && !is.null(colnames(train))) {
       n_features<-tryCatch(as.integer(xgboost::xgb.config(model)$learner$learner_model_param$num_feature),error=function(e) NA_integer_)
       if (isTRUE(n_features==ncol(train))) {

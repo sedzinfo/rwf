@@ -1,5 +1,5 @@
 ##########################################################################################
-# CATR ACKNOWLEDGEMENT
+# CATR ACKNOWLEDGMENT
 ##########################################################################################
 # the response probability item information likelihood and EAP functions in this file
 # are adapted from the source code of the catR package version 3.17 by David Magis
@@ -76,7 +76,7 @@
 #'       theta strongly on very discriminating items are affected \cr
 #'       adding the same constant to the b_j and to the c_k of a block leaves every \cr
 #'       probability unchanged so a constraint is needed \cr
-#'       Muraki centres the c_k of each block at zero while mirt sets b_j=0 for the \cr
+#'       Muraki centers the c_k of each block at zero while mirt sets b_j=0 for the \cr
 #'       first item of each block and both give the same probabilities
 #' @return Pi   category response probabilities one row per item one column per category \cr
 #'         dPi  first derivatives of the category response probabilities \cr
@@ -308,7 +308,7 @@ compute_eap_ggrm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) 
 #' @note this function should return the same result as catR::eapSem(model="MGRM") \cr
 #'       pass the EAP estimate as theta to obtain the posterior standard deviation \cr
 #'       any other value returns the posterior root mean squared deviation around it \cr
-#'       so the curve is minimised at the EAP estimate
+#'       so the curve is minimized at the EAP estimate
 #' @export
 #' @examples
 #' bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,

@@ -95,10 +95,10 @@ plot_normality_diagnostics <- function(df, breaks = NULL, title = "", file = NUL
 ##########################################################################################
 #' @title Dot plot of outliers by detection method
 #' @description For each numeric column of \code{df}, draws a dot plot with
-#'   observations coloured by outlier status and row-name labels repelled away
+#'   observations colored by outlier status and row-name labels repelled away
 #'   from flagged points. Three outlier-detection rules are available via
 #'   \code{method}: mean ± 2 SD, median ± 2 MAD (rescaled), or boxplot IQR
-#'   fences. Reference lines for the centre and the upper / lower bounds are
+#'   fences. Reference lines for the center and the upper / lower bounds are
 #'   overlaid on each plot.
 #' @param df Data frame or numeric vector. Non-numeric columns are silently
 #'   dropped.
@@ -224,8 +224,8 @@ plot_outlier <- function(df, method = "mean", title = "", base_size = 10, pb = F
 #' @param ylab Y-axis label. Default is \code{"Count"}.
 #' @param base_size Base font size passed to \code{theme_bw()}. Default is
 #'   \code{10}.
-#' @param fill Fill colour of the histogram bars. Default is \code{"gray25"}.
-#' @param color Outline colour of the histogram bars. Default is
+#' @param fill Fill color of the histogram bars. Default is \code{"gray25"}.
+#' @param color Outline color of the histogram bars. Default is
 #'   \code{"gray50"}.
 #' @param pb Logical; whether to display a progress bar in the console.
 #'   Default is \code{FALSE}.
@@ -394,10 +394,10 @@ plot_boxplot <- function(df, title = "", base_size = 10) {
 #'   The tests are Shapiro-Wilk, Anderson-Darling, \enc{Cramér}{Cramer}-von Mises, Shapiro-Francia,
 #'   Jarque-Bera (the robust version of Gel and Gastwirth, 2008), Kolmogorov-Smirnov,
 #'   Lilliefors, and Pearson chi-squared.
-#'   Each column is z-standardised before testing. Columns with fewer than 8 or
+#'   Each column is z-standardized before testing. Columns with fewer than 8 or
 #'   more than 4999 non-missing observations are skipped with a console message.
 #'   Results are printed to the console; when \code{file} is supplied they are
-#'   also written to a \code{.log} file and a colour-coded \code{.xlsx} file
+#'   also written to a \code{.log} file and a color-coded \code{.xlsx} file
 #'   with significant p-values (\eqn{p \le 0.05}) highlighted.
 #' @param df Data frame or numeric vector.
 #' @param file Character string naming the output files (without extension).
@@ -457,7 +457,7 @@ report_normality_tests <- function(df, file = NULL) {
     ), class = "htest")
   }
   for (i in names(df)) {
-    # check the variance on the raw values: a constant column z-standardises to NaN
+    # check the variance on the raw values: a constant column z-standardizes to NaN
     vector <- stats::na.omit(df[, i])
     N <- length(vector)
     if (N < 5000 & N > 7 && isTRUE(stats::var(vector) != 0)) {
@@ -506,13 +506,13 @@ report_normality_tests <- function(df, file = NULL) {
 # OUTLIERS
 ##########################################################################################
 #' @title Percentage of outliers at three z-score thresholds
-#' @description Z-standardises \code{vector} and counts the percentage of
+#' @description Z-standardizes \code{vector} and counts the percentage of
 #'   observations whose absolute z-score exceeds 1.96, 2.58, and 3.29,
 #'   corresponding approximately to the 95 \%, 99 \%, and 99.9 \% tails of the
 #'   normal distribution. Designed to be applied across columns with
 #'   \code{sapply}.
 #' @param vector Numeric vector. Missing values are removed before the
-#'   z-standardisation and the counts.
+#'   z-standardization and the counts.
 #' @return A one-row data frame with three character columns:
 #'   \describe{
 #'     \item{abs_z_1.96}{Percentage of observations with \eqn{|z| \ge 1.96}.}

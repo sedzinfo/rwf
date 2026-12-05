@@ -7,12 +7,12 @@
 get_fwd()
 }
 \value{
-A character string containing the normalised absolute path of the
+A character string containing the normalized absolute path of the
   current script, or an empty string (\code{""}) if the path cannot be
   determined.
 }
 \description{
-Returns the normalised absolute path of the R script that is
+Returns the normalized absolute path of the R script that is
   currently executing. The function tries the following methods in order:
   \enumerate{
     \item The \code{--file=} command-line argument (set when running via

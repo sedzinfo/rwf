@@ -15,7 +15,7 @@ library(ggfortify)
 
 ## Description
 
-This shows the output of linear regression functions from the package rwf. The functions cover scatterplot visualisation and full regression reporting for both simple and multiple regression models.
+This shows the output of linear regression functions from the package rwf. The functions cover scatterplot visualization and full regression reporting for both simple and multiple regression models.
 
 Installation instructions for rwf can be found [here](https://github.com/sedzinfo/rwf)
 
@@ -69,7 +69,7 @@ plot_multiplot(plotlist=result[1:12],cols=4)
 Two models are demonstrated:
 
 - **Simple regression** (`mpg ~ qsec`): one predictor, with `plot_diagnostics = TRUE` to produce residual diagnostic plots (residuals vs. fitted, Q-Q plot, scale-location, leverage). These help assess whether linearity, homoscedasticity, and normality assumptions hold.
-- **Multiple regression with interactions** (`mpg ~ qsec * hp * wt * drat`): all main effects and their two-, three-, and four-way interactions. This tests how the function handles a highly parameterised model and whether collinearity among interaction terms is flagged in the VIF output.
+- **Multiple regression with interactions** (`mpg ~ qsec * hp * wt * drat`): all main effects and their two-, three-, and four-way interactions. This tests how the function handles a highly parameterized model and whether collinearity among interaction terms is flagged in the VIF output.
 
 ```{r, report_regression,fig.width=8,fig.height=8}
 regressionmodel<-lm(stats::formula(mpg~qsec),data=mtcars)

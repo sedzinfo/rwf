@@ -2,11 +2,11 @@
 # PLOT MTMM
 ##########################################################################################
 #' @title Multitrait-multimethod (MTMM) matrix plot
-#' @description Visualises a Campbell-Fiske multitrait-multimethod matrix as a
+#' @description Visualizes a Campbell-Fiske multitrait-multimethod matrix as a
 #'   faceted tile plot. For each trait-method combination the function computes
 #'   a scale score (row mean of items), calculates Cronbach's alpha (shown on
 #'   the diagonal), and correlates all scale scores across traits and methods.
-#'   Each cell is colour-coded by its MTMM classification, making it easy to
+#'   Each cell is color-coded by its MTMM classification, making it easy to
 #'   evaluate convergent and discriminant validity at a glance.
 #' @param df A data frame in long format where each row corresponds to one
 #'   subject under one method. Item response columns must be present for all
@@ -20,7 +20,7 @@
 #' @param title Character string appended to the plot title. Default is \code{""}.
 #' @return A \code{ggplot} object showing a faceted tile plot where rows and
 #'   columns correspond to traits, facets correspond to method pairs, cell
-#'   values are correlations (or alpha on the diagonal), and fill colour
+#'   values are correlations (or alpha on the diagonal), and fill color
 #'   encodes one of four MTMM relationship types:
 #'   \describe{
 #'     \item{monotrait-monomethod (reliability)}{Same trait, same method — Cronbach's alpha.}
@@ -294,7 +294,7 @@ compute_mean_sd_alpha <- function(df, divisor = NULL) {
 #'   \code{check.keys}.
 #' @return A named list with the following elements:
 #'   \describe{
-#'     \item{result_total}{Scale-level statistics including raw alpha, standardised
+#'     \item{result_total}{Scale-level statistics including raw alpha, standardized
 #'       alpha, Guttman's Lambda 6, average inter-item correlation, signal-to-noise
 #'       ratio, mean, SD, Kaiser criterion, and alpha classification.}
 #'     \item{result_boot}{Bootstrap confidence intervals for alpha (only populated

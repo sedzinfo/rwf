@@ -737,7 +737,7 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
 #'
 #' @param df A data frame in long format, with one row per observation.
 #' @param dv Character vector with the names of the dependent variables. Each one
-#' is analysed separately.
+#' is analyzed separately.
 #' @param wid Name of the column that identifies the participant (subject). Each
 #' participant needs a unique value.
 #' @param within Character vector with the names of the within-subjects factors.

@@ -493,8 +493,8 @@
 #'   \item \strong{Celebrities}: Interest in celebrities
 #'   \item \strong{Shopping}: Interest in shopping
 #'   \item \strong{Science and technology}: Interest in science and technology
-#'   \item \strong{Theatre}: Interest in theatre
-#'   \item \strong{Fun with friends}: Enjoyment of socialising with friends
+#'   \item \strong{Theatre}: Interest in theater
+#'   \item \strong{Fun with friends}: Enjoyment of socializing with friends
 #'   \item \strong{Adrenaline sports}: Interest in adrenaline sports
 #'   \item \strong{Pets}: Interest in pets
 #'   \item \strong{Flying}: Fear of flying
@@ -504,18 +504,18 @@
 #'   \item \strong{Spiders}: Fear of spiders
 #'   \item \strong{Snakes}: Fear of snakes
 #'   \item \strong{Rats}: Fear of rats
-#'   \item \strong{Ageing}: Fear of ageing
+#'   \item \strong{Ageing}: Fear of aging
 #'   \item \strong{Dangerous dogs}: Fear of dangerous dogs
 #'   \item \strong{Fear of public speaking}: Fear of public speaking
-#'   \item \strong{Smoking}: Smoking behaviour / attitude
+#'   \item \strong{Smoking}: Smoking behavior / attitude
 #'   \item \strong{Alcohol}: Alcohol consumption / attitude
 #'   \item \strong{Healthy eating}: Attitude toward healthy eating
 #'   \item \strong{Daily events}: Attitude toward planning daily events
-#'   \item \strong{Prioritising workload}: Ability to prioritise workload
+#'   \item \strong{Prioritising workload}: Ability to prioritize workload
 #'   \item \strong{Writing notes}: Habit of writing notes
 #'   \item \strong{Workaholism}: Tendency toward workaholism
 #'   \item \strong{Thinking ahead}: Tendency to think ahead
-#'   \item \strong{Final judgement}: Tendency to make final judgements
+#'   \item \strong{Final judgement}: Tendency to make final judgments
 #'   \item \strong{Reliability}: Self-rated reliability
 #'   \item \strong{Keeping promises}: Tendency to keep promises
 #'   \item \strong{Loss of interest}: Tendency to lose interest
@@ -568,7 +568,7 @@
 #'   \item \strong{Questionnaires or polls}: Attitude toward questionnaires
 #'   \item \strong{Internet usage}: Hours of internet usage
 #'   \item \strong{Finances}: Self-rated financial management
-#'   \item \strong{Shopping centres}: Attitude toward shopping centres
+#'   \item \strong{Shopping centres}: Attitude toward shopping centers
 #'   \item \strong{Branded clothing}: Attitude toward branded clothing
 #'   \item \strong{Entertainment spending}: Spending on entertainment
 #'   \item \strong{Spending on looks}: Spending on looks

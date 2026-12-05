@@ -160,7 +160,7 @@ stat_word_char<-function(text) {
 ##########################################################################################
 #' @title Compute the Tversky index
 #'
-#' @description Computes the Tversky index between two sets, a generalisation of the
+#' @description Computes the Tversky index between two sets, a generalization of the
 #' Jaccard and Sørensen–Dice similarity coefficients. The index measures
 #' the overlap between \code{x} and \code{y} relative to their differences,
 #' weighted by \code{alpha} and \code{beta}.
@@ -202,7 +202,7 @@ stat_word_char<-function(text) {
 #' # Jaccard index
 #' compute_tversky_index(x, y, alpha = 1, beta = 1)
 #'
-#' # asymmetric: penalise x-only elements more heavily
+#' # asymmetric: penalize x-only elements more heavily
 #' compute_tversky_index(x, y, alpha = 0.9, beta = 0.1)
 #'
 #' # identical sets → 1

@@ -8,7 +8,7 @@ library(psych)
 ##########################################################################################
 # RIDGE
 ##########################################################################################
-# Center y,X will be standardized in the modelling function
+# Center y,X will be standardized in the modeling function
 y<-as.matrix(scale(mtcars$mpg,center=TRUE,scale=FALSE))
 X<-as.matrix(mtcars[,!names(mtcars)%in%"mpg"])
 

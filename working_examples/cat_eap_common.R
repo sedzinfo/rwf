@@ -1,5 +1,5 @@
 ##########################################################################################
-# CATR ACKNOWLEDGEMENT
+# CATR ACKNOWLEDGMENT
 ##########################################################################################
 # integrate_cat in this file is adapted from integrate.catR of the catR package
 # version 3.17 by David Magis Gilles Raiche and Juan Ramon Barrada

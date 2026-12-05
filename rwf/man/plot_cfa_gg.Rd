@@ -26,9 +26,9 @@ plot_cfa_gg(
 
 \item{edge_label_size}{Size of path coefficient labels}
 
-\item{color_latent}{Fill colour for latent variable nodes}
+\item{color_latent}{Fill color for latent variable nodes}
 
-\item{color_observed}{Fill colour for observed variable nodes}
+\item{color_observed}{Fill color for observed variable nodes}
 
 \item{...}{Ignored (kept for API compatibility with plot_cfa)}
 }

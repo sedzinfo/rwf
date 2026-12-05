@@ -35,7 +35,7 @@ produce more curves. Default is \code{0.001}.}
   \item{\code{"friedman"}}{Friedman's super-smoother via \code{supsmu()} — span must be in (0, 1).}
   \item{\code{"splines"}}{Smoothing splines via \code{smooth.spline()}, where \code{spar} controls the penalty.}
   \item{\code{"default"}}{Running mean filter via \code{filter()} — bandwidth rounded to an integer window width.}
-  \item{\code{"polynomial"}}{Fits a centred cubic polynomial trend with and without seasonal (cos / sin) terms via \code{lm()}.}
+  \item{\code{"polynomial"}}{Fits a centered cubic polynomial trend with and without seasonal (cos / sin) terms via \code{lm()}.}
   \item{\code{"linear"}}{Fits a simple linear trend via \code{lm()} and draws the regression line.}
 }}
 }
@@ -48,7 +48,7 @@ Plots a time series and overlays a family of smoothed curves
   using a chosen smoothing method. For bandwidth-based methods
   (\code{"kernel"}, \code{"lowess"}, \code{"splines"}, \code{"default"}),
   a sequence of bandwidth or span values from \code{start} to \code{stop}
-  is swept and each curve is drawn in a different rainbow colour, making
+  is swept and each curve is drawn in a different rainbow color, making
   it easy to visually select an appropriate smoothing level.
   \code{"polynomial"} and \code{"linear"} ignore the bandwidth sequence
   and fit regression-based trend lines instead. The function uses base R

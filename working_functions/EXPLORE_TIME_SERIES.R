@@ -51,7 +51,7 @@ plot_ts <- function(df, base_size = 10, ylab = "Count", title = "") {
 #'   95\% confidence interval lines computed from the distribution of the ACF
 #'   values, making it easy to identify significant lags and seasonal patterns.
 #'   Missing values are excluded via \code{na.action = stats::na.exclude}.
-#' @param df A \code{ts} object containing the time series to analyse.
+#' @param df A \code{ts} object containing the time series to analyze.
 #' @param lag.max Integer. Maximum number of lags to compute. Default is
 #'   \code{length(df)}, which gives all possible lags.
 #' @param base_size Base font size passed to \code{theme_bw()}. Default is
@@ -61,7 +61,7 @@ plot_ts <- function(df, base_size = 10, ylab = "Count", title = "") {
 #'   \describe{
 #'     \item{Correlation}{Autocorrelation function — measures linear dependence
 #'       between the series and its own lagged values.}
-#'     \item{Covariance}{Autocovariance function — the un-normalised version of
+#'     \item{Covariance}{Autocovariance function — the un-normalized version of
 #'       the ACF.}
 #'     \item{Partial.Correlation}{Partial autocorrelation function — correlation
 #'       at each lag after removing the effect of shorter lags, useful for
@@ -226,7 +226,7 @@ plot_acf <- function(df, lag.max = length(df), base_size = 10, title = "") {
 #'   using a chosen smoothing method. For bandwidth-based methods
 #'   (\code{"kernel"}, \code{"lowess"}, \code{"splines"}, \code{"default"}),
 #'   a sequence of bandwidth or span values from \code{start} to \code{stop}
-#'   is swept and each curve is drawn in a different rainbow colour, making
+#'   is swept and each curve is drawn in a different rainbow color, making
 #'   it easy to visually select an appropriate smoothing level.
 #'   \code{"polynomial"} and \code{"linear"} ignore the bandwidth sequence
 #'   and fit regression-based trend lines instead. The function uses base R
@@ -247,7 +247,7 @@ plot_acf <- function(df, lag.max = length(df), base_size = 10, title = "") {
 #'     \item{\code{"friedman"}}{Friedman's super-smoother via \code{supsmu()} — span must be in (0, 1).}
 #'     \item{\code{"splines"}}{Smoothing splines via \code{smooth.spline()}, where \code{spar} controls the penalty.}
 #'     \item{\code{"default"}}{Running mean filter via \code{filter()} — bandwidth rounded to an integer window width.}
-#'     \item{\code{"polynomial"}}{Fits a centred cubic polynomial trend with and without seasonal (cos / sin) terms via \code{lm()}.}
+#'     \item{\code{"polynomial"}}{Fits a centered cubic polynomial trend with and without seasonal (cos / sin) terms via \code{lm()}.}
 #'     \item{\code{"linear"}}{Fits a simple linear trend via \code{lm()} and draws the regression line.}
 #'   }
 #' @return Invisibly returns \code{NULL}. The function is called for its side
@@ -342,10 +342,10 @@ ts_smoothing <- function(df, start = .01, stop = 2, step = .001, title = "", typ
 #' @param df A data frame whose columns will be smoothed. All columns should
 #'   be numeric.
 #' @param w Integer half-window size. The total window width is \code{2w + 1}.
-#'   For example, \code{w = 5} averages 11 consecutive rows centred on each
+#'   For example, \code{w = 5} averages 11 consecutive rows centered on each
 #'   observation.
 #' @return A data frame with the same dimensions and column names as \code{df}
-#'   where each value has been replaced by its centred moving average.
+#'   where each value has been replaced by its centered moving average.
 #' @keywords time series
 #' @export
 #' @examples

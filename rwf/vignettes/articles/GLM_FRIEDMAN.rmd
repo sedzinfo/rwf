@@ -134,7 +134,7 @@ data.frame(mean_spearman = mean(spearman[upper.tri(spearman)]),
            from_W = (n * W - 1) / (n - 1))
 ```
 
-The relation also shows the bias of $W$. Under the null hypothesis $E[Q]=k-1$, so $E[W]=1/n$ rather than 0, while $\bar{r}_s$ is centred at 0 ([simulation below](#bias-of-kendalls-w)).
+The relation also shows the bias of $W$. Under the null hypothesis $E[Q]=k-1$, so $E[W]=1/n$ rather than 0, while $\bar{r}_s$ is centered at 0 ([simulation below](#bias-of-kendalls-w)).
 
 ### Interpretation
 

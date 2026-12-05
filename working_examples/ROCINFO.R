@@ -4,7 +4,7 @@
 #' ROC curve with cost-optimal cutoff
 #'
 #' Computes the ROC curve and an associated cost curve for a binary classifier.
-#' The optimal decision threshold is the cutoff that minimises the weighted sum
+#' The optimal decision threshold is the cutoff that minimizes the weighted sum
 #' of false-positive and false-negative costs.  Returns a side-by-side plot of
 #' the ROC and cost curves, the optimal cutoff, total cost, AUC, sensitivity,
 #' and specificity.
@@ -36,11 +36,11 @@
 #' Total cost at each threshold is computed as:
 #' \deqn{cost = FPR \times N_{neg} \times cost_{fp} + FNR \times N_{pos} \times cost_{fn}}
 #' where \eqn{N_{neg}} and \eqn{N_{pos}} are the number of negative and positive
-#' instances respectively.  The threshold that minimises this expression is
+#' instances respectively.  The threshold that minimizes this expression is
 #' returned as \code{cutoff}.
 #'
-#' Points on both curves are coloured on a green → orange → red → black gradient
-#' according to their normalised cost, making high-cost regions immediately
+#' Points on both curves are colored on a green → orange → red → black gradient
+#' according to their normalized cost, making high-cost regions immediately
 #' visible.
 #'
 #' @importFrom ROCR prediction performance
@@ -142,12 +142,12 @@ plot_roc_info <- function(data, predict, actual, cost.fp, cost.fn) {
 ##########################################################################################
 # CONFUSION MATRIX
 ##########################################################################################
-#' Confusion matrix visualisation
+#' Confusion matrix visualization
 #'
 #' Classifies every observation in \code{data} as a true positive (TP), false
 #' positive (FP), true negative (TN), or false negative (FN) based on a chosen
 #' decision threshold, then produces a jittered violin plot that shows the
-#' distribution of predicted scores for each actual class, coloured by
+#' distribution of predicted scores for each actual class, colored by
 #' classification type.
 #'
 #' @param data A \code{data.frame} or \code{data.table} containing at least the
@@ -168,12 +168,12 @@ plot_roc_info <- function(data, predict, actual, cost.fp, cost.fn) {
 #' }
 #'
 #' @details
-#' The \code{actual} column is relevelled so that \code{1} (positive class)
+#' The \code{actual} column is releveled so that \code{1} (positive class)
 #' appears first — matching the conventional top-left position of a two-by-two
 #' confusion matrix.
 #'
 #' The horizontal dashed line marks the decision threshold.  Points above the
-#' line are predicted positive; points below are predicted negative.  Colour
+#' line are predicted positive; points below are predicted negative.  Color
 #' encodes whether each prediction was correct (TP/TN) or incorrect (FP/FN).
 #'
 #' @importFrom data.table data.table

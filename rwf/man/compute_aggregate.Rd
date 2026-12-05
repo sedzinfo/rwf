@@ -8,7 +8,7 @@ compute_aggregate(df, iv, file = NULL)
 }
 \arguments{
 \item{df}{A data frame containing the variables of interest. All numeric
-columns that are not listed in \code{iv} are summarised.}
+columns that are not listed in \code{iv} are summarized.}
 
 \item{iv}{Integer vector of column indices identifying the grouping
 variables used to stratify the output.}

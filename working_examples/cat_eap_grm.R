@@ -1,5 +1,5 @@
 ##########################################################################################
-# CATR ACKNOWLEDGEMENT
+# CATR ACKNOWLEDGMENT
 ##########################################################################################
 # the response probability item information likelihood and EAP functions in this file
 # are adapted from the source code of the catR package version 3.17 by David Magis
@@ -182,7 +182,7 @@ compute_ii_grm<-function(theta,bank,D=1) {
 #'       function takes the first \cr
 #'       with randomesque above 1 catR also keeps every item tied with the last one kept \cr
 #'       so it can draw from more than randomesque items \cr
-#'       under the graded response model there is no nearest neighbour shortcut because \cr
+#'       under the graded response model there is no nearest neighbor shortcut because \cr
 #'       the information curves differ in height and shape so the information of every \cr
 #'       available item has to be computed at theta \cr
 #'       an item with a large alpha_j whose thresholds cover the current theta wins most \cr
@@ -306,7 +306,7 @@ compute_eap_grm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
 #' @note this function should return the same result as catR::eapSem(model="GRM") \cr
 #'       pass the EAP estimate as theta to obtain the posterior standard deviation \cr
 #'       any other value returns the posterior root mean squared deviation around it \cr
-#'       so the curve is minimised at the EAP estimate
+#'       so the curve is minimized at the EAP estimate
 #' @export
 #' @examples
 #' bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,

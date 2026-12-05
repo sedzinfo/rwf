@@ -32,9 +32,9 @@ dropped.}
 \code{c(0, 50)}. When \code{NULL} (default) limits are determined
 automatically.}
 
-\item{fill}{Fill colour of the histogram bars. Default is \code{"gray25"}.}
+\item{fill}{Fill color of the histogram bars. Default is \code{"gray25"}.}
 
-\item{color}{Outline colour of the histogram bars. Default is
+\item{color}{Outline color of the histogram bars. Default is
 \code{"gray50"}.}
 
 \item{ylab}{Y-axis label. Default is \code{"Count"}.}

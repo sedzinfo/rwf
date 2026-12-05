@@ -14,7 +14,7 @@ pre.sourceCode code {
   white-space: inherit;
 }
 
-/* Footer like https://sedzinfo.github.io/: one centred line of small grey text under a full-width rule,
+/* Footer like https://sedzinfo.github.io/: one centered line of small gray text under a full-width rule,
    with a link back to the home page at the right */
 footer {
   display: grid;
@@ -43,7 +43,7 @@ footer a {
   color: inherit;
 }
 
-/* on phones the two parts stack, centred */
+/* on phones the two parts stack, centered */
 @media (max-width: 575.98px) {
   footer {
     grid-template-columns: 1fr;
@@ -60,7 +60,7 @@ footer a {
    A page wider than the screen is laid out at its full width, which puts the menu button and the
    cookie banner off the screen: whatever is too wide scrolls sideways in its own box instead */
 @media (max-width: 991.98px) {
-  /* wide display maths (the 1px padding keeps the anti-aliased edges of tall symbols from being clipped) */
+  /* wide display math (the 1px padding keeps the anti-aliased edges of tall symbols from being clipped) */
   .katex-display {
     overflow-x: auto;
     overflow-y: hidden;

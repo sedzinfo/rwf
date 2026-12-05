@@ -199,7 +199,7 @@ combine_files<-function(input_dir="working_functions",
 # GET WORKING FILE PATH
 ##########################################################################################
 #' @title Get the file path of the currently running script
-#' @description Returns the normalised absolute path of the R script that is
+#' @description Returns the normalized absolute path of the R script that is
 #'   currently executing. The function tries the following methods in order:
 #'   \enumerate{
 #'     \item The \code{--file=} command-line argument (set when running via
@@ -211,7 +211,7 @@ combine_files<-function(input_dir="working_functions",
 #'     \item The active document path from \code{rstudioapi} (RStudio only).
 #'     \item The source editor path from \code{rstudioapi} as a fallback.
 #'   }
-#' @return A character string containing the normalised absolute path of the
+#' @return A character string containing the normalized absolute path of the
 #'   current script, or an empty string (\code{""}) if the path cannot be
 #'   determined.
 #' @keywords functions

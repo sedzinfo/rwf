@@ -19,12 +19,12 @@ each replaced by a single space. Defaults to common punctuation and
 HTML tags including \code{"."}, \code{"_"}, \code{"-"}, \code{"<p>"},
 \code{"<br>"}, \code{"&nbsp"}, and others.}
 
-\item{proper}{Logical. If \code{TRUE}, capitalises the first letter and
+\item{proper}{Logical. If \code{TRUE}, capitalizes the first letter and
 lowercases the rest of each string. Default is \code{TRUE}.}
 }
 \value{
 A character vector of the same length as \code{vector} with
-  separators replaced, whitespace normalised, and optional proper casing.
+  separators replaced, whitespace normalized, and optional proper casing.
 }
 \description{
 Replaces a list of separator characters 

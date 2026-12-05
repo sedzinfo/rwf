@@ -7,7 +7,7 @@
 plot_acf(df, lag.max = length(df), base_size = 10, title = "")
 }
 \arguments{
-\item{df}{A \code{ts} object containing the time series to analyse.}
+\item{df}{A \code{ts} object containing the time series to analyze.}
 
 \item{lag.max}{Integer. Maximum number of lags to compute. Default is
 \code{length(df)}, which gives all possible lags.}
@@ -22,7 +22,7 @@ A \code{ggplot} object with three free-scale facets:
   \describe{
     \item{Correlation}{Autocorrelation function — measures linear dependence
       between the series and its own lagged values.}
-    \item{Covariance}{Autocovariance function — the un-normalised version of
+    \item{Covariance}{Autocovariance function — the un-normalized version of
       the ACF.}
     \item{Partial.Correlation}{Partial autocorrelation function — correlation
       at each lag after removing the effect of shorter lags, useful for

@@ -10,7 +10,7 @@ compute_descriptives(df, dv, iv = NULL, file = NULL)
 \item{df}{A data frame containing the variables of interest.}
 
 \item{dv}{Integer vector of column indices identifying the dependent
-(continuous) variables to summarise.}
+(continuous) variables to summarize.}
 
 \item{iv}{Integer vector of column indices identifying the independent
 (grouping) variables used to stratify the output. When \code{NULL}

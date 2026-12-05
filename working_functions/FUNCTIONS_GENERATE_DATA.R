@@ -191,7 +191,7 @@ generate_correlation_matrix <- function(correlation_martix, nrows = 10) {
 #'   \code{cordata}, containing simulated values with matching correlation structure.
 #' @details
 #' Uses \code{mvrnorm} to draw from a multivariate normal distribution
-#' parameterised by the sample covariance matrix and column means of \code{cordata}.
+#' parameterized by the sample covariance matrix and column means of \code{cordata}.
 #' Accuracy of the reproduced correlations improves with larger \code{nrows}.
 #' @keywords generate
 #' @importFrom MASS mvrnorm

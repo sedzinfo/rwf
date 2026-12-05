@@ -17,7 +17,7 @@
 #' @param nuniques Integer. If \code{> 0}, appends a UNIQUES column to the
 #'   output, plus a LEVELS column when at least one column is a factor. Columns
 #'   with more distinct entries than \code{nuniques} are
-#'   summarised as \code{"N Uniques"} / \code{"N Levels"}. Set to \code{0} to
+#'   summarized as \code{"N Uniques"} / \code{"N Levels"}. Set to \code{0} to
 #'   skip (faster). Defaults to \code{0}.
 #' @param parralel Logical. If \code{TRUE}, uses \code{future.apply} with a
 #'   \code{multisession} plan across all available cores. Recommended for wide
@@ -162,9 +162,9 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
   return(result)
 }
 ##########################################################################################
-# CHECK DATAFRAME (OPTIMISED)
+# CHECK DATAFRAME (OPTIMIZED)
 ##########################################################################################
-#' @title Check dataframe (optimised)
+#' @title Check dataframe (optimized)
 #' @description A faster equivalent of \code{\link{cdf}}. Produces the same
 #' column-level diagnostic summary (except for the cases listed in Note) but
 #' computes every statistic, including UNIQUES and LEVELS, in a single pass

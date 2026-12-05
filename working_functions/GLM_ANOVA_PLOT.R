@@ -155,7 +155,7 @@ plot_oneway <- function(df, dv, iv, base_size = 20, type = "se", order_factor = 
 #' @description For every unique pair of independent variables (IV1 x IV2) and
 #'   every dependent variable (DV), produces a line-and-point interaction plot
 #'   with group means on the y-axis. IV1 levels appear on the x-axis (flipped)
-#'   and IV2 levels are represented by colour and line group. Optional error
+#'   and IV2 levels are represented by color and line group. Optional error
 #'   bars and per-group sample size annotations are included.
 #'   When the number of combinations exceeds four times the available CPU cores
 #'   the plots are produced in parallel via \code{future.apply}, otherwise

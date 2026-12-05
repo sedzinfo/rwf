@@ -69,7 +69,7 @@ remove_misspelled<-function(text) {
 #'
 #' @description For each element of \code{text}, looks up the words it contains
 #' in a pre-computed corpus-wide frequency table (\code{text_frequency}) and
-#' summarises their frequencies (mean, sd, min, max).
+#' summarizes their frequencies (mean, sd, min, max).
 #'
 #' @param text character vector, one document per element.
 #'
@@ -82,7 +82,7 @@ remove_misspelled<-function(text) {
 #' environment - it is typically built once from the full corpus with
 #' \code{as.data.frame(table(clear_text(unlist(strsplit(corpus," ")))))}, as in
 #' the example below. Also requires \code{clear_text()} (exported by the "rwf"
-#' package) to normalise words before matching.
+#' package) to normalize words before matching.
 #'
 #' @keywords NLP
 #' @examples

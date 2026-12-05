@@ -33,7 +33,7 @@ report_factorial_anova(
 \item{df}{A data frame in long format, with one row per observation.}
 
 \item{dv}{Character vector with the names of the dependent variables. Each one
-is analysed separately.}
+is analyzed separately.}
 
 \item{wid}{Name of the column that identifies the participant (subject). Each
 participant needs a unique value.}

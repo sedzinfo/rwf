@@ -37,7 +37,7 @@ Names not found in \code{df} are silently ignored. Default is \code{NULL}.}
 columns. Default is \code{"#0.00"}.}
 
 \item{conditional_formatting}{Logical. If \code{TRUE}, applies a red-yellow-green
-colour scale to all data cells, where low values are red, mid values yellow,
+color scale to all data cells, where low values are red, mid values yellow,
 and high values green. Default is \code{FALSE}.}
 
 \item{diagonal}{Logical. If \code{TRUE}, fills diagonal cells with a red background.
@@ -54,7 +54,7 @@ Called for its side effects. Adds a formatted worksheet to \code{workbook};
 \description{
 Creates a new worksheet in an openxlsx workbook, writes the data, and applies
 formatting via \code{\link{excel_generic_format}}. Optionally adds a red-yellow-green
-colour scale for value ranges and highlights the diagonal cells in red, which is
+color scale for value ranges and highlights the diagonal cells in red, which is
 useful for correlation matrices.
 }
 \details{

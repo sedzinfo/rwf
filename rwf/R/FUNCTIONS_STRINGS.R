@@ -120,7 +120,7 @@ str_sub <- function(x, n = 2, type) {
 # PROPER
 ##########################################################################################
 #' @title Convert a string to proper case
-#' @description Capitalises the first character and lowercases the rest of each
+#' @description Capitalizes the first character and lowercases the rest of each
 #' element.
 #' @param x Character vector.
 #' @return A character vector of the same length as \code{x}.
@@ -170,10 +170,10 @@ str_trim_df <- function(df) {
 #'   each replaced by a single space. Defaults to common punctuation and
 #'   HTML tags including \code{"."}, \code{"_"}, \code{"-"}, \code{"<p>"},
 #'   \code{"<br>"}, \code{"&nbsp"}, and others.
-#' @param proper Logical. If \code{TRUE}, capitalises the first letter and
+#' @param proper Logical. If \code{TRUE}, capitalizes the first letter and
 #'   lowercases the rest of each string. Default is \code{TRUE}.
 #' @return A character vector of the same length as \code{vector} with
-#'   separators replaced, whitespace normalised, and optional proper casing.
+#'   separators replaced, whitespace normalized, and optional proper casing.
 #' @keywords strings
 #' @export
 #' @examples

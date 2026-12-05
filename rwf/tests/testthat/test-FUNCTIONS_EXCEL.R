@@ -13,7 +13,7 @@ cell_numfmt <- function(wb, sheet, row, col) {
   utils::tail(styles, 1)[[1]]$numFmt$formatCode
 }
 
-# Foreground fill colours used by the styles of a cell
+# Foreground fill colors used by the styles of a cell
 cell_fill <- function(wb, sheet, row, col) {
   unlist(lapply(cell_styles(wb, sheet, row, col), function(s) s$fill$fillFg))
 }

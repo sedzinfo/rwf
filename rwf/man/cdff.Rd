@@ -2,7 +2,7 @@
 % Please edit documentation in R/FUNCTIONS_CHECK_DATAFRAME.R
 \name{cdff}
 \alias{cdff}
-\title{Check dataframe (optimised)}
+\title{Check dataframe (optimized)}
 \usage{
 cdff(
   df,
@@ -28,7 +28,7 @@ MEDIAN, and SD for numeric columns. Defaults to \code{2}.}
 \item{nuniques}{Integer. If \code{> 0}, appends a UNIQUES column to the
 output, plus a LEVELS column when at least one column is a factor. Columns
 with more distinct entries than \code{nuniques} are
-summarised as \code{"N Uniques"} / \code{"N Levels"}. Set to \code{0} to
+summarized as \code{"N Uniques"} / \code{"N Levels"}. Set to \code{0} to
 skip (faster). Defaults to \code{0}.}
 
 \item{parralel}{Logical. If \code{TRUE}, uses \code{future.apply} with a

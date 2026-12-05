@@ -76,7 +76,7 @@ scott2.table<-function(ratings,weights=diag(ncol(ratings)),conflev=0.95,N=Inf,pr
   p.l<-t((t(rep(1,q))%*%ratings)/n)
   pi.k<-(pk.+p.l)/2
   pe<-sum(weights*(pi.k%*%t(pi.k)))
-  scott<-(pa - pe)/(1 - pe) # weighted scott's pi coefficint
+  scott<-(pa - pe)/(1 - pe) # weighted scott's pi coefficient
   # 2 raters special case variance
   pkl<-ratings/n	     #p_{kl}	
   pb.k<-weights %*% p.l    #\ov{p}_{+k}
@@ -131,7 +131,7 @@ gwet.ac1.table<-function(ratings,weights=diag(ncol(ratings)),conflev=0.95,N=Inf,
   pi.k<-(pk.+p.l)/2
   tw<-sum(weights)
   pe<-tw * sum(pi.k *(1-pi.k))/(q*(q-1))
-  gwet.ac1<-(pa - pe)/(1 - pe) # gwet's ac1/ac2 coefficint
+  gwet.ac1<-(pa - pe)/(1 - pe) # gwet's ac1/ac2 coefficient
   # calculation of variance - standard error - confidence interval - p-value
   pkl<-ratings/n	     #p_{kl}	
   sum1<-0
@@ -189,7 +189,7 @@ bp2.table<-function(ratings,weights=diag(ncol(ratings)),conflev=0.95,N=Inf,print
   pa<-sum(weights * ratings/n) # percent agreement
   tw<-sum(weights)
   pe<-tw/(q^2)
-  bp.coeff<-(pa - pe)/(1 - pe) # Brennan-Prediger coefficint
+  bp.coeff<-(pa - pe)/(1 - pe) # Brennan-Prediger coefficient
   # calculation of variance - standard error - confidence interval - p-value
   pkl<-ratings/n	     #p_{kl}	
   sum1<-0
@@ -242,7 +242,7 @@ krippen2.table<-function(ratings,weights=diag(ncol(ratings)),conflev=0.95,N=Inf,
   p.l<-t((t(rep(1,q))%*%ratings)/n)
   pi.k<-(pk.+p.l)/2
   pe<-sum(weights*(pi.k%*%t(pi.k)))
-  kripp.coeff<-(pa - pe)/(1 - pe) # weighted Krippen's alpha coefficint
+  kripp.coeff<-(pa - pe)/(1 - pe) # weighted Krippen's alpha coefficient
   # calculating variance
   kcoeff<-(pa0 - pe)/(1 - pe)
   pkl<-ratings/n	     #p_{kl}	

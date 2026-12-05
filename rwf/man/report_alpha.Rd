@@ -53,7 +53,7 @@ item statistics, and alpha-if-item-removed.}
 \value{
 A named list with the following elements:
   \describe{
-    \item{result_total}{Scale-level statistics including raw alpha, standardised
+    \item{result_total}{Scale-level statistics including raw alpha, standardized
       alpha, Guttman's Lambda 6, average inter-item correlation, signal-to-noise
       ratio, mean, SD, Kaiser criterion, and alpha classification.}
     \item{result_boot}{Bootstrap confidence intervals for alpha (only populated

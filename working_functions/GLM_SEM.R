@@ -7,8 +7,8 @@
 #' @param layout One of "tree", "circle", or "spring"
 #' @param label_size Size of node labels
 #' @param edge_label_size Size of path coefficient labels
-#' @param color_latent Fill colour for latent variable nodes
-#' @param color_observed Fill colour for observed variable nodes
+#' @param color_latent Fill color for latent variable nodes
+#' @param color_observed Fill color for observed variable nodes
 #' @param ... Ignored (kept for API compatibility with plot_cfa)
 #' @return A named list of ggplot objects
 #' @importFrom lavaan parameterEstimates lavNames
@@ -88,7 +88,7 @@ plot_cfa_gg <- function(model,
   node_df$x <- coords[, 1]
   node_df$y <- coords[, 2]
 
-  # normalise to [0,10] for stable sizing
+  # normalize to [0,10] for stable sizing
   rng_x <- range(node_df$x)
   rng_y <- range(node_df$y)
   safe_scale <- function(v, rng) {
@@ -195,7 +195,7 @@ plot_cfa_gg <- function(model,
     ) +
 
     # node ellipses - latent (drawn as wider rounded rects via annotate_custom;
-    # simplest portable approach: just use distinctly-coloured rects)
+    # simplest portable approach: just use distinctly-colored rects)
     ggplot2::geom_rect(
       data = node_df[node_df$is_lat, ],
       ggplot2::aes(

@@ -93,9 +93,9 @@ test_that("report_regression coefficients match summary.lm, confint and standard
   local_null_device_regression()
   model <- stats::lm(mpg ~ wt + hp + qsec, data = mtcars)
   rwf <- quietly(report_regression(model = model, plot_diagnostics = FALSE))
-  expect_named(rwf, c("r", "coeficients", "anova", "deviance", "variance_covariance", "outlier_test",
+  expect_named(rwf, c("r", "coefficients", "anova", "deviance", "variance_covariance", "outlier_test",
                       "durbin_watson", "vif", "call", "diagnostics"))
-  coefs <- rwf$coeficients
+  coefs <- rwf$coefficients
   coefs <- coefs[match(names(stats::coef(model)), coefs$Row.names), ]
   summary_table <- summary(model)$coefficients
   expect_equal(coefs$Estimate, unname(summary_table[, "Estimate"]))
@@ -168,7 +168,7 @@ test_that("report_regression returns an empty VIF table for one predictor", {
   local_null_device_regression()
   rwf <- quietly(report_regression(model = stats::lm(mpg ~ qsec, data = mtcars), plot_diagnostics = FALSE))
   expect_equal(nrow(rwf$vif), 0)
-  expect_equal(nrow(rwf$coeficients), 2)
+  expect_equal(nrow(rwf$coefficients), 2)
 })
 
 test_that("report_regression uses the rows lm kept when data are missing", {
@@ -181,7 +181,7 @@ test_that("report_regression uses the rows lm kept when data are missing", {
   expect_equal(nrow(rwf$diagnostics), 29)
   expect_equal(rwf$r$r_squared, summary(model)$r.squared)
   standardized <- stats::coef(stats::lm(scale(mpg) ~ scale(hp) + scale(wt), data = stats::na.omit(df[, c("mpg", "hp", "wt")])))[-1]
-  coefs <- rwf$coeficients[match(c("hp", "wt"), rwf$coeficients$Row.names), ]
+  coefs <- rwf$coefficients[match(c("hp", "wt"), rwf$coefficients$Row.names), ]
   expect_equal(coefs$standardized, unname(standardized))
 })
 
@@ -204,7 +204,7 @@ test_that("report_regression handles factor predictors", {
   df$am <- factor(df$am, labels = c("automatic", "manual"))
   model <- stats::lm(mpg ~ am + wt, data = df)
   rwf <- quietly(report_regression(model = model, plot_diagnostics = FALSE))
-  coefs <- rwf$coeficients[match(names(stats::coef(model)), rwf$coeficients$Row.names), ]
+  coefs <- rwf$coefficients[match(names(stats::coef(model)), rwf$coefficients$Row.names), ]
   expect_equal(coefs$Estimate, unname(stats::coef(model)))
 })
 
@@ -214,6 +214,6 @@ test_that("report_regression standardizes interaction terms with their own stand
   rwf <- quietly(report_regression(model = model, plot_diagnostics = FALSE))
   x <- stats::model.matrix(model)[, -1]
   expected <- stats::coef(model)[-1] * apply(x, 2, stats::sd) / stats::sd(mtcars$mpg)
-  coefs <- rwf$coeficients[match(names(expected), rwf$coeficients$Row.names), ]
+  coefs <- rwf$coefficients[match(names(expected), rwf$coefficients$Row.names), ]
   expect_equal(coefs$standardized, unname(expected))
 })

@@ -1,5 +1,5 @@
 ##########################################################################################
-# CATR ACKNOWLEDGEMENT
+# CATR ACKNOWLEDGMENT
 ##########################################################################################
 # the response probability item information likelihood and EAP functions in this file
 # are adapted from the source code of the catR package version 3.17 by David Magis

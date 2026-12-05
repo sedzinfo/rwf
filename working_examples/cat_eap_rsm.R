@@ -1,5 +1,5 @@
 ##########################################################################################
-# CATR ACKNOWLEDGEMENT
+# CATR ACKNOWLEDGMENT
 ##########################################################################################
 # the response probability item information likelihood and EAP functions in this file
 # are adapted from the source code of the catR package version 3.17 by David Magis
@@ -156,7 +156,7 @@ compute_ii_rsm<-function(theta,bank,D=1) {
 #'       randomesque is 1 \cr
 #'       under the rating scale model this is equivalent to picking the item whose \cr
 #'       lambdaj sits closest to theta because all information curves are identical \cr
-#'       in shape so the maximum is a pure nearest neighbour lookup on lambdaj
+#'       in shape so the maximum is a pure nearest neighbor lookup on lambdaj
 #' @return item  index of the selected item in the bank \cr
 #'         info  information of the selected item at theta \cr
 #'         available indices of the items still available
@@ -265,7 +265,7 @@ compute_eap_rsm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
 #' @note this function should return the same result as catR::eapSem(model="RSM") \cr
 #'       pass the EAP estimate as theta to obtain the posterior standard deviation \cr
 #'       any other value returns the posterior root mean squared deviation around it \cr
-#'       so the curve is minimised at the EAP estimate
+#'       so the curve is minimized at the EAP estimate
 #' @export
 #' @examples
 #' bank<-matrix(c(-0.560,-0.230,1.559,0.071,0.129,

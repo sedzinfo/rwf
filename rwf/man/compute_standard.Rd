@@ -18,13 +18,13 @@ density types. Default is \code{1}.}
 \item{type}{Character. The output score type. One of:
 \describe{
   \item{\code{"z"}}{Z-scores (mean=0, sd=1).}
-  \item{\code{"uz"}}{Unstandardise: convert z-scores back to raw scores
+  \item{\code{"uz"}}{Unstandardize: convert z-scores back to raw scores
     using supplied \code{mean} and \code{sd}.}
   \item{\code{"sten"}}{Sten scores (1--10, mean=5.5, sd=2).}
   \item{\code{"t"}}{T-scores (mean=50, sd=10).}
   \item{\code{"stanine"}}{Stanine scores (1--9, mean=5, sd=2).}
-  \item{\code{"center"}}{Mean-centred scores.}
-  \item{\code{"center_reversed"}}{Reversed mean-centred scores.}
+  \item{\code{"center"}}{Mean-centered scores.}
+  \item{\code{"center_reversed"}}{Reversed mean-centered scores.}
   \item{\code{"percent"}}{Percentage of the maximum observed value.}
   \item{\code{"percentile"}}{Cumulative normal percentile (0--100).}
   \item{\code{"scale_zero_one"}}{Min-max scaled scores (0--1).}
@@ -35,7 +35,7 @@ density types. Default is \code{1}.}
 }}
 
 \item{input}{Character. Whether \code{vector} contains raw scores
-(\code{"non_standard"}) or already-standardised z-scores
+(\code{"non_standard"}) or already-standardized z-scores
 (\code{"standard"}). Default is \code{"non_standard"}.}
 }
 \value{
@@ -45,7 +45,7 @@ A numeric vector of transformed scores, or a data frame when
 \description{
 Transforms a numeric vector into one of several standard score
 formats, including z-scores, T-scores, stens, stanines, percentiles, and
-others. Can operate on raw scores or pre-standardised z-scores.
+others. Can operate on raw scores or pre-standardized z-scores.
 }
 \examples{
 vector <- c(rnorm(10), NA, rnorm(10))

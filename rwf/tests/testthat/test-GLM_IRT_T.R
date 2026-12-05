@@ -395,7 +395,7 @@ test_that("compute_ability returns the likelihood and the grid ML and MAP estima
 test_that("compute_ability MAP estimates shrink towards the prior mean", {
   pars <- tirt_example_parameters()
   eta <- seq(-6, 6, by = 0.05)
-  # with only positively keyed items, endorsing everything maximises ability
+  # with only positively keyed items, endorsing everything maximizes ability
   lambda <- abs(pars$lambda)
   high <- compute_ability(rep(1, 8), eta, pars$gamma, lambda, pars$psi)
   low <- compute_ability(rep(0, 8), eta, pars$gamma, lambda, pars$psi)
@@ -521,7 +521,7 @@ test_that("score_tirt_pattern minimises the negative log posterior", {
                                 tau = sim$tau, Psi = sim$Psi)
     objective <- function(eta) tirt_neg_log_posterior(eta, sim$patterns[i, ], sim$lambda, sim$theta_diag, sim$tau, sim$Psi)
     expect_lt(max(abs(numeric_gradient(objective, unname(score)))), 1e-3)
-    # an independent optimiser finds the same mode
+    # an independent optimizer finds the same mode
     reference <- stats::optim(c(0.5, -0.5), objective, method = "Nelder-Mead", control = list(reltol = 1e-14, maxit = 5000))$par
     expect_equal(unname(score), reference, tolerance = 1e-4)
   }
@@ -572,7 +572,7 @@ test_that("score_tirt_pattern handles intercepts, starting values and optim cont
 
 test_that("score_tirt_pattern returns finite scores for extreme response patterns", {
   sim <- simulate_tirt()
-  # responses that all favour the highest possible trait levels
+  # responses that all favor the highest possible trait levels
   extreme <- as.numeric(sim$lambda[, 1] > 0)
   score <- score_tirt_pattern(extreme, sim$lambda, sim$theta_diag, sim$tau, sim$Psi)
   expect_true(all(is.finite(score)))

@@ -67,7 +67,7 @@ plot_cfa_gg(fit, what = "est", layout = "circle")
 
 ### Equality constraints
 
-`what = "eq"` labels each loading with its parameter label, so loadings constrained to be equal (sharing the same label) are easy to spot; loadings without a label show their estimate. It needs a model with labelled parameters. Here the loadings of X2 and X3 are constrained to be equal (`a`), and so are those of X5 and X6 (`b`):
+`what = "eq"` labels each loading with its parameter label, so loadings constrained to be equal (sharing the same label) are easy to spot; loadings without a label show their estimate. It needs a model with labeled parameters. Here the loadings of X2 and X3 are constrained to be equal (`a`), and so are those of X5 and X6 (`b`):
 
 ```{r plot_cfa_eq,fig.width=8,fig.height=6}
 model_eq <- "LATENT1=~X1+a*X2+a*X3
@@ -78,7 +78,7 @@ plot_cfa_gg(fit_eq, what = "eq", layout = "spring")
 
 ### Styling
 
-`label_size` and `edge_label_size` set the text size of the node and path labels; `color_latent` and `color_observed` set the fill colour of the latent and observed nodes:
+`label_size` and `edge_label_size` set the text size of the node and path labels; `color_latent` and `color_observed` set the fill color of the latent and observed nodes:
 
 ```{r plot_cfa_style,fig.width=8,fig.height=6}
 plot_cfa_gg(fit, what = "std", layout = "tree",
@@ -88,7 +88,7 @@ plot_cfa_gg(fit, what = "std", layout = "tree",
 
 ### All layouts at once
 
-`plot_cfa` is a batch wrapper that runs every combination of `layout` × `what` in one call and returns them as a named list — useful for quickly picking the clearest arrangement for a report. The three `eq` diagrams are only produced for models with labelled parameters, so `fit` gives 6 diagrams and `fit_eq` gives all 9:
+`plot_cfa` is a batch wrapper that runs every combination of `layout` × `what` in one call and returns them as a named list — useful for quickly picking the clearest arrangement for a report. The three `eq` diagrams are only produced for models with labeled parameters, so `fit` gives 6 diagrams and `fit_eq` gives all 9:
 
 ```{r plot_cfa_batch,results='hide'}
 all_plots <- plot_cfa(fit)

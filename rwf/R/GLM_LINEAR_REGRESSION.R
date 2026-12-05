@@ -313,7 +313,7 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
   )
   result <- list(
     r = data.frame(r_squared = summary(model)$r.squared, adjusted_r_squared = summary(model)$adj.r.squared),
-    coeficients = model_coefficients,
+    coefficients = model_coefficients,
     anova = anova(model),
     deviance = data.frame(deviance = stats::deviance(model)),
     variance_covariance = data.frame(stats::vcov(model), check.names = FALSE),
@@ -340,7 +340,7 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
   write_txt(
     {
       output_separator("Summary", output = summary(model))
-      output_separator("Coefficients", output = result$coeficients, instruction = instruction_coefficients)
+      output_separator("Coefficients", output = result$coefficients, instruction = instruction_coefficients)
       output_separator("ANOVA", output = result$anova, instruction = instruction_anova)
       output_separator("Deviance", output = result$deviance)
       output_separator("Outliers", output = result$outlier_test)
@@ -357,7 +357,7 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
     if (file.exists(filename)) file.remove(filename)
     wb <- openxlsx::createWorkbook()
     excel_critical_value(result$r, workbook = wb, sheet = "r")
-    excel_critical_value(result$coeficients,
+    excel_critical_value(result$coefficients,
       workbook = wb, sheet = "Coefficients", title = NULL,
       comment = list(
         Estimate = instruction_coefficients[1],

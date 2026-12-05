@@ -50,9 +50,9 @@
     <li><a class="dropdown-item" href="articles/GLM_EFA.html">Exploratory factor analysis</a></li>
     <li><a class="dropdown-item" href="articles/GLM_FRIEDMAN.html">Friedman test</a></li>
     <li><a class="dropdown-item" href="articles/GLM_HLR.html">Hierarchical linear regression</a></li>
+    <li><a class="dropdown-item" href="articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="articles/GLM_IRT_T.html">Thurstonian item response theory</a></li>
     <li><a class="dropdown-item" href="articles/GLM_IRT_U.html">Unidimensional IRT from scratch</a></li>
-    <li><a class="dropdown-item" href="articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="articles/GLM_KRUSKAL_WALLIS.html">Kruskal–Wallis test</a></li>
     <li><a class="dropdown-item" href="articles/GLM_LINEAR_REGRESSION.html">Linear regression</a></li>
     <li><a class="dropdown-item" href="articles/GLM_LOGISTIC_REGRESSION.html">Logistic regression</a></li>
@@ -142,28 +142,24 @@
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"url::https://github.com/sedzinfo/rwf/releases/download/latest/rwf_0.1.0.tar.gz"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="from-a-clone-of-the-repository-with-git-lfs">From a clone of the repository, with Git LFS<a class="anchor" aria-label="anchor" href="#from-a-clone-of-the-repository-with-git-lfs"></a>
+<h4 id="from-a-clone-of-the-repository">From a clone of the repository<a class="anchor" aria-label="anchor" href="#from-a-clone-of-the-repository"></a>
 </h4>
-<p>Use this path when you want the whole repository, including the files outside the package that are tracked by <a href="https://git-lfs.com" class="external-link">Git LFS</a>, such as the raw data in <code>data/</code> and the archived packages in <code>working_functions/PACKAGES/</code>. The package and its datasets install completely with the commands above, without Git LFS.</p>
-<p><strong>1. Install <a href="https://git-scm.com/downloads" class="external-link">Git</a> and Git LFS</strong>, once per computer. Git for Windows includes Git LFS; on macOS run <code>brew install git-lfs</code>, on Ubuntu or Debian <code>sudo apt install git-lfs</code>, or use the installer from <a href="https://git-lfs.com" class="external-link">git-lfs.com</a>. Then turn it on:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">git</span> lfs install</span></code></pre></div>
-<p><strong>2. Clone the repository and download the LFS files:</strong></p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/sedzinfo/rwf.git</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="bu">cd</span> rwf</span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">git</span> lfs pull</span></code></pre></div>
-<p><code>git lfs ls-files</code> lists the files in Git LFS. If you cloned before installing Git LFS, they are small pointer files: run <code>git lfs install</code> and <code>git lfs pull</code> to download them.</p>
+<p>Use this path when you want the whole repository, including the files outside the package, such as the raw data in <code>data/</code> and the archived packages in <code>working_functions/PACKAGES/</code>.</p>
+<p><strong>1. Install <a href="https://git-scm.com/downloads" class="external-link">Git</a></strong>, once per computer.</p>
+<p><strong>2. Clone the repository:</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/sedzinfo/rwf.git</span></code></pre></div>
 <p><strong>3. Install the package from the clone:</strong></p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span>   <span class="co"># once</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/local_install.html" class="external-link">local_install</a></span><span class="op">(</span><span class="st">"path/to/rwf/rwf"</span><span class="op">)</span></span></code></pre></div>
-<p>To update it later, run <code>git pull</code> and <code>git lfs pull</code> in the clone, and install again.</p>
+<p>To update it later, run <code>git pull</code> in the clone, and install again.</p>
 </div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
 </h2>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://sedzinfo.github.io/rwf/">rwf</a></span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">df_insurance</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"age"</span>, <span class="st">"bmi"</span>, <span class="st">"charges"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">correlations</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/report_correlation.html">report_correlation</a></span><span class="op">(</span><span class="va">x</span>, scatterplot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>

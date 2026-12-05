@@ -13,7 +13,7 @@ str_proper(x)
 A character vector of the same length as \code{x}.
 }
 \description{
-Capitalises the first character and lowercases the rest of each
+Capitalizes the first character and lowercases the rest of each
 element.
 }
 \examples{

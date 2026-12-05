@@ -8,7 +8,7 @@ outlier_summary(vector)
 }
 \arguments{
 \item{vector}{Numeric vector. Missing values are removed before the
-z-standardisation and the counts.}
+z-standardization and the counts.}
 }
 \value{
 A one-row data frame with three character columns:
@@ -19,7 +19,7 @@ A one-row data frame with three character columns:
   }
 }
 \description{
-Z-standardises \code{vector} and counts the percentage of
+Z-standardizes \code{vector} and counts the percentage of
   observations whose absolute z-score exceeds 1.96, 2.58, and 3.29,
   corresponding approximately to the 95 \%, 99 \%, and 99.9 \% tails of the
   normal distribution. Designed to be applied across columns with
