@@ -21,6 +21,16 @@ triplets_fit <- function() {
   list(data = tirt_cache$triplets, fit = tirt_cache$fit)
 }
 
+# Scores a thurstonianIRT fit under local independence, as score_tirt does. From lavaan 0.7-4
+# lavPredict scores indicators with correlated residuals jointly, unless local_independence=TRUE;
+# earlier versions have no such argument and always assume local independence.
+predict_local_independence<-function(predictor,fit) {
+  if("local_independence"%in%names(formals(lavaan::lavPredict))) {
+    return(predictor(fit,local_independence=TRUE))
+  }
+  return(predictor(fit))
+}
+
 # Independent negative log posterior of the Thurstonian IRT MAP scoring problem:
 #   P(y = 1 | eta) = pnorm((lambda eta - (tau - nu)) / sqrt(theta)), eta ~ N(0, Psi)
 tirt_neg_log_posterior <- function(eta, pattern, lambda, theta_diag, tau, Psi, nu = rep(0, nrow(lambda))) {
@@ -504,7 +514,7 @@ test_that("score_tirt_pattern reproduces lavaan EBM factor scores of a thurstoni
   skip_if_not_installed("thurstonianIRT")
   tirt <- triplets_fit()
   pars <- extract_tirt_params(tirt$fit)
-  reference <- lavaan::lavPredict(tirt$fit$fit)
+  reference<-predict_local_independence(lavaan::lavPredict,tirt$fit$fit)
   patterns <- as.matrix(tirt$data)[, rownames(pars$lambda)]
   for (i in 1:5) {
     score <- score_tirt_pattern(patterns[i, ], lambda = pars$lambda, theta_diag = pars$theta_diag,
@@ -593,10 +603,10 @@ test_that("score_tirt reproduces thurstonianIRT predictions for a lavaan fit", {
   expect_true(is.matrix(scores))
   expect_equal(dim(scores), c(nrow(tirt$data), 3))
   expect_equal(colnames(scores), colnames(pars$lambda))
-  predicted <- as.data.frame(stats::predict(tirt$fit))
+  predicted<-as.data.frame(predict_local_independence(stats::predict,tirt$fit))
   reference <- matrix(predicted$estimate[order(predicted$id, predicted$trait)], ncol = 3, byrow = TRUE)
   expect_equal(unname(scores), reference, tolerance = 1e-3)
-  expect_equal(unname(scores), unname(lavaan::lavPredict(tirt$fit$fit)), tolerance = 1e-3)
+  expect_equal(unname(scores),unname(predict_local_independence(lavaan::lavPredict,tirt$fit$fit)),tolerance=1e-3)
 })
 
 test_that("score_tirt aligns pattern columns to lambda rows by name", {
