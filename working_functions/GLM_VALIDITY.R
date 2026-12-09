@@ -43,11 +43,18 @@
 #'   reversed.
 #'
 #'   Warnings from lavaan (for example about respondents without any answer)
-#'   are shown as messages and do not stop the CFA. If a CFA model stops with
-#'   an error or does not converge, the CFA columns of that dimension are
-#'   \code{NA} and the function continues with the next dimension. In the
-#'   lavaan models, a dimension name that is not a syntactically valid R name
-#'   (for example one with spaces) is changed with \code{make.names}.
+#'   are shown as messages and do not stop the CFA. If Model 4 stops with an
+#'   error or does not converge, all the CFA columns of that dimension are
+#'   \code{NA} and the function continues with the next dimension. If only
+#'   Model 5 does, only its columns (\code{unstandardized_RI}, \code{RI_u},
+#'   \code{standardized_RI}, \code{RI_s} and \code{fit_CFA_RI}) are \code{NA}
+#'   and Model 4 is kept. Model 5 tells the random intercept apart from the
+#'   dimension's factor mainly through items scored in opposite directions:
+#'   when all the items of a dimension are scored the same way, it often does
+#'   not converge, or it gives the dimension's factor a variance near zero.
+#'
+#'   In the lavaan models, a dimension name that is not a syntactically valid
+#'   R name (for example one with spaces) is changed with \code{make.names}.
 #'
 #'   The function stops with an error if \code{dimensions} lacks one of its
 #'   columns, if \code{key} has values other than 1 and -1, or if an item is
@@ -239,9 +246,19 @@ compute_efa_cfa<-function(dimensions,df_response,filename="efa_cfa_models.xlsx",
       message("Skipping the CFA of ",i,": the random intercept model needs at least 4 items")
     } else tryCatch(withCallingHandlers({
       model_cfa<-lavaan::cfa(model_spesification,data=temp_df,missing="ML",meanstructure=TRUE)
-      model_cfa_ri<-lavaan::cfa(model_spesification_RI,data=temp_df,missing="ML",meanstructure=TRUE)
-      if(!lavaan::lavInspect(model_cfa,"converged")||!lavaan::lavInspect(model_cfa_ri,"converged"))
+      if(!lavaan::lavInspect(model_cfa,"converged"))
         stop("the CFA did not converge")
+      # Model 5 is fitted on its own: if it fails or does not converge, only its columns are NA and Model 4
+      # is kept (when all the items of a dimension are scored the same way, Model 5 often does not converge)
+      model_cfa_ri<-tryCatch({
+        model_ri<-lavaan::cfa(model_spesification_RI,data=temp_df,missing="ML",meanstructure=TRUE)
+        if(!lavaan::lavInspect(model_ri,"converged"))
+          stop("it did not converge")
+        model_ri
+      },error=function(e) {
+        message("Model 5 (random intercept) of ",i," is left out: ",gsub("\\s+"," ",conditionMessage(e)))
+        NULL
+      })
       # placed by row number, because some lavaan versions leave out respondents without any answer
       cfa_score<-rep(NA_real_,nrow(temp_df))
       cfa_score[lavaan::lavInspect(model_cfa,"case.idx")]<-lavaan::lavPredict(model_cfa)[,1]
@@ -257,8 +274,6 @@ compute_efa_cfa<-function(dimensions,df_response,filename="efa_cfa_models.xlsx",
 
       unstandardized_estimates<-lavaan::inspect(model_cfa,"est")
       standardized_estimates<-lavaan::inspect(model_cfa,"std")
-      unstandardized_estimates_ri<-lavaan::inspect(model_cfa_ri,"est")
-      standardized_estimates_ri<-lavaan::inspect(model_cfa_ri,"std")
 
       df_lambda<-data.frame(q=names(unstandardized_estimates$lambda[,1]),lambda=unstandardized_estimates$lambda[,1])
       df_theta<-data.frame(q=names(diag(unstandardized_estimates$theta)),theta=diag(unstandardized_estimates$theta))
@@ -267,23 +282,11 @@ compute_efa_cfa<-function(dimensions,df_response,filename="efa_cfa_models.xlsx",
       df_theta_std<-data.frame(q=names(diag(standardized_estimates$theta)),theta_std=diag(standardized_estimates$theta))
       df_nu_std<-data.frame(q=names(standardized_estimates$nu[,1]),intercept_std=standardized_estimates$nu[,1])
 
-      df_lambda_ri<-data.frame(q=names(unstandardized_estimates_ri$lambda[,1]),lambda=unstandardized_estimates_ri$lambda[,1],ri=unstandardized_estimates_ri$lambda[,2])
-      df_theta_ri<-data.frame(q=names(diag(unstandardized_estimates_ri$theta)),theta=diag(unstandardized_estimates_ri$theta))
-      df_nu_ri<-data.frame(q=names(unstandardized_estimates_ri$nu[,1]),intercept=unstandardized_estimates_ri$nu[,1])
-      df_lambda_std_ri<-data.frame(q=names(standardized_estimates_ri$lambda[,1]),lambda_std=standardized_estimates_ri$lambda[,1],ri=standardized_estimates_ri$lambda[,2])
-      df_theta_std_ri<-data.frame(q=names(diag(standardized_estimates_ri$theta)),theta_std=diag(standardized_estimates_ri$theta))
-      df_nu_std_ri<-data.frame(q=names(standardized_estimates_ri$nu[,1]),intercept_std=standardized_estimates_ri$nu[,1])
-
       df_coef_cfa<-Reduce(function(x,y) merge(x,y,by="q",all=TRUE),list(df_lambda,df_theta,df_nu))
       df_coef_cfa_std<-Reduce(function(x,y) merge(x,y,by="q",all=TRUE),list(df_lambda_std,df_theta_std,df_nu_std))
-      df_coef_cfa_ri<-Reduce(function(x,y) merge(x,y,by="q",all=TRUE),list(df_lambda_ri,df_theta_ri,df_nu_ri))
-      df_coef_cfa_std_ri<-Reduce(function(x,y) merge(x,y,by="q",all=TRUE),list(df_lambda_std_ri,df_theta_std_ri,df_nu_std_ri))
 
       temp_df_coef_cfa<-merge(df_coef_cfa_std,df_coef_cfa,by="q")
       temp_df_coef_cfa<-data.frame(dimension=i,temp_df_coef_cfa[order(temp_df_coef_cfa$lambda),])
-
-      temp_df_coef_cfa_ri<-merge(df_coef_cfa_ri,df_coef_cfa_std_ri,by="q")
-      temp_df_coef_cfa_ri<-data.frame(dimension=i,temp_df_coef_cfa_ri[order(temp_df_coef_cfa_ri$lambda),])
 
       unstandardized<-data.frame(dimension=i,variable=row.names(unstandardized_estimates$lambda),unstandardized_estimates$lambda)
       names(unstandardized)[3]<-"unstandardized"
@@ -291,26 +294,50 @@ compute_efa_cfa<-function(dimensions,df_response,filename="efa_cfa_models.xlsx",
       names(standardized)[3]<-"standardized"
       u_cfa<-merge(unstandardized,standardized,by=c("dimension","variable"))
 
-      unstandardized<-data.frame(dimension=i,variable=row.names(unstandardized_estimates_ri$lambda),unstandardized_estimates_ri$lambda)
-      names(unstandardized)[3]<-"unstandardized"
-      standardized<-data.frame(dimension=i,variable=row.names(standardized_estimates_ri$lambda),standardized_estimates_ri$lambda)
-      names(standardized)[3]<-"standardized"
-
-      df_theta_ri<-data.frame(dimension=i,variable=names(diag(unstandardized_estimates_ri$theta)),theta=diag(unstandardized_estimates_ri$theta))
-      df_nu_ri<-data.frame(dimension=i,variable=row.names(unstandardized_estimates_ri$nu),intercept=unstandardized_estimates_ri$nu[,1])
-      u_cfa_ri<-Reduce(function(x,y) merge(x,y,by=c("dimension","variable"),all=TRUE),list(unstandardized,standardized,df_theta_ri,df_nu_ri))
-      names(u_cfa_ri)[names(u_cfa_ri)%in%c("unstandardized","RI.x","standardized","RI.y")]<-c("unstandardized_RI","RI_u","standardized_RI","RI_s")
-      u_cfanri<-merge(u_cfa,u_cfa_ri,by=c("dimension","variable"),sort=FALSE)
-
       # cfa_models<-plyr::rbind.fill(cfa_models,unidimensional_cfa)
 
       names_fit<-c("cfi","tli","rmsea","rmsea.ci.lower","rmsea.ci.upper","tli","cfi","srmr")
       fit_indices<-data.frame(fit=lavaan::inspect(model_cfa,"fit"))
-      fit_indices_ri<-data.frame(fit=lavaan::inspect(model_cfa_ri,"fit"))
       fit_indices$index<-row.names(fit_indices)
-      fit_indices_ri$index<-row.names(fit_indices_ri)
       fit_indices<-fit_indices[fit_indices$index%in%names_fit,c("index","fit")]
-      fit_indices_ri<-fit_indices_ri[fit_indices_ri$index%in%names_fit,c("index","fit")]
+
+      if(!is.null(model_cfa_ri)) {
+        unstandardized_estimates_ri<-lavaan::inspect(model_cfa_ri,"est")
+        standardized_estimates_ri<-lavaan::inspect(model_cfa_ri,"std")
+
+        df_lambda_ri<-data.frame(q=names(unstandardized_estimates_ri$lambda[,1]),lambda=unstandardized_estimates_ri$lambda[,1],ri=unstandardized_estimates_ri$lambda[,2])
+        df_theta_ri<-data.frame(q=names(diag(unstandardized_estimates_ri$theta)),theta=diag(unstandardized_estimates_ri$theta))
+        df_nu_ri<-data.frame(q=names(unstandardized_estimates_ri$nu[,1]),intercept=unstandardized_estimates_ri$nu[,1])
+        df_lambda_std_ri<-data.frame(q=names(standardized_estimates_ri$lambda[,1]),lambda_std=standardized_estimates_ri$lambda[,1],ri=standardized_estimates_ri$lambda[,2])
+        df_theta_std_ri<-data.frame(q=names(diag(standardized_estimates_ri$theta)),theta_std=diag(standardized_estimates_ri$theta))
+        df_nu_std_ri<-data.frame(q=names(standardized_estimates_ri$nu[,1]),intercept_std=standardized_estimates_ri$nu[,1])
+
+        df_coef_cfa_ri<-Reduce(function(x,y) merge(x,y,by="q",all=TRUE),list(df_lambda_ri,df_theta_ri,df_nu_ri))
+        df_coef_cfa_std_ri<-Reduce(function(x,y) merge(x,y,by="q",all=TRUE),list(df_lambda_std_ri,df_theta_std_ri,df_nu_std_ri))
+
+        temp_df_coef_cfa_ri<-merge(df_coef_cfa_ri,df_coef_cfa_std_ri,by="q")
+        temp_df_coef_cfa_ri<-data.frame(dimension=i,temp_df_coef_cfa_ri[order(temp_df_coef_cfa_ri$lambda),])
+
+        unstandardized<-data.frame(dimension=i,variable=row.names(unstandardized_estimates_ri$lambda),unstandardized_estimates_ri$lambda)
+        names(unstandardized)[3]<-"unstandardized"
+        standardized<-data.frame(dimension=i,variable=row.names(standardized_estimates_ri$lambda),standardized_estimates_ri$lambda)
+        names(standardized)[3]<-"standardized"
+
+        df_theta_ri<-data.frame(dimension=i,variable=names(diag(unstandardized_estimates_ri$theta)),theta=diag(unstandardized_estimates_ri$theta))
+        df_nu_ri<-data.frame(dimension=i,variable=row.names(unstandardized_estimates_ri$nu),intercept=unstandardized_estimates_ri$nu[,1])
+        u_cfa_ri<-Reduce(function(x,y) merge(x,y,by=c("dimension","variable"),all=TRUE),list(unstandardized,standardized,df_theta_ri,df_nu_ri))
+        names(u_cfa_ri)[names(u_cfa_ri)%in%c("unstandardized","RI.x","standardized","RI.y")]<-c("unstandardized_RI","RI_u","standardized_RI","RI_s")
+        u_cfanri<-merge(u_cfa,u_cfa_ri,by=c("dimension","variable"),sort=FALSE)
+
+        fit_indices_ri<-data.frame(fit=lavaan::inspect(model_cfa_ri,"fit"))
+        fit_indices_ri$index<-row.names(fit_indices_ri)
+        fit_indices_ri<-fit_indices_ri[fit_indices_ri$index%in%names_fit,c("index","fit")]
+      } else {
+        # without Model 5 its columns are NA: rbind.fill adds them, or the end of the function when no dimension has them
+        temp_df_coef_cfa_ri<-data.frame()
+        u_cfanri<-u_cfa
+        fit_indices_ri<-data.frame(index=fit_indices$index,fit=NA_real_)
+      }
       fit_indices_cfa<-merge(fit_indices,fit_indices_ri,by="index",sort=FALSE)
       desired_order<-c("rmsea","rmsea.ci.lower","rmsea.ci.upper","srmr","cfi","tli")
       fit_indices_cfa<-fit_indices_cfa[stats::na.omit(match(desired_order,fit_indices_cfa$index)),]

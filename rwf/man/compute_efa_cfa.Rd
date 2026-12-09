@@ -101,11 +101,18 @@ The models fitted for each dimension are
   reversed.
 
   Warnings from lavaan (for example about respondents without any answer)
-  are shown as messages and do not stop the CFA. If a CFA model stops with
-  an error or does not converge, the CFA columns of that dimension are
-  \code{NA} and the function continues with the next dimension. In the
-  lavaan models, a dimension name that is not a syntactically valid R name
-  (for example one with spaces) is changed with \code{make.names}.
+  are shown as messages and do not stop the CFA. If Model 4 stops with an
+  error or does not converge, all the CFA columns of that dimension are
+  \code{NA} and the function continues with the next dimension. If only
+  Model 5 does, only its columns (\code{unstandardized_RI}, \code{RI_u},
+  \code{standardized_RI}, \code{RI_s} and \code{fit_CFA_RI}) are \code{NA}
+  and Model 4 is kept. Model 5 tells the random intercept apart from the
+  dimension's factor mainly through items scored in opposite directions:
+  when all the items of a dimension are scored the same way, it often does
+  not converge, or it gives the dimension's factor a variance near zero.
+
+  In the lavaan models, a dimension name that is not a syntactically valid
+  R name (for example one with spaces) is changed with \code{make.names}.
 
   The function stops with an error if \code{dimensions} lacks one of its
   columns, if \code{key} has values other than 1 and -1, or if an item is
