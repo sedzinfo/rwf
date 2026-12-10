@@ -182,11 +182,17 @@ reverse score items (<code>mini + maxi - x</code>). Defaults <code>1</code> and
   called with <code>key * -1</code>, so the items with <code>key = 1</code> are
   reversed.</p>
 <p>Warnings from lavaan (for example about respondents without any answer)
-  are shown as messages and do not stop the CFA. If a CFA model stops with
-  an error or does not converge, the CFA columns of that dimension are
-  <code>NA</code> and the function continues with the next dimension. In the
-  lavaan models, a dimension name that is not a syntactically valid R name
-  (for example one with spaces) is changed with <code>make.names</code>.</p>
+  are shown as messages and do not stop the CFA. If Model 4 stops with an
+  error or does not converge, all the CFA columns of that dimension are
+  <code>NA</code> and the function continues with the next dimension. If only
+  Model 5 does, only its columns (<code>unstandardized_RI</code>, <code>RI_u</code>,
+  <code>standardized_RI</code>, <code>RI_s</code> and <code>fit_CFA_RI</code>) are <code>NA</code>
+  and Model 4 is kept. Model 5 tells the random intercept apart from the
+  dimension's factor mainly through items scored in opposite directions:
+  when all the items of a dimension are scored the same way, it often does
+  not converge, or it gives the dimension's factor a variance near zero.</p>
+<p>In the lavaan models, a dimension name that is not a syntactically valid
+  R name (for example one with spaces) is changed with <code>make.names</code>.</p>
 <p>The function stops with an error if <code>dimensions</code> lacks one of its
   columns, if <code>key</code> has values other than 1 and -1, or if an item is
   not a numeric column of <code>df_response</code>. It warns about responses
