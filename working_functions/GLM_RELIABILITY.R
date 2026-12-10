@@ -633,10 +633,10 @@ compute_shrout <- function(sperson, spersonitem, stime, spersontime, serror, m, 
 ##########################################################################################
 # NOTES
 ##########################################################################################
-# RELIABILITY CROMBACH'S ALPHA
+# RELIABILITY CRONBACH'S ALPHA
 # Accepted values .7 for ability tests .8 for cognitive tests. High alpha can be achieved merely by the number of items Cortina (1993)
 # Guttman's lambda 6 (smc squared multiple correlation) is the average inter item correlation
-# G6 = Guttmans lambda this can be calculated from the squared multiple correlation (smc)
+# G6 = Guttman's lambda this can be calculated from the squared multiple correlation (smc)
 # If we calculate someones score by taking the average of all of their items (which is the same as adding up the score and dividing by the number of items)
 # column raw_alpha = the overall a if that item is not included in the calculation
 # r = correlations between each item and the total score from the questionnaire sometimes called item total correlations,the problem of this statistic is that the item is included in the total
