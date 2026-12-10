@@ -79,19 +79,31 @@
 
 </dl></div>
     <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>one-row data frame with</p><dl><dt>cm_diagonal</dt>
+<dd><p>proportion of correct classifications (diagonal elements)</p></dd>
+
+  <dt>cm_off_diagonal</dt>
+<dd><p>proportion of observations on the diagonal or next to it, one class away</p></dd>
+
+  <dt>kappa_unweighted</dt>
+<dd><p>Cohen's kappa with no weights</p></dd>
+
+  <dt>kappa_linear</dt>
+<dd><p>Cohen's kappa with linear weights</p></dd>
+
+  <dt>kappa_squared</dt>
+<dd><p>Cohen's kappa with squared weights</p></dd>
+
+
+</dl></div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This function evaluates the performance of a confusion matrix by calculating the overall accuracy and Cohen's kappa statistics.</p>
-<p>The function performs the following steps:
-1. Computes the confusion matrix from the observed and predicted values.
-2. Calculates the diagonal proportion (overall accuracy) and the off-diagonal proportion.
-3. Computes Cohen's kappa statistics (unweighted,linear,and squared weights).</p>
-<p>The output is a data.frame containing the following metrics:
--`cm_diagonal`: Proportion of correct classifications (diagonal elements).
--`cm_off_diagonal`: Proportion of misclassified observations (off-diagonal elements).
--`kappa_unweighted`: Cohen's kappa statistic with no weights.
--`kappa_linear`: Cohen's kappa statistic with linear weights.
--`kappa_squared`: Cohen's kappa statistic with squared weights.</p>
-    </div>
+<p>The function performs the following steps:</p><ol><li><p>Computes the confusion matrix from the observed and predicted values.</p></li>
+<li><p>Calculates the diagonal proportion (overall accuracy) and the off-diagonal proportion.</p></li>
+<li><p>Computes Cohen's kappa statistics (unweighted,linear,and squared weights).</p></li>
+</ol></div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
