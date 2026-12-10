@@ -27,7 +27,7 @@ str_split_df(df, split = "/", type = "row", index, ...)
 
   : Splits the row names of `df`.
 
-  `"collumn"`
+  `"column"`
 
   : Splits the column specified by `index`.
 
@@ -35,7 +35,7 @@ str_split_df(df, split = "/", type = "row", index, ...)
 
 - index:
 
-  Integer. Column index to split when `type = "collumn"`.
+  Integer. Column index to split when `type = "column"`.
 
 - ...:
 
@@ -75,7 +75,7 @@ str_split_df(df, split = "/", type = "row")
 #> 9/2y/BH/Zr   9 2y BH Zr -0.25929467  0.8406 -0.79497 -0.01716  0.3438  1.5153  0.27574  0.9941 -0.6272 -0.2888
 #> 10/XT/rX/px 10 XT rX px  0.19236785  1.9291  0.09953 -0.67823  0.4175 -0.5637  0.02799  1.2216  0.3565  0.8388
 df[, 1] <- string
-str_split_df(df, split = "/", type = "collumn", index = 1)
+str_split_df(df, split = "/", type = "column", index = 1)
 #>             X1 X2 X3 X4        X1.1    X2.1     X3.1     X4.1      X5      X6       X7      X8      X9     X10
 #> 1/rJ/Iy/pf   1 rJ Iy pf  1/rJ/Iy/pf  0.1206  0.40830  0.01110  2.8860  0.6766  1.09885 -0.7897  0.4382  0.5570
 #> 2/AN/8l/bJ   2 AN 8l bJ  2/AN/8l/bJ  1.0026  0.19974 -0.64941 -1.6191  0.3019  0.02194  0.1147  0.1076 -2.1844

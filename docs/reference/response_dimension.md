@@ -1,6 +1,7 @@
 # index parameter and items relative to their dimensions
 
-index parameter and items relative to their dimensions
+Picks the elements at the given positions from each consecutive group of
+`dimensions` elements of a vector.
 
 ## Usage
 
@@ -21,6 +22,10 @@ response_dimension(response, dimensions, items)
 - items:
 
   item comparisons
+
+## Value
+
+vector of the picked elements, group by group
 
 ## Examples
 

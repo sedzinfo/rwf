@@ -27,7 +27,7 @@ str_mgsub(mydata, pattern, replacement, ...)
 - ...:
 
   Additional arguments passed to
-  [`base::gsub()`](https://rdrr.io/r/base/grep.html),
+  [`base::gsub()`](https://rdrr.io/r/base/grep.html).
 
 ## Value
 

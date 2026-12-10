@@ -1,7 +1,7 @@
 # Split a string vector into a data frame of parts
 
-Splits each element of a character vector by a separator and returns
-theparts as columns of a data frame, one row per input element.
+Splits each element of a character vector by a separator and returns the
+parts as columns of a data frame, one row per input element.
 
 ## Usage
 

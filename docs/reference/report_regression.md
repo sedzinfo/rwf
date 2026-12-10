@@ -1,6 +1,8 @@
 # Regression
 
-Regression
+Reports a linear model from `lm`: fit, coefficients, ANOVA, outliers,
+the Durbin-Watson test, VIF and case diagnostics, printed and written to
+text, PDF and Excel files when `file` is given.
 
 ## Usage
 
@@ -46,6 +48,12 @@ report_regression(
 
   if TRUE it will output linear model diagnostics plots
 
+## Value
+
+list with `r`, `coefficients`, `anova`, `deviance`,
+`variance_covariance`, `outlier_test`, `durbin_watson`, `vif`, `call`
+and `diagnostics` (the residuals and influence measures of each case)
+
 ## Note
 
 1.  Problematic values for standardized residuals \> +-1.96\
@@ -56,12 +64,12 @@ report_regression(
 
     - 99.00% of z-scores lie between -2.58 and +2.58
 
-    - 99.99% of z-scores lie between -3.29 and +3.29
+    - 99.90% of z-scores lie between -3.29 and +3.29
 
 2.  **Studentized residuals**: indicate the ability of the model to
     predict that case. They follow a t distribution.
 
-3.  **DFFits**: indicate the difference between the adjusted predicted
+3.  **DFFITS**: indicate the difference between the adjusted predicted
     value and the original predicted value. Adjusted predicted value for
     a case refers to the predicted value of that case, when that case is
     excluded from model fit.
@@ -70,12 +78,12 @@ report_regression(
     cook's distance \> 1 Cook and Weisberg (1982).
 
 5.  **Hat values**: indicate leverage. Problematic values for Hat values
-    2 or 3 times the average (k+1/n) The average leverage value is
+    2 or 3 times the average (k+1)/n. The average leverage value is
     defined as (k+1)/n, k=number of predictors, n=number of
     participants. Leverage values lie between 0 (no influence) and 1
     (complete influence over prediction).
 
-    - Hoaglin and Welsch (1978) recommends investigating cases with
+    - Hoaglin and Welsch (1978) recommend investigating cases with
       values greater than twice the average (2(k+1)/n)
 
     - Stevens (2002) recommends investigating cases with values greater
@@ -86,10 +94,10 @@ report_regression(
 **Adjusted R^2**: Indicates how much variance in Y would be accounted
 for if the model is derived from the population from which the sample
 was taken. Ideally, R^2 = Adjusted R^2\
-**F-Statistic**: tests the null hypothesis is that the overall model has
-no effect\
-**Covariance ratios**: critical values CVR\>1+\[3(k+1)/n\]
-CRV\<1-\[3(k+1)/n\]. In general we should obtain small values or we may
+**F-Statistic**: tests the null hypothesis that the overall model has no
+effect\
+**Covariance ratios**: critical values CVR\>1+\[3(k+1)/n\] or
+CVR\<1-\[3(k+1)/n\]. In general we should obtain small values or we may
 have to remove cases\
 \
 \
@@ -104,7 +112,7 @@ have to remove cases\
 
 3.  No perfect multicollinearity
 
-4.  Predictors are uncorrelated with -external variables-
+4.  Predictors are uncorrelated with "external variables"
 
 5.  Homoscedasticity: At each level of the predictor variable(s), the
     variance of the residual terms should be constant. Residuals at each
@@ -115,16 +123,16 @@ have to remove cases\
     should be uncorrelated (or independent)\
     This eventuality is sometimes described as a lack of
     autocorrelation. This assumption can be tested with the
-    Durbin-Watson test,which tests for serial correlations between
+    Durbin-Watson test, which tests for serial correlations between
     errors. Specifically, it tests whether adjacent residuals are
-    correlated The size of the Durbin-Watson statistic depends upon the
-    number of predictors in the model and the number of observations As
+    correlated. The size of the Durbin-Watson statistic depends upon the
+    number of predictors in the model and the number of observations. As
     a very conservative rule of thumb, values less than 1 or greater
-    than 3 are definitely cause for concern; however,values closer to 2
-    may still be problematic depending on your sample and model R also
+    than 3 are definitely cause for concern; however, values closer to 2
+    may still be problematic depending on your sample and model. R also
     provides a p-value of the autocorrelation. Be very careful with the
     Durbin-Watson test, though, as it depends on the order of the data:
-    if you reorder your data, you-ll get a different value
+    if you reorder your data, you'll get a different value.
 
 7.  Normally distributed errors: It is assumed that the residuals in the
     model are random, normally distributed variables with a mean of 0
@@ -205,10 +213,10 @@ res <- report_regression(model = regressionmodel, plot_diagnostics = TRUE)
 #> [1] "##################################################"
 #> [1] "Durbin Watson"
 #> [1] "##################################################"
-#> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and bellow 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
-#> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                           
-#> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                   
-#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                            
+#> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
+#> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          
+#> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  
+#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           
 #> [1] "#########################"
 #>     dw.r  dw.dw dw.p dw.alternative
 #> 1 0.5923 0.8065    0      two.sided
@@ -322,10 +330,10 @@ res <- report_regression(model = multipleregressionmodel)
 #> [1] "##################################################"
 #> [1] "Durbin Watson"
 #> [1] "##################################################"
-#> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and bellow 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
-#> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                           
-#> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                   
-#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                            
+#> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
+#> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          
+#> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  
+#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           
 #> [1] "#########################"
 #>     dw.r dw.dw dw.p dw.alternative
 #> 1 -0.191 2.327 0.82      two.sided
@@ -398,10 +406,10 @@ res <- report_regression(model = regressionmodel, file = file.path(tempdir(), "r
 #> [1] "##################################################"
 #> [1] "Durbin Watson"
 #> [1] "##################################################"
-#> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and bellow 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
-#> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                           
-#> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                   
-#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                            
+#> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
+#> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          
+#> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  
+#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           
 #> [1] "#########################"
 #>     dw.r  dw.dw dw.p dw.alternative
 #> 1 0.5923 0.8065    0      two.sided
@@ -519,10 +527,10 @@ res <- report_regression(
 #> [1] "##################################################"
 #> [1] "Durbin Watson"
 #> [1] "##################################################"
-#> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and bellow 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
-#> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                           
-#> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                   
-#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                            
+#> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
+#> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          
+#> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  
+#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           
 #> [1] "#########################"
 #>     dw.r dw.dw  dw.p dw.alternative
 #> 1 -0.191 2.327 0.838      two.sided

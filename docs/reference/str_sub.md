@@ -1,6 +1,6 @@
 # Extract n characters from the left or right of a string
 
-Extract n characters from the left or right of a string
+Returns the first or last `n` characters of each string.
 
 ## Usage
 

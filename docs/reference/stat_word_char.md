@@ -1,6 +1,7 @@
 # Text similarity measures
 
-Text similarity measures
+Counts the words of each text and summarizes their length in characters
+and their spelling errors.
 
 ## Usage
 
@@ -13,6 +14,12 @@ stat_word_char(text)
 - text:
 
   character vector
+
+## Value
+
+data frame with one row per text: `words`, the mean, standard deviation,
+maximum and minimum word length, and `spell_error`, the number of
+distinct misspelled words
 
 ## Examples
 

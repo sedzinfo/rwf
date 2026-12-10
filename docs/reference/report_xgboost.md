@@ -1,6 +1,10 @@
 # Report for xgboost::xgb.train
 
-Report for xgboost::xgb.train
+Reports a model from
+[`xgboost::xgb.train`](https://rdrr.io/pkg/xgboost/man/xgb.train.html):
+feature importance, tree structure, the training log and, with
+validation data, prediction accuracy, and writes them to PDF and Excel
+files unless `file` is `NULL`.
 
 ## Usage
 
@@ -182,12 +186,12 @@ report_xgboost(model=xgb_classification,
 #> $plot_performance
 #> 
 #> $cut_performance
-#>   cut_point Overall Collumn_Observed.1 Collumn_Observed.2 Row_Predicted.1 Row_Predicted.2 Mean_proportion
-#> 1   0.07838    0.40               1.00               0.25            0.25             1.0          0.6250
-#> 2   0.17838    0.68               0.88               0.33            0.70             0.6          0.6275
-#> 3   0.27838    0.68               0.83               0.29            0.75             0.4          0.5675
-#> 4   0.37838    0.60               0.75               0.00            0.75             0.0          0.3750
-#> 5   0.47838    0.60               0.75               0.00            0.75             0.0          0.3750
+#>   cut_point Overall Column_Observed.1 Column_Observed.2 Row_Predicted.1 Row_Predicted.2 Mean_proportion
+#> 1   0.07838    0.40              1.00              0.25            0.25             1.0          0.6250
+#> 2   0.17838    0.68              0.88              0.33            0.70             0.6          0.6275
+#> 3   0.27838    0.68              0.83              0.29            0.75             0.4          0.5675
+#> 4   0.37838    0.60              0.75              0.00            0.75             0.0          0.3750
+#> 5   0.47838    0.60              0.75              0.00            0.75             0.0          0.3750
 #> 
 #> $cut
 #> [1] 0.1784
@@ -206,12 +210,12 @@ report_xgboost(model=xgb_classification,
 
 #> 
 #> $cut_performance
-#>   cut_point Overall Collumn_Observed.1 Collumn_Observed.2 Row_Predicted.1 Row_Predicted.2 Mean_proportion
-#> 1   0.07838    0.40               1.00               0.25            0.25             1.0          0.6250
-#> 2   0.17838    0.68               0.88               0.33            0.70             0.6          0.6275
-#> 3   0.27838    0.68               0.83               0.29            0.75             0.4          0.5675
-#> 4   0.37838    0.60               0.75               0.00            0.75             0.0          0.3750
-#> 5   0.47838    0.60               0.75               0.00            0.75             0.0          0.3750
+#>   cut_point Overall Column_Observed.1 Column_Observed.2 Row_Predicted.1 Row_Predicted.2 Mean_proportion
+#> 1   0.07838    0.40              1.00              0.25            0.25             1.0          0.6250
+#> 2   0.17838    0.68              0.88              0.33            0.70             0.6          0.6275
+#> 3   0.27838    0.68              0.83              0.29            0.75             0.4          0.5675
+#> 4   0.37838    0.60              0.75              0.00            0.75             0.0          0.3750
+#> 5   0.47838    0.60              0.75              0.00            0.75             0.0          0.3750
 #> 
 #> $cut
 #> [1] 0.1784

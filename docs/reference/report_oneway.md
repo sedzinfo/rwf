@@ -228,10 +228,10 @@ report_oneway(
 #> [1] "Kruskal Wallis procedure does not assume normality but it is not an alternative for violations of heteroscedasticity"
 #> 
 #> $instructions$tukey
-#> [1] "Posthoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
+#> [1] "Post hoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
 #> 
 #> $instructions$games_howell
-#> [1] "Posthoc Games Howell: good for unequal sample sizes and heteroscedasticity"
+#> [1] "Post hoc Games Howell: good for unequal sample sizes and heteroscedasticity"
 #> 
 #> $instructions$homogeneity_instruction
 #> [1] "significant tests show heteroscedasticity and suggest the use of Welch or alternative procedures. Levene test depends on normality: Non normal distributions may result in false significant results. Sample size may affect test results"
@@ -314,10 +314,10 @@ report_oneway(df = mtcars, dv = 2:4, iv = 9:10,
 #> [1] "Kruskal Wallis procedure does not assume normality but it is not an alternative for violations of heteroscedasticity"
 #> 
 #> $instructions$tukey
-#> [1] "Posthoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
+#> [1] "Post hoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
 #> 
 #> $instructions$games_howell
-#> [1] "Posthoc Games Howell: good for unequal sample sizes and heteroscedasticity"
+#> [1] "Post hoc Games Howell: good for unequal sample sizes and heteroscedasticity"
 #> 
 #> $instructions$homogeneity_instruction
 #> [1] "significant tests show heteroscedasticity and suggest the use of Welch or alternative procedures. Levene test depends on normality: Non normal distributions may result in false significant results. Sample size may affect test results"
@@ -421,10 +421,10 @@ report_oneway(df = mtcars, dv = 2:4, iv = 9, file = file.path(tempdir(), "anova_
 #> [1] "Kruskal Wallis procedure does not assume normality but it is not an alternative for violations of heteroscedasticity"
 #> 
 #> $instructions$tukey
-#> [1] "Posthoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
+#> [1] "Post hoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
 #> 
 #> $instructions$games_howell
-#> [1] "Posthoc Games Howell: good for unequal sample sizes and heteroscedasticity"
+#> [1] "Post hoc Games Howell: good for unequal sample sizes and heteroscedasticity"
 #> 
 #> $instructions$homogeneity_instruction
 #> [1] "significant tests show heteroscedasticity and suggest the use of Welch or alternative procedures. Levene test depends on normality: Non normal distributions may result in false significant results. Sample size may affect test results"
@@ -498,10 +498,10 @@ report_oneway(
 #> [1] "Kruskal Wallis procedure does not assume normality but it is not an alternative for violations of heteroscedasticity"
 #> 
 #> $instructions$tukey
-#> [1] "Posthoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
+#> [1] "Post hoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
 #> 
 #> $instructions$games_howell
-#> [1] "Posthoc Games Howell: good for unequal sample sizes and heteroscedasticity"
+#> [1] "Post hoc Games Howell: good for unequal sample sizes and heteroscedasticity"
 #> 
 #> $instructions$homogeneity_instruction
 #> [1] "significant tests show heteroscedasticity and suggest the use of Welch or alternative procedures. Levene test depends on normality: Non normal distributions may result in false significant results. Sample size may affect test results"

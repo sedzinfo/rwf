@@ -47,11 +47,9 @@ report_ttests(df, dv, iv, file = NULL, ...)
 A data frame where each row is one pairwise group comparison for one
 dependent-independent variable combination. Returned columns mean:
 
-- DV: Name stored in the DV column by the current implementation. Note:
-  this currently contains the independent variable name.
+- DV: Name of the dependent variable.
 
-- IV: Name stored in the IV column by the current implementation. Note:
-  this currently contains the dependent variable name.
+- IV: Name of the independent (grouping) variable.
 
 - level1: First group level being compared.
 

@@ -1,6 +1,7 @@
 # Part of speech tagging
 
-Part of speech tagging
+Tags the part of speech of every word with the openNLP maximum entropy
+tagger.
 
 ## Usage
 
@@ -13,6 +14,11 @@ tag_pos(text)
 - text:
 
   character vector
+
+## Value
+
+list with `POStagged`, the text with a tag after each word, and
+`POStags`, the tags
 
 ## Examples
 
