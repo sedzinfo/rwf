@@ -82,7 +82,7 @@ report_cfa(fit)
 #> [1] "##################################################"
 #> [1] "SUMMARY"
 #> [1] "##################################################"
-#> lavaan 0.7-3 ended normally after 26 iterations
+#> lavaan 0.7-4 ended normally after 26 iterations
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -97,10 +97,10 @@ report_cfa(fit)
 #>   Degrees of freedom                                 5
 #>   P-value (Chi-square)                           0.984
 #>                                                       
-#>   Browne's residual (NT model-based) test             
-#>   Test statistic                                 1.993
+#>   Browne's residual-based (NT) test                   
+#>   Test statistic                                 1.700
 #>   Degrees of freedom                                 5
-#>   P-value (Chi-square)                           0.850
+#>   P-value (Chi-square)                           0.889
 #> 
 #> Model Test Baseline Model:
 #> 
@@ -263,9 +263,9 @@ report_cfa(fit)
 #> gfi.ci.upper.robust             1.000000
 #> cn_05                        1643.395407
 #> cn_01                        2239.167181
-#> gfi_lisrel                      0.990266
-#> agfi_lisrel                     0.961064
-#> pgfi                            0.247566
+#> gfi_lisrel                      0.996996
+#> agfi_lisrel                     0.987984
+#> pgfi                            0.249249
 #> mfi                             1.021865
 #> ecvi                            0.306740
 #> [1] "##################################################"
@@ -377,7 +377,8 @@ report_cfa(fit)
 #> [1] "CALL"
 #> [1] "##################################################"
 #> [1] "lavaan::lavaan(model=model,data=df,missing=\"ML\",model.type=\"cfa\"," "cmd=\"cfa\",int.ov.free=TRUE,int.lv.free=FALSE,auto.fix.first=TRUE,"  
-#> [3] "auto.fix.single=TRUE,auto.var=TRUE,auto.cov.lv.x=TRUE,"                "auto.cov.y=TRUE,auto.th=TRUE,auto.delta=TRUE,auto.efa=TRUE)"          
+#> [3] "auto.fix.single=TRUE,auto.var=TRUE,auto.cov.lv.x=TRUE,"                "auto.cov.y=TRUE,auto.cov.rv=TRUE,auto.th=TRUE,auto.delta=TRUE,"       
+#> [5] "auto.efa=TRUE)"                                                       
 #> NULL
 #> $r_squared
 #>       r_squared
@@ -446,9 +447,9 @@ report_cfa(fit)
 #> gfi.ci.upper.robust             1.000000
 #> cn_05                        1643.395407
 #> cn_01                        2239.167181
-#> gfi_lisrel                      0.990266
-#> agfi_lisrel                     0.961064
-#> pgfi                            0.247566
+#> gfi_lisrel                      0.996996
+#> agfi_lisrel                     0.987984
+#> pgfi                            0.249249
 #> mfi                             1.021865
 #> ecvi                            0.306740
 #> 
@@ -692,7 +693,8 @@ report_cfa(fit)
 #> 1 lavaan::lavaan(model=model,data=df,missing="ML",model.type="cfa",
 #> 2 cmd="cfa",int.ov.free=TRUE,int.lv.free=FALSE,auto.fix.first=TRUE,
 #> 3            auto.fix.single=TRUE,auto.var=TRUE,auto.cov.lv.x=TRUE,
-#> 4       auto.cov.y=TRUE,auto.th=TRUE,auto.delta=TRUE,auto.efa=TRUE)
+#> 4    auto.cov.y=TRUE,auto.cov.rv=TRUE,auto.th=TRUE,auto.delta=TRUE,
+#> 5                                                    auto.efa=TRUE)
 #> 
 report_cfa(fit, file = file)
 #> Warning: lavaan->inspect.lavaan():  
@@ -739,7 +741,7 @@ report_cfa(fit, file = file)
 #> [1] "##################################################"
 #> [1] "SUMMARY"
 #> [1] "##################################################"
-#> lavaan 0.7-3 ended normally after 26 iterations
+#> lavaan 0.7-4 ended normally after 26 iterations
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -754,10 +756,10 @@ report_cfa(fit, file = file)
 #>   Degrees of freedom                                 5
 #>   P-value (Chi-square)                           0.984
 #>                                                       
-#>   Browne's residual (NT model-based) test             
-#>   Test statistic                                 1.993
+#>   Browne's residual-based (NT) test                   
+#>   Test statistic                                 1.700
 #>   Degrees of freedom                                 5
-#>   P-value (Chi-square)                           0.850
+#>   P-value (Chi-square)                           0.889
 #> 
 #> Model Test Baseline Model:
 #> 
@@ -920,9 +922,9 @@ report_cfa(fit, file = file)
 #> gfi.ci.upper.robust             1.000000
 #> cn_05                        1643.395407
 #> cn_01                        2239.167181
-#> gfi_lisrel                      0.990266
-#> agfi_lisrel                     0.961064
-#> pgfi                            0.247566
+#> gfi_lisrel                      0.996996
+#> agfi_lisrel                     0.987984
+#> pgfi                            0.249249
 #> mfi                             1.021865
 #> ecvi                            0.306740
 #> [1] "##################################################"
@@ -1034,7 +1036,8 @@ report_cfa(fit, file = file)
 #> [1] "CALL"
 #> [1] "##################################################"
 #> [1] "lavaan::lavaan(model=model,data=df,missing=\"ML\",model.type=\"cfa\"," "cmd=\"cfa\",int.ov.free=TRUE,int.lv.free=FALSE,auto.fix.first=TRUE,"  
-#> [3] "auto.fix.single=TRUE,auto.var=TRUE,auto.cov.lv.x=TRUE,"                "auto.cov.y=TRUE,auto.th=TRUE,auto.delta=TRUE,auto.efa=TRUE)"          
+#> [3] "auto.fix.single=TRUE,auto.var=TRUE,auto.cov.lv.x=TRUE,"                "auto.cov.y=TRUE,auto.cov.rv=TRUE,auto.th=TRUE,auto.delta=TRUE,"       
+#> [5] "auto.efa=TRUE)"                                                       
 #> NULL
 #> $r_squared
 #>       r_squared
@@ -1103,9 +1106,9 @@ report_cfa(fit, file = file)
 #> gfi.ci.upper.robust             1.000000
 #> cn_05                        1643.395407
 #> cn_01                        2239.167181
-#> gfi_lisrel                      0.990266
-#> agfi_lisrel                     0.961064
-#> pgfi                            0.247566
+#> gfi_lisrel                      0.996996
+#> agfi_lisrel                     0.987984
+#> pgfi                            0.249249
 #> mfi                             1.021865
 #> ecvi                            0.306740
 #> 
@@ -1349,6 +1352,7 @@ report_cfa(fit, file = file)
 #> 1 lavaan::lavaan(model=model,data=df,missing="ML",model.type="cfa",
 #> 2 cmd="cfa",int.ov.free=TRUE,int.lv.free=FALSE,auto.fix.first=TRUE,
 #> 3            auto.fix.single=TRUE,auto.var=TRUE,auto.cov.lv.x=TRUE,
-#> 4       auto.cov.y=TRUE,auto.th=TRUE,auto.delta=TRUE,auto.efa=TRUE)
+#> 4    auto.cov.y=TRUE,auto.cov.rv=TRUE,auto.th=TRUE,auto.delta=TRUE,
+#> 5                                                    auto.efa=TRUE)
 #> 
 ```
