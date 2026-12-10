@@ -47,10 +47,10 @@ plot_loadings(
 model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
 plot_loadings(model=model,matrix_type="structure")
 
-
+#> Error in .Primitive("@")(NULL, properties): no applicable method for `@` applied to an object of class "NULL"
 plot_loadings(model=model,matrix_type="pattern")
 
-
+#> Error in .Primitive("@")(NULL, properties): no applicable method for `@` applied to an object of class "NULL"
 cm<-matrix(c(1,.8,.8,.1,.1,.1,
              .8,1,.8,.1,.1,.1,
              .8,.8,1,.1,.1,.1,
@@ -62,7 +62,7 @@ df1<-generate_correlation_matrix(cm,nrows=10000)
 model1<-psych::fa(df1,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
 plot_loadings(model=model1,matrix_type="pattern",base_size=30)
 
-
+#> Error in .Primitive("@")(NULL, properties): no applicable method for `@` applied to an object of class "NULL"
 cm<-matrix(c(1,.1,.1,.1,.1,.1,
              .1,1,.1,.1,.1,.1,
              .1,.1,1,.1,.1,.1,
@@ -74,7 +74,7 @@ df1<-generate_correlation_matrix(cm,nrows=10000)
 model2<-psych::fa(df1,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
 plot_loadings(model=model2,matrix_type="pattern",base_size=30)
 
-
+#> Error in .Primitive("@")(NULL, properties): no applicable method for `@` applied to an object of class "NULL"
 cm<-matrix(c(1,.01,.01,.01,.01,.01,
              .01,1,.01,.01,.01,.01,
              .01,.01,1,.01,.01,.01,
@@ -86,4 +86,5 @@ df1<-generate_correlation_matrix(cm,nrows=10000)
 model3<-psych::fa(df1,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
 plot_loadings(model=model3,matrix_type="pattern",base_size=10)
 
+#> Error in .Primitive("@")(NULL, properties): no applicable method for `@` applied to an object of class "NULL"
 ```
