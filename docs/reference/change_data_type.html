@@ -117,8 +117,8 @@
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="cdf.html">cdf</a></span><span class="op">(</span>df <span class="op">=</span> <span class="fu">change_data_type</span><span class="op">(</span>df <span class="op">=</span> <span class="va">mtcars</span>, <span class="st">"character"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $summary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       11   32   352     0    0   0  0   0   0      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      11   32   352     0    0   0  0   0   0      0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $check</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE MEAN MEDIAN SD   MIN   MAX      MODE      TYPE     CLASS FACTOR</span>
@@ -136,8 +136,8 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu"><a href="cdf.html">cdf</a></span><span class="op">(</span>df <span class="op">=</span> <span class="fu">change_data_type</span><span class="op">(</span>df <span class="op">=</span> <span class="va">mtcars</span>, <span class="st">"numeric"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $summary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       11   32   352     0    0   0  0   0 352      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      11   32   352     0    0   0  0   0 352      0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $check</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE   MEAN MEDIAN     SD   MIN   MAX    MODE   TYPE   CLASS FACTOR</span>
@@ -155,8 +155,8 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu"><a href="cdf.html">cdf</a></span><span class="op">(</span>df <span class="op">=</span> <span class="fu">change_data_type</span><span class="op">(</span>df <span class="op">=</span> <span class="va">mtcars</span>, <span class="st">"factor"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $summary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       11   32   352     0    0   0  0   0 352     11</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      11   32   352     0    0   0  0   0 352     11</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $check</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE MEAN MEDIAN SD   MIN   MAX    MODE    TYPE  CLASS FACTOR</span>
@@ -175,8 +175,8 @@
 <span class="r-in"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu">change_data_type</span><span class="op">(</span>df <span class="op">=</span> <span class="va">mtcars</span>, <span class="st">"factor"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="cdf.html">cdf</a></span><span class="op">(</span>df <span class="op">=</span> <span class="fu">change_data_type</span><span class="op">(</span>df <span class="op">=</span> <span class="va">df</span>, <span class="st">"factor_character"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $summary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       11   32   352     0    0   0  0   0   0      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      11   32   352     0    0   0  0   0   0      0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $check</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE MEAN MEDIAN SD   MIN   MAX      MODE      TYPE     CLASS FACTOR</span>
@@ -194,8 +194,8 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu"><a href="cdf.html">cdf</a></span><span class="op">(</span>df <span class="op">=</span> <span class="fu">change_data_type</span><span class="op">(</span>df <span class="op">=</span> <span class="va">df</span>, <span class="st">"character_factor"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $summary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       11   32   352     0    0   0  0   0 352     11</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      11   32   352     0    0   0  0   0 352     11</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $check</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE MEAN MEDIAN SD   MIN   MAX    MODE    TYPE  CLASS FACTOR</span>
