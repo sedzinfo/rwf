@@ -79,16 +79,19 @@
 
 </dl></div>
     <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>data frame with the counts, the row and column sums, the proportion correct of each row and column (<code>p</code>) and the overall accuracy, as text with two decimals</p>
+    </div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This function creates a confusion matrix by comparing the observed (true) class labels with the predicted class labels. Additionally,
 it calculates row and column percentages to provide a more detailed performance analysis.</p>
-<p>The function performs the following steps:
-1. Computes the confusion matrix from the observed and predicted values.
-2. Calculates the overall accuracy by dividing the sum of diagonal elements by the total number of observations.
-3. Appends row and column sums to the confusion matrix.
-4. Computes precision and recall for each class and appends these metrics to the matrix.
-5. Returns a formatted data frame with the confusion matrix,row and column percentages,and overall accuracy.</p>
-    </div>
+<p>The function performs the following steps:</p><ol><li><p>Computes the confusion matrix from the observed and predicted values.</p></li>
+<li><p>Calculates the overall accuracy by dividing the sum of diagonal elements by the total number of observations.</p></li>
+<li><p>Appends row and column sums to the confusion matrix.</p></li>
+<li><p>Computes precision and recall for each class and appends these metrics to the matrix.</p></li>
+<li><p>Returns a formatted data frame with the confusion matrix,row and column percentages,and overall accuracy.</p></li>
+</ol></div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
     <p>Total measures-Accuracy: (TP+TN)/total<br>
