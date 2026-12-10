@@ -83,18 +83,35 @@
 
 </dl></div>
     <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>list with</p><dl><dt>f</dt>
+<dd><p>the folds: <code>index</code>, <code>train</code>, <code>test</code>, <code>x_test</code> and <code>y_test</code>, each a list with one element per fold (<code>f1</code>, <code>f2</code>, ...)</p></dd>
+
+  <dt>index</dt>
+<dd><p>the fold of each row</p></dd>
+
+  <dt>model_formula</dt>
+<dd><p>the model formula</p></dd>
+
+  <dt>variables</dt>
+<dd><p>names of the variables in the model formula</p></dd>
+
+  <dt>predictors</dt>
+<dd><p>names of the predictors</p></dd>
+
+  <dt>outcome</dt>
+<dd><p>name of the outcome</p></dd>
+
+  <dt>xgb</dt>
+<dd><p>xgboost data for each fold: <code>train</code> and <code>test</code> DMatrix objects, <code>evals</code>, <code>watchlist</code>, <code>ytrain</code> and <code>ytest</code></p></dd>
+
+
+</dl></div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This function performs k-fold cross-validation by splitting the input dataframe into k folds.
 Each fold serves as a test set once,while the remaining k-1 folds form the training set.</p>
 <p>The function prepares data objects for xgboost model training and evaluation, including train / test datasets and xgboost DMatrix objects.</p>
-<p>The output is a list containing the following elements:
--`f`: List of train and test datasets for each fold.
--`index`: Vector of fold indices.
--`model_formula`: Model formula used for generating the datasets.
--`variables`: Names of the variables in the model formula.
--`predictors`: Names of the predictor variables.
--`outcome`: Name of the outcome variable.
--`xgb`: List of xgboost DMatrix objects for training and testing.</p>
     </div>
 
     <div class="section level2">
