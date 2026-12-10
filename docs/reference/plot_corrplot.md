@@ -1,6 +1,7 @@
 # Correlation matrix plots
 
-Correlation matrix plots
+Plots the upper triangle of a correlation matrix as a heatmap, with the
+coefficients in the cells.
 
 ## Usage
 
@@ -25,6 +26,10 @@ plot_corrplot(mydata, title = "", base_size = 10, fill_limits = c(-1, 0, 1))
 - fill_limits:
 
   lower and upper limit for fill
+
+## Value
+
+ggplot object
 
 ## Examples
 

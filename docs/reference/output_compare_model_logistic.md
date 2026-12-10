@@ -1,6 +1,7 @@
-# Compare logistic regression models models
+# Compare logistic regression models
 
-Compare logistic regression models models
+Compares two nested logistic regression models with a likelihood-ratio
+chi-square test of their deviances.
 
 ## Usage
 
@@ -17,6 +18,11 @@ output_compare_model_logistic(model1, model2)
 - model2:
 
   object glm model
+
+## Value
+
+data frame with the chi-square statistic, its degrees of freedom and its
+p value
 
 ## Examples
 
@@ -37,18 +43,18 @@ output_compare_model_logistic(
   model1 = modelcategoricalpredictor,
   model2 = modeltwopredictors
 )
-#>       X.2 df      p
+#>       X^2 df      p
 #> 1 0.01544  3 0.9995
 output_compare_model_logistic(
   model1 = modelcontinuouspredictor,
   model2 = modeltwopredictors
 )
-#>       X.2 df p
+#>       X^2 df p
 #> 1 0.01464  4 1
 output_compare_model_logistic(
   model1 = modelcontinuouspredictor,
   model2 = modelcategoricalpredictor
 )
-#>          X.2 df p
+#>          X^2 df p
 #> 1 -0.0008011  1 1
 ```

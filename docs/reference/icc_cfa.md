@@ -1,6 +1,7 @@
 # Select responses for each dimension
 
-Select responses for each dimension
+Computes the probability of a binary outcome at each ability level, from
+the threshold, loading and error variance of a Thurstonian item.
 
 ## Usage
 
@@ -25,6 +26,10 @@ icc_cfa(eta, gamma, lambda, psi)
 - psi:
 
   psi or error
+
+## Value
+
+vector of probabilities, one for each value of `eta`
 
 ## Examples
 

@@ -32,6 +32,10 @@ plot_confusion(observed, predicted, base_size = 10, title = "")
   String representing the title of the plot. Defaults to an empty
   string.
 
+## Value
+
+ggplot object
+
 ## Details
 
 This function generates a confusion matrix plot using ggplot2. It
@@ -41,11 +45,15 @@ of the matrix are filled with the count of observations and annotated
 with the corresponding values.
 
 The plot also includes various accuracy metrics in the caption,such as:
--Overall Accuracy: Proportion of correctly classified observations
-(diagonal elements). -Off-diagonal Accuracy: Proportion of misclassified
-observations (off-diagonal elements). -Cohen's Kappa
-(Unweighted,Linear,and Squared): Measures the agreement between observed
-and predicted outcomes.
+
+- Overall Accuracy: Proportion of correctly classified observations
+  (diagonal elements).
+
+- Off-diagonal Accuracy: Proportion of observations on the diagonal or
+  next to it, one class away.
+
+- Cohen's Kappa (Unweighted,Linear,and Squared): Measures the agreement
+  between observed and predicted outcomes.
 
 ## Examples
 

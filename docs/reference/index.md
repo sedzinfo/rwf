@@ -13,14 +13,14 @@
 - [`compute_aov_es()`](https://sedzinfo.github.io/rwf/reference/compute_aov_es.md)
   : Effect Sizes for ANOVA Models
 - [`compute_cohens_d()`](https://sedzinfo.github.io/rwf/reference/compute_cohens_d.md)
-  : Compute Cohen's D Effect Size
-- [`compute_confidence_inteval()`](https://sedzinfo.github.io/rwf/reference/compute_confidence_inteval.md)
+  : Compute Cohen's d Effect Size
+- [`compute_confidence_interval()`](https://sedzinfo.github.io/rwf/reference/compute_confidence_interval.md)
   : Compute confidence interval
 - [`compute_crosstable()`](https://sedzinfo.github.io/rwf/reference/compute_crosstable.md)
   : Pairwise cross-tabulation of categorical variables
 - [`compute_descriptives()`](https://sedzinfo.github.io/rwf/reference/compute_descriptives.md)
   : Descriptive statistics
-- [`compute_dissatenuation()`](https://sedzinfo.github.io/rwf/reference/compute_dissatenuation.md)
+- [`compute_disattenuation()`](https://sedzinfo.github.io/rwf/reference/compute_disattenuation.md)
   : Compute the disattenuation correction for measurement error
 - [`compute_dummy_comparisons()`](https://sedzinfo.github.io/rwf/reference/compute_dummy_comparisons.md)
   : Compute number of dummy comparisons
@@ -65,7 +65,7 @@
 - [`compute_se_theta()`](https://sedzinfo.github.io/rwf/reference/compute_se_theta.md)
   : Compute the SE of theta
 - [`compute_shrout()`](https://sedzinfo.github.io/rwf/reference/compute_shrout.md)
-  : Shrout-Fleiss reliability coefficients
+  : Multilevel reliability coefficients (Shrout and Lane)
 - [`compute_skewness()`](https://sedzinfo.github.io/rwf/reference/compute_skewness.md)
   : Compute skewness of a numeric vector
 - [`compute_solve()`](https://sedzinfo.github.io/rwf/reference/compute_solve.md)
@@ -127,7 +127,7 @@
 - [`plot_icc_thurstonian()`](https://sedzinfo.github.io/rwf/reference/plot_icc_thurstonian.md)
   : Plot thurstonian icc
 - [`plot_interaction()`](https://sedzinfo.github.io/rwf/reference/plot_interaction.md)
-  : Plot two-way interaction graphs for all IV pair and DV combinations
+  : Plot two-way interaction graphs for all IV pairs and DV combinations
 - [`plot_irt_onefactor()`](https://sedzinfo.github.io/rwf/reference/plot_irt_onefactor.md)
   : Return data for irt plots
 - [`plot_loadings()`](https://sedzinfo.github.io/rwf/reference/plot_loadings.md)
@@ -157,7 +157,7 @@
 - [`plot_scatterplot()`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)
   : Scatter plots for all variable pairs in a data frame
 - [`plot_scree()`](https://sedzinfo.github.io/rwf/reference/plot_scree.md)
-  : Scree plot displaying the Kaiser and Jolife criteria for factor
+  : Scree plot displaying the Kaiser and Jolliffe criteria for factor
   extraction
 - [`plot_separability()`](https://sedzinfo.github.io/rwf/reference/plot_separability.md)
   : Plot separability
@@ -280,7 +280,7 @@
 - [`check_heywood()`](https://sedzinfo.github.io/rwf/reference/check_heywood.md)
   : Check for Heywood Cases and Related SEM Estimation Problems
 - [`clear_stopwords()`](https://sedzinfo.github.io/rwf/reference/clear_stopwords.md)
-  : Remove stopwods
+  : Remove stopwords
 - [`clear_text()`](https://sedzinfo.github.io/rwf/reference/clear_text.md)
   : Clear text
 - [`combine_files()`](https://sedzinfo.github.io/rwf/reference/combine_files.md)
@@ -296,7 +296,7 @@
 - [`data_frame_index()`](https://sedzinfo.github.io/rwf/reference/data_frame_index.md)
   : dataframe index
 - [`decompose_datetime()`](https://sedzinfo.github.io/rwf/reference/decompose_datetime.md)
-  : Decompose datetime objects to dataframe collumns
+  : Decompose datetime objects to dataframe columns
 - [`deg2rad()`](https://sedzinfo.github.io/rwf/reference/deg2rad.md) :
   Convert degrees to radians
 - [`detach_package()`](https://sedzinfo.github.io/rwf/reference/detach_package.md)
@@ -353,7 +353,7 @@
 - [`outlier_summary()`](https://sedzinfo.github.io/rwf/reference/outlier_summary.md)
   : Percentage of outliers at three z-score thresholds
 - [`output_compare_model_logistic()`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)
-  : Compare logistic regression models models
+  : Compare logistic regression models
 - [`output_separator()`](https://sedzinfo.github.io/rwf/reference/output_separator.md)
   : Print a formatted console output block with separators
 - [`proportion_accurate()`](https://sedzinfo.github.io/rwf/reference/proportion_accurate.md)

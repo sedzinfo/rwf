@@ -1,6 +1,7 @@
 # Pattern and structure matrix
 
-Pattern and structure matrix
+Returns the pattern or structure loadings of a psych EFA model as a
+table, leaving loadings below the cut point blank.
 
 ## Usage
 
@@ -30,12 +31,22 @@ model_loadings(model, cut = NULL, matrix_type = "pattern", sort = TRUE, ...)
 
   arguments passed to psych::fa.sort
 
+## Value
+
+data frame with the matrix type, the variable and one column per factor;
+loadings below `cut` are empty strings
+
 ## Note
 
-Check to see if you have multicolinearity values above .8 in the matrix
-are problematic\
-Structure matrix represents Loadings after rotation\
-Pattern matrix represents Loadings before rotation\
+Pattern matrix: the unique effect of each factor on the item, with the
+other factors held constant (regression weights). Use it to decide which
+factor an item belongs to. Values can exceed 1 when factors are strongly
+correlated.\
+Structure matrix: the correlation of each item with each factor (the
+pattern matrix multiplied by the factor correlations, `model$Phi`).\
+Both are computed after rotation. With an orthogonal rotation (e.g.
+varimax) the factors are uncorrelated and the two matrices are
+identical.
 
 ## Examples
 

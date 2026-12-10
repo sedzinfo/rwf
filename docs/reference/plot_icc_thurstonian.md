@@ -19,6 +19,10 @@ plot_icc_thurstonian(mydata, title = "Item Characteristic Curve")
 
   plot title
 
+## Value
+
+ggplot object
+
 ## Examples
 
 ``` r

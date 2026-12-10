@@ -1,4 +1,4 @@
-# Plot two-way interaction graphs for all IV pair and DV combinations
+# Plot two-way interaction graphs for all IV pairs and DV combinations
 
 For every unique pair of independent variables (IV1 x IV2) and every
 dependent variable (DV), produces a line-and-point interaction plot with

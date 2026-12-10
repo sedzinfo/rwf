@@ -1,7 +1,7 @@
 # Arrange multiple ggplot objects in a grid layout
 
 Combines multiple ggplot objects into a single paged display using a
-grid layout. Plots are arranged by column across one or more pages, with
+grid layout. Plots are arranged by row across one or more pages, with
 each page recorded and returned as a list.
 
 ## Usage

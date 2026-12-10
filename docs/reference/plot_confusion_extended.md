@@ -54,6 +54,10 @@ plot_confusion_extended(
 
   Plot title suffix.
 
+## Value
+
+ggplot object
+
 ## Details
 
 With \\TP\\, \\TN\\, \\FP\\ and \\FN\\ the numbers of true positives,

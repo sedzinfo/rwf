@@ -16,3 +16,11 @@ install_all_packages()
 
 Invisibly returns `NULL`. Called for its side effect of installing
 packages.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+install_all_packages()
+} # }
+```

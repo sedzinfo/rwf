@@ -1,6 +1,7 @@
 # Generate matrix lambda for specified number of comparisons
 
-Generate matrix lambda for specified number of comparisons
+Generates the comparison matrices of all blocks, stacked on top of each
+other.
 
 ## Usage
 
@@ -17,6 +18,11 @@ generate_matrix_lambda_hat(blocks = 3, items = 3)
 - items:
 
   number of items per block
+
+## Value
+
+matrix with one row per comparison of all blocks and one column per item
+of a block
 
 ## Examples
 

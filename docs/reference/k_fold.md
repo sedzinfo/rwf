@@ -23,6 +23,40 @@ k_fold(df, model_formula, k = 10)
 
   Integer value representing the number of folds. Defaults to 10.
 
+## Value
+
+list with
+
+- f:
+
+  the folds: `index`, `train`, `test`, `x_test` and `y_test`, each a
+  list with one element per fold (`f1`, `f2`, ...)
+
+- index:
+
+  the fold of each row
+
+- model_formula:
+
+  the model formula
+
+- variables:
+
+  names of the variables in the model formula
+
+- predictors:
+
+  names of the predictors
+
+- outcome:
+
+  name of the outcome
+
+- xgb:
+
+  xgboost data for each fold: `train` and `test` DMatrix objects,
+  `evals`, `watchlist`, `ytrain` and `ytest`
+
 ## Details
 
 This function performs k-fold cross-validation by splitting the input
@@ -31,14 +65,6 @@ remaining k-1 folds form the training set.
 
 The function prepares data objects for xgboost model training and
 evaluation, including train / test datasets and xgboost DMatrix objects.
-
-The output is a list containing the following elements: -\`f\`: List of
-train and test datasets for each fold. -\`index\`: Vector of fold
-indices. -\`model_formula\`: Model formula used for generating the
-datasets. -\`variables\`: Names of the variables in the model formula.
--\`predictors\`: Names of the predictor variables. -\`outcome\`: Name of
-the outcome variable. -\`xgb\`: List of xgboost DMatrix objects for
-training and testing.
 
 ## Examples
 

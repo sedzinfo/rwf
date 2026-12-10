@@ -32,3 +32,20 @@ A data frame with `rowsneeded` rows and the same columns as `df`.
 ## Author
 
 Ananda Mahto
+
+## Examples
+
+``` r
+rwf:::padNA(df=data.frame(a=1:2,b=3:4),rowsneeded=4)
+#>    a  b
+#> 1  1  3
+#> 2  2  4
+#> 3 NA NA
+#> 4 NA NA
+rwf:::padNA(df=data.frame(a=1:2,b=3:4),rowsneeded=4,first=FALSE)
+#>    a  b
+#> 1 NA NA
+#> 2 NA NA
+#> 3  1  3
+#> 4  2  4
+```

@@ -1,6 +1,7 @@
 # Logistic model plot
 
-Logistic model plot
+Plots the outcome against each predictor, with the fitted logistic curve
+and the observed values.
 
 ## Usage
 
@@ -25,6 +26,10 @@ plot_logistic_model(df, outcome = "outcome", title = "", base_size = 10)
 - base_size:
 
   base font size
+
+## Value
+
+ggplot object
 
 ## Examples
 

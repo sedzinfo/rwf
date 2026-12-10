@@ -1,6 +1,7 @@
 # Plot loadings
 
-Plot loadings
+Plots the loadings of a psych EFA model as bar charts, next to a heatmap
+of the correlation matrix.
 
 ## Usage
 
@@ -40,6 +41,12 @@ plot_loadings(
 - sort:
 
   TRUE or FALSE sort loadings
+
+## Value
+
+list with `correlation_loadings`, the correlation heatmap beside the
+stacked loadings, and `plot_barplot`, the loadings of each factor; the
+plots are printed and the list is returned invisibly
 
 ## Examples
 

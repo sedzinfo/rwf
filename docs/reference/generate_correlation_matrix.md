@@ -8,12 +8,12 @@ automatically.
 ## Usage
 
 ``` r
-generate_correlation_matrix(correlation_martix, nrows = 10)
+generate_correlation_matrix(correlation_matrix, nrows = 10)
 ```
 
 ## Arguments
 
-- correlation_martix:
+- correlation_matrix:
 
   A symmetric positive-definite matrix specifying the desired
   correlations between columns. Must pass Cholesky decomposition. If
@@ -25,7 +25,7 @@ generate_correlation_matrix(correlation_martix, nrows = 10)
 
 ## Value
 
-A data frame with `nrows` rows and `ncol(correlation_martix)` columns of
+A data frame with `nrows` rows and `ncol(correlation_matrix)` columns of
 simulated numeric values.
 
 ## Details
@@ -45,9 +45,9 @@ the target matrix, with accuracy improving as `nrows` increases.
 
 ``` r
 df <- data.frame(matrix(.999, ncol = 2, nrow = 2))
-correlation_martix <- as.matrix(df)
-diag(correlation_martix) <- 1
-df <- generate_correlation_matrix(correlation_martix, nrows = 100)
+correlation_matrix <- as.matrix(df)
+diag(correlation_matrix) <- 1
+df <- generate_correlation_matrix(correlation_matrix, nrows = 100)
 stats::cor(df)
 #>        X1     X2
 #> X1 1.0000 0.9989

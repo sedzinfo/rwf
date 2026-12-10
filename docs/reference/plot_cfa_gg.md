@@ -1,6 +1,7 @@
 # Plot CFA model (semPlot-free)
 
-Plot CFA model (semPlot-free)
+Draws the path diagram of a lavaan CFA model with ggplot2, with the
+loadings on the arrows and the factor covariances as curved arrows.
 
 ## Usage
 
@@ -54,7 +55,7 @@ plot_cfa_gg(
 
 ## Value
 
-A named list of ggplot objects
+ggplot object
 
 ## Examples
 

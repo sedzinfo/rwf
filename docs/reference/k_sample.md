@@ -1,7 +1,7 @@
 # Train test sampling
 
-Splits a dataframe into train and test dataframes for model evaluation.
-Prepared data include data objects for xgboost.
+Splits a data frame into train, test and validation sets for model
+evaluation, and prepares the matching xgboost data objects.
 
 ## Usage
 
@@ -21,27 +21,58 @@ k_sample(df, model_formula, k = 1)
 
 - k:
 
-  Integer value representing the number of folds. Defaults to 1
-  (train-test split).
+  Integer. Number of folds (random groups of rows); each fold is split
+  into its own train, test and validation sets. Defaults to 1 (one split
+  of the whole data frame).
+
+## Value
+
+list with
+
+- f:
+
+  the samples: `index` (the row numbers of `train`, `test` and
+  `validation`), `train`, `test`, `validation`, `x_test`, `y_test`,
+  `x_validation` and `y_validation`, each a list with one element per
+  fold (`fold1`, `fold2`, ...)
+
+- index:
+
+  the fold of each row
+
+- model_formula:
+
+  the model formula
+
+- variables:
+
+  names of the variables in the model formula
+
+- predictors:
+
+  names of the predictors
+
+- outcome:
+
+  name of the outcome
+
+- xgb:
+
+  xgboost data for each fold: `train`, `test` and `validation` DMatrix
+  objects, `evals`, `watchlist`, `ytrain`, `ytest` and `yvalidation`
 
 ## Details
 
-This function performs k-fold cross-validation or a simple train-test
-split (if k=1) by splitting the input dataframe into k folds. Each fold
-serves as a test set once,while the remaining k-1 folds form the
-training set.
+The rows are randomly assigned to `k` folds of (nearly) equal size.
+Within each fold the rows are shuffled and split into a train set (half
+of the fold), a test set (a quarter) and a validation set (the remaining
+quarter). With `k = 1` the whole data frame forms one such split. This
+is not k-fold cross-validation: the folds do not rotate, and each fold's
+sets come only from that fold's rows.
 
 The function prepares data objects for xgboost model training and
 evaluation, including train, test, and validation datasets and xgboost
 DMatrix objects.
-
-The output is a list containing the following elements: -\`f\`: List of
-train,test,and validation datasets for each fold. -\`index\`: Vector of
-fold indices. -\`model_formula\`: Model formula used for generating the
-datasets. -\`variables\`: Names of the variables in the model formula.
--\`predictors\`: Names of the predictor variables. -\`outcome\`: Name of
-the outcome variable. -\`xgb\`: List of xgboost DMatrix objects for
-training,testing,and validation.
 
 ## Examples
 
@@ -49,16 +80,16 @@ training,testing,and validation.
 # Example with the 'infert' dataset
 infert_formula<-formula(case~education+spontaneous+induced)
 result<-k_sample(df=infert,k=10,model_formula=infert_formula)
-#> Fold Cases: 1 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
-#> Fold Cases: 2 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
-#> Fold Cases: 3 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+#> Fold Cases: 1 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+#> Fold Cases: 2 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+#> Fold Cases: 3 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
 #> Fold Cases: 4 Train: 12 Test: 6 Validation: 6 Total: 24 Unique Train: 12 Unique Test: 6 Unique Validation: 6 
-#> Fold Cases: 5 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
-#> Fold Cases: 6 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+#> Fold Cases: 5 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+#> Fold Cases: 6 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
 #> Fold Cases: 7 Train: 12 Test: 6 Validation: 6 Total: 24 Unique Train: 12 Unique Test: 6 Unique Validation: 6 
-#> Fold Cases: 8 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
-#> Fold Cases: 9 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
-#> Fold Cases: 10 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+#> Fold Cases: 8 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+#> Fold Cases: 9 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+#> Fold Cases: 10 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
 
 # Example with the 'mtcars' dataset
 model_formula<-formula(mpg~cyl+disp+hp+drat+wt+qsec+vs+am+gear+carb)
