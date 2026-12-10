@@ -1,7 +1,7 @@
 # Build a question-to-dimension mapping table
 
 Returns a data frame that maps each question to its dimension, including
-questionrder, short dimension name, and full dimension description.
+question order, short dimension name, and full dimension description.
 Useful for documenting scoring keys and validating test structure.
 
 ## Usage

@@ -1,6 +1,8 @@
 # Output for irt model
 
-Output for irt model
+Reports a mirt model: coefficients, item fit, local independence (Q3),
+residuals and model fit, and writes them to an Excel file when `file` is
+given.
 
 ## Usage
 
@@ -17,6 +19,12 @@ report_irt(model, file = NULL)
 - file:
 
   output filename
+
+## Value
+
+list with `model_coefficients`, `model_coefficients_oblimin`,
+`model_options`, `model_call`, `q3_matrix`, `exp_residuals`, `item_fit`,
+`g2_fit` and `m2_fit` (an error message when M2 cannot be computed)
 
 ## Examples
 

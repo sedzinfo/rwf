@@ -33,6 +33,10 @@ plot_separability(observed, predicted, base_size = 10, title = "")
   String representing the title of the plot. Defaults to an empty
   string.
 
+## Value
+
+ggplot object
+
 ## Details
 
 This function generates a separability plot using ggplot2. It shows the
@@ -40,10 +44,14 @@ density distribution of predicted probabilities for different observed
 categories. The plot helps to visualize how well the predicted
 probabilities separate the different observed categories.
 
-The plot includes the following components: -Density curves for each
-observed category, representing the distribution of predicted
-probabilities. -A legend indicating the observed categories. -The total
-number of observations is included in the plot caption.
+The plot includes the following components:
+
+- Density curves for each observed category, representing the
+  distribution of predicted probabilities.
+
+- A legend indicating the observed categories.
+
+- The total number of observations is included in the plot caption.
 
 ## Examples
 

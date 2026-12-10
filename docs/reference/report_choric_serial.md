@@ -1,6 +1,8 @@
 # Report polychoric tetrachoric polyserial biserial correlation
 
-Report polychoric tetrachoric polyserial biserial correlation
+Computes tetrachoric, polychoric, polyserial or biserial correlations;
+tetrachoric, polychoric and biserial ones are also plotted and written
+to PDF and Excel files when `file` is given.
 
 ## Usage
 
@@ -59,6 +61,14 @@ report_choric_serial(
 - ...:
 
   arguments passed to psych::polychoric
+
+## Value
+
+for tetrachoric and polychoric, the result of
+[`psych::tetrachoric`](https://rdrr.io/pkg/psych/man/tetrachor.html) or
+[`psych::polychoric`](https://rdrr.io/pkg/psych/man/tetrachor.html) (a
+list with `rho`, `tau` and others); for polyserial and biserial, a data
+frame of correlations
 
 ## Examples
 

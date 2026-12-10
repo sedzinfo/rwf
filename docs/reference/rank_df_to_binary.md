@@ -1,6 +1,7 @@
 # Convert scale to thurstonian binary with n items per block and n blocks
 
-Convert scale to thurstonian binary with n items per block and n blocks
+Converts a questionnaire of several blocks into binary pairwise
+comparisons, block by block.
 
 ## Usage
 
@@ -22,6 +23,11 @@ rank_df_to_binary(mydata, items, reverse = TRUE)
 
   if TRUE assumes that the highest value is first item in rank if FALSE
   the lowest value is the first item in rank
+
+## Value
+
+data frame with the binary comparisons of every block, as from
+`rank_to_binary`
 
 ## Examples
 

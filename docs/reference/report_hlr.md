@@ -1,6 +1,8 @@
 # Report HLR
 
-Report HLR
+Compares nested multilevel models of each outcome with likelihood-ratio
+tests: intercept only, random intercept, random intercept with the
+predictor and, when it can be fitted, random slope.
 
 ## Usage
 
@@ -45,6 +47,12 @@ report_hlr(
 - sheet:
 
   Character sheet
+
+## Value
+
+data frame with one row per model and outcome: the outcome, the model,
+its fixed and random formulas, and the `anova` comparison (AIC, BIC, log
+likelihood, likelihood ratio and p value)
 
 ## Examples
 

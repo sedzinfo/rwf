@@ -104,8 +104,8 @@ remove_nc(df = df, value = NA)
 #> Volvo 142E          21.4    4   121  109 4.11  2.78  18.6    1    1    4    2
 cdf(remove_nc(df = df, value = NA))
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
-#> 1       11   32   352     0    0   0 55   0   0      0
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
+#> 1      11   32   352     0    0   0 55   0   0      0
 #> 
 #> $check
 #>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE MEAN MEDIAN SD   MIN   MAX      MODE      TYPE     CLASS FACTOR

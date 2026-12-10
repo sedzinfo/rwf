@@ -1,6 +1,7 @@
 # Convert scale to thurstonian binary with n items per ranking block
 
-Convert scale to thurstonian binary with n items per ranking block
+Converts the scores or ranks of the items of one block into the binary
+outcome of every pairwise comparison.
 
 ## Usage
 
@@ -22,6 +23,12 @@ rank_to_binary(mydata, items, reverse = TRUE)
 
   if TRUE assumes that the highest value is first item in rank if FALSE
   the lowest value is the first item in rank
+
+## Value
+
+0/1 matrix with one column per pair of items, named like `i12`: 1 when
+the first item has the higher value, or with `reverse=FALSE` when it
+does not
 
 ## Examples
 

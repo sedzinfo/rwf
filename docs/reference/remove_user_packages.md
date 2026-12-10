@@ -19,3 +19,11 @@ Invisibly returns a named list holding the result of
 [`remove.packages()`](https://rdrr.io/r/utils/remove.packages.html) for
 each removed package (one element per package). Called primarily for its
 side effect of uninstalling packages.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+remove_user_packages()
+} # }
+```

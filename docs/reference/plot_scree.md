@@ -1,7 +1,7 @@
-# Scree plot displaying the Kaiser and Jolife criteria for factor extraction
+# Scree plot displaying the Kaiser and Jolliffe criteria for factor extraction
 
-Scree plot displaying the Kaiser and Jolife criteria for factor
-extraction
+Plots the eigenvalues of the correlation matrix, with lines at 1 (Kaiser
+criterion) and 0.7 (Jolliffe criterion).
 
 ## Usage
 
@@ -26,6 +26,10 @@ plot_scree(df, base_size = 15, title = "", color = c("#5F2C91", "#5E912C"))
 - color:
 
   color of line and point outline
+
+## Value
+
+ggplot object
 
 ## Examples
 

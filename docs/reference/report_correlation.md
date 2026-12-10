@@ -1,6 +1,8 @@
 # Report correlation matrix
 
-Report correlation matrix
+Computes correlations with p values, adjusted p values and confidence
+intervals, plots them, and writes them to PDF and Excel files when
+`file` is given.
 
 ## Usage
 
@@ -38,7 +40,7 @@ report_correlation(
 
 - method:
 
-  "pearson" "spearman" "kendall"
+  "pearson", "spearman" or "kendall"
 
 - adjust:
 
@@ -50,8 +52,8 @@ report_correlation(
 
 - ci:
 
-  By default, confidence intervals are found. However, this leads to a
-  great slowdown of speed. So, for just the rs, ts and ps, set ci=FALSE
+  By default, confidence intervals are found. However, this slows the
+  computation down a lot. So, for just the rs, ts and ps, set ci=FALSE.
 
 - file:
 
@@ -72,6 +74,13 @@ report_correlation(
 - scatterplot:
 
   if TRUE it will output scatterplots
+
+## Value
+
+list of data frames: `r_lower`, `r_squared_lower`, `p_lower`,
+`p_lower_adjusted`, `t_lower`, `n_lower` and `se_lower` (the lower
+triangles of the matrices), `ci` (the confidence intervals) and `call`
+(the arguments used)
 
 ## Examples
 

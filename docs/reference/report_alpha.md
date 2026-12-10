@@ -104,9 +104,9 @@ A named list with the following elements:
 op <- options(mc.cores = 1)
 set.seed(12345)
 df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
-correlation_martix <- as.matrix(df)
-diag(correlation_martix) <- 1
-df <- round(generate_correlation_matrix(correlation_martix, nrows = 1000), 0) + 5
+correlation_matrix <- as.matrix(df)
+diag(correlation_matrix) <- 1
+df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
 key <- list(
   f1 = c("X1", "X2", "X3"),
   f2 = c("X4", "X5", "X6")

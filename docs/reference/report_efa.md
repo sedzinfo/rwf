@@ -1,6 +1,8 @@
 # Output EFA model
 
-Output EFA model
+Reports a psych EFA model with its plots, loadings, residuals,
+Bartlett's test, determinant and KMO, and writes them to PDF and Excel
+files when `file` is given.
 
 ## Usage
 
@@ -51,9 +53,17 @@ report_efa(
 
   if TRUE it will output factor scores in excel file
 
+## Value
+
+list of tables: `correlations`, `npobs`, `residual_stats`,
+`determinant_test`, `bartlett_test` and `kmo_test`; also `loadings`,
+`instruction_loading_critical_values` and `weights` when the model has
+eigenvalues, and `scores` when `scores=TRUE`
+
 ## Note
 
-Orthogonal=varimax, Oblique=oblimin
+Orthogonal=varimax, Oblique=oblimin\
+Correlations above .8 between items suggest multicollinearity.
 
 ## Examples
 

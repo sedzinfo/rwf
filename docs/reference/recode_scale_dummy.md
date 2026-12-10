@@ -20,19 +20,28 @@ recode_scale_dummy(df, categories = 10)
   Numeric value representing the number of unique values a vector must
   have to perform dummy coding. Defaults to 10.
 
+## Value
+
+data frame of dummy columns for the character and factor variables,
+followed by the numeric variables rescaled from 0 to 1
+
 ## Details
 
 This function processes a dataframe by scaling numeric variables and
 creating dummy codes for character and factor variables. The numeric
 variables are scaled between 0 and 1,while the character and factor
 variables are converted to dummy variables if they have fewer unique
-values than the specified \`categories\` parameter.
+values than the specified `categories` parameter.
 
-The function performs the following steps: 1. Identifies numeric
-variables in the dataframe and scales them. 2. Identifies character and
-factor variables and creates dummy variables if they meet the criteria.
-3. Combines the scaled numeric variables and dummy variables into a
-single dataframe.
+The function performs the following steps:
+
+1.  Identifies numeric variables in the dataframe and scales them.
+
+2.  Identifies character and factor variables and creates dummy
+    variables if they meet the criteria.
+
+3.  Combines the scaled numeric variables and dummy variables into a
+    single dataframe.
 
 The output is a dataframe with scaled numeric variables and dummy-coded
 character / factor variables.

@@ -1,6 +1,8 @@
 # Report
 
-Report
+Reports a lavaan CFA model: fit indices, R squared, parameters,
+modification indices and factor scores, with the path diagrams, printed
+and written to text, PDF and Excel files when `file` is given.
 
 ## Usage
 
@@ -25,6 +27,13 @@ report_cfa(model, file = NULL, w = 10, h = 10)
 - h:
 
   height of pdf file
+
+## Value
+
+list with `r_squared`, `fit_indices`, `parameters`,
+`modification_indices`, `sample_covariance`, `unstandardized_estimates`,
+`standardized_estimates`, `group`, `predict` (the data with the factor
+scores) and `call`
 
 ## Examples
 
@@ -70,9 +79,9 @@ report_cfa(fit)
 #>    Unknown argument 'list.by.group' for 'inspect'
 #> Warning: lavaan->inspect.lavaan():  
 #>    Unknown argument 'drop.list.single.group' for 'inspect'
-#> Skipping circle_parameters_wih_equality_constraints: replacement has 0 rows, data has 5
-#> Skipping tree_parameters_wih_equality_constraints: replacement has 0 rows, data has 5
-#> Skipping spring_parameters_wih_equality_constraints: replacement has 0 rows, data has 5
+#> Skipping circle_parameters_with_equality_constraints: replacement has 0 rows, data has 5
+#> Skipping tree_parameters_with_equality_constraints: replacement has 0 rows, data has 5
+#> Skipping spring_parameters_with_equality_constraints: replacement has 0 rows, data has 5
 
 
 
@@ -729,9 +738,9 @@ report_cfa(fit, file = file)
 #>    Unknown argument 'list.by.group' for 'inspect'
 #> Warning: lavaan->inspect.lavaan():  
 #>    Unknown argument 'drop.list.single.group' for 'inspect'
-#> Skipping circle_parameters_wih_equality_constraints: replacement has 0 rows, data has 5
-#> Skipping tree_parameters_wih_equality_constraints: replacement has 0 rows, data has 5
-#> Skipping spring_parameters_wih_equality_constraints: replacement has 0 rows, data has 5
+#> Skipping circle_parameters_with_equality_constraints: replacement has 0 rows, data has 5
+#> Skipping tree_parameters_with_equality_constraints: replacement has 0 rows, data has 5
+#> Skipping spring_parameters_with_equality_constraints: replacement has 0 rows, data has 5
 
 
 

@@ -1,6 +1,7 @@
 # Convert thurstonian binary triplets to scale
 
-Convert thurstonian binary triplets to scale
+Converts the three binary comparisons of a triplet back into the rank of
+each item.
 
 ## Usage
 
@@ -13,6 +14,11 @@ rank3_to_triplets(mydata)
 - mydata:
 
   dataframe
+
+## Value
+
+data frame with the columns `item1`, `item2` and `item3`, holding ranks
+from 1 (lowest) to 3 (highest)
 
 ## Examples
 

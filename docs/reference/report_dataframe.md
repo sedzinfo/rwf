@@ -27,6 +27,11 @@ report_dataframe(df, file = NULL, type = "critical_value", ...)
 
   arguments passed to excel_critical_value or to excel_matrix
 
+## Value
+
+`df` when `file` is `NULL`; otherwise no useful value, and `df` is
+written to an Excel file
+
 ## Examples
 
 ``` r

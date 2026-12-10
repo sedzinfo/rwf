@@ -30,6 +30,11 @@ plot_roc(observed, predicted, base_size = 10, title = "")
   String representing the title of the plot. Defaults to an empty
   string.
 
+## Value
+
+list of two ggplot objects, one for each order of the class levels,
+printed and returned invisibly
+
 ## Details
 
 This function generates a ROC curve to evaluate the performance of a
@@ -37,10 +42,16 @@ binary classification model. The ROC curve is a plot of the true
 positive rate (TPR) against the false positive rate (FPR) at various
 threshold settings.
 
-The function performs the following steps: 1. Computes the ROC curve and
-its confidence interval using \`pROC::roc\`. 2. Generates ROC plots for
-both reversed and non-reversed order of class levels. 3. Creates a list
-of ROC plots,each with an AUC value,control level,and direction.
+The function performs the following steps:
+
+1.  Computes the ROC curve and its confidence interval using
+    [`pROC::roc`](https://rdrr.io/pkg/pROC/man/roc.html).
+
+2.  Generates ROC plots for both reversed and non-reversed order of
+    class levels.
+
+3.  Creates a list of ROC plots,each with an AUC value,control level,and
+    direction.
 
 The output is a list of ggplot objects representing the ROC curves for
 different class level orders.
