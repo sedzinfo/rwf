@@ -1,6 +1,6 @@
 # Compute item information for 2PL model
 
-Compute item information for 2PL model
+Computes the information of a 2PL item at each theta.
 
 ## Usage
 
@@ -21,6 +21,10 @@ compute_info_2pl(a, b, theta)
 - theta:
 
   numeric theta
+
+## Value
+
+item information, one value for each theta
 
 ## Examples
 

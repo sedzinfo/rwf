@@ -15,7 +15,8 @@ df_responses
 A data frame with 1010 rows and 151 variables. All preference and
 personality items are rated on a 1-5 Likert scale (1=strongly disagree /
 not interested, 5=strongly agree / very interested) unless otherwise
-noted.
+noted. Eleven columns hold text answers (listed with their values
+below); in these an empty string ("") marks a missing answer.
 
 - **Participant Number**: Unique participant identifier
 
@@ -71,7 +72,7 @@ noted.
 
 - **War**: Interest in war films
 
-- **Fantasy / Fairy tales**: Interest in fantasy films
+- **Fantasy/Fairy tales**: Interest in fantasy films
 
 - **Animated**: Interest in animated films
 
@@ -165,9 +166,11 @@ noted.
 
 - **Fear of public speaking**: Fear of public speaking
 
-- **Smoking**: Smoking behavior / attitude
+- **Smoking**: Smoking habits (text: "never smoked", "tried smoking",
+  "former smoker", "current smoker")
 
-- **Alcohol**: Alcohol consumption / attitude
+- **Alcohol**: Alcohol consumption (text: "never", "social drinker",
+  "drink a lot")
 
 - **Healthy eating**: Attitude toward healthy eating
 
@@ -233,9 +236,11 @@ noted.
 
 - **Number of friends**: Number of friends
 
-- **Punctuality**: Self-rated punctuality
+- **Punctuality**: Self-rated punctuality (text: "i am often early", "i
+  am always on time", "i am often running late")
 
-- **Lying**: Tendency to lie
+- **Lying**: Tendency to lie (text: "never", "sometimes", "only to avoid
+  hurting someone", "everytime it suits me")
 
 - **Waiting**: Attitude toward waiting
 
@@ -284,7 +289,8 @@ noted.
 
 - **Questionnaires or polls**: Attitude toward questionnaires
 
-- **Internet usage**: Hours of internet usage
+- **Internet usage**: Time spent on the internet (text: "no time at
+  all", "less than an hour a day", "few hours a day", "most of the day")
 
 - **Finances**: Self-rated financial management
 
@@ -308,18 +314,19 @@ noted.
 
 - **Number of siblings**: Number of siblings
 
-- **Gender**: 1=Female, 2=Male
+- **Gender**: text: "female", "male"
 
-- **Left - right handed**: 1=Right, 2=Left
+- **Left - right handed**: text: "right handed", "left handed"
 
-- **Education**: 1=Primary, 2=Secondary, 3=College / University,
-  4=Masters, 5=Doctorate
+- **Education**: text: "currently a primary school pupil", "primary
+  school", "secondary school", "college/bachelor degree", "masters
+  degree", "doctorate degree"
 
-- **Only child**: 1=Yes, 2=No
+- **Only child**: text: "yes", "no"
 
-- **Village - town**: 1=Village, 2=City
+- **Village - town**: text: "village", "city"
 
-- **House - block of flats**: 1=House, 2=Block of flats
+- **House - block of flats**: text: "house/bungalow", "block of flats"
 
 ## Source
 

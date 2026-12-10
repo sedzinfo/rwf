@@ -225,7 +225,6 @@ test_that("report_choric_serial writes pdf and xlsx output for tetrachoric and b
 })
 
 test_that("report_choric_serial writes pdf and xlsx output for polyserial", {
-  skip("rwf bug: report_choric_serial tests type=='biserial'||type=='biserial', so polyserial output is never written")
   local_null_device_correlation()
   dir <- withr::local_tempdir()
   poly <- file.path(dir, "polyserial")

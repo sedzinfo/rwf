@@ -1,6 +1,7 @@
 # Compute correlation matrix
 
-Compute correlation matrix
+Computes power curves for the smallest, largest, mean and median
+absolute correlation of a correlation matrix.
 
 ## Usage
 
@@ -17,6 +18,12 @@ compute_power_r_matrix(m, ...)
 - ...:
 
   arguments passed to compute_power_r
+
+## Value
+
+list with `plot`, the four power curves on one page (a list of recorded
+plots), and `power_table`, the power at each sample size for the four
+correlations
 
 ## Examples
 

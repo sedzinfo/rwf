@@ -85,7 +85,7 @@ column — and prepends the resulting parts as new columns to the data frame.</p
 <dd><p>Character. Where to read the string from. One of:</p><dl><dt><code>"row"</code></dt>
 <dd><p>Splits the row names of <code>df</code>.</p></dd>
 
-  <dt><code>"collumn"</code></dt>
+  <dt><code>"column"</code></dt>
 <dd><p>Splits the column specified by <code>index</code>.</p></dd>
 
 
@@ -93,7 +93,7 @@ column — and prepends the resulting parts as new columns to the data frame.</p
 
 
 <dt id="arg-index">index<a class="anchor" aria-label="anchor" href="#arg-index"></a></dt>
-<dd><p>Integer. Column index to split when <code>type = "collumn"</code>.</p></dd>
+<dd><p>Integer. Column index to split when <code>type = "column"</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -133,7 +133,7 @@ column — and prepends the resulting parts as new columns to the data frame.</p
 <span class="r-out co"><span class="r-pr">#&gt;</span> 9/2y/BH/Zr   9 2y BH Zr -0.25929467  0.8406 -0.79497 -0.01716  0.3438  1.5153  0.27574  0.9941 -0.6272 -0.2888</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 10/XT/rX/px 10 XT rX px  0.19236785  1.9291  0.09953 -0.67823  0.4175 -0.5637  0.02799  1.2216  0.3565  0.8388</span>
 <span class="r-in"><span><span class="va">df</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">string</span></span></span>
-<span class="r-in"><span><span class="fu">str_split_df</span><span class="op">(</span><span class="va">df</span>, split <span class="op">=</span> <span class="st">"/"</span>, type <span class="op">=</span> <span class="st">"collumn"</span>, index <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">str_split_df</span><span class="op">(</span><span class="va">df</span>, split <span class="op">=</span> <span class="st">"/"</span>, type <span class="op">=</span> <span class="st">"column"</span>, index <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             X1 X2 X3 X4        X1.1    X2.1     X3.1     X4.1      X5      X6       X7      X8      X9     X10</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1/rJ/Iy/pf   1 rJ Iy pf  1/rJ/Iy/pf  0.1206  0.40830  0.01110  2.8860  0.6766  1.09885 -0.7897  0.4382  0.5570</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2/AN/8l/bJ   2 AN 8l bJ  2/AN/8l/bJ  1.0026  0.19974 -0.64941 -1.6191  0.3019  0.02194  0.1147  0.1076 -2.1844</span>

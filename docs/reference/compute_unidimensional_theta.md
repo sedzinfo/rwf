@@ -1,6 +1,7 @@
 # Compute theta for unidimensional models
 
-Compute theta for unidimensional models
+Computes the probability of a correct answer at each theta with the
+four-parameter logistic model.
 
 ## Usage
 
@@ -33,6 +34,10 @@ compute_unidimensional_theta(a, b = 0, g = 0, i = 1, d = 1.702, theta = 0)
 - theta:
 
   numeric or vector theta
+
+## Value
+
+probability of a correct answer, one value for each theta
 
 ## Note
 

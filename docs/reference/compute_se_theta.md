@@ -1,6 +1,7 @@
 # Compute the SE of theta
 
-Compute the SE of theta
+Computes the standard error of theta from the test information, as one
+over its square root.
 
 ## Usage
 
@@ -13,6 +14,10 @@ compute_se_theta(info)
 - info:
 
   numeric information
+
+## Value
+
+standard error, one value for each information value
 
 ## Examples
 

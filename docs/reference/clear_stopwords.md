@@ -1,6 +1,7 @@
-# Remove stopwods
+# Remove stopwords
 
-Remove stopwods
+Removes stopwords and one-letter words from text, then cleans it with
+`clear_text`.
 
 ## Usage
 
@@ -17,6 +18,10 @@ clear_stopwords(text, stopwords = stopwords::stopwords("english"))
 - stopwords:
 
   character words to remove
+
+## Value
+
+character vector of cleaned text
 
 ## Examples
 

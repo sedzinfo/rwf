@@ -189,7 +189,7 @@ report_correlation<-function(x,y=NULL,use="pairwise",method="pearson",adjust="ho
 # TETRACHORIC POLYCHORIC BISERIAL POLYSERIAL
 ##########################################################################################
 #' @title Report polychoric tetrachoric polyserial biserial correlation
-#' @description Computes tetrachoric, polychoric, polyserial or biserial correlations; tetrachoric, polychoric and biserial ones are also plotted and written to PDF and Excel files when \code{file} is given.
+#' @description Computes tetrachoric, polychoric, polyserial or biserial correlations, plots them, and writes them to PDF and Excel files when \code{file} is given.
 #' @param x The input may be in one of four forms:\cr
 #' a) a data frame or matrix of dichotomous data (e.g., the lsat6 from the bock data set) or discrete numerical (i.e., not too many levels, e.g., the big 5 data set, bfi) for polychoric, or continuous for the case of biserial and polyserial\cr
 #' b) a 2 x 2 table of cell counts or cell frequencies (for tetrachoric) or an n x m table of cell counts (for both tetrachoric and polychoric)\cr
@@ -225,7 +225,7 @@ report_choric_serial<-function(x,y=NULL,file=NULL,w=10,h=10,type="tetrachoric",.
   if(type=="biserial")
     result<-data.frame(psych::biserial(x,y,...))
   
-  if(type=="biserial"||type=="biserial") {
+  if(type=="polyserial"||type=="biserial") {
     report_pdf(plot_corrplot(result,title=type),w=w,h=h,file=file,title=type)
     report_dataframe(result,sheet=type,file=file)
   }

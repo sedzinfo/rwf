@@ -54,8 +54,8 @@ converted as specified.
 ``` r
 cdf(df = change_data_type(df = mtcars, "character"))
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
-#> 1       11   32   352     0    0   0  0   0   0      0
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
+#> 1      11   32   352     0    0   0  0   0   0      0
 #> 
 #> $check
 #>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE MEAN MEDIAN SD   MIN   MAX      MODE      TYPE     CLASS FACTOR
@@ -73,8 +73,8 @@ cdf(df = change_data_type(df = mtcars, "character"))
 #> 
 cdf(df = change_data_type(df = mtcars, "numeric"))
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
-#> 1       11   32   352     0    0   0  0   0 352      0
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
+#> 1      11   32   352     0    0   0  0   0 352      0
 #> 
 #> $check
 #>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE   MEAN MEDIAN     SD   MIN   MAX    MODE   TYPE   CLASS FACTOR
@@ -92,8 +92,8 @@ cdf(df = change_data_type(df = mtcars, "numeric"))
 #> 
 cdf(df = change_data_type(df = mtcars, "factor"))
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
-#> 1       11   32   352     0    0   0  0   0 352     11
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
+#> 1      11   32   352     0    0   0  0   0 352     11
 #> 
 #> $check
 #>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE MEAN MEDIAN SD   MIN   MAX    MODE    TYPE  CLASS FACTOR
@@ -112,8 +112,8 @@ cdf(df = change_data_type(df = mtcars, "factor"))
 df <- change_data_type(df = mtcars, "factor")
 cdf(df = change_data_type(df = df, "factor_character"))
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
-#> 1       11   32   352     0    0   0  0   0   0      0
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
+#> 1      11   32   352     0    0   0  0   0   0      0
 #> 
 #> $check
 #>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE MEAN MEDIAN SD   MIN   MAX      MODE      TYPE     CLASS FACTOR
@@ -131,8 +131,8 @@ cdf(df = change_data_type(df = df, "factor_character"))
 #> 
 cdf(df = change_data_type(df = df, "character_factor"))
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
-#> 1       11   32   352     0    0   0  0   0 352     11
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
+#> 1      11   32   352     0    0   0  0   0 352     11
 #> 
 #> $check
 #>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE MEAN MEDIAN SD   MIN   MAX    MODE    TYPE  CLASS FACTOR

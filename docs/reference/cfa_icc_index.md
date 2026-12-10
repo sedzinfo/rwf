@@ -1,6 +1,7 @@
 # index of items to convert from lavaan to thurstonian order for analysis
 
-index of items to convert from lavaan to thurstonian order for analysis
+Generates the order that turns items listed factor by factor, as in
+lavaan, into blocks with one item from each factor.
 
 ## Usage
 
@@ -17,6 +18,11 @@ cfa_icc_index(nitems, nfactors = 3)
 - nfactors:
 
   number of factors
+
+## Value
+
+list with `index_vector`, the new order of the items, and
+`index_matrix`, the item numbers with one column per factor
 
 ## Examples
 

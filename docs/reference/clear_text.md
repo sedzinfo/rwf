@@ -1,6 +1,7 @@
 # Clear text
 
-Clear text
+Removes digits and punctuation from text, collapses spaces and changes
+it to lowercase.
 
 ## Usage
 
@@ -13,6 +14,10 @@ clear_text(text)
 - text:
 
   character vector
+
+## Value
+
+character vector of cleaned text
 
 ## Examples
 

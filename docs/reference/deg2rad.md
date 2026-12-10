@@ -1,6 +1,6 @@
 # Convert degrees to radians
 
-Convert degrees to radians
+Converts angles from degrees to radians.
 
 ## Usage
 
@@ -13,6 +13,10 @@ deg2rad(degrees)
 - degrees:
 
   degrees
+
+## Value
+
+angles in radians
 
 ## Examples
 

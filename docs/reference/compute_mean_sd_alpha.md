@@ -35,9 +35,9 @@ and standard deviation of the scale scores across respondents.
 ``` r
 set.seed(12345)
 df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
-correlation_martix <- as.matrix(df)
-diag(correlation_martix) <- 1
-df <- round(generate_correlation_matrix(correlation_martix, nrows = 1000), 0) + 5
+correlation_matrix <- as.matrix(df)
+diag(correlation_matrix) <- 1
+df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
 compute_mean_sd_alpha(df)
 #>       MEAN        SD
 #> 1 5.006833 0.7683419

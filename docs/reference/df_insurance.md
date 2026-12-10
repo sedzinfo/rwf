@@ -12,7 +12,7 @@ df_insurance
 
 ## Format
 
-A data frame with 19 rows and 7 variables:
+A data frame with 1338 rows and 7 variables:
 
 - age:
 

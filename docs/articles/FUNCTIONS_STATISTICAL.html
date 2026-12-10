@@ -278,7 +278,7 @@ i}f(x_j)\,\Delta x</span>:</p>
 <p><img src="FUNCTIONS_STATISTICAL_files/figure-html/compute_standard_density-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
-<h2 id="compute_dissatenuation">compute_dissatenuation<a class="anchor" aria-label="anchor" href="#compute_dissatenuation"></a>
+<h2 id="compute_disattenuation">compute_disattenuation<a class="anchor" aria-label="anchor" href="#compute_disattenuation"></a>
 </h2>
 <p>Corrects the correlation between two variables for measurement error
 (Spearman, 1904). Each observed score is a true score plus error, <span class="math inline">X=T_X+E_X</span> and <span class="math inline">Y=T_Y+E_Y</span>.</p>
@@ -301,7 +301,7 @@ it:</p>
 <span><span class="va">error2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, sd <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">true_scores</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, <span class="va">true_scores</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>           observed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">true_scores</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">error1</span>, <span class="va">true_scores</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span> <span class="op">+</span> <span class="va">error2</span><span class="op">)</span>,</span>
-<span>           corrected <span class="op">=</span> <span class="fu"><a href="../reference/compute_dissatenuation.html">compute_dissatenuation</a></span><span class="op">(</span><span class="va">true_scores</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, <span class="va">error1</span>, <span class="va">true_scores</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>, <span class="va">error2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>           corrected <span class="op">=</span> <span class="fu"><a href="../reference/compute_disattenuation.html">compute_disattenuation</a></span><span class="op">(</span><span class="va">true_scores</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, <span class="va">error1</span>, <span class="va">true_scores</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>, <span class="va">error2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##        true  observed corrected</span></span>
 <span><span class="co">## 1 0.6136158 0.4502427 0.6133957</span></span></code></pre>
 </div>
@@ -358,7 +358,7 @@ heavier tails (leptokurtic) and negative values lighter tails
 <pre><code><span><span class="co">## [1] 0.4909037</span></span></code></pre>
 </div>
 <div class="section level2">
-<h2 id="compute_confidence_inteval">compute_confidence_inteval<a class="anchor" aria-label="anchor" href="#compute_confidence_inteval"></a>
+<h2 id="compute_confidence_interval">compute_confidence_interval<a class="anchor" aria-label="anchor" href="#compute_confidence_interval"></a>
 </h2>
 <p>Margin of error of a 95% confidence interval for the mean, based on
 the normal distribution:</p>
@@ -369,7 +369,7 @@ large samples it is close to the interval from <code>t.test</code>,
 which uses <span class="math inline">t_{0.975,\,n-1}</span> instead of
 <span class="math inline">z_{0.975}</span>:</p>
 <div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">margin</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compute_confidence_inteval.html">compute_confidence_inteval</a></span><span class="op">(</span><span class="va">vector</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">margin</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compute_confidence_interval.html">compute_confidence_interval</a></span><span class="op">(</span><span class="va">vector</span><span class="op">)</span></span>
 <span><span class="va">margin</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] 0.9621535</span></span></code></pre>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">

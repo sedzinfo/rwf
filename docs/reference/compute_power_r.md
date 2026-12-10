@@ -1,6 +1,7 @@
 # Compute r power curve
 
-Compute r power curve
+Computes the power of the test of a correlation for every sample size
+from 10 to `n`, and plots the power curve.
 
 ## Usage
 
@@ -41,6 +42,11 @@ compute_power_r(
 - base_size:
 
   base font size
+
+## Value
+
+list with `plot`, the power curve, and `power_table`, the power at each
+sample size
 
 ## Examples
 

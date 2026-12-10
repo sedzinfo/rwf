@@ -9,7 +9,7 @@ matrices
 excel_confusion_matrix(
   df,
   workbook,
-  title = "Rows: Expected Collumns: Observed"
+  title = "Rows: Expected Columns: Observed"
 )
 ```
 
@@ -26,6 +26,10 @@ excel_confusion_matrix(
 - title:
 
   comment
+
+## Value
+
+no useful value; adds a sheet named "Confusion Matrix" to `workbook`
 
 ## Examples
 

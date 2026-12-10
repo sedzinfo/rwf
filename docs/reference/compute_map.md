@@ -1,6 +1,7 @@
 # Simulate prior distribution
 
-Simulate prior distribution
+Computes normal prior weights for a grid of ability values, scaled to
+sum to 1.
 
 ## Usage
 
@@ -21,6 +22,10 @@ compute_map(eta, mean = 0, sd = 1)
 - sd:
 
   numeric
+
+## Value
+
+vector of prior weights, one for each value of `eta`, that sum to 1
 
 ## Examples
 

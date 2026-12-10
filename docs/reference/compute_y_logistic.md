@@ -22,6 +22,10 @@ compute_y_logistic(intercept, coefficient, x)
 
   Numeric
 
+## Value
+
+values of the logistic function, between 0 and 1, one for each `x`
+
 ## Examples
 
 ``` r

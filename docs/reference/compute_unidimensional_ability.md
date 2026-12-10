@@ -1,6 +1,7 @@
 # Compute theta for unidimensional models
 
-Compute theta for unidimensional models
+Estimates a person's ability from item responses with Newton-Raphson,
+under the 2PL or 3PL model.
 
 ## Usage
 
@@ -31,8 +32,7 @@ compute_unidimensional_ability(
 
 - d:
 
-  numeric scaling constant usually it is a value that approximating
-  1.749
+  numeric scaling constant, usually 1.749 or 1.702
 
 - u:
 
@@ -41,6 +41,10 @@ compute_unidimensional_ability(
 - lim_theta:
 
   vector minimum and maximum value of theta
+
+## Value
+
+ability estimate, kept within `lim_theta`
 
 ## Examples
 

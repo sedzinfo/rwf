@@ -1,6 +1,6 @@
 # Compute item information for 1PL model
 
-Compute item information for 1PL model
+Computes the information of a 1PL item at each theta.
 
 ## Usage
 
@@ -17,6 +17,10 @@ compute_info_1pl(b, theta)
 - theta:
 
   numeric theta
+
+## Value
+
+item information, one value for each theta
 
 ## Examples
 

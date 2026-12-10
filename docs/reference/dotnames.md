@@ -24,3 +24,10 @@ A character vector with one element per argument in `...`.
 ## Author
 
 Ananda Mahto
+
+## Examples
+
+``` r
+rwf:::dotnames(mtcars,iris)
+#> [1] "mtcars" "iris"  
+```

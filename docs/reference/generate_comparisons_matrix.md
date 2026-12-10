@@ -1,6 +1,7 @@
 # Generate comparisons matrix
 
-Generate comparisons matrix
+Generates the comparison matrix of one block: one row per pair of items,
+with 1 for the first item and -1 for the second.
 
 ## Usage
 
@@ -13,6 +14,10 @@ generate_comparisons_matrix(items)
 - items:
 
   number of items
+
+## Value
+
+matrix with one row per pair of items and one column per item
 
 ## Examples
 

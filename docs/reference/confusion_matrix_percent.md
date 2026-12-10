@@ -19,6 +19,12 @@ confusion_matrix_percent(observed, predicted)
 
   Vector of predicted variables. These are the predicted class labels.
 
+## Value
+
+data frame with the counts, the row and column sums, the proportion
+correct of each row and column (`p`) and the overall accuracy, as text
+with two decimals
+
 ## Details
 
 This function creates a confusion matrix by comparing the observed
@@ -26,13 +32,21 @@ This function creates a confusion matrix by comparing the observed
 calculates row and column percentages to provide a more detailed
 performance analysis.
 
-The function performs the following steps: 1. Computes the confusion
-matrix from the observed and predicted values. 2. Calculates the overall
-accuracy by dividing the sum of diagonal elements by the total number of
-observations. 3. Appends row and column sums to the confusion matrix. 4.
-Computes precision and recall for each class and appends these metrics
-to the matrix. 5. Returns a formatted data frame with the confusion
-matrix,row and column percentages,and overall accuracy.
+The function performs the following steps:
+
+1.  Computes the confusion matrix from the observed and predicted
+    values.
+
+2.  Calculates the overall accuracy by dividing the sum of diagonal
+    elements by the total number of observations.
+
+3.  Appends row and column sums to the confusion matrix.
+
+4.  Computes precision and recall for each class and appends these
+    metrics to the matrix.
+
+5.  Returns a formatted data frame with the confusion matrix,row and
+    column percentages,and overall accuracy.
 
 ## Note
 

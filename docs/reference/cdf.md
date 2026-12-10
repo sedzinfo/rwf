@@ -14,7 +14,7 @@ cdf(
   name_length = (getOption("width")/3),
   digits = 2,
   nuniques = 0,
-  parralel = FALSE,
+  parallel = FALSE,
   file = NULL
 )
 ```
@@ -45,7 +45,7 @@ cdf(
   distinct entries than `nuniques` are summarized as `"N Uniques"` /
   `"N Levels"`. Set to `0` to skip (faster). Defaults to `0`.
 
-- parralel:
+- parallel:
 
   Logical. If `TRUE`, uses `future.apply` with a `multisession` plan
   across all available cores. Recommended for wide dataframes (\> 100
@@ -63,7 +63,7 @@ A named `list` with two elements:
 
 - `$summary`:
 
-  A single-row `data.frame` with whole-dataframe counts: COLLUMNS, ROWS,
+  A single-row `data.frame` with whole-dataframe counts: COLUMNS, ROWS,
   TOTAL, EMPTY, null, NAN, na, INF, FIN, FACTOR.
 
 - `$check`:
@@ -157,11 +157,11 @@ alphanumeric strings.
 ## Examples
 
 ``` r
-# cdf(df = mtcars, parralel = TRUE)
+# cdf(df = mtcars, parallel = TRUE)
 cdf(df = change_data_type(mtcars, "factor"), nuniques = 3)
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
-#> 1       11   32   352     0    0   0  0   0 352     11
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
+#> 1      11   32   352     0    0   0  0   0 352     11
 #> 
 #> $check
 #>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE MEAN MEDIAN SD   MIN   MAX    MODE    TYPE  CLASS FACTOR    UNIQUES    LEVELS
@@ -179,8 +179,8 @@ cdf(df = change_data_type(mtcars, "factor"), nuniques = 3)
 #> 
 cdf(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
-#> 1       32   11   352     0    0   0  0   0 352      0
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
+#> 1      32   11   352     0    0   0  0   0 352      0
 #> 
 #> $check
 #>                  NAMES EMPTY null na NOT_NA NAN INF FIN RANGE  MEAN MEDIAN     SD MIN   MAX    MODE   TYPE   CLASS FACTOR                                        UNIQUES
@@ -219,8 +219,8 @@ cdf(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques 
 #> 
 cdf(df = mtcars)
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
-#> 1       11   32   352     0    0   0  0   0 352      0
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
+#> 1      11   32   352     0    0   0  0   0 352      0
 #> 
 #> $check
 #>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE   MEAN MEDIAN     SD   MIN   MAX    MODE   TYPE   CLASS FACTOR
@@ -238,8 +238,8 @@ cdf(df = mtcars)
 #> 
 cdf(df = generate_missing(mtcars))
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
-#> 1       11   32   352     0    0   0 55   0 297      0
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
+#> 1      11   32   352     0    0   0 55   0 297      0
 #> 
 #> $check
 #>    NAMES EMPTY null na NOT_NA NAN INF FIN RANGE   MEAN MEDIAN     SD   MIN   MAX    MODE   TYPE   CLASS FACTOR
@@ -257,8 +257,8 @@ cdf(df = generate_missing(mtcars))
 #> 
 cdf(df = infert, nuniques = 10)
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF  FIN FACTOR
-#> 1        8  248  1984     0    0   0  0   0 1984      1
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF  FIN FACTOR
+#> 1       8  248  1984     0    0   0  0   0 1984      1
 #> 
 #> $check
 #>            NAMES EMPTY null na NOT_NA NAN INF FIN RANGE  MEAN MEDIAN    SD    MIN     MAX    MODE    TYPE   CLASS FACTOR                  UNIQUES                   LEVELS
@@ -273,8 +273,8 @@ cdf(df = infert, nuniques = 10)
 #> 
 cdf(df = infert)
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF  FIN FACTOR
-#> 1        8  248  1984     0    0   0  0   0 1984      1
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF  FIN FACTOR
+#> 1       8  248  1984     0    0   0  0   0 1984      1
 #> 
 #> $check
 #>            NAMES EMPTY null na NOT_NA NAN INF FIN RANGE  MEAN MEDIAN    SD    MIN     MAX    MODE    TYPE   CLASS FACTOR
@@ -295,8 +295,8 @@ df <- data.frame(infert,
 )
 cdf(df = df)
 #> $summary
-#>   COLLUMNS ROWS TOTAL EMPTY null NAN na INF  FIN FACTOR
-#> 1        9  248  2232     0    0   0  0   0 2232      1
+#>   COLUMNS ROWS TOTAL EMPTY null NAN na INF  FIN FACTOR
+#> 1       9  248  2232     0    0   0  0   0 2232      1
 #> 
 #> $check
 #>            NAMES EMPTY null na NOT_NA NAN INF FIN RANGE  MEAN MEDIAN    SD    MIN     MAX    MODE    TYPE   CLASS FACTOR

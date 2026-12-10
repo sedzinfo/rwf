@@ -60,7 +60,7 @@ The examples show:
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-6.png)
 
-`df``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``-``.999``,ncol``=``2``,nrow``=``2``)``)`` ``correlation_martix``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``df``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``correlation_martix``)``<-``1`` ``df``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``correlation_martix``,nrows``=``1000``)`` `[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``,title``=``"Simulation of -.999 Correlation"``,coord_equal``=``TRUE``,base_size``=``10``)`
+`df``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``-``.999``,ncol``=``2``,nrow``=``2``)``)`` ``correlation_matrix``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``df``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``correlation_matrix``)``<-``1`` ``df``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``correlation_matrix``,nrows``=``1000``)`` `[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``,title``=``"Simulation of -.999 Correlation"``,coord_equal``=``TRUE``,base_size``=``10``)`
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-7.png)
 

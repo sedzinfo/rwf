@@ -11,7 +11,7 @@ df_admission
 
 ## Format
 
-A data frame with 8 rows and 4 variables:
+A data frame with 400 rows and 4 variables:
 
 - admit:
 

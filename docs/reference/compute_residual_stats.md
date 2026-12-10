@@ -1,8 +1,8 @@
 # Residuals for matrices
 
-Root Mean Squared Residual Number of absolute residuals \> 0.05
-Proportion of absolute residuals \> 0.05. It can either accept a psych
-EFA model or it can compare two correlation or covariance matrices
+Computes the root mean squared residual and the number and proportion of
+absolute residuals greater than 0.05. It accepts either a psych EFA
+model or two correlation or covariance matrices to compare.
 
 ## Usage
 
@@ -20,6 +20,11 @@ compute_residual_stats(model, data = NULL)
 - data:
 
   correlation or covariance matrix
+
+## Value
+
+data frame with the root mean squared residual and the number and
+proportion of absolute residuals above 0.05, with their formulas
 
 ## Examples
 

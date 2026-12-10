@@ -19,6 +19,10 @@ compute_scores(mydata, ...)
 
   arguments passed to compute_ability
 
+## Value
+
+vector of MAP ability estimates, one per row of `mydata`
+
 ## Examples
 
 ``` r

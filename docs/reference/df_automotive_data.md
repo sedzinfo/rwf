@@ -12,7 +12,7 @@ df_automotive_data
 
 ## Format
 
-A data frame with 38 rows and 26 variables:
+A data frame with 205 rows and 26 variables:
 
 - symboling:
 

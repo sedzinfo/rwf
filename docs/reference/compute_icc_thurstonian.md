@@ -31,6 +31,11 @@ compute_icc_thurstonian(eta, gamma, lambda, psi, plot = FALSE)
 
   if TRUE plots icc curves using the plot_icc_thurstonian function
 
+## Value
+
+list with `icc`, a data frame with one column per item and `eta`, and
+`plot`, the ggplot object when `plot=TRUE` and `FALSE` otherwise
+
 ## Examples
 
 ``` r

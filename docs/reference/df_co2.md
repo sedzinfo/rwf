@@ -16,11 +16,12 @@ A data frame with 84 rows and 5 variables:
 - Plant:
 
   an ordered factor with levels Qn1 \< Qn2 \< Qn3 \< ... \< Mc1 giving a
-  unique identifier for each plant). Used as a grouping factor.
+  unique identifier for each plant. Used as a grouping factor.
 
 - Type:
 
-  a factor with levels Quebec Mississippi giving the origin of the plant
+  a factor with levels Quebec and Mississippi giving the origin of the
+  plant
 
 - Treatment:
 
@@ -44,8 +45,8 @@ and Bates, D. M. (2000) Mixed-effects Models in S and S-PLUS, Springer.
 ## Details
 
 Grouped formulas like `uptake ~ conc | Plant` are useful in lattice
-graphics and mixed-effect models. The vertical bar (\`\|\`) separates
-the grouping variable. This allows modeling or plotting the response
+graphics and mixed-effect models. The vertical bar (`|`) separates the
+grouping variable. This allows modeling or plotting the response
 (`uptake`) versus the predictor (`conc`) within each level of `Plant`.
 
 ## Examples

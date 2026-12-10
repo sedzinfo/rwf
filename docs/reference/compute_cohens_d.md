@@ -1,4 +1,4 @@
-# Compute Cohen's D Effect Size
+# Compute Cohen's d Effect Size
 
 Computes Cohen's d effect size for a two-group comparison as abs(mean1 -
 mean2) / sd_pooled, with sd_pooled = sqrt((sd1^2 + sd2^2) / 2). This is
@@ -44,7 +44,7 @@ effect size
 
 - Very large 1.20 Sawilowsky (2009)
 
-- Huge 12.0 Sawilowsky (2009)
+- Huge 2.0 Sawilowsky (2009)
 
 ## Examples
 

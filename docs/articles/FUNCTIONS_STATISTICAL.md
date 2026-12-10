@@ -134,7 +134,7 @@ i}f(x_j)\\\Delta x:
 
 ![](FUNCTIONS_STATISTICAL_files/figure-html/compute_standard_density-1.png)
 
-## compute_dissatenuation
+## compute_disattenuation
 
 Corrects the correlation between two variables for measurement error
 (Spearman, 1904). Each observed score is a true score plus error,
@@ -154,7 +154,7 @@ the estimated correlation between the true scores.
 Two true scores with a correlation of 0.6 are measured with error. The
 observed correlation is lower than 0.6; the corrected one recovers it:
 
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``1``)`` ``n`` ``<-`` ``10000`` ``true_scores`` ``<-`` ``MASS``::`[`mvrnorm`](https://rdrr.io/pkg/MASS/man/mvrnorm.html)`(``n``, mu ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``)``, Sigma ``=`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``0.6``, ``0.6``, ``1``)``, ``2``)``)`` ``error1`` ``<-`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, sd ``=`` ``0.7``)`` ``error2`` ``<-`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, sd ``=`` ``0.5``)`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``true ``=`` `[`cor`](https://rdrr.io/r/stats/cor.html)`(``true_scores``[``, ``1``]``, ``true_scores``[``, ``2``]``)``,`` `` observed ``=`` `[`cor`](https://rdrr.io/r/stats/cor.html)`(``true_scores``[``, ``1``]`` ``+`` ``error1``, ``true_scores``[``, ``2``]`` ``+`` ``error2``)``,`` `` corrected ``=`` `[`compute_dissatenuation`](https://sedzinfo.github.io/rwf/reference/compute_dissatenuation.md)`(``true_scores``[``, ``1``]``, ``error1``, ``true_scores``[``, ``2``]``, ``error2``)``)`
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``1``)`` ``n`` ``<-`` ``10000`` ``true_scores`` ``<-`` ``MASS``::`[`mvrnorm`](https://rdrr.io/pkg/MASS/man/mvrnorm.html)`(``n``, mu ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``)``, Sigma ``=`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``0.6``, ``0.6``, ``1``)``, ``2``)``)`` ``error1`` ``<-`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, sd ``=`` ``0.7``)`` ``error2`` ``<-`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, sd ``=`` ``0.5``)`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``true ``=`` `[`cor`](https://rdrr.io/r/stats/cor.html)`(``true_scores``[``, ``1``]``, ``true_scores``[``, ``2``]``)``,`` `` observed ``=`` `[`cor`](https://rdrr.io/r/stats/cor.html)`(``true_scores``[``, ``1``]`` ``+`` ``error1``, ``true_scores``[``, ``2``]`` ``+`` ``error2``)``,`` `` corrected ``=`` `[`compute_disattenuation`](https://sedzinfo.github.io/rwf/reference/compute_disattenuation.md)`(``true_scores``[``, ``1``]``, ``error1``, ``true_scores``[``, ``2``]``, ``error2``)``)`
 
     ##        true  observed corrected
     ## 1 0.6136158 0.4502427 0.6133957
@@ -216,7 +216,7 @@ SE\_{\bar{x}}=\frac{s}{\sqrt{n}}=\sqrt{\frac{s^2}{n}}
 
     ## [1] 0.4909037
 
-## compute_confidence_inteval
+## compute_confidence_interval
 
 Margin of error of a 95% confidence interval for the mean, based on the
 normal distribution:
@@ -227,7 +227,7 @@ The function returns the margin of error, not the interval itself; the
 interval is \bar{x}\pm ME. For large samples it is close to the interval
 from `t.test`, which uses t\_{0.975,\\n-1} instead of z\_{0.975}:
 
-`margin`` ``<-`` `[`compute_confidence_inteval`](https://sedzinfo.github.io/rwf/reference/compute_confidence_inteval.md)`(``vector``)`` ``margin`
+`margin`` ``<-`` `[`compute_confidence_interval`](https://sedzinfo.github.io/rwf/reference/compute_confidence_interval.md)`(``vector``)`` ``margin`
 
     ## [1] 0.9621535
 

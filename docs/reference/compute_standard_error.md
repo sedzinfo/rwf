@@ -1,6 +1,7 @@
 # Compute the standard error of the mean
 
-Compute the standard error of the mean
+Computes the standard error of the mean, the standard deviation divided
+by the square root of the number of values.
 
 ## Usage
 

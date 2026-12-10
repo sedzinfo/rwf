@@ -47,6 +47,13 @@ compute_ability(
 
   vector from compute_map
 
+## Value
+
+list with `product` (the likelihood at each `eta`), `icc` (the
+likelihood, the posterior and the item curves), `ability_ml` (the
+maximum likelihood estimate) and `ability_map` (the maximum a posteriori
+estimate)
+
 ## Examples
 
 ``` r

@@ -1,6 +1,6 @@
 # Compute item information for 3PL model
 
-Compute item information for 3PL model
+Computes the information of a 3PL item at each theta.
 
 ## Usage
 
@@ -25,6 +25,10 @@ compute_info_3pl(a, b, g, theta)
 - theta:
 
   numeric theta
+
+## Value
+
+item information, one value for each theta
 
 ## Examples
 

@@ -11,7 +11,7 @@ df_responses_state
 
 ## Format
 
-A data frame with 28 rows and 2 variables:
+A data frame with 1010 rows and 2 variables:
 
 - Participant Number:
 

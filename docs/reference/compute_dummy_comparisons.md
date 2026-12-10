@@ -1,6 +1,7 @@
 # Compute number of dummy comparisons
 
-Compute number of dummy comparisons
+Computes the number of pairwise comparisons among the items of a block,
+n(n-1)/2.
 
 ## Usage
 
@@ -13,6 +14,10 @@ compute_dummy_comparisons(items)
 - items:
 
   number of items per block
+
+## Value
+
+number of comparisons
 
 ## Examples
 

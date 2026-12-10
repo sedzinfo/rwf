@@ -11,7 +11,7 @@ df_blood_pressure
 
 ## Format
 
-A data frame with 30 rows and 5 variables:
+A data frame with 120 rows and 5 variables:
 
 - patient:
 

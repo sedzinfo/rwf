@@ -1,12 +1,17 @@
-# Shrout-Fleiss reliability coefficients
+# Multilevel reliability coefficients (Shrout and Lane)
 
-Computes five reliability coefficients from the Shrout and Fleiss (1979)
-framework using variance components extracted from a person × item ×
-time mixed model (see
+Computes five reliability (generalizability) coefficients for designs in
+which each person answers the same items at several time points,
+following Cranford et al. (2006) and Shrout and Lane (2012). They use
+variance components extracted from a person × item × time mixed model
+(see
 [`extract_components`](https://sedzinfo.github.io/rwf/reference/extract_components.md)).
-The coefficients cover between-person and within-person reliability
-under both fixed and random time designs, and are appropriate for
-longitudinal or repeated-measures measurement studies.
+The coefficients cover between-person reliability for fixed and random
+time points and within-person reliability of change, and suit
+longitudinal, diary or repeated-measures studies. `rkf`, `r1r`, `rkr`
+and `rc` equal `RkF`, `R1R`, `RkR` and `Rc` of
+[`psych::multilevel.reliability`](https://rdrr.io/pkg/psych/man/multilevel.reliability.html);
+`r1f` is `rkf` with `k = 1`.
 
 ## Usage
 
@@ -51,12 +56,13 @@ A data frame with one row per reliability coefficient containing columns
 
 - r1f:
 
-  Between-person reliability of a single measure at fixed time points.
+  Between-person reliability of the `m`-item average at one fixed time
+  point (`rkf` with `k = 1`).
 
 - r1r:
 
-  Between-person reliability of a single measure at random time points
-  (different people, different days).
+  Between-person reliability of the `m`-item average at one random time
+  point (different people measured on different days).
 
 - rkf:
 
@@ -65,8 +71,8 @@ A data frame with one row per reliability coefficient containing columns
 
 - rkr:
 
-  Between-person reliability of scores averaged over `k` random time
-  points.
+  Between-person reliability of scores averaged over `m` items and `k`
+  random time points.
 
 - rc:
 
@@ -74,26 +80,38 @@ A data frame with one row per reliability coefficient containing columns
 
 ## References
 
-Shrout, P. E., & Fleiss, J. L. (1979). Intraclass correlations: Uses in
-assessing rater reliability. *Psychological Bulletin, 86*(2), 420–428.
+Cranford, J. A., Shrout, P. E., Iida, M., Rafaeli, E., Yip, T., &
+Bolger, N. (2006). A procedure for evaluating sensitivity to
+within-person change: Can mood measures in diary studies detect change
+reliably? *Personality and Social Psychology Bulletin, 32*(7), 917–929.
+
+Shrout, P. E., & Lane, S. P. (2012). Psychometrics. In M. R. Mehl & T.
+S. Conner (Eds.), *Handbook of research methods for studying daily life*
+(pp. 302–320). Guilford Press.
 
 ## Examples
 
 ``` r
+set.seed(1)
 design <- expand.grid(time = 1:3, item = 1:2, person = 1:10)
+person <- rnorm(10)               # stable differences between people
+person_time <- rnorm(30, 0, 0.7)  # people change differently over time
+response <- person[design$person] +
+  person_time[(design$person - 1) * 3 + design$time] +
+  rnorm(nrow(design), 0, 0.5)
 design <- change_data_type(design, type = "factor")
-design$response <- rnorm(30, 0, 0.1)
+design$response <- response
 model <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person), data = design)
-result <- extract_components(model)
-vc <- result$components
+vc <- extract_components(model)$components
+v <- stats::setNames(vc$VC, vc$component)
 compute_shrout(
-  sperson = vc[2, 3], spersonitem = vc[5, 3], stime = vc[1, 3],
-  spersontime = vc[4, 3], serror = vc[6, 3], 3, 3
+  sperson = v[["person"]], spersonitem = v[["person:item"]], stime = v[["time"]],
+  spersontime = v[["time:person"]], serror = v[["Residuals"]], m = 2, k = 3
 )
-#>   measure    result                                                                                         description
-#> 1     r1f 0.2251901                            Reliability (between persons) of measures taken on the same fixed k time
-#> 2     r1r 0.1284004                           Reliability (between persons) of measures taken on the same random k time
-#> 3      rc 0.4795683                                                              Reliability (within persons) of change
-#> 4     rkf 0.4657885        Reliability (between persons) of average measures taken over fixed m items and fixed k times
-#> 5     rkr 0.3064935 Reliability (between persons) of different random time with same number of points k between periods
+#>   measure    result                                                                                  description
+#> 1     r1f 0.8686894                  Reliability (between persons) of the m-item average at one fixed time point
+#> 2     r1r 0.6711045                 Reliability (between persons) of the m-item average at one random time point
+#> 3      rc 0.7195689                                                       Reliability (within persons) of change
+#> 4     rkf 0.9520305 Reliability (between persons) of average measures taken over fixed m items and fixed k times
+#> 5     rkr 0.8595789           Reliability (between persons) of the average over m items and k random time points
 ```

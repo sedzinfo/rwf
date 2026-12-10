@@ -1,6 +1,7 @@
 # Text similarity measures
 
-Text similarity measures
+Compares two vectors of words: their Tversky index, the words they share
+and the words found in only one of them.
 
 ## Usage
 
@@ -17,6 +18,13 @@ compute_text_similarity(text1, text2)
 - text2:
 
   character vector
+
+## Value
+
+one-row data frame: `tversky`, `intersect` (number of shared words),
+`intersect_weight` (sum of the products of their counts), `setdiff1` and
+`setdiff2` (number of words found only in `text1` or only in `text2`),
+and `lengtht1` and `lengtht2` (number of words in each)
 
 ## Examples
 

@@ -1,6 +1,8 @@
-# Decompose datetime objects to dataframe collumns
+# Decompose datetime objects to dataframe columns
 
-Decompose datetime objects to dataframe collumns
+Splits dates and times into columns for the year, month, day, hour,
+minute and second, and with `extended=TRUE` adds the quarter, month
+name, Julian day, weekday and part of the day.
 
 ## Usage
 
@@ -47,6 +49,13 @@ decompose_datetime(
 - ...:
 
   arguments passed to as.POSIXct This argument is used if extended=TRUE
+
+## Value
+
+data frame with YEAR, MONTH_NUMERIC and DAY_NUMERIC, HOUR, MINUTE and
+SECOND when the input has a time, FULL_DATE and, with a time, FULL_TIME;
+with `extended=TRUE`, QUARTER, MONTH, JULIAN, WEEKDAY and DAY_PERIOD
+come first
 
 ## Examples
 

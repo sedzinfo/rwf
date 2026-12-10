@@ -1,6 +1,7 @@
 # Convert UNIX EXCEL timestamp
 
-Convert UNIX EXCEL timestamp
+Converts a timestamp between Excel dates and Unix time, in both
+directions.
 
 ## Usage
 
@@ -13,6 +14,13 @@ convert_excel_unix_timestamp(timestamp)
 - timestamp:
 
   unix or excel timestamp
+
+## Value
+
+list with `unix_timestamp`, the input read as an Excel date (days since
+1899-12-30) and given in seconds since 1970-01-01, and
+`excel_timestamp`, the input read as seconds since 1970-01-01 and given
+in days since 1904-01-01 (Excel's 1904 date system)
 
 ## Examples
 

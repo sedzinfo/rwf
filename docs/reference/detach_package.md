@@ -21,3 +21,11 @@ detach_package(package)
 
 Invisibly returns `NULL`. Called for its side effect of detaching the
 package.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+detach_package(package="ggplot2")
+} # }
+```

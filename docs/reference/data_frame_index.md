@@ -1,6 +1,7 @@
 # dataframe index
 
-dataframe index
+Generates the row and column numbers of every cell of a table with
+`nrow` rows and `ncol` columns, column by column.
 
 ## Usage
 
@@ -16,7 +17,12 @@ data_frame_index(nrow, ncol)
 
 - ncol:
 
-  number of collumns
+  number of columns
+
+## Value
+
+two-column matrix with the row (`ri`) and column (`ci`) number of each
+cell
 
 ## Examples
 
