@@ -17,10 +17,10 @@ export(compute_aggregate)
 export(compute_alpha_diagnostics)
 export(compute_aov_es)
 export(compute_cohens_d)
-export(compute_confidence_inteval)
+export(compute_confidence_interval)
 export(compute_crosstable)
 export(compute_descriptives)
-export(compute_dissatenuation)
+export(compute_disattenuation)
 export(compute_dummy_comparisons)
 export(compute_efa_cfa)
 export(compute_frequencies)
@@ -200,10 +200,7 @@ importFrom(NLP,
   Annotation,
   as.String
 )
-importFrom(Rmisc,
-  CI,
-  summarySE
-)
+importFrom(Rmisc,summarySE)
 importFrom(car,
   Anova,
   leveneTest,

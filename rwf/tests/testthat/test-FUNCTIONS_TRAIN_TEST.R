@@ -541,7 +541,6 @@ test_that("k_sample xgboost matrices carry the labels of their split", {
 })
 
 test_that("k_sample yvalidation holds the validation outcome", {
-  skip("rwf bug: k_sample() sets xgb$yvalidation from fold$test instead of fold$validation")
   skip_if_not_installed("xgboost")
   withr::local_seed(5)
   rwf <- quietly(k_sample(df = infert, model_formula = sample_formula, k = 1))

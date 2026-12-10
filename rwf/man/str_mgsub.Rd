@@ -13,7 +13,7 @@ str_mgsub(mydata, pattern, replacement, ...)
 
 \item{replacement}{Character. The replacement string applied for all patterns.}
 
-\item{...}{Additional arguments passed to \code{base::gsub()},}
+\item{...}{Additional arguments passed to \code{base::gsub()}.}
 }
 \value{
 A character vector with all pattern matches replaced.

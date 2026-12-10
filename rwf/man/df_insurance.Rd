@@ -5,7 +5,7 @@
 \alias{df_insurance}
 \title{Insurance Data}
 \format{
-A data frame with 19 rows and 7 variables:
+A data frame with 1338 rows and 7 variables:
 \describe{
   \item{age}{Age of the individual}
   \item{sex}{Sex of the individual (e.g., male, female)}

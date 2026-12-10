@@ -48,9 +48,9 @@ x<-rnorm(1000)
 y<-x+rnorm(x,sd=.1)
 plot_scatterplot(df=data.frame(x,y),title="Random Simulation",coord_equal=TRUE)
 df<-data.frame(matrix(-.999,ncol=2,nrow=2))
-correlation_martix<-as.matrix(df)
-diag(correlation_martix)<-1
-df<-generate_correlation_matrix(correlation_martix,nrows=1000)
+correlation_matrix<-as.matrix(df)
+diag(correlation_matrix)<-1
+df<-generate_correlation_matrix(correlation_matrix,nrows=1000)
 plot_scatterplot(df,title="Simulation of -.999 Correlation",coord_equal=TRUE,base_size=10)
 ```
 

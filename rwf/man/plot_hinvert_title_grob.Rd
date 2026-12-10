@@ -13,7 +13,7 @@ plot_hinvert_title_grob(grob)
 The modified grob.
 }
 \description{
-Helper used by \code{duplicate_y_axis} to mirror a grob's
+Helper used by \code{plot_duplicate_y_axis} to mirror a grob's
   width layout and text alignment so it renders correctly on the right-hand
   side of a plot.
 }

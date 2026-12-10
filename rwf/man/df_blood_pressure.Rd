@@ -5,7 +5,7 @@
 \alias{df_blood_pressure}
 \title{Blood Pressure Data}
 \format{
-A data frame with 30 rows and 5 variables:
+A data frame with 120 rows and 5 variables:
 \describe{
   \item{patient}{Unique identifier for each patient}
   \item{sex}{Sex of the patient (e.g., Male, Female)}

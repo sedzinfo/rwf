@@ -19,7 +19,7 @@
 #'   with more distinct entries than \code{nuniques} are
 #'   summarized as \code{"N Uniques"} / \code{"N Levels"}. Set to \code{0} to
 #'   skip (faster). Defaults to \code{0}.
-#' @param parralel Logical. If \code{TRUE}, uses \code{future.apply} with a
+#' @param parallel Logical. If \code{TRUE}, uses \code{future.apply} with a
 #'   \code{multisession} plan across all available cores. Recommended for wide
 #'   dataframes (> 100 columns) or very large \code{n}. Defaults to
 #'   \code{FALSE}.
@@ -67,7 +67,7 @@
 #' @keywords dataframe diagnostics summary missing-values
 #' @export
 #' @examples
-#' # cdf(df = mtcars, parralel = TRUE)
+#' # cdf(df = mtcars, parallel = TRUE)
 #' cdf(df = change_data_type(mtcars, "factor"), nuniques = 3)
 #' cdf(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
 #' cdf(df = mtcars)
@@ -81,8 +81,8 @@
 #'   )
 #' )
 #' cdf(df = df)
-cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques = 0, parralel = FALSE, file = NULL) {
-  if (parralel) {
+cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques = 0, parallel = FALSE, file = NULL) {
+  if (parallel) {
     future::plan(future::multisession, gc = TRUE, .cleanup = TRUE, workers = future::availableCores("mc.cores"))
   } else {
     future::plan(future::sequential)
@@ -170,7 +170,7 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
 #' computes every statistic, including UNIQUES and LEVELS, in a single pass
 #' over each column, builds the result without \code{rbind} calls, and removes
 #' the \code{gtools} and \code{plyr} dependencies. Recommended for large
-#' dataframes (> 100k rows #' or > 50 columns).
+#' dataframes (> 100k rows or > 50 columns).
 #' @inheritParams cdf
 #' @return Identical structure to \code{\link{cdf}}: a named \code{list} with
 #'   elements \code{$summary} and \code{$check}. See \code{\link{cdf}} for full
@@ -196,7 +196,7 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
 #' @keywords dataframe diagnostics summary missing-values
 #' @export
 #' @examples
-#' # cdff(df = mtcars, parralel = TRUE)
+#' # cdff(df = mtcars, parallel = TRUE)
 #' cdff(df = change_data_type(mtcars, "factor"), nuniques = 3)
 #' cdff(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
 #' cdff(df = mtcars)
@@ -210,9 +210,9 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
 #'   )
 #' )
 #' cdff(df = df)
-cdff <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques = 0, parralel = FALSE, file = NULL) {
+cdff <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques = 0, parallel = FALSE, file = NULL) {
   # plain lapply unless parallel is requested; restore the caller's future plan afterwards
-  if (parralel) {
+  if (parallel) {
     old_plan <- future::plan(future::multisession, gc = TRUE, .cleanup = TRUE, workers = future::availableCores("mc.cores"))
     on.exit(future::plan(old_plan), add = TRUE)
     apply_fun <- future.apply::future_lapply

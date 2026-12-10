@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_MEANS.R
 \name{compute_cohens_d}
 \alias{compute_cohens_d}
-\title{Compute Cohen's D Effect Size}
+\title{Compute Cohen's d Effect Size}
 \usage{
 compute_cohens_d(formula, data)
 }
@@ -34,7 +34,7 @@ effect size
   \item Medium        0.50 Cohen (1988)
   \item Large         0.80 Cohen (1988)
   \item Very large    1.20 Sawilowsky (2009)
-  \item Huge          12.0 Sawilowsky (2009)
+  \item Huge           2.0 Sawilowsky (2009)
 }
 }
 \examples{

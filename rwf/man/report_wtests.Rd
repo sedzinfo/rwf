@@ -29,10 +29,8 @@ A data frame where each row is one pairwise level comparison for one
 dependent-independent variable combination. Returned columns mean:
 
 \itemize{
-  \item DV: Name stored in the DV column by the current implementation.
-  Note: this currently contains the independent variable name.
-  \item IV: Name stored in the IV column by the current implementation.
-  Note: this currently contains the dependent variable name.
+  \item DV: Name of the dependent variable.
+  \item IV: Name of the independent (grouping) variable.
   \item level1: First group level being compared.
   \item level2: Second group level being compared.
   \item n1: Sample size in level1.

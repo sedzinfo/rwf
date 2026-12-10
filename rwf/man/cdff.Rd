@@ -9,7 +9,7 @@ cdff(
   name_length = (getOption("width")/3),
   digits = 2,
   nuniques = 0,
-  parralel = FALSE,
+  parallel = FALSE,
   file = NULL
 )
 }
@@ -31,7 +31,7 @@ with more distinct entries than \code{nuniques} are
 summarized as \code{"N Uniques"} / \code{"N Levels"}. Set to \code{0} to
 skip (faster). Defaults to \code{0}.}
 
-\item{parralel}{Logical. If \code{TRUE}, uses \code{future.apply} with a
+\item{parallel}{Logical. If \code{TRUE}, uses \code{future.apply} with a
 \code{multisession} plan across all available cores. Recommended for wide
 dataframes (> 100 columns) or very large \code{n}. Defaults to
 \code{FALSE}.}
@@ -52,7 +52,7 @@ column-level diagnostic summary (except for the cases listed in Note) but
 computes every statistic, including UNIQUES and LEVELS, in a single pass
 over each column, builds the result without \code{rbind} calls, and removes
 the \code{gtools} and \code{plyr} dependencies. Recommended for large
-dataframes (> 100k rows #' or > 50 columns).
+dataframes (> 100k rows or > 50 columns).
 }
 \note{
 MIN and MAX are only reported where the values have a natural order:
@@ -70,7 +70,7 @@ MIN and MAX are only reported where the values have a natural order:
   time), leaving out \code{NA} and \code{NaN}; RANGE still counts them.
 }
 \examples{
-# cdff(df = mtcars, parralel = TRUE)
+# cdff(df = mtcars, parallel = TRUE)
 cdff(df = change_data_type(mtcars, "factor"), nuniques = 3)
 cdff(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
 cdff(df = mtcars)

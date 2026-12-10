@@ -28,9 +28,9 @@ plot_roc(observed=observed,predicted=predicted)
 
 # An example with a good prediction
 df1<-data.frame(matrix(.999,ncol=2,nrow=2))
-correlation_martix<-as.matrix(df1)
-diag(correlation_martix)<-1
-df1<-generate_correlation_matrix(correlation_martix,nrows=1000)
+correlation_matrix<-as.matrix(df1)
+diag(correlation_matrix)<-1
+df1<-generate_correlation_matrix(correlation_matrix,nrows=1000)
 df1$X1<-ifelse(abs(df1$X1)<1,0,1)
 df1$X2<-abs(df1$X2)
 df1$X2<-(df1$X2-min(df1$X2))/(max(df1$X2)-min(df1$X2))
@@ -50,9 +50,9 @@ This function generates a separability plot using ggplot2. It shows the density 
 
 ```{r plot_separability}
 df1<-data.frame(matrix(.999,ncol=2,nrow=2))
-correlation_martix<-as.matrix(df1)
-diag(correlation_martix)<-1
-df1<-generate_correlation_matrix(correlation_martix,nrows=1000)
+correlation_matrix<-as.matrix(df1)
+diag(correlation_matrix)<-1
+df1<-generate_correlation_matrix(correlation_matrix,nrows=1000)
 df1$X1<-ifelse(abs(df1$X1)<1,0,1)
 df1$X2<-abs(df1$X2)
 df1$X2<-(df1$X2-min(df1$X2))/(max(df1$X2)-min(df1$X2))
@@ -64,9 +64,9 @@ This function evaluates the performance of a confusion matrix at different cut-o
 
 ```{r plot_confusion_performance,fig.width=9}
 df<-data.frame(matrix(.999,ncol=2,nrow=2))
-correlation_martix<-as.matrix(df)
-diag(correlation_martix)<-1
-df<-generate_correlation_matrix(correlation_martix,nrows=1000)
+correlation_matrix<-as.matrix(df)
+diag(correlation_matrix)<-1
+df<-generate_correlation_matrix(correlation_matrix,nrows=1000)
 df$X1<-ifelse(abs(df$X1)<1,0,1)
 df$X2<-abs(df$X2)
 df$X2<-(df$X2-min(df$X2))/(max(df$X2)-min(df$X2))

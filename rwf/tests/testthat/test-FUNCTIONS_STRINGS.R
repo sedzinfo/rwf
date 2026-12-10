@@ -78,7 +78,7 @@ test_that("str_split_df prepends the split row names to the data frame", {
 
 test_that("str_split_df splits a column chosen by index", {
   df <- data.frame(id = c("a_1", "b_2"), value = c(1.5, 2.5))
-  result <- str_split_df(df, split = "_", type = "collumn", index = 1)
+  result <- str_split_df(df, split = "_", type = "column", index = 1)
   expect_named(result, c("X1", "X2", "id", "value"))
   expect_identical(result$X1, c("a", "b"))
   expect_identical(result$X2, c("1", "2"))
@@ -86,9 +86,9 @@ test_that("str_split_df splits a column chosen by index", {
   expect_identical(result$value, df$value)
   # a factor column is split by its labels
   df$id <- factor(df$id)
-  expect_identical(str_split_df(df, split = "_", type = "collumn", index = 1)$X1, c("a", "b"))
+  expect_identical(str_split_df(df, split = "_", type = "column", index = 1)$X1, c("a", "b"))
   # ... is passed on to str_split
-  expect_identical(str_split_df(df, split = "_", type = "collumn", index = 1, include_original = TRUE)$vector,
+  expect_identical(str_split_df(df, split = "_", type = "column", index = 1, include_original = TRUE)$vector,
                    c("a_1", "b_2"))
 })
 

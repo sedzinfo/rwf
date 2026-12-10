@@ -324,10 +324,10 @@ k_fold<-function(df,model_formula,k=10) {
 # TRAIN TEST DATAFRAME WITH RESPONSES
 ##########################################################################################
 #' @title Train test sampling
-#' @description Splits a dataframe into train and test dataframes for model evaluation. Prepared data include data objects for xgboost.
+#' @description Splits a data frame into train, test and validation sets for model evaluation, and prepares the matching xgboost data objects.
 #' @param df Dataframe containing the dataset to be split.
 #' @param model_formula Model formula specifying the predictors and outcome variable.
-#' @param k Integer value representing the number of folds. Defaults to 1 (train-test split).
+#' @param k Integer. Number of folds (random groups of rows); each fold is split into its own train, test and validation sets. Defaults to 1 (one split of the whole data frame).
 #' @return list with
 #' \describe{
 #'   \item{f}{the samples: \code{index} (the row numbers of \code{train}, \code{test} and \code{validation}), \code{train}, \code{test}, \code{validation}, \code{x_test}, \code{y_test}, \code{x_validation} and \code{y_validation}, each a list with one element per fold (\code{fold1}, \code{fold2}, ...)}
@@ -343,8 +343,8 @@ k_fold<-function(df,model_formula,k=10) {
 #' @keywords functions
 #' @export
 #' @details
-#' This function performs k-fold cross-validation or a simple train-test split (if k=1) by splitting the input dataframe into k folds. 
-#' Each fold serves as a test set once,while the remaining k-1 folds form the training set.
+#' The rows are randomly assigned to \code{k} folds of (nearly) equal size. Within each fold the rows are shuffled and split into a train set (half of the fold), a test set (a quarter) and a validation set (the remaining quarter). With \code{k = 1} the whole data frame forms one such split.
+#' This is not k-fold cross-validation: the folds do not rotate, and each fold's sets come only from that fold's rows.
 #'
 #' The function prepares data objects for xgboost model training and evaluation, including train, test, and validation datasets and xgboost DMatrix objects.
 #' @examples
@@ -397,11 +397,11 @@ k_sample<-function(df,model_formula,k=1) {
                watchlist=evals,
                          ytrain=fold$train[[k_index]][,outcome],
                          ytest=fold$test[[k_index]][,outcome],
-                         yvalidation=fold$test[[k_index]][,outcome])
+                         yvalidation=fold$validation[[k_index]][,outcome])
     cat("Fold Cases:",i,
         "Train:",nrow(train),
         "Test:",nrow(test),
-        "Validation:",nrow(test),
+        "Validation:",nrow(validation),
         "Total:",sum(nrow(train),nrow(test),nrow(validation)),
         "Unique Train:",length(unique(row.names(train))),
         "Unique Test:",length(unique(row.names(test))),

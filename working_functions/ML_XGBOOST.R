@@ -40,7 +40,7 @@
 #' #                    train=train_test_classification$xgb$f1,
 #' #                    file=file.path(tempdir(),"Classification"))
 #' # plot_trees_xgboost(model=xgb_regression,
-#' #                    train=train_test_regression$xbg$f1,
+#' #                    train=train_test_regression$xgb$f1,
 #' #                    file=file.path(tempdir(),"Regression"))
 plot_trees_xgboost<-function(model,train,file="xgboost") {
   if ("feature_names" %in% names(formals(xgboost::xgb.plot.multi.trees))) {

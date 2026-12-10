@@ -7,8 +7,8 @@
 \format{
 A data frame with 84 rows and 5 variables:
 \describe{
-  \item{Plant}{an ordered factor with levels Qn1 < Qn2 < Qn3 < ... < Mc1 giving a unique identifier for each plant). Used as a grouping factor.}
-  \item{Type}{a factor with levels Quebec Mississippi giving the origin of the plant}
+  \item{Plant}{an ordered factor with levels Qn1 < Qn2 < Qn3 < ... < Mc1 giving a unique identifier for each plant. Used as a grouping factor.}
+  \item{Type}{a factor with levels Quebec and Mississippi giving the origin of the plant}
   \item{Treatment}{a factor with levels nonchilled chilled}
   \item{conc}{a numeric vector of ambient carbon dioxide concentrations (mL/L)}
   \item{uptake}{a numeric vector of carbon dioxide uptake rates (in \eqn{\mu}mol/m²/sec)}

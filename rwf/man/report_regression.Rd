@@ -42,17 +42,17 @@ Reports a linear model from \code{lm}: fit, coefficients, ANOVA, outliers, the D
 \itemize{
   \item 95.00\% of z-scores lie between -1.96 and +1.96
   \item 99.00\% of z-scores lie between -2.58 and +2.58
-  \item 99.99\% of z-scores lie between -3.29 and +3.29
+  \item 99.90\% of z-scores lie between -3.29 and +3.29
   }
 \item \strong{Studentized residuals}: indicate the ability of the model to predict that case. They follow a t distribution.
-\item \strong{DFFits}: indicate the difference between the adjusted predicted value and the original predicted value.
+\item \strong{DFFITS}: indicate the difference between the adjusted predicted value and the original predicted value.
 Adjusted predicted value for a case refers to the predicted value of that case, when that case is excluded from model fit.
 \item \strong{Cook's distance}: indicates leverage. Problematic values for cook's distance > 1 Cook and Weisberg (1982).
-\item \strong{Hat values}: indicate leverage. Problematic values for Hat values 2 or 3 times the average (k+1/n)
+\item \strong{Hat values}: indicate leverage. Problematic values for Hat values 2 or 3 times the average (k+1)/n.
 The average leverage value is defined as (k+1)/n, k=number of predictors, n=number of participants.
 Leverage values lie between 0 (no influence) and 1 (complete influence over prediction).
 \itemize{
-  \item Hoaglin and Welsch (1978) recommends investigating cases with values greater than twice the average (2(k+1)/n)
+  \item Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2(k+1)/n)
   \item Stevens (2002) recommends investigating cases with values greater than three times the average (3(k+1)/n)
   }
 }
@@ -60,8 +60,8 @@ Leverage values lie between 0 (no influence) and 1 (complete influence over pred
 \strong{Multiple R^2}: Variance Explained \cr
 \strong{Adjusted R^2}: Indicates how much variance in Y would be accounted for if the model is derived from the population from which the sample was taken.
 Ideally, R^2 = Adjusted R^2 \cr
-\strong{F-Statistic}: tests the null hypothesis is that the overall model has no effect \cr
-\strong{Covariance ratios}: critical values CVR>1+[3(k+1)/n] CRV<1-[3(k+1)/n]. In general we should obtain small values or we may have to remove cases \cr\cr\cr
+\strong{F-Statistic}: tests the null hypothesis that the overall model has no effect \cr
+\strong{Covariance ratios}: critical values CVR>1+[3(k+1)/n] or CVR<1-[3(k+1)/n]. In general we should obtain small values or we may have to remove cases \cr\cr\cr
 \strong{ASSUMPTIONS}
 \enumerate{
   \item variable types: All predictors must be quantitative or categorical (with two levels),
@@ -69,18 +69,18 @@ Ideally, R^2 = Adjusted R^2 \cr
         continuous and unbounded (no constraints on the variability of the outcome)
   \item Non-zero variance
   \item No perfect multicollinearity
-  \item Predictors are uncorrelated with -external variables-
+  \item Predictors are uncorrelated with "external variables"
   \item Homoscedasticity: At each level of the predictor variable(s), the variance of the residual terms should be constant.
         Residuals at each level of the predictor(s) should have similar variance (homoscedasticity)
   \item Independent errors: For any two observations the residual terms should be uncorrelated (or independent)\cr
         This eventuality is sometimes described as a lack of autocorrelation.
-        This assumption can be tested with the Durbin-Watson test,which tests for serial correlations between errors.
-        Specifically, it tests whether adjacent residuals are correlated
-        The size of the Durbin-Watson statistic depends upon the number of predictors in the model and the number of observations
+        This assumption can be tested with the Durbin-Watson test, which tests for serial correlations between errors.
+        Specifically, it tests whether adjacent residuals are correlated.
+        The size of the Durbin-Watson statistic depends upon the number of predictors in the model and the number of observations.
         As a very conservative rule of thumb, values less than 1 or greater than 3 are definitely cause for concern;
-        however,values closer to 2 may still be problematic depending on your sample and model
+        however, values closer to 2 may still be problematic depending on your sample and model.
         R also provides a p-value of the autocorrelation.
-        Be very careful with the Durbin-Watson test, though, as it depends on the order of the data: if you reorder your data, you-ll get a different value
+        Be very careful with the Durbin-Watson test, though, as it depends on the order of the data: if you reorder your data, you'll get a different value.
   \item Normally distributed errors: It is assumed that the residuals in the model are random, normally distributed variables with a mean of 0
   \item Independence: It is assumed that all of the values of the outcome variable are independent
         (in other words, each value of the outcome variable comes from a separate entity)

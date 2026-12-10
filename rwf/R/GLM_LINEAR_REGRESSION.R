@@ -175,17 +175,17 @@ plot_scatterplot <- function(df, method = lm, formula = y ~ x, base_size = 10, c
 #' \itemize{
 #'   \item 95.00\% of z-scores lie between -1.96 and +1.96
 #'   \item 99.00\% of z-scores lie between -2.58 and +2.58
-#'   \item 99.99\% of z-scores lie between -3.29 and +3.29
+#'   \item 99.90\% of z-scores lie between -3.29 and +3.29
 #'   }
 #' \item \strong{Studentized residuals}: indicate the ability of the model to predict that case. They follow a t distribution.
-#' \item \strong{DFFits}: indicate the difference between the adjusted predicted value and the original predicted value.
+#' \item \strong{DFFITS}: indicate the difference between the adjusted predicted value and the original predicted value.
 #' Adjusted predicted value for a case refers to the predicted value of that case, when that case is excluded from model fit.
 #' \item \strong{Cook's distance}: indicates leverage. Problematic values for cook's distance > 1 Cook and Weisberg (1982).
-#' \item \strong{Hat values}: indicate leverage. Problematic values for Hat values 2 or 3 times the average (k+1/n)
+#' \item \strong{Hat values}: indicate leverage. Problematic values for Hat values 2 or 3 times the average (k+1)/n.
 #' The average leverage value is defined as (k+1)/n, k=number of predictors, n=number of participants.
 #' Leverage values lie between 0 (no influence) and 1 (complete influence over prediction).
 #' \itemize{
-#'   \item Hoaglin and Welsch (1978) recommends investigating cases with values greater than twice the average (2(k+1)/n)
+#'   \item Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2(k+1)/n)
 #'   \item Stevens (2002) recommends investigating cases with values greater than three times the average (3(k+1)/n)
 #'   }
 #' }
@@ -193,8 +193,8 @@ plot_scatterplot <- function(df, method = lm, formula = y ~ x, base_size = 10, c
 #' \strong{Multiple R^2}: Variance Explained \cr
 #' \strong{Adjusted R^2}: Indicates how much variance in Y would be accounted for if the model is derived from the population from which the sample was taken.
 #' Ideally, R^2 = Adjusted R^2 \cr
-#' \strong{F-Statistic}: tests the null hypothesis is that the overall model has no effect \cr
-#' \strong{Covariance ratios}: critical values CVR>1+[3(k+1)/n] CRV<1-[3(k+1)/n]. In general we should obtain small values or we may have to remove cases \cr\cr\cr
+#' \strong{F-Statistic}: tests the null hypothesis that the overall model has no effect \cr
+#' \strong{Covariance ratios}: critical values CVR>1+[3(k+1)/n] or CVR<1-[3(k+1)/n]. In general we should obtain small values or we may have to remove cases \cr\cr\cr
 #' \strong{ASSUMPTIONS}
 #' \enumerate{
 #'   \item variable types: All predictors must be quantitative or categorical (with two levels),
@@ -202,18 +202,18 @@ plot_scatterplot <- function(df, method = lm, formula = y ~ x, base_size = 10, c
 #'         continuous and unbounded (no constraints on the variability of the outcome)
 #'   \item Non-zero variance
 #'   \item No perfect multicollinearity
-#'   \item Predictors are uncorrelated with -external variables-
+#'   \item Predictors are uncorrelated with "external variables"
 #'   \item Homoscedasticity: At each level of the predictor variable(s), the variance of the residual terms should be constant.
 #'         Residuals at each level of the predictor(s) should have similar variance (homoscedasticity)
 #'   \item Independent errors: For any two observations the residual terms should be uncorrelated (or independent)\cr
 #'         This eventuality is sometimes described as a lack of autocorrelation.
-#'         This assumption can be tested with the Durbin-Watson test,which tests for serial correlations between errors.
-#'         Specifically, it tests whether adjacent residuals are correlated
-#'         The size of the Durbin-Watson statistic depends upon the number of predictors in the model and the number of observations
+#'         This assumption can be tested with the Durbin-Watson test, which tests for serial correlations between errors.
+#'         Specifically, it tests whether adjacent residuals are correlated.
+#'         The size of the Durbin-Watson statistic depends upon the number of predictors in the model and the number of observations.
 #'         As a very conservative rule of thumb, values less than 1 or greater than 3 are definitely cause for concern;
-#'         however,values closer to 2 may still be problematic depending on your sample and model
+#'         however, values closer to 2 may still be problematic depending on your sample and model.
 #'         R also provides a p-value of the autocorrelation.
-#'         Be very careful with the Durbin-Watson test, though, as it depends on the order of the data: if you reorder your data, you-ll get a different value
+#'         Be very careful with the Durbin-Watson test, though, as it depends on the order of the data: if you reorder your data, you'll get a different value.
 #'   \item Normally distributed errors: It is assumed that the residuals in the model are random, normally distributed variables with a mean of 0
 #'   \item Independence: It is assumed that all of the values of the outcome variable are independent
 #'         (in other words, each value of the outcome variable comes from a separate entity)
@@ -250,7 +250,7 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
     "Null hypothesis: no variance explained by the predictor"
   )
   instruction_durbin <- c(
-    "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and bellow 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.
+    "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.
                         \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals.",
     "Autocorrelation",
     "Durbin-Watson Statistic",
@@ -258,7 +258,7 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
   )
   instruction_vif <- c(
     "Variance Inflation Factor VIF indicates whether a predictor has strong linear relationship with other predictors. If the largest VIF is greater than 10 it is problematic Myers(1990).",
-    "Tolerance=1/VIF Tolerance bellow .1 indicates serious problem. Tolerance bellow .2 indicates potential problem Field & Myers(2012).",
+    "Tolerance=1/VIF Tolerance below .1 indicates serious problem. Tolerance below .2 indicates potential problem Field & Myers(2012).",
     "Mean VIF if average VIF is greater than 1 the regression may be biased."
   )
   if (plot_diagnostics) {
@@ -410,9 +410,9 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
       workbook = wb, sheet = "Diagnostics",
       comment = list(
         standard_residuals = "Problematic values for standardized residuals > +-1.96",
-        student_residuals = "Studentized residuals indicate the the ability of the model to predict that case. They follow a t distribution",
+        student_residuals = "Studentized residuals indicate the ability of the model to predict that case. They follow a t distribution",
         cooks_distance = "Cook's distance indicates leverage. Problematic values for cook's distance > 1 Cook and Weisberg (1982).",
-        hatvalues = "Hat values indicate leverage. Problematic values are 2 or 3 times the average (k+1/n),
+        hatvalues = "Hat values indicate leverage. Problematic values are 2 or 3 times the average (k+1)/n,
                                       Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2(k+1)/n), 
                                       Stevens (2002) recommend investigating cases with values greater than three times the average (3(k+1)/n)",
         dffits = "DFFits indicate the difference between the adjusted predicted value and the original predicted value.

@@ -8,6 +8,8 @@
 A data frame with 1010 rows and 151 variables. All preference and
   personality items are rated on a 1-5 Likert scale (1=strongly disagree /
   not interested, 5=strongly agree / very interested) unless otherwise noted.
+  Eleven columns hold text answers (listed with their values below); in
+  these an empty string ("") marks a missing answer.
 \itemize{
   \item \strong{Participant Number}: Unique participant identifier
   \item \strong{Music}: Interest in music generally
@@ -36,7 +38,7 @@ A data frame with 1010 rows and 151 variables. All preference and
   \item \strong{Romantic}: Interest in romantic films
   \item \strong{Sci-fi}: Interest in sci-fi films
   \item \strong{War}: Interest in war films
-  \item \strong{Fantasy / Fairy tales}: Interest in fantasy films
+  \item \strong{Fantasy/Fairy tales}: Interest in fantasy films
   \item \strong{Animated}: Interest in animated films
   \item \strong{Documentary}: Interest in documentaries
   \item \strong{Western}: Interest in westerns
@@ -83,8 +85,8 @@ A data frame with 1010 rows and 151 variables. All preference and
   \item \strong{Ageing}: Fear of aging
   \item \strong{Dangerous dogs}: Fear of dangerous dogs
   \item \strong{Fear of public speaking}: Fear of public speaking
-  \item \strong{Smoking}: Smoking behavior / attitude
-  \item \strong{Alcohol}: Alcohol consumption / attitude
+  \item \strong{Smoking}: Smoking habits (text: "never smoked", "tried smoking", "former smoker", "current smoker")
+  \item \strong{Alcohol}: Alcohol consumption (text: "never", "social drinker", "drink a lot")
   \item \strong{Healthy eating}: Attitude toward healthy eating
   \item \strong{Daily events}: Attitude toward planning daily events
   \item \strong{Prioritising workload}: Ability to prioritize workload
@@ -117,8 +119,8 @@ A data frame with 1010 rows and 151 variables. All preference and
   \item \strong{Dreams}: Belief in dreams
   \item \strong{Charity}: Attitude toward charity
   \item \strong{Number of friends}: Number of friends
-  \item \strong{Punctuality}: Self-rated punctuality
-  \item \strong{Lying}: Tendency to lie
+  \item \strong{Punctuality}: Self-rated punctuality (text: "i am often early", "i am always on time", "i am often running late")
+  \item \strong{Lying}: Tendency to lie (text: "never", "sometimes", "only to avoid hurting someone", "everytime it suits me")
   \item \strong{Waiting}: Attitude toward waiting
   \item \strong{New environment}: Comfort in new environments
   \item \strong{Mood swings}: Tendency to have mood swings
@@ -142,7 +144,7 @@ A data frame with 1010 rows and 151 variables. All preference and
   \item \strong{Interests or hobbies}: Number of interests or hobbies
   \item \strong{Parents' advice}: Attitude toward parents' advice
   \item \strong{Questionnaires or polls}: Attitude toward questionnaires
-  \item \strong{Internet usage}: Hours of internet usage
+  \item \strong{Internet usage}: Time spent on the internet (text: "no time at all", "less than an hour a day", "few hours a day", "most of the day")
   \item \strong{Finances}: Self-rated financial management
   \item \strong{Shopping centres}: Attitude toward shopping centers
   \item \strong{Branded clothing}: Attitude toward branded clothing
@@ -154,12 +156,12 @@ A data frame with 1010 rows and 151 variables. All preference and
   \item \strong{Height}: Height in cm
   \item \strong{Weight}: Weight in kg
   \item \strong{Number of siblings}: Number of siblings
-  \item \strong{Gender}: 1=Female, 2=Male
-  \item \strong{Left - right handed}: 1=Right, 2=Left
-  \item \strong{Education}: 1=Primary, 2=Secondary, 3=College / University, 4=Masters, 5=Doctorate
-  \item \strong{Only child}: 1=Yes, 2=No
-  \item \strong{Village - town}: 1=Village, 2=City
-  \item \strong{House - block of flats}: 1=House, 2=Block of flats
+  \item \strong{Gender}: text: "female", "male"
+  \item \strong{Left - right handed}: text: "right handed", "left handed"
+  \item \strong{Education}: text: "currently a primary school pupil", "primary school", "secondary school", "college/bachelor degree", "masters degree", "doctorate degree"
+  \item \strong{Only child}: text: "yes", "no"
+  \item \strong{Village - town}: text: "village", "city"
+  \item \strong{House - block of flats}: text: "house/bungalow", "block of flats"
 }
 }
 \source{

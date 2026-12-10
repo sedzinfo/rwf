@@ -64,11 +64,11 @@ compute_descriptives <- function(df, dv, iv = NULL, file = NULL) {
     kurtosis = "kurtosis\n\nnegative values generally indicate flat peak\n\npositive values generally indicate sharp peak\n\ndeviations from 0 indicate deviation from normality",
     se = "measure of dispersion\n\nstandard error\n\nlow values indicate low dispersion of observations from the mean",
     IQR = "measure of dispersion\n\ninterquartile range\n\nthe range around the median where 50% of observations fall",
-    Q0.1 = "percentile\n\n10% of observations fall bellow this value",
-    Q0.25 = "percentile\n\n25% of observations fall bellow this value",
-    Q0.5 = "percentile\n\n50% of observations fall bellow this value",
-    Q0.75 = "percentile\n\n75% of observations fall bellow this value",
-    Q0.9 = "percentile\n\n90% of observations fall bellow this value"
+    Q0.1 = "percentile\n\n10% of observations fall below this value",
+    Q0.25 = "percentile\n\n25% of observations fall below this value",
+    Q0.5 = "percentile\n\n50% of observations fall below this value",
+    Q0.75 = "percentile\n\n75% of observations fall below this value",
+    Q0.9 = "percentile\n\n90% of observations fall below this value"
   )
   result_df <- data.frame()
   describe <- function(x) psych::describe(x, skew = TRUE, ranges = TRUE, check = TRUE, fast = FALSE, IQR = TRUE, quant = c(.1, .25, .5, .75, .90), na.rm = TRUE)

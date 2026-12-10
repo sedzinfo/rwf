@@ -5,7 +5,7 @@
 \alias{df_automotive_data}
 \title{Automotive Data}
 \format{
-A data frame with 38 rows and 26 variables:
+A data frame with 205 rows and 26 variables:
 \describe{
   \item{symboling}{Symboling code for the vehicle}
   \item{normalized-losses}{Normalized losses in the vehicle}

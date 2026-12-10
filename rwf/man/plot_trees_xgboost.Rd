@@ -49,7 +49,7 @@ xgb_regression<-xgboost::xgb.train(
 #                    train=train_test_classification$xgb$f1,
 #                    file=file.path(tempdir(),"Classification"))
 # plot_trees_xgboost(model=xgb_regression,
-#                    train=train_test_regression$xbg$f1,
+#                    train=train_test_regression$xgb$f1,
 #                    file=file.path(tempdir(),"Regression"))
 }
 \keyword{ML}

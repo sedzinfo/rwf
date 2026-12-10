@@ -134,14 +134,14 @@ output_compare_model_logistic <- function(model1, model2) {
 #' Standardized residuals are residuals divided by an estimated standard deviation and they can be interpreted as z scores in that: \cr
 #' 95\% of z-scores should lie between -1.96 and +1.96 \cr
 #' 99\% of z-scores should lie between -2.58 and +2.58 \cr
-#' 99.99\% of z-scores should lie between -3.29 and +3.29 \cr
+#' 99.9\% of z-scores should lie between -3.29 and +3.29 \cr
 #' (2) Problematic values for dfBeta >=1 \cr
 #' dfBeta estimates coefficients if the respective case is removed from the dataset \cr
-#' (3) Problematic values for Hat values (leverage) 2 or 3 times the average (k+1/n) \cr
-#' Hat values (leverage),gauge the influence of the observed value of the outcome variable over the predicted values \cr
+#' (3) Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n \cr
+#' Hat values (leverage) gauge the influence of the observed value of the outcome variable over the predicted values \cr
 #' The average leverage value is defined as (k+1)/n, k=number of predictors, n=number of participants. Leverage values lie between 0 (no influence) and 1 (complete influence over prediction) \cr
 #' If no cases exert undue influence over the model then all leverage values should be close to (k+1)/n \cr
-#' Hoaglin and Welsch (1978) recommends investigating cases with values greater than twice the average (2(k+1)/n) \cr
+#' Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2(k+1)/n) \cr
 #' Stevens (2002) recommends investigating cases with values greater than three times the average (3(k+1)/n) \cr
 #' (4) Problematic values for VIFs > 10 \cr
 #' ASSUMPTIONS  \cr
@@ -199,7 +199,7 @@ report_logistic <- function(model, validation_data = NULL, file = NULL, title = 
   score_notes <- c(
     "Problematic values for standardized residuals > +- 1.96",
     "Problematic values for dfbeta >= 1",
-    "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1/n) where k=number of predictors n=number of participants"
+    "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
   )
   modelchisquare <- model$null.deviance - model$deviance
   R2 <- modelchisquare / model$null.deviance

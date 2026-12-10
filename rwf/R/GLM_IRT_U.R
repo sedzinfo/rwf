@@ -47,7 +47,7 @@ compute_unidimensional_theta <- function(a, b = 0, g = 0, i = 1, d = 1.702, thet
 #' @param a numeric vector discrimination parameters
 #' @param b numeric vector difficulty parameters
 #' @param g numeric vector guessing parameters
-#' @param d numeric scaling constant usually it is a value that approximating 1.749
+#' @param d numeric scaling constant, usually 1.749 or 1.702
 #' @param u numeric vector responses
 #' @param lim_theta vector minimum and maximum value of theta
 #' @return ability estimate, kept within \code{lim_theta}

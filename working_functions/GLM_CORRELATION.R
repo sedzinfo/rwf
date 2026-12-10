@@ -112,17 +112,17 @@ compute_power_r_matrix<-function(m,...) {
 ##########################################################################################
 #' @title Report correlation matrix
 #' @description Computes correlations with p values, adjusted p values and confidence intervals, plots them, and writes them to PDF and Excel files when \code{file} is given.
-#' @param x	matrix or dataframe
-#' @param y	a second matrix or dataframe with the same number of rows as x
+#' @param x matrix or dataframe
+#' @param y a second matrix or dataframe with the same number of rows as x
 #' @param file output filename
 #' @param w width of pdf file
 #' @param h height of pdf file
 #' @param base_size base font size
 #' @param use "pairwise" is the default value and will do pairwise deletion of cases. "complete" will select just complete cases
-#' @param method "pearson" "spearman" "kendall"
+#' @param method "pearson", "spearman" or "kendall"
 #' @param adjust "holm", "hochberg", "hommel", "bonferroni", "BH", "BY", "fdr", "none"
-#' @param alpha	alpha level of confidence intervals
-#' @param ci By default, confidence intervals are found. However, this leads to a great slowdown of speed. So, for just the rs, ts and ps, set ci=FALSE
+#' @param alpha alpha level of confidence intervals
+#' @param ci By default, confidence intervals are found. However, this slows the computation down a lot. So, for just the rs, ts and ps, set ci=FALSE.
 #' @param scatterplot if TRUE it will output scatterplots
 #' @return list of data frames: \code{r_lower}, \code{r_squared_lower}, \code{p_lower}, \code{p_lower_adjusted}, \code{t_lower}, \code{n_lower} and \code{se_lower} (the lower triangles of the matrices), \code{ci} (the confidence intervals) and \code{call} (the arguments used)
 #' @importFrom psych corr.test

@@ -47,9 +47,11 @@ plot_ts <- function(df, base_size = 10, ylab = "Count", title = "") {
 #' @title Autocorrelation, autocovariance, and partial autocorrelation plot
 #' @description Produces a faceted ggplot2 chart showing the autocorrelation
 #'   function (ACF), autocovariance function, and partial autocorrelation
-#'   function (PACF) of a time series side by side. Each facet includes dashed
-#'   95\% confidence interval lines computed from the distribution of the ACF
-#'   values, making it easy to identify significant lags and seasonal patterns.
+#'   function (PACF) of a time series in stacked panels. The ACF and PACF
+#'   panels include dashed lines at \eqn{\pm 1.96/\sqrt{n}}, the approximate
+#'   95\% bounds for white noise drawn by \code{stats::plot.acf}; values
+#'   outside them suggest autocorrelation at that lag. Lags are counted in
+#'   observations: from 0 for the ACF and autocovariance, from 1 for the PACF.
 #'   Missing values are excluded via \code{na.action = stats::na.exclude}.
 #' @param df A \code{ts} object containing the time series to analyze.
 #' @param lag.max Integer. Maximum number of lags to compute. Default is
@@ -67,20 +69,20 @@ plot_ts <- function(df, base_size = 10, ylab = "Count", title = "") {
 #'       at each lag after removing the effect of shorter lags, useful for
 #'       identifying AR model order.}
 #'   }
-#'   Each facet includes dashed horizontal lines for the 95\% CI lower bound
-#'   (blue), mean (black), and upper bound (blue).
+#'   Each facet has a black line at 0. The Correlation and
+#'   Partial.Correlation facets also have dashed blue lines at
+#'   \eqn{\pm 1.96/\sqrt{n}}, where \eqn{n} is the number of observations
+#'   used; the autocovariance has no such bounds.
 #' @import ggplot2
-#' @importFrom Rmisc CI
 #' @importFrom plyr rbind.fill
-#' @importFrom stats acf na.exclude
+#' @importFrom stats acf na.exclude qnorm
 #' @keywords time series
 #' @export
 #' @examples
 #' ts_data <- ts(UKDriverDeaths, start = 1969, end = 1984, frequency = 12)
 #' plot_acf(df = ts_data, base_size = 20)
 plot_acf <- function(df, lag.max = length(df), base_size = 10, title = "") {
-  value <- index <- type <- ci <- NULL
-  # ggfortify::autoplot(stats::acf(df,lag.max=10000,type="correlation",plot=FALSE))+theme_bw()+labs(title="")
+  value <- index <- type <- yintercept <- NULL
   correlation <- stats::acf(df,
     lag.max = lag.max,
     plot = FALSE,
@@ -99,44 +101,22 @@ plot_acf <- function(df, lag.max = length(df), base_size = 10, title = "") {
     type = "partial",
     na.action = stats::na.exclude
   )
-  ci_correlation <- data.frame(
-    type = "Correlation",
-    ci = c(
-      Rmisc::CI(correlation$acf, ci = 0.95)[[1]],
-      Rmisc::CI(correlation$acf, ci = 0.95)[[3]],
-      Rmisc::CI(correlation$acf, ci = 0.95)[[2]]
-    )
+  # approximate 95% bounds for white noise, as drawn by stats::plot.acf
+  # (stats::plot.acf draws no bounds for the autocovariance)
+  bound <- stats::qnorm(0.975) / sqrt(correlation$n.used)
+  bounds <- data.frame(
+    type = rep(c("Correlation", "Partial.Correlation"), each = 2),
+    yintercept = c(-bound, bound, -bound, bound)
   )
-  ci_covariance <- data.frame(
-    type = "Covariance",
-    ci = c(
-      Rmisc::CI(covariance$acf, ci = 0.95)[[1]],
-      Rmisc::CI(covariance$acf, ci = 0.95)[[3]],
-      Rmisc::CI(covariance$acf, ci = 0.95)[[2]]
-    )
-  )
-  ci_partial <- data.frame(
-    type = "Partial.Correlation",
-    ci = c(
-      Rmisc::CI(partial$acf, ci = 0.95)[[1]],
-      Rmisc::CI(partial$acf, ci = 0.95)[[3]],
-      Rmisc::CI(partial$acf, ci = 0.95)[[2]]
-    )
-  )
-  partial <- stats::acf(df,
-    lag.max = lag.max,
-    plot = FALSE,
-    type = "partial",
-    na.action = stats::na.exclude
-  )
+  # lags in observations: the ACF and autocovariance start at lag 0, the PACF at lag 1
   autocorrelation <- plyr::rbind.fill(
     data.frame(
-      index = 1:nrow(correlation$acf),
+      index = 0:(nrow(correlation$acf) - 1),
       type = "Correlation",
       value = correlation$acf
     ),
     data.frame(
-      index = 1:nrow(covariance$acf),
+      index = 0:(nrow(covariance$acf) - 1),
       type = "Covariance",
       value = covariance$acf
     ),
@@ -148,65 +128,10 @@ plot_acf <- function(df, lag.max = length(df), base_size = 10, title = "") {
   )
   plot <- ggplot(autocorrelation, aes(y = value, x = index, color = type, fill = type)) +
     geom_line() +
+    geom_hline(yintercept = 0, alpha = .5, colour = "black") +
     geom_hline(
-      data = ci_correlation,
-      aes(yintercept = ci[1]),
-      alpha = .5,
-      colour = "blue",
-      linetype = "longdash"
-    ) +
-    geom_hline(
-      data = ci_correlation,
-      aes(yintercept = ci[3]),
-      alpha = .5,
-      colour = "black",
-      linetype = "longdash"
-    ) +
-    geom_hline(
-      data = ci_correlation,
-      aes(yintercept = ci[2]),
-      alpha = .5,
-      colour = "blue",
-      linetype = "longdash"
-    ) +
-    geom_hline(
-      data = ci_covariance,
-      aes(yintercept = ci[1]),
-      alpha = .5,
-      colour = "blue",
-      linetype = "longdash"
-    ) +
-    geom_hline(
-      data = ci_covariance,
-      aes(yintercept = ci[3]),
-      alpha = .5,
-      colour = "black",
-      linetype = "longdash"
-    ) +
-    geom_hline(
-      data = ci_covariance,
-      aes(yintercept = ci[2]),
-      alpha = .5,
-      colour = "blue",
-      linetype = "longdash"
-    ) +
-    geom_hline(
-      data = ci_partial,
-      aes(yintercept = ci[1]),
-      alpha = .5,
-      colour = "blue",
-      linetype = "longdash"
-    ) +
-    geom_hline(
-      data = ci_partial,
-      aes(yintercept = ci[3]),
-      alpha = .5,
-      colour = "black",
-      linetype = "longdash"
-    ) +
-    geom_hline(
-      data = ci_partial,
-      aes(yintercept = ci[2]),
+      data = bounds,
+      aes(yintercept = yintercept),
       alpha = .5,
       colour = "blue",
       linetype = "longdash"

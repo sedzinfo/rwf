@@ -26,13 +26,13 @@ report_correlation(
 
 \item{use}{"pairwise" is the default value and will do pairwise deletion of cases. "complete" will select just complete cases}
 
-\item{method}{"pearson" "spearman" "kendall"}
+\item{method}{"pearson", "spearman" or "kendall"}
 
 \item{adjust}{"holm", "hochberg", "hommel", "bonferroni", "BH", "BY", "fdr", "none"}
 
 \item{alpha}{alpha level of confidence intervals}
 
-\item{ci}{By default, confidence intervals are found. However, this leads to a great slowdown of speed. So, for just the rs, ts and ps, set ci=FALSE}
+\item{ci}{By default, confidence intervals are found. However, this slows the computation down a lot. So, for just the rs, ts and ps, set ci=FALSE.}
 
 \item{file}{output filename}
 

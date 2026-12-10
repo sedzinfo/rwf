@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_RELIABILITY.R
 \name{compute_shrout}
 \alias{compute_shrout}
-\title{Shrout-Fleiss reliability coefficients}
+\title{Multilevel reliability coefficients (Shrout and Lane)}
 \usage{
 compute_shrout(sperson, spersonitem, stime, spersontime, serror, m, k)
 }
@@ -25,36 +25,52 @@ compute_shrout(sperson, spersonitem, stime, spersontime, serror, m, k)
 A data frame with one row per reliability coefficient containing
   columns \code{measure}, \code{result}, and \code{description}:
   \describe{
-    \item{r1f}{Between-person reliability of a single measure at fixed time points.}
-    \item{r1r}{Between-person reliability of a single measure at random time points (different people, different days).}
+    \item{r1f}{Between-person reliability of the \code{m}-item average at one fixed time point (\code{rkf} with \code{k = 1}).}
+    \item{r1r}{Between-person reliability of the \code{m}-item average at one random time point (different people measured on different days).}
     \item{rkf}{Between-person reliability of scores averaged over \code{m} items and \code{k} fixed time points.}
-    \item{rkr}{Between-person reliability of scores averaged over \code{k} random time points.}
+    \item{rkr}{Between-person reliability of scores averaged over \code{m} items and \code{k} random time points.}
     \item{rc}{Within-person reliability of change across time points.}
   }
 }
 \description{
-Computes five reliability coefficients from the Shrout and
-  Fleiss (1979) framework using variance components extracted from a
-  person × item × time mixed model (see \code{\link{extract_components}}).
-  The coefficients cover between-person and within-person reliability under
-  both fixed and random time designs, and are appropriate for longitudinal
-  or repeated-measures measurement studies.
+Computes five reliability (generalizability) coefficients for
+  designs in which each person answers the same items at several time
+  points, following Cranford et al. (2006) and Shrout and Lane (2012). They
+  use variance components extracted from a person × item × time mixed model
+  (see \code{\link{extract_components}}). The coefficients cover
+  between-person reliability for fixed and random time points and
+  within-person reliability of change, and suit longitudinal, diary or
+  repeated-measures studies. \code{rkf}, \code{r1r}, \code{rkr} and
+  \code{rc} equal \code{RkF}, \code{R1R}, \code{RkR} and \code{Rc} of
+  \code{psych::multilevel.reliability}; \code{r1f} is \code{rkf} with
+  \code{k = 1}.
 }
 \examples{
+set.seed(1)
 design <- expand.grid(time = 1:3, item = 1:2, person = 1:10)
+person <- rnorm(10)               # stable differences between people
+person_time <- rnorm(30, 0, 0.7)  # people change differently over time
+response <- person[design$person] +
+  person_time[(design$person - 1) * 3 + design$time] +
+  rnorm(nrow(design), 0, 0.5)
 design <- change_data_type(design, type = "factor")
-design$response <- rnorm(30, 0, 0.1)
+design$response <- response
 model <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person), data = design)
-result <- extract_components(model)
-vc <- result$components
+vc <- extract_components(model)$components
+v <- stats::setNames(vc$VC, vc$component)
 compute_shrout(
-  sperson = vc[2, 3], spersonitem = vc[5, 3], stime = vc[1, 3],
-  spersontime = vc[4, 3], serror = vc[6, 3], 3, 3
+  sperson = v[["person"]], spersonitem = v[["person:item"]], stime = v[["time"]],
+  spersontime = v[["time:person"]], serror = v[["Residuals"]], m = 2, k = 3
 )
 }
 \references{
-Shrout, P. E., & Fleiss, J. L. (1979). Intraclass correlations:
-  Uses in assessing rater reliability. \emph{Psychological Bulletin, 86}(2),
-  420–428.
+Cranford, J. A., Shrout, P. E., Iida, M., Rafaeli, E., Yip, T., &
+  Bolger, N. (2006). A procedure for evaluating sensitivity to within-person
+  change: Can mood measures in diary studies detect change reliably?
+  \emph{Personality and Social Psychology Bulletin, 32}(7), 917–929.
+
+  Shrout, P. E., & Lane, S. P. (2012). Psychometrics. In M. R. Mehl & T. S.
+  Conner (Eds.), \emph{Handbook of research methods for studying daily life}
+  (pp. 302–320). Guilford Press.
 }
 \keyword{reliability}

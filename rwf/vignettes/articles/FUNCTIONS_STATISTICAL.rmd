@@ -100,7 +100,7 @@ plot(grid, density, type = "l", xlab = "x", ylab = "density", main = "normal_den
 plot(grid, cumulative * 0.01, type = "l", xlab = "x", ylab = "cumulative", main = "cumulative_density x step")
 ```
 
-## compute_dissatenuation
+## compute_disattenuation
 
 Corrects the correlation between two variables for measurement error (Spearman, 1904). Each observed score is a true score plus error, $X=T_X+E_X$ and $Y=T_Y+E_Y$.
 
@@ -114,7 +114,7 @@ $r_{XY}$ is the observed correlation, $R_X$ and $R_Y$ are the reliabilities (tru
 
 Two true scores with a correlation of 0.6 are measured with error. The observed correlation is lower than 0.6; the corrected one recovers it:
 
-```{r compute_dissatenuation}
+```{r compute_disattenuation}
 set.seed(1)
 n <- 10000
 true_scores <- MASS::mvrnorm(n, mu = c(0, 0), Sigma = matrix(c(1, 0.6, 0.6, 1), 2))
@@ -122,7 +122,7 @@ error1 <- rnorm(n, sd = 0.7)
 error2 <- rnorm(n, sd = 0.5)
 data.frame(true = cor(true_scores[, 1], true_scores[, 2]),
            observed = cor(true_scores[, 1] + error1, true_scores[, 2] + error2),
-           corrected = compute_dissatenuation(true_scores[, 1], error1, true_scores[, 2], error2))
+           corrected = compute_disattenuation(true_scores[, 1], error1, true_scores[, 2], error2))
 ```
 
 ## compute_skewness
@@ -170,7 +170,7 @@ compute_standard_error(vector)
 psych::describe(vector)$se
 ```
 
-## compute_confidence_inteval
+## compute_confidence_interval
 
 Margin of error of a 95% confidence interval for the mean, based on the normal distribution:
 
@@ -178,8 +178,8 @@ $$ME=z_{0.975}\,\frac{s}{\sqrt{n}}\approx1.96\,\frac{s}{\sqrt{n}}$$
 
 The function returns the margin of error, not the interval itself; the interval is $\bar{x}\pm ME$. For large samples it is close to the interval from `t.test`, which uses $t_{0.975,\,n-1}$ instead of $z_{0.975}$:
 
-```{r compute_confidence_inteval}
-margin <- compute_confidence_inteval(vector)
+```{r compute_confidence_interval}
+margin <- compute_confidence_interval(vector)
 margin
 mean(vector) + c(-1, 1) * margin
 as.numeric(t.test(vector)$conf.int)

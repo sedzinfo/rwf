@@ -14,11 +14,11 @@ str_split_df(df, split = "/", type = "row", index, ...)
 \item{type}{Character. Where to read the string from. One of:
 \describe{
   \item{\code{"row"}}{Splits the row names of \code{df}.}
-  \item{\code{"collumn"}}{Splits the column specified by \code{index}.}
+  \item{\code{"column"}}{Splits the column specified by \code{index}.}
 }
 Default is \code{"row"}.}
 
-\item{index}{Integer. Column index to split when \code{type = "collumn"}.}
+\item{index}{Integer. Column index to split when \code{type = "column"}.}
 
 \item{...}{Additional arguments passed to \code{\link{str_split}}.}
 }
@@ -41,7 +41,7 @@ string <- paste0(
 row.names(df) <- string
 str_split_df(df, split = "/", type = "row")
 df[, 1] <- string
-str_split_df(df, split = "/", type = "collumn", index = 1)
+str_split_df(df, split = "/", type = "column", index = 1)
 }
 \seealso{
 \code{\link{str_split}}

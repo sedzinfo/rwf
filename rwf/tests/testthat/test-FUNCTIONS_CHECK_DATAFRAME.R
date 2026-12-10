@@ -180,7 +180,7 @@ test_that("cdf gives the same result in parallel", {
   old_plan <- future::plan()
   withr::defer(future::plan(old_plan))
   df <- mtcars_missing()
-  expect_equal(cdf(df = df, parralel = TRUE), cdf(df = df, parralel = FALSE))
+  expect_equal(cdf(df = df, parallel = TRUE), cdf(df = df, parallel = FALSE))
 })
 
 ##########################################################################################

@@ -39,7 +39,8 @@ list of tables: \code{correlations}, \code{npobs}, \code{residual_stats}, \code{
 Reports a psych EFA model with its plots, loadings, residuals, Bartlett's test, determinant and KMO, and writes them to PDF and Excel files when \code{file} is given.
 }
 \note{
-Orthogonal=varimax, Oblique=oblimin
+Orthogonal=varimax, Oblique=oblimin \cr
+Correlations above .8 between items suggest multicollinearity.
 }
 \examples{
 model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="minres",oblique.scores=TRUE)

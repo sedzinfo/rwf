@@ -148,9 +148,9 @@ key_to_cfa_model <- function(key) {
 #' @examples
 #' set.seed(12345)
 #' df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
-#' correlation_martix <- as.matrix(df)
-#' diag(correlation_martix) <- 1
-#' df <- round(generate_correlation_matrix(correlation_martix, nrows = 1000), 0) + 5
+#' correlation_matrix <- as.matrix(df)
+#' diag(correlation_matrix) <- 1
+#' df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
 #' psych::alpha(df)
 #' compute_raw_alpha(df = df)
 compute_raw_alpha <- function(df) {
@@ -195,9 +195,9 @@ compute_raw_alpha <- function(df) {
 #' @examples
 #' set.seed(12345)
 #' df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
-#' correlation_martix <- as.matrix(df)
-#' diag(correlation_martix) <- 1
-#' df <- round(generate_correlation_matrix(correlation_martix, nrows = 1000), 0) + 5
+#' correlation_matrix <- as.matrix(df)
+#' diag(correlation_matrix) <- 1
+#' df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
 #' psych::alpha(df)
 #' compute_alpha_diagnostics(df = df)
 compute_alpha_diagnostics <- function(df) {
@@ -237,9 +237,9 @@ compute_alpha_diagnostics <- function(df) {
 #' @examples
 #' set.seed(12345)
 #' df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
-#' correlation_martix <- as.matrix(df)
-#' diag(correlation_martix) <- 1
-#' df <- round(generate_correlation_matrix(correlation_martix, nrows = 1000), 0) + 5
+#' correlation_matrix <- as.matrix(df)
+#' diag(correlation_matrix) <- 1
+#' df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
 #' compute_mean_sd_alpha(df)
 #' compute_mean_sd_alpha(df, divisor = 100)
 compute_mean_sd_alpha <- function(df, divisor = NULL) {
@@ -313,9 +313,9 @@ compute_mean_sd_alpha <- function(df, divisor = NULL) {
 #' op <- options(mc.cores = 1)
 #' set.seed(12345)
 #' df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
-#' correlation_martix <- as.matrix(df)
-#' diag(correlation_martix) <- 1
-#' df <- round(generate_correlation_matrix(correlation_martix, nrows = 1000), 0) + 5
+#' correlation_matrix <- as.matrix(df)
+#' diag(correlation_matrix) <- 1
+#' df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
 #' key <- list(
 #'   f1 = c("X1", "X2", "X3"),
 #'   f2 = c("X4", "X5", "X6")
@@ -567,13 +567,18 @@ extract_components <- function(model, title = "") {
 ##########################################################################################
 # SHROUT RELIABILITY
 ##########################################################################################
-#' @title Shrout-Fleiss reliability coefficients
-#' @description Computes five reliability coefficients from the Shrout and
-#'   Fleiss (1979) framework using variance components extracted from a
-#'   person × item × time mixed model (see \code{\link{extract_components}}).
-#'   The coefficients cover between-person and within-person reliability under
-#'   both fixed and random time designs, and are appropriate for longitudinal
-#'   or repeated-measures measurement studies.
+#' @title Multilevel reliability coefficients (Shrout and Lane)
+#' @description Computes five reliability (generalizability) coefficients for
+#'   designs in which each person answers the same items at several time
+#'   points, following Cranford et al. (2006) and Shrout and Lane (2012). They
+#'   use variance components extracted from a person × item × time mixed model
+#'   (see \code{\link{extract_components}}). The coefficients cover
+#'   between-person reliability for fixed and random time points and
+#'   within-person reliability of change, and suit longitudinal, diary or
+#'   repeated-measures studies. \code{rkf}, \code{r1r}, \code{rkr} and
+#'   \code{rc} equal \code{RkF}, \code{R1R}, \code{RkR} and \code{Rc} of
+#'   \code{psych::multilevel.reliability}; \code{r1f} is \code{rkf} with
+#'   \code{k = 1}.
 #' @param sperson Variance component of the person main effect.
 #' @param spersonitem Variance component of the person × item interaction.
 #' @param stime Variance component of the time main effect.
@@ -584,36 +589,47 @@ extract_components <- function(model, title = "") {
 #' @return A data frame with one row per reliability coefficient containing
 #'   columns \code{measure}, \code{result}, and \code{description}:
 #'   \describe{
-#'     \item{r1f}{Between-person reliability of a single measure at fixed time points.}
-#'     \item{r1r}{Between-person reliability of a single measure at random time points (different people, different days).}
+#'     \item{r1f}{Between-person reliability of the \code{m}-item average at one fixed time point (\code{rkf} with \code{k = 1}).}
+#'     \item{r1r}{Between-person reliability of the \code{m}-item average at one random time point (different people measured on different days).}
 #'     \item{rkf}{Between-person reliability of scores averaged over \code{m} items and \code{k} fixed time points.}
-#'     \item{rkr}{Between-person reliability of scores averaged over \code{k} random time points.}
+#'     \item{rkr}{Between-person reliability of scores averaged over \code{m} items and \code{k} random time points.}
 #'     \item{rc}{Within-person reliability of change across time points.}
 #'   }
-#' @references Shrout, P. E., & Fleiss, J. L. (1979). Intraclass correlations:
-#'   Uses in assessing rater reliability. \emph{Psychological Bulletin, 86}(2),
-#'   420–428.
+#' @references Cranford, J. A., Shrout, P. E., Iida, M., Rafaeli, E., Yip, T., &
+#'   Bolger, N. (2006). A procedure for evaluating sensitivity to within-person
+#'   change: Can mood measures in diary studies detect change reliably?
+#'   \emph{Personality and Social Psychology Bulletin, 32}(7), 917–929.
+#'
+#'   Shrout, P. E., & Lane, S. P. (2012). Psychometrics. In M. R. Mehl & T. S.
+#'   Conner (Eds.), \emph{Handbook of research methods for studying daily life}
+#'   (pp. 302–320). Guilford Press.
 #' @keywords reliability
 #' @export
 #' @examples
+#' set.seed(1)
 #' design <- expand.grid(time = 1:3, item = 1:2, person = 1:10)
+#' person <- rnorm(10)               # stable differences between people
+#' person_time <- rnorm(30, 0, 0.7)  # people change differently over time
+#' response <- person[design$person] +
+#'   person_time[(design$person - 1) * 3 + design$time] +
+#'   rnorm(nrow(design), 0, 0.5)
 #' design <- change_data_type(design, type = "factor")
-#' design$response <- rnorm(30, 0, 0.1)
+#' design$response <- response
 #' model <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person), data = design)
-#' result <- extract_components(model)
-#' vc <- result$components
+#' vc <- extract_components(model)$components
+#' v <- stats::setNames(vc$VC, vc$component)
 #' compute_shrout(
-#'   sperson = vc[2, 3], spersonitem = vc[5, 3], stime = vc[1, 3],
-#'   spersontime = vc[4, 3], serror = vc[6, 3], 3, 3
+#'   sperson = v[["person"]], spersonitem = v[["person:item"]], stime = v[["time"]],
+#'   spersontime = v[["time:person"]], serror = v[["Residuals"]], m = 2, k = 3
 #' )
 compute_shrout <- function(sperson, spersonitem, stime, spersontime, serror, m, k) {
   instruction <- data.frame(
     measure = c("r1f", "r1r", "rkf", "rkr", "rc"),
     description = c(
-      "Reliability (between persons) of measures taken on the same fixed k time",
-      "Reliability (between persons) of measures taken on the same random k time",
+      "Reliability (between persons) of the m-item average at one fixed time point",
+      "Reliability (between persons) of the m-item average at one random time point",
       "Reliability (between persons) of average measures taken over fixed m items and fixed k times",
-      "Reliability (between persons) of different random time with same number of points k between periods",
+      "Reliability (between persons) of the average over m items and k random time points",
       "Reliability (within persons) of change"
     )
   )
@@ -633,12 +649,12 @@ compute_shrout <- function(sperson, spersonitem, stime, spersontime, serror, m, 
 ##########################################################################################
 # NOTES
 ##########################################################################################
-# RELIABILITY CROMBACH'S ALPHA
+# RELIABILITY CRONBACH'S ALPHA
 # Accepted values .7 for ability tests .8 for cognitive tests. High alpha can be achieved merely by the number of items Cortina (1993)
 # Guttman's lambda 6 (smc squared multiple correlation) is the average inter item correlation
-# G6 = Guttmans lambda this can be calculated from the squared multiple correlation (smc)
-# If we calculate someones score by taking the average of all of their items (which is the same as adding up the score and dividing by the number of items)
+# G6 = Guttman's lambda this can be calculated from the squared multiple correlation (smc)
+# If we calculate someone's score by taking the average of all of their items (which is the same as adding up the score and dividing by the number of items)
 # column raw_alpha = the overall a if that item is not included in the calculation
 # r = correlations between each item and the total score from the questionnaire sometimes called item total correlations,the problem of this statistic is that the item is included in the total
 # r.drop = the correlation of that item with the scale total if that item is not included in the scale total. Sometimes this is called the item rest correlation or corrected item total correlation
-# in a reliable scale items should correlate with the total so we are looking items that do not correlate with the overall score r.drop should not be bellow .3
+# in a reliable scale items should correlate with the total so we are looking for items that do not correlate with the overall score r.drop should not be below .3

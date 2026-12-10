@@ -11,7 +11,7 @@ k_sample(df, model_formula, k = 1)
 
 \item{model_formula}{Model formula specifying the predictors and outcome variable.}
 
-\item{k}{Integer value representing the number of folds. Defaults to 1 (train-test split).}
+\item{k}{Integer. Number of folds (random groups of rows); each fold is split into its own train, test and validation sets. Defaults to 1 (one split of the whole data frame).}
 }
 \value{
 list with
@@ -26,11 +26,11 @@ list with
 }
 }
 \description{
-Splits a dataframe into train and test dataframes for model evaluation. Prepared data include data objects for xgboost.
+Splits a data frame into train, test and validation sets for model evaluation, and prepares the matching xgboost data objects.
 }
 \details{
-This function performs k-fold cross-validation or a simple train-test split (if k=1) by splitting the input dataframe into k folds. 
-Each fold serves as a test set once,while the remaining k-1 folds form the training set.
+The rows are randomly assigned to \code{k} folds of (nearly) equal size. Within each fold the rows are shuffled and split into a train set (half of the fold), a test set (a quarter) and a validation set (the remaining quarter). With \code{k = 1} the whole data frame forms one such split.
+This is not k-fold cross-validation: the folds do not rotate, and each fold's sets come only from that fold's rows.
 
 The function prepares data objects for xgboost model training and evaluation, including train, test, and validation datasets and xgboost DMatrix objects.
 }

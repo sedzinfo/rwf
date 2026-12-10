@@ -5,7 +5,7 @@
 \alias{df_admission}
 \title{Admission Data}
 \format{
-A data frame with 8 rows and 4 variables:
+A data frame with 400 rows and 4 variables:
 \describe{
   \item{admit}{Binary variable indicating admission (0=No, 1=Yes)}
   \item{gre}{GRE (Graduate Record Examination) score}

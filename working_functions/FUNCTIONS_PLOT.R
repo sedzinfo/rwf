@@ -3,7 +3,7 @@
 ##########################################################################################
 #' @title Arrange multiple ggplot objects in a grid layout
 #' @description Combines multiple ggplot objects into a single paged display
-#' using a grid layout. Plots are arranged by column across one or more pages,
+#' using a grid layout. Plots are arranged by row across one or more pages,
 #' with each page recorded and returned as a list.
 #' @param ... ggplot objects passed directly.
 #' @param plotlist A list of ggplot objects. Combined with any plots passed via
@@ -80,7 +80,7 @@ plot_multiplot <- function(..., plotlist = NULL, cols = 2, layout = NULL) {
 # DUPLICATE Y AXIS
 ##########################################################################################
 #' @title Invert a title grob horizontally
-#' @description Helper used by \code{duplicate_y_axis} to mirror a grob's
+#' @description Helper used by \code{plot_duplicate_y_axis} to mirror a grob's
 #'   width layout and text alignment so it renders correctly on the right-hand
 #'   side of a plot.
 #' @param grob A grob object (titleGrob or similar) to invert.

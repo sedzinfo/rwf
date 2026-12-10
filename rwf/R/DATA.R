@@ -2,7 +2,7 @@
 #' @description This data set contains information about graduate admission, 
 #' including GRE scores, GPA, and the ranking of the undergraduate institution.
 #'
-#' @format A data frame with 8 rows and 4 variables:
+#' @format A data frame with 400 rows and 4 variables:
 #' \describe{
 #'   \item{admit}{Binary variable indicating admission (0=No, 1=Yes)}
 #'   \item{gre}{GRE (Graduate Record Examination) score}
@@ -20,7 +20,7 @@
 #' engine location, dimensions, weight, engine type, number of cylinders, 
 #' and other specifications.
 #'
-#' @format A data frame with 38 rows and 26 variables:
+#' @format A data frame with 205 rows and 26 variables:
 #' \describe{
 #'   \item{symboling}{Symboling code for the vehicle}
 #'   \item{normalized-losses}{Normalized losses in the vehicle}
@@ -59,7 +59,7 @@
 #' @title Blood Pressure Data
 #' @description This data set contains blood pressure readings for patients before and after a certain treatment or intervention.
 #'
-#' @format A data frame with 30 rows and 5 variables:
+#' @format A data frame with 120 rows and 5 variables:
 #' \describe{
 #'   \item{patient}{Unique identifier for each patient}
 #'   \item{sex}{Sex of the patient (e.g., Male, Female)}
@@ -107,7 +107,7 @@
 #' @description This data set contains information about insurance charges based on various factors 
 #' such as age, sex, BMI, number of children, smoking status, and region.
 #'
-#' @format A data frame with 19 rows and 7 variables:
+#' @format A data frame with 1338 rows and 7 variables:
 #' \describe{
 #'   \item{age}{Age of the individual}
 #'   \item{sex}{Sex of the individual (e.g., male, female)}
@@ -126,7 +126,7 @@
 #' @title Responses State Data
 #' @description This data set contains simulated state information paired with participant numbers from the responses data set.
 #'
-#' @format A data frame with 28 rows and 2 variables:
+#' @format A data frame with 1010 rows and 2 variables:
 #' \describe{
 #'   \item{Participant Number}{Unique identifier for each participant}
 #'   \item{State}{State code where the participant resides (e.g., MI, OH, CO, CA, MA, WA)}
@@ -262,8 +262,8 @@
 #'
 #' @format A data frame with 84 rows and 5 variables:
 #' \describe{
-#'   \item{Plant}{an ordered factor with levels Qn1 < Qn2 < Qn3 < ... < Mc1 giving a unique identifier for each plant). Used as a grouping factor.}
-#'   \item{Type}{a factor with levels Quebec Mississippi giving the origin of the plant}
+#'   \item{Plant}{an ordered factor with levels Qn1 < Qn2 < Qn3 < ... < Mc1 giving a unique identifier for each plant. Used as a grouping factor.}
+#'   \item{Type}{a factor with levels Quebec and Mississippi giving the origin of the plant}
 #'   \item{Treatment}{a factor with levels nonchilled chilled}
 #'   \item{conc}{a numeric vector of ambient carbon dioxide concentrations (mL/L)}
 #'   \item{uptake}{a numeric vector of carbon dioxide uptake rates (in \eqn{\mu}mol/m²/sec)}
@@ -359,16 +359,16 @@
 #' @details
 #' Personality items were rated on a five-point Likert scale: 1=Disagree, 3=Neutral, 5=Agree. Missed=0.
 #' 
-#' \strong{race} Chosen from a drop down menu. 1=Mixed Race, 2=Arctic (Siberian, Eskimo), 3=Caucasian (European), 4=Caucasian (Indian), 5=Caucasian (Middle East), 6=Caucasian (North African, Other), 7=Indigenous Australian, 8=Native American, 9=North East Asian (Mongol, Tibetan, Korean Japanese, etc), 10=Pacific (Polynesian, Micronesian, etc), 11=South East Asian (Chinese, Thai, Malay, Filipino, etc), 12=West African, Bushmen, Ethiopian, 13=Other (0=missed)
-#' \strong{age}	Entered as text (individuals reporting age < 13 were not recorded)
-#' \strong{engnat}	Response to "is English your native language?". 1=Yes, 2=No (0=missed)
-#' \strong{gender}	Chosen from a drop down menu. 1=Male, 2=Female, 3=Other (0=missed)
+#' \strong{race} Chosen from a drop down menu. 1=Mixed Race, 2=Arctic (Siberian, Eskimo), 3=Caucasian (European), 4=Caucasian (Indian), 5=Caucasian (Middle East), 6=Caucasian (North African, Other), 7=Indigenous Australian, 8=Native American, 9=North East Asian (Mongol, Tibetan, Korean, Japanese, etc), 10=Pacific (Polynesian, Micronesian, etc), 11=South East Asian (Chinese, Thai, Malay, Filipino, etc), 12=West African, Bushmen, Ethiopian, 13=Other (0=missed) \cr
+#' \strong{age}	Entered as text (individuals reporting age < 13 were not recorded) \cr
+#' \strong{engnat}	Response to "is English your native language?". 1=Yes, 2=No (0=missed) \cr
+#' \strong{gender}	Chosen from a drop down menu. 1=Male, 2=Female, 3=Other (0=missed) \cr
 #' \strong{hand}	"What hand do you use to write with?". 1=Right, 2=Left, 3=Both (0=missed)
 #' 
-#' On this page users were also asked to confirm that their answers were accurate and could be used for research. Participants who did not were not recorded). Some values were calculated from technical information.
+#' On this page users were also asked to confirm that their answers were accurate and could be used for research. Participants who did not were not recorded. Some values were calculated from technical information.
 #' 
 #' \strong{country}	The participant's technical location. ISO country code.
-#' \strong{source}	How the participant came to the test. Based on HTTP Referrer. 1=from another page on the test website, 2=from google, 3=from facebook, 4=from any url with ".edu" in its domain name (e.g. xxx.edu, xxx.edu.au), 6=other source, or HTTP Referer not provided.
+#' \strong{source}	How the participant came to the test. Based on HTTP Referrer. 1=from another page on the test website, 2=from google, 3=from facebook, 4=from any url with ".edu" in its domain name (e.g. xxx.edu, xxx.edu.au), 6=other source, or HTTP Referrer not provided.
 #' 
 #' In psychological trait theory, the Big Five personality traits, also known as the five-factor model (FFM) and the OCEAN model, is a suggested taxonomy, or grouping, for personality traits, developed from the 1980s onwards. When factor analysis (a statistical technique) is applied to personality survey data, some words used to describe aspects of personality are often applied to the same person. For example, someone described as conscientious is more likely to be described as "always prepared" rather than "messy". This theory is based therefore on semantic associations between words and not on neuropsychological experiments. This theory uses descriptors of common language and suggests five broad dimensions commonly used to describe the human personality and psyche.
 #' 
@@ -416,6 +416,8 @@
 #' @format A data frame with 1010 rows and 151 variables. All preference and
 #'   personality items are rated on a 1-5 Likert scale (1=strongly disagree /
 #'   not interested, 5=strongly agree / very interested) unless otherwise noted.
+#'   Eleven columns hold text answers (listed with their values below); in
+#'   these an empty string ("") marks a missing answer.
 #' \itemize{
 #'   \item \strong{Participant Number}: Unique participant identifier
 #'   \item \strong{Music}: Interest in music generally
@@ -444,7 +446,7 @@
 #'   \item \strong{Romantic}: Interest in romantic films
 #'   \item \strong{Sci-fi}: Interest in sci-fi films
 #'   \item \strong{War}: Interest in war films
-#'   \item \strong{Fantasy / Fairy tales}: Interest in fantasy films
+#'   \item \strong{Fantasy/Fairy tales}: Interest in fantasy films
 #'   \item \strong{Animated}: Interest in animated films
 #'   \item \strong{Documentary}: Interest in documentaries
 #'   \item \strong{Western}: Interest in westerns
@@ -491,8 +493,8 @@
 #'   \item \strong{Ageing}: Fear of aging
 #'   \item \strong{Dangerous dogs}: Fear of dangerous dogs
 #'   \item \strong{Fear of public speaking}: Fear of public speaking
-#'   \item \strong{Smoking}: Smoking behavior / attitude
-#'   \item \strong{Alcohol}: Alcohol consumption / attitude
+#'   \item \strong{Smoking}: Smoking habits (text: "never smoked", "tried smoking", "former smoker", "current smoker")
+#'   \item \strong{Alcohol}: Alcohol consumption (text: "never", "social drinker", "drink a lot")
 #'   \item \strong{Healthy eating}: Attitude toward healthy eating
 #'   \item \strong{Daily events}: Attitude toward planning daily events
 #'   \item \strong{Prioritising workload}: Ability to prioritize workload
@@ -525,8 +527,8 @@
 #'   \item \strong{Dreams}: Belief in dreams
 #'   \item \strong{Charity}: Attitude toward charity
 #'   \item \strong{Number of friends}: Number of friends
-#'   \item \strong{Punctuality}: Self-rated punctuality
-#'   \item \strong{Lying}: Tendency to lie
+#'   \item \strong{Punctuality}: Self-rated punctuality (text: "i am often early", "i am always on time", "i am often running late")
+#'   \item \strong{Lying}: Tendency to lie (text: "never", "sometimes", "only to avoid hurting someone", "everytime it suits me")
 #'   \item \strong{Waiting}: Attitude toward waiting
 #'   \item \strong{New environment}: Comfort in new environments
 #'   \item \strong{Mood swings}: Tendency to have mood swings
@@ -550,7 +552,7 @@
 #'   \item \strong{Interests or hobbies}: Number of interests or hobbies
 #'   \item \strong{Parents' advice}: Attitude toward parents' advice
 #'   \item \strong{Questionnaires or polls}: Attitude toward questionnaires
-#'   \item \strong{Internet usage}: Hours of internet usage
+#'   \item \strong{Internet usage}: Time spent on the internet (text: "no time at all", "less than an hour a day", "few hours a day", "most of the day")
 #'   \item \strong{Finances}: Self-rated financial management
 #'   \item \strong{Shopping centres}: Attitude toward shopping centers
 #'   \item \strong{Branded clothing}: Attitude toward branded clothing
@@ -562,12 +564,12 @@
 #'   \item \strong{Height}: Height in cm
 #'   \item \strong{Weight}: Weight in kg
 #'   \item \strong{Number of siblings}: Number of siblings
-#'   \item \strong{Gender}: 1=Female, 2=Male
-#'   \item \strong{Left - right handed}: 1=Right, 2=Left
-#'   \item \strong{Education}: 1=Primary, 2=Secondary, 3=College / University, 4=Masters, 5=Doctorate
-#'   \item \strong{Only child}: 1=Yes, 2=No
-#'   \item \strong{Village - town}: 1=Village, 2=City
-#'   \item \strong{House - block of flats}: 1=House, 2=Block of flats
+#'   \item \strong{Gender}: text: "female", "male"
+#'   \item \strong{Left - right handed}: text: "right handed", "left handed"
+#'   \item \strong{Education}: text: "currently a primary school pupil", "primary school", "secondary school", "college/bachelor degree", "masters degree", "doctorate degree"
+#'   \item \strong{Only child}: text: "yes", "no"
+#'   \item \strong{Village - town}: text: "village", "city"
+#'   \item \strong{House - block of flats}: text: "house/bungalow", "block of flats"
 #' }
 #' @source Collected from students of Statistics at FSEV UK. Available on Kaggle.
 #' @examples

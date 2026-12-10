@@ -4,17 +4,17 @@
 \alias{generate_correlation_matrix}
 \title{Generate a data frame with a predetermined correlation structure}
 \usage{
-generate_correlation_matrix(correlation_martix, nrows = 10)
+generate_correlation_matrix(correlation_matrix, nrows = 10)
 }
 \arguments{
-\item{correlation_martix}{A symmetric positive-definite matrix specifying the
+\item{correlation_matrix}{A symmetric positive-definite matrix specifying the
 desired correlations between columns. Must pass Cholesky decomposition.
 If omitted, a random correlation matrix is generated.}
 
 \item{nrows}{Integer. Number of observations (rows) to generate. Default is \code{10}.}
 }
 \value{
-A data frame with \code{nrows} rows and \code{ncol(correlation_martix)}
+A data frame with \code{nrows} rows and \code{ncol(correlation_matrix)}
   columns of simulated numeric values.
 }
 \description{
@@ -30,9 +30,9 @@ improving as \code{nrows} increases.
 }
 \examples{
 df <- data.frame(matrix(.999, ncol = 2, nrow = 2))
-correlation_martix <- as.matrix(df)
-diag(correlation_martix) <- 1
-df <- generate_correlation_matrix(correlation_martix, nrows = 100)
+correlation_matrix <- as.matrix(df)
+diag(correlation_matrix) <- 1
+df <- generate_correlation_matrix(correlation_matrix, nrows = 100)
 stats::cor(df)
 }
 \seealso{

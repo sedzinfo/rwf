@@ -20,7 +20,7 @@ compute_unidimensional_ability(
 
 \item{g}{numeric vector guessing parameters}
 
-\item{d}{numeric scaling constant usually it is a value that approximating 1.749}
+\item{d}{numeric scaling constant, usually 1.749 or 1.702}
 
 \item{u}{numeric vector responses}
 

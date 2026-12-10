@@ -28,15 +28,19 @@ A \code{ggplot} object with three free-scale facets:
       at each lag after removing the effect of shorter lags, useful for
       identifying AR model order.}
   }
-  Each facet includes dashed horizontal lines for the 95\% CI lower bound
-  (blue), mean (black), and upper bound (blue).
+  Each facet has a black line at 0. The Correlation and
+  Partial.Correlation facets also have dashed blue lines at
+  \eqn{\pm 1.96/\sqrt{n}}, where \eqn{n} is the number of observations
+  used; the autocovariance has no such bounds.
 }
 \description{
 Produces a faceted ggplot2 chart showing the autocorrelation
   function (ACF), autocovariance function, and partial autocorrelation
-  function (PACF) of a time series side by side. Each facet includes dashed
-  95\% confidence interval lines computed from the distribution of the ACF
-  values, making it easy to identify significant lags and seasonal patterns.
+  function (PACF) of a time series in stacked panels. The ACF and PACF
+  panels include dashed lines at \eqn{\pm 1.96/\sqrt{n}}, the approximate
+  95\% bounds for white noise drawn by \code{stats::plot.acf}; values
+  outside them suggest autocorrelation at that lag. Lags are counted in
+  observations: from 0 for the ACF and autocovariance, from 1 for the PACF.
   Missing values are excluded via \code{na.action = stats::na.exclude}.
 }
 \examples{

@@ -140,7 +140,7 @@ compute_standard <- function(vector, mean = 0, sd = 1, type = "z", input = "non_
   return(result)
 }
 ##########################################################################################
-# COMPUTE DISSATENUATION
+# COMPUTE DISATTENUATION
 ##########################################################################################
 #' @title Compute the disattenuation correction for measurement error
 #' @description Estimates the true correlation between two variables by
@@ -165,8 +165,8 @@ compute_standard <- function(vector, mean = 0, sd = 1, type = "z", input = "non_
 #' @export
 #' @examples
 #' set.seed(1)
-#' compute_dissatenuation(rnorm(10), rnorm(10), rnorm(10), rnorm(10))
-compute_dissatenuation <- function(variable1, error1, variable2, error2) {
+#' compute_disattenuation(rnorm(10), rnorm(10), rnorm(10), rnorm(10))
+compute_disattenuation <- function(variable1, error1, variable2, error2) {
   correlation <- stats::cov(variable1 + error1, variable2 + error2) / sqrt(stats::var(variable1 + error1) * stats::var(variable2 + error2))
   Rb <- stats::var(variable1) / (stats::var(variable1) + stats::var(error1))
   Rth <- stats::var(variable2) / (stats::var(variable2) + stats::var(error2))
@@ -257,8 +257,8 @@ compute_standard_error <- function(vector) {
 #' @examples
 #' set.seed(1)
 #' vector <- rnorm(1000)
-#' compute_confidence_inteval(vector)
-compute_confidence_inteval <- function(vector) {
+#' compute_confidence_interval(vector)
+compute_confidence_interval <- function(vector) {
   x <- na.omit(vector)
   n <- length(x)
   s <- sd(x)

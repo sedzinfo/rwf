@@ -567,8 +567,8 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
     fisher = "Fisher assumes homoscedasticity (equal variances)",
     welch = "Welch does not assume homoscedasticity (it allows unequal variances)",
     kruskal = "Kruskal Wallis procedure does not assume normality but it is not an alternative for violations of heteroscedasticity",
-    tukey = "Posthoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances",
-    games_howell = "Posthoc Games Howell: good for unequal sample sizes and heteroscedasticity",
+    tukey = "Post hoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances",
+    games_howell = "Post hoc Games Howell: good for unequal sample sizes and heteroscedasticity",
     homogeneity_instruction = "significant tests show heteroscedasticity and suggest the use of Welch or alternative procedures. Levene test depends on normality: Non normal distributions may result in false significant results. Sample size may affect test results"
   )
   

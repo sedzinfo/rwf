@@ -56,10 +56,10 @@ reference:
       - compute_alpha_diagnostics
       - compute_aov_es
       - compute_cohens_d
-      - compute_confidence_inteval
+      - compute_confidence_interval
       - compute_crosstable
       - compute_descriptives
-      - compute_dissatenuation
+      - compute_disattenuation
       - compute_dummy_comparisons
       - compute_efa_cfa
       - compute_frequencies

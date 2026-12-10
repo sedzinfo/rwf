@@ -114,9 +114,9 @@ test_that("compute_standard 'all' returns every score type sorted by z", {
 })
 
 ##########################################################################################
-# compute_dissatenuation
+# compute_disattenuation
 ##########################################################################################
-test_that("compute_dissatenuation matches the correction for attenuation formula", {
+test_that("compute_disattenuation matches the correction for attenuation formula", {
   withr::local_seed(5)
   v1 <- stats::rnorm(50)
   e1 <- stats::rnorm(50, sd = 0.5)
@@ -125,7 +125,7 @@ test_that("compute_dissatenuation matches the correction for attenuation formula
   r_obs <- stats::cor(v1 + e1, v2 + e2)
   r1 <- stats::var(v1) / (stats::var(v1) + stats::var(e1))
   r2 <- stats::var(v2) / (stats::var(v2) + stats::var(e2))
-  rwf <- compute_dissatenuation(v1, e1, v2, e2)
+  rwf <- compute_disattenuation(v1, e1, v2, e2)
   expect_type(rwf, "double")
   expect_length(rwf, 1)
   expect_equal(rwf, r_obs / sqrt(r1 * r2))
@@ -134,24 +134,24 @@ test_that("compute_dissatenuation matches the correction for attenuation formula
   expect_equal(rwf, psych::correct.cor(rmat, c(r1, r2))[1, 2])
 })
 
-test_that("compute_dissatenuation recovers the true-score correlation in large samples", {
+test_that("compute_disattenuation recovers the true-score correlation in large samples", {
   withr::local_seed(7)
   n <- 100000
   true <- MASS::mvrnorm(n, mu = c(0, 0), Sigma = matrix(c(1, 0.6, 0.6, 1), 2))
   e1 <- stats::rnorm(n)
   e2 <- stats::rnorm(n, sd = 0.8)
   observed <- stats::cor(true[, 1] + e1, true[, 2] + e2)
-  rwf <- compute_dissatenuation(true[, 1], e1, true[, 2], e2)
+  rwf <- compute_disattenuation(true[, 1], e1, true[, 2], e2)
   expect_lt(observed, 0.4)
   expect_equal(rwf, 0.6, tolerance = 0.03)
 })
 
-test_that("compute_dissatenuation equals the observed correlation when there is no error", {
+test_that("compute_disattenuation equals the observed correlation when there is no error", {
   withr::local_seed(8)
   v1 <- stats::rnorm(30)
   v2 <- v1 + stats::rnorm(30)
   zero <- rep(0, 30)
-  expect_equal(compute_dissatenuation(v1, zero, v2, zero), stats::cor(v1, v2))
+  expect_equal(compute_disattenuation(v1, zero, v2, zero), stats::cor(v1, v2))
 })
 
 ##########################################################################################
@@ -209,7 +209,7 @@ test_that("compute_kurtosis removes NA and is near zero for large normal samples
 })
 
 ##########################################################################################
-# compute_standard_error / compute_confidence_inteval
+# compute_standard_error / compute_confidence_interval
 ##########################################################################################
 test_that("compute_standard_error equals sd / sqrt(n) and matches psych::describe", {
   for (x in list(mtcars$mpg, PlantGrowth$weight, precip)) {
@@ -224,18 +224,18 @@ test_that("compute_standard_error ignores missing values", {
   expect_length(compute_standard_error(x), 1)
 })
 
-test_that("compute_confidence_inteval returns the 95% normal-theory half-width", {
+test_that("compute_confidence_interval returns the 95% normal-theory half-width", {
   for (x in list(mtcars$mpg, PlantGrowth$weight, precip)) {
     half <- stats::qnorm(0.975) * stats::sd(x) / sqrt(length(x))
-    expect_equal(compute_confidence_inteval(x), half)
-    expect_equal(compute_confidence_inteval(x), stats::qnorm(0.975) * compute_standard_error(x))
+    expect_equal(compute_confidence_interval(x), half)
+    expect_equal(compute_confidence_interval(x), stats::qnorm(0.975) * compute_standard_error(x))
   }
-  expect_equal(compute_confidence_inteval(c(mtcars$mpg, NA)), compute_confidence_inteval(mtcars$mpg))
+  expect_equal(compute_confidence_interval(c(mtcars$mpg, NA)), compute_confidence_interval(mtcars$mpg))
 })
 
-test_that("compute_confidence_inteval converges to the t-test interval in large samples", {
+test_that("compute_confidence_interval converges to the t-test interval in large samples", {
   withr::local_seed(4)
   x <- stats::rnorm(5000, mean = 10, sd = 3)
   ci <- stats::t.test(x)$conf.int
-  expect_equal(compute_confidence_inteval(x), unname(diff(ci) / 2), tolerance = 1e-3)
+  expect_equal(compute_confidence_interval(x), unname(diff(ci) / 2), tolerance = 1e-3)
 })

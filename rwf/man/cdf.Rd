@@ -9,7 +9,7 @@ cdf(
   name_length = (getOption("width")/3),
   digits = 2,
   nuniques = 0,
-  parralel = FALSE,
+  parallel = FALSE,
   file = NULL
 )
 }
@@ -31,7 +31,7 @@ with more distinct entries than \code{nuniques} are
 summarized as \code{"N Uniques"} / \code{"N Levels"}. Set to \code{0} to
 skip (faster). Defaults to \code{0}.}
 
-\item{parralel}{Logical. If \code{TRUE}, uses \code{future.apply} with a
+\item{parallel}{Logical. If \code{TRUE}, uses \code{future.apply} with a
 \code{multisession} plan across all available cores. Recommended for wide
 dataframes (> 100 columns) or very large \code{n}. Defaults to
 \code{FALSE}.}
@@ -85,7 +85,7 @@ MEAN, MEDIAN, and SD are \code{NA} for non-numeric columns. MIN and
   alphanumeric strings.
 }
 \examples{
-# cdf(df = mtcars, parralel = TRUE)
+# cdf(df = mtcars, parallel = TRUE)
 cdf(df = change_data_type(mtcars, "factor"), nuniques = 3)
 cdf(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
 cdf(df = mtcars)

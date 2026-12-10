@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_ANOVA_PLOT.R
 \name{plot_interaction}
 \alias{plot_interaction}
-\title{Plot two-way interaction graphs for all IV pair and DV combinations}
+\title{Plot two-way interaction graphs for all IV pairs and DV combinations}
 \usage{
 plot_interaction(
   df,

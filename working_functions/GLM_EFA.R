@@ -154,9 +154,14 @@ plot_scree<-function(df,base_size=15,title="",color=c("#5F2C91","#5E912C")) {
 #' @param sort if TRUE it will sort loadings
 #' @param ... arguments passed to psych::fa.sort
 #' @return data frame with the matrix type, the variable and one column per factor; loadings below \code{cut} are empty strings
-#' @note Check to see if you have multicollinearity values above .8 in the matrix are problematic \cr
-#' Structure matrix represents Loadings after rotation \cr
-#' Pattern matrix represents Loadings before rotation \cr
+#' @note Pattern matrix: the unique effect of each factor on the item, with the
+#'   other factors held constant (regression weights). Use it to decide which
+#'   factor an item belongs to. Values can exceed 1 when factors are strongly
+#'   correlated. \cr
+#'   Structure matrix: the correlation of each item with each factor (the
+#'   pattern matrix multiplied by the factor correlations, \code{model$Phi}). \cr
+#'   Both are computed after rotation. With an orthogonal rotation (e.g.
+#'   varimax) the factors are uncorrelated and the two matrices are identical.
 #' @importFrom psych fa.sort
 #' @keywords EFA
 #' @export
@@ -200,7 +205,7 @@ model_loadings<-function(model,cut=NULL,matrix_type="pattern",sort=TRUE,...) {
 # EFA OBSERVED AND EXPECTED CORRELATION MATRIX RESIDUALS
 ##########################################################################################
 #' @title Residuals for matrices
-#' @description Root Mean Squared Residual Number of absolute residuals > 0.05  Proportion of absolute residuals > 0.05. It can either accept a psych EFA model or it can compare two correlation or covariance matrices
+#' @description Computes the root mean squared residual and the number and proportion of absolute residuals greater than 0.05. It accepts either a psych EFA model or two correlation or covariance matrices to compare.
 #' @param model psych EFA model. It has to be a correlation or covariance matrix if data is not NULL
 #' @param data correlation or covariance matrix
 #' @return data frame with the root mean squared residual and the number and proportion of absolute residuals above 0.05, with their formulas
@@ -242,7 +247,8 @@ compute_residual_stats<-function(model,data=NULL) {
 #' @param base_size base font size
 #' @param scores if TRUE it will output factor scores in excel file
 #' @return list of tables: \code{correlations}, \code{npobs}, \code{residual_stats}, \code{determinant_test}, \code{bartlett_test} and \code{kmo_test}; also \code{loadings}, \code{instruction_loading_critical_values} and \code{weights} when the model has eigenvalues, and \code{scores} when \code{scores=TRUE}
-#' @note Orthogonal=varimax, Oblique=oblimin
+#' @note Orthogonal=varimax, Oblique=oblimin \cr
+#' Correlations above .8 between items suggest multicollinearity.
 #' @keywords EFA
 #' @export
 #' @examples
@@ -273,18 +279,18 @@ report_efa<-function(model,df,file=NULL,w=10,h=5,cut=0,base_size=10,scores=FALSE
                                          "\nAn identity matrix indicates no correlations among data",
                                          "\nSignificance indicates a non identity matrix")),
                 determinant="Determinant should be > 0.00001. Lower values indicate problematic correlation matrices if subjected to calculations",
-                complexity="Hoffman's index of complexity for each item. {(SUM a_i^2)^2}/{SUM a_i^4} where a_i is the factor loading on the ith factor. Hofmann (1978)",
-                communality="communality estimates for each item. These are merely the sum of squared factor loadings for that item",
+                complexity="Hofmann's index of complexity for each item. {(SUM a_i^2)^2}/{SUM a_i^4} where a_i is the factor loading on the ith factor. Hofmann (1978)",
+                communality="communality estimates for each item: the share of its variance explained by the common factors. With uncorrelated factors this is the sum of the item's squared loadings; with correlated factors it is the sum of pattern times structure loadings",
                 uniquenesses="",
-                values="eigen values of the common factor solution",
-                e.values="eigen values of the original matrix",
+                values="eigenvalues of the common factor solution",
+                e.values="eigenvalues of the original matrix",
                 RMSEA="root mean square error of approximation",
                 lower="lower bound for rmsea",
                 upper="upper bound for rmsea",
                 confidence="confidence level for rmsea",
                 rms="root mean square error",
                 crms="rms adjusted for degrees of freedom",
-                tli="tucker lewis index",
+                tli="Tucker-Lewis index",
                 bic="",
                 ebic="",
                 esabic="",
@@ -292,7 +298,7 @@ report_efa<-function(model,df,file=NULL,w=10,h=5,cut=0,base_size=10,scores=FALSE
                 fit.off="")
   
   instruction_kaiser<-"Kaiser's criterion is accurate for fewer than 30 variables and communalities greater than .7 or when the sample size exceeds 250 and average communality is greater than .6\n The eigenvalues associated with each factor represent the variance explained by that particular linear component\n Histogram of residuals may show outliers or a bad model fit it may also indicate that we may have to remove items\n"
-  instruction_loadings<-"The correlation coefficients between each variable and factor\n Pattern Loadings: Loadings before rotation\n Structure Loadings: Loadings after rotation"
+  instruction_loadings<-"Pattern loadings: the unique effect of each factor on the item, with the other factors held constant (regression weights). Use them to assign items to factors.\nStructure loadings: the correlation between each item and each factor (pattern loadings multiplied by the factor correlations).\nBoth come after rotation. With uncorrelated factors (e.g. varimax) they are identical."
   instruction_communalities<-"h2: Communality, Communality is the proportion of common variance within a variable"
   instruction_loading_critical_values<-data.frame(sample=c(50,60,70,85,100,120,150,200,250,350),
                                                   critical_loading=c(.75,.70,.65,.60,.55,.50,.45,.40,.35,.30))

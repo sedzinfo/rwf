@@ -151,7 +151,7 @@ plot_oneway <- function(df, dv, iv, base_size = 20, type = "se", order_factor = 
 ##########################################################################################
 # PLOT TWO WAY INTERACTION
 ##########################################################################################
-#' @title Plot two-way interaction graphs for all IV pair and DV combinations
+#' @title Plot two-way interaction graphs for all IV pairs and DV combinations
 #' @description For every unique pair of independent variables (IV1 x IV2) and
 #'   every dependent variable (DV), produces a line-and-point interaction plot
 #'   with group means on the y-axis. IV1 levels appear on the x-axis (flipped)

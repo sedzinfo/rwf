@@ -1,7 +1,7 @@
 ##########################################################################################
 # COHEN'S D EFFECT SIZE
 ##########################################################################################
-#' @title Compute Cohen's D Effect Size
+#' @title Compute Cohen's d Effect Size
 #' @description Computes Cohen's d effect size for a two-group comparison as
 #' abs(mean1 - mean2) / sd_pooled, with
 #' sd_pooled = sqrt((sd1^2 + sd2^2) / 2). This is the same formula used
@@ -28,7 +28,7 @@
 #'   \item Medium        0.50 Cohen (1988)
 #'   \item Large         0.80 Cohen (1988)
 #'   \item Very large    1.20 Sawilowsky (2009)
-#'   \item Huge          12.0 Sawilowsky (2009)
+#'   \item Huge           2.0 Sawilowsky (2009)
 #' }
 #'  
 #' @export
@@ -80,10 +80,8 @@ compute_cohens_d <- function(formula, data) {
 #' dependent-independent variable combination. Returned columns mean:
 #'
 #' \itemize{
-#'   \item DV: Name stored in the DV column by the current implementation.
-#'   Note: this currently contains the independent variable name.
-#'   \item IV: Name stored in the IV column by the current implementation.
-#'   Note: this currently contains the dependent variable name.
+#'   \item DV: Name of the dependent variable.
+#'   \item IV: Name of the independent (grouping) variable.
 #'   \item level1: First group level being compared.
 #'   \item level2: Second group level being compared.
 #'   \item n1: Sample size in level1.
@@ -199,7 +197,7 @@ report_ttests <- function(df, dv, iv, file = NULL, ...) {
     sd1 = "standard deviation for level 1",
     sd2 = "standard deviation for level 2",
     sd_pooled = "pooled standard deviation\n\ncombined standard deviation of both levels",
-    d = "measure of effect size\n\nCohen's d\n\nVery small\t0.01\t\tSawilowsky (2009)\nSmall\t\t0.20\t\tCohen (1988)\nMedium\t\t0.50\t\tCohen (1988)\nLarge\t\t0.80\t\tCohen (1988)\nVery large\t1.20\t\tSawilowsky (2009)\nHuge\t\t12.0\t\tSawilowsky (2009)",
+    d = "measure of effect size\n\nCohen's d\n\nVery small\t0.01\t\tSawilowsky (2009)\nSmall\t\t0.20\t\tCohen (1988)\nMedium\t\t0.50\t\tCohen (1988)\nLarge\t\t0.80\t\tCohen (1988)\nVery large\t1.20\t\tSawilowsky (2009)\nHuge\t\t2.0\t\tSawilowsky (2009)",
     r = "measure of effect size\n\ncorrelation effect size",
     "k_squared[bartlett]" = "bartlett test for homogeneity of variances\n\n",
     "df[bartlett]" = "bartlett test for homogeneity of variances\n\n",
@@ -363,10 +361,8 @@ compute_wilcoxon_effect_size <- function(formula, data,
 #' dependent-independent variable combination. Returned columns mean:
 #'
 #' \itemize{
-#'   \item DV: Name stored in the DV column by the current implementation.
-#'   Note: this currently contains the independent variable name.
-#'   \item IV: Name stored in the IV column by the current implementation.
-#'   Note: this currently contains the dependent variable name.
+#'   \item DV: Name of the dependent variable.
+#'   \item IV: Name of the independent (grouping) variable.
 #'   \item level1: First group level being compared.
 #'   \item level2: Second group level being compared.
 #'   \item n1: Sample size in level1.
@@ -464,7 +460,7 @@ report_wtests <- function(df, dv, iv, file = NULL, ...) {
     sd1 = "standard deviation for level 1",
     sd2 = "standard deviation for level 2",
     sd_pooled = "pooled standard deviation\n\ncombined standard deviation of both levels",
-    d = "measure of effect size\n\nCohen's d\n\nVery small\t0.01\t\tSawilowsky (2009)\nSmall\t\t0.20\t\tCohen (1988)\nMedium\t\t0.50\t\tCohen (1988)\nLarge\t\t0.80\t\tCohen (1988)\nVery large\t1.20\t\tSawilowsky (2009)\nHuge\t\t12.0\t\tSawilowsky (2009)",
+    d = "measure of effect size\n\nCohen's d\n\nVery small\t0.01\t\tSawilowsky (2009)\nSmall\t\t0.20\t\tCohen (1988)\nMedium\t\t0.50\t\tCohen (1988)\nLarge\t\t0.80\t\tCohen (1988)\nVery large\t1.20\t\tSawilowsky (2009)\nHuge\t\t2.0\t\tSawilowsky (2009)",
     r = "measure of effect size\n\ncorrelation effect size",
     "k_squared[bartlett]" = "bartlett test for homogeneity of variances\n\n",
     "df[bartlett]" = "bartlett test for homogeneity of variances\n\n",

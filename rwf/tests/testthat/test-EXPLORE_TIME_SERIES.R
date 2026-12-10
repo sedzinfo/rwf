@@ -52,21 +52,23 @@ test_that("plot_acf values match hand-computed autocorrelations and stats::pacf"
   expect_equal(correlation, autocovariance / autocovariance[1])
   expect_equal(partial, as.vector(stats::pacf(x, lag.max = 24, plot = FALSE)$acf))
   expect_equal(partial[1], correlation[2])
-  expect_equal(p$data$index[p$data$type == "Correlation"], 1:25)
+  expect_equal(p$data$index[p$data$type == "Correlation"], 0:24)
+  expect_equal(p$data$index[p$data$type == "Covariance"], 0:24)
+  expect_equal(p$data$index[p$data$type == "Partial.Correlation"], 1:24)
 })
 
-test_that("plot_acf confidence lines are the t intervals of the plotted values", {
+test_that("plot_acf draws the white-noise bounds of stats::plot.acf on the ACF and PACF panels only", {
   x <- uk_deaths()
   p <- plot_acf(df = x, lag.max = 12)
-  built <- ggplot2::ggplot_build(p)
-  hlines <- sapply(built$data[2:10], function(d) unique(d$yintercept))
-  for (k in seq_along(c("Correlation", "Covariance", "Partial.Correlation"))) {
-    type <- c("Correlation", "Covariance", "Partial.Correlation")[k]
-    values <- p$data$value[p$data$type == type]
-    test <- stats::t.test(values)
-    # layers per type: upper bound, mean, lower bound
-    expect_equal(unname(hlines[(3 * k - 2):(3 * k)]), c(test$conf.int[2], mean(values), test$conf.int[1]))
+  expect_no_error(ggplot2::ggplot_build(p))
+  # stats::plot.acf: qnorm((1 + ci) / 2) / sqrt(n.used), not drawn for the autocovariance
+  bound <- stats::qnorm(0.975) / sqrt(stats::acf(x, lag.max = 12, plot = FALSE)$n.used)
+  bounds <- p$layers[[3]]$data
+  expect_setequal(unique(bounds$type), c("Correlation", "Partial.Correlation"))
+  for (type in c("Correlation", "Partial.Correlation")) {
+    expect_equal(sort(bounds$yintercept[bounds$type == type]), c(-bound, bound))
   }
+  expect_equal(p$layers[[2]]$data$yintercept, 0)
 })
 
 test_that("plot_acf excludes missing values", {

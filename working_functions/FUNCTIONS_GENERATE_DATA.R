@@ -143,11 +143,11 @@ generate_multiple_response_vector <- function(responses = 1:4, responded = 1:4, 
 #' @description Simulates multivariate normal data whose columns reproduce a
 #' target correlation matrix, using Cholesky decomposition. If no matrix is
 #' supplied, a random symmetric positive-definite matrix is generated automatically.
-#' @param correlation_martix A symmetric positive-definite matrix specifying the
+#' @param correlation_matrix A symmetric positive-definite matrix specifying the
 #'   desired correlations between columns. Must pass Cholesky decomposition.
 #'   If omitted, a random correlation matrix is generated.
 #' @param nrows Integer. Number of observations (rows) to generate. Default is \code{10}.
-#' @return A data frame with \code{nrows} rows and \code{ncol(correlation_martix)}
+#' @return A data frame with \code{nrows} rows and \code{ncol(correlation_matrix)}
 #'   columns of simulated numeric values.
 #' @details
 #' Uses Cholesky decomposition (\code{chol()}) to factor the target correlation
@@ -160,16 +160,16 @@ generate_multiple_response_vector <- function(responses = 1:4, responded = 1:4, 
 #' @export
 #' @examples
 #' df <- data.frame(matrix(.999, ncol = 2, nrow = 2))
-#' correlation_martix <- as.matrix(df)
-#' diag(correlation_martix) <- 1
-#' df <- generate_correlation_matrix(correlation_martix, nrows = 100)
+#' correlation_matrix <- as.matrix(df)
+#' diag(correlation_matrix) <- 1
+#' df <- generate_correlation_matrix(correlation_matrix, nrows = 100)
 #' stats::cor(df)
-generate_correlation_matrix <- function(correlation_martix, nrows = 10) {
-  if (missing(correlation_martix)) {
-    correlation_martix <- symmetric_matrix(as.matrix(generate_data(ncols = nrows, nrows = nrows, min = 0.1, max = 1, type = "uniform")))
-    diag(correlation_martix) <- 1
+generate_correlation_matrix <- function(correlation_matrix, nrows = 10) {
+  if (missing(correlation_matrix)) {
+    correlation_matrix <- symmetric_matrix(as.matrix(generate_data(ncols = nrows, nrows = nrows, min = 0.1, max = 1, type = "uniform")))
+    diag(correlation_matrix) <- 1
   }
-  L <- chol(correlation_martix)
+  L <- chol(correlation_matrix)
   nvars <- dim(L)[1]
   t(L) %*% L
   r <- t(L) %*% matrix(stats::rnorm(nvars * nrows), nrow = nvars, ncol = nrows)

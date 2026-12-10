@@ -8,7 +8,7 @@
 #' @param mydata Character vector to search within.
 #' @param pattern Character vector of patterns to search for.
 #' @param replacement Character. The replacement string applied for all patterns.
-#' @param ... Additional arguments passed to \code{base::gsub()},
+#' @param ... Additional arguments passed to \code{base::gsub()}.
 #' @return A character vector with all pattern matches replaced.
 #' @keywords strings
 #' @export
@@ -61,10 +61,10 @@ str_split <- function(vector, split = "/", include_original = FALSE) {
 #' @param type Character. Where to read the string from. One of:
 #'   \describe{
 #'     \item{\code{"row"}}{Splits the row names of \code{df}.}
-#'     \item{\code{"collumn"}}{Splits the column specified by \code{index}.}
+#'     \item{\code{"column"}}{Splits the column specified by \code{index}.}
 #'   }
 #'   Default is \code{"row"}.
-#' @param index Integer. Column index to split when \code{type = "collumn"}.
+#' @param index Integer. Column index to split when \code{type = "column"}.
 #' @param ... Additional arguments passed to \code{\link{str_split}}.
 #' @return A data frame with the split parts prepended as new columns,
 #'   followed by the original columns of \code{df}.
@@ -82,13 +82,13 @@ str_split <- function(vector, split = "/", include_original = FALSE) {
 #' row.names(df) <- string
 #' str_split_df(df, split = "/", type = "row")
 #' df[, 1] <- string
-#' str_split_df(df, split = "/", type = "collumn", index = 1)
+#' str_split_df(df, split = "/", type = "column", index = 1)
 str_split_df <- function(df, split = "/", type = "row", index, ...) {
   if (type == "row") {
     split <- str_split(vector = as.character(row.names(df)), split = split, ...)
     result <- data.frame(split, df, stringsAsFactors = FALSE)
   }
-  if (type == "collumn") {
+  if (type == "column") {
     split <- str_split(vector = as.character(df[, index]), split = split, ...)
     result <- data.frame(split, df, stringsAsFactors = FALSE)
   }
