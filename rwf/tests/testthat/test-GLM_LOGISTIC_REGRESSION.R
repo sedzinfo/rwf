@@ -59,7 +59,6 @@ test_that("plot_logistic_model draws one logistic curve per predictor", {
 })
 
 test_that("plot_logistic_model maps the outcome named in the outcome argument", {
-  skip("rwf bug: plot_logistic_model uses aes(y = outcome), which maps the string, not the column, when outcome != 'outcome'")
   df <- logistic_data()
   names(df)[1] <- "admitted"
   p <- plot_logistic_model(df = df, outcome = "admitted")
@@ -90,7 +89,6 @@ test_that("output_compare_model_logistic matches anova() likelihood-ratio tests"
 })
 
 test_that("output_compare_model_logistic names the statistic X^2", {
-  skip("rwf bug: output_compare_model_logistic builds data.frame('X^2'=...) without check.names=FALSE, so the column is named X.2")
   model1 <- stats::glm(case ~ age, data = infert, family = stats::binomial)
   model2 <- stats::glm(case ~ age + spontaneous, data = infert, family = stats::binomial)
   expect_named(output_compare_model_logistic(model1, model2), c("X^2", "df", "p"))
@@ -176,7 +174,6 @@ test_that("report_logistic with factor predictors and missing data reports the f
 })
 
 test_that("report_logistic scores validation data on the probability scale", {
-  skip("rwf bug: report_logistic calls predict(model, newdata = validation_data) without type = 'response', so validation cut points are on the logit scale")
   skip_on_cran()
   local_null_device_logistic()
   dir <- withr::local_tempdir()

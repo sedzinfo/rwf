@@ -58,7 +58,7 @@ plot_logistic_model <- function(df, outcome = "outcome", title = "", base_size =
   Value <- Predictor <- NULL
   temp <- melt(df, id.vars = outcome)
   names(temp) <- c(outcome, "Predictor", "Value")
-  plot <- ggplot(temp, aes(x = Value, y = outcome, color = Predictor)) +
+  plot <- ggplot(temp, aes(x = Value, y = .data[[outcome]], color = Predictor)) +
     labs(x = "Observed value", y = paste("Outcome"), title = paste("Logistic function", title), caption = paste0("Observations:", nrow(df))) +
     stat_smooth(method = "glm", method.args = list(family = "binomial"), se = FALSE, alpha = 0.1) +
     geom_count(alpha = .5) +
@@ -96,7 +96,7 @@ output_compare_model_logistic <- function(model1, model2) {
   x2 <- model1$deviance - model2$deviance
   x2df <- model1$df.residual - model2$df.residual
   x2p <- 1 - stats::pchisq(x2, x2df)
-  result <- data.frame("X^2" = x2, df = x2df, p = x2p)
+  result <- data.frame("X^2" = x2, df = x2df, p = x2p, check.names = FALSE)
   return(result)
 }
 ##########################################################################################
@@ -263,7 +263,7 @@ report_logistic <- function(model, validation_data = NULL, file = NULL, title = 
     predicted <- as.numeric(model$fitted.values)
     observed <- as.numeric(model$model[, 1])
   } else {
-    predicted <- as.numeric(predict(model, newdata = validation_data))
+    predicted <- as.numeric(predict(model, newdata = validation_data, type = "response"))
     observed <- as.numeric(get_all_vars(model, data = validation_data)[, 1])
   }
   diagnostics <- autoplot(model) +
