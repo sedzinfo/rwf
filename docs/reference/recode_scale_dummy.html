@@ -79,15 +79,18 @@
 
 </dl></div>
     <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>data frame of dummy columns for the character and factor variables, followed by the numeric variables rescaled from 0 to 1</p>
+    </div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This function processes a dataframe by scaling numeric variables and creating dummy codes for character and factor variables.
 The numeric variables are scaled between 0 and 1,while the character and factor variables are converted to dummy variables if they have fewer unique values than
-the specified `categories` parameter.</p>
-<p>The function performs the following steps:
-1. Identifies numeric variables in the dataframe and scales them.
-2. Identifies character and factor variables and creates dummy variables if they meet the criteria.
-3. Combines the scaled numeric variables and dummy variables into a single dataframe.</p>
-<p>The output is a dataframe with scaled numeric variables and dummy-coded character / factor variables.</p>
+the specified <code>categories</code> parameter.</p>
+<p>The function performs the following steps:</p><ol><li><p>Identifies numeric variables in the dataframe and scales them.</p></li>
+<li><p>Identifies character and factor variables and creates dummy variables if they meet the criteria.</p></li>
+<li><p>Combines the scaled numeric variables and dummy variables into a single dataframe.</p></li>
+</ol><p>The output is a dataframe with scaled numeric variables and dummy-coded character / factor variables.</p>
     </div>
 
     <div class="section level2">
