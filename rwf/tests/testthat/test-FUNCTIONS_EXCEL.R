@@ -236,7 +236,7 @@ test_that("excel_confusion_matrix writes a numeric 'Confusion Matrix' sheet", {
   wb <- openxlsx::createWorkbook()
   excel_confusion_matrix(cm, wb)
   expect_equal(names(wb), "Confusion Matrix")
-  expect_equal(vapply(wb$comments[[1]], `[[`, character(1), "comment"), "Rows: Expected Collumns: Observed")
+  expect_equal(vapply(wb$comments[[1]], `[[`, character(1), "comment"), "Rows: Expected Columns: Observed")
   file <- save_and_reload(wb)
   back <- openxlsx::read.xlsx(file, sheet = "Confusion Matrix", rowNames = TRUE, check.names = FALSE)
   expect_equal(dim(back), dim(cm))

@@ -25,7 +25,7 @@ str_mgsub <- function(mydata, pattern, replacement, ...) {
 ##########################################################################################
 #' @title Split a string vector into a data frame of parts
 #' @description Splits each element of a character vector by a separator and
-#' returns theparts as columns of a data frame, one row per input element.
+#' returns the parts as columns of a data frame, one row per input element.
 #' @param vector Character vector to split.
 #' @param split Character. The separator to split on. Default is \code{"/"}.
 #' @param include_original Logical. If \code{TRUE}, appends the original input

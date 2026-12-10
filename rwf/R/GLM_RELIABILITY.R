@@ -82,7 +82,7 @@ plot_mtmm <- function(df, key, method, subject, title = "") {
     geom_tile(aes(x = trait_x, y = trait_y, fill = type), size = 5) +
     geom_text(aes(x = trait_x, y = trait_y, label = stringr::str_replace(round(value, 2), "0\\.", "."))) +
     facet_grid(method_y ~ method_x) +
-    labs(x = "", y = "", title = paste("Mulitrait Multimethod Matrix", title)) +
+    labs(x = "", y = "", title = paste("Multitrait Multimethod Matrix", title)) +
     theme_bw(base_size = 10) +
     theme(
       panel.background = element_rect(colour = NA),
@@ -332,10 +332,10 @@ compute_mean_sd_alpha <- function(df, divisor = NULL) {
 report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini = NULL, maxi = NULL, file = NULL, ...) {
   comment <- list(
     raw_alpha = toString(c(
-      "Crombach's alpha",
+      "Cronbach's alpha",
       "\n\nalpha based on covariances",
       "\n\nLambda 3=(n)/(n-1)(1-tr(Vx)/(Vx) = (n)/(n-1)(Vx-tr(Vx)/Vx=alpha",
-      "\n\n0.91-1.00 Excellent (however check for multicolinearity problems)",
+      "\n\n0.91-1.00 Excellent (however check for multicollinearity problems)",
       "\n\n0.81-0.90 Good",
       "\n\n0.71-0.80 Good and Acceptable",
       "\n\n0.61-0.70 Acceptable",

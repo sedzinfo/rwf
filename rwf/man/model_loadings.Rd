@@ -21,7 +21,7 @@ model_loadings(model, cut = NULL, matrix_type = "pattern", sort = TRUE, ...)
 Pattern and structure matrix
 }
 \note{
-Check to see if you have multicolinearity values above .8 in the matrix are problematic \cr
+Check to see if you have multicollinearity values above .8 in the matrix are problematic \cr
 Structure matrix represents Loadings after rotation \cr
 Pattern matrix represents Loadings before rotation \cr
 }

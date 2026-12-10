@@ -68,7 +68,7 @@ plot_logistic_model <- function(df, outcome = "outcome", title = "", base_size =
 ##########################################################################################
 # COMPARE MODELS
 ##########################################################################################
-#' @title Compare logistic regression models models
+#' @title Compare logistic regression models
 #' @param model1 object glm model
 #' @param model2 object glm model
 #' @importFrom stats pchisq
@@ -129,7 +129,7 @@ output_compare_model_logistic <- function(model1, model2) {
 #' ASSUMPTIONS  \cr
 #' (1) Linearity between continuous predictors and the logit (test whether the interaction term between the predictor and its log transformation is significant) \cr
 #' (2) Independence of errors \cr
-#' (3) No multicolinearity \cr
+#' (3) No multicollinearity \cr
 #' @import ggfortify
 #' @keywords logistic regression
 #' @export

@@ -25,7 +25,7 @@ test_that("plot_cfa_gg returns a ggplot that builds for every layout", {
     p <- quiet_plot_cfa_gg(fit, what = "std", layout = layout)
     expect_s3_class(p, "ggplot")
     expect_no_error(suppressWarnings(ggplot2::ggplot_build(p)))
-    expect_equal(p$labels$title, paste0("Standardised Estimates — ", layout))
+    expect_equal(p$labels$title, paste0("Standardized Estimates — ", layout))
   }
 })
 
@@ -54,7 +54,7 @@ test_that("plot_cfa_gg labels the edges with lavaan unstandardized estimates", {
   reference <- estimates[estimates$op == "=~", ]
   expected <- reference$est[match(paste(loadings$lhs, loadings$rhs), paste(reference$lhs, reference$rhs))]
   expect_equal(loadings$display, formatC(expected, digits = 3, format = "f"))
-  expect_equal(p$labels$title, "Unstandardised Estimates — tree")
+  expect_equal(p$labels$title, "Unstandardized Estimates — tree")
 })
 
 test_that("plot_cfa_gg draws one node per latent and observed variable", {
@@ -103,7 +103,7 @@ test_that("plot_cfa_gg omits covariance arcs for a single factor and rejects unk
 # plot_cfa
 ##########################################################################################
 plot_cfa_names <- paste0(rep(c("circle", "tree", "spring"), each = 3), "_",
-                         c("estimates", "standard_estimates", "parameters_wih_equality_constraints"))
+                         c("estimates", "standard_estimates", "parameters_with_equality_constraints"))
 
 test_that("plot_cfa returns a named list with one ggplot per layout and display", {
   withr::local_seed(1)

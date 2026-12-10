@@ -45,7 +45,7 @@ Defaults to \code{NULL}.}
 A named \code{list} with two elements:
 \describe{
   \item{\code{$summary}}{A single-row \code{data.frame} with whole-dataframe
-    counts: COLLUMNS, ROWS, TOTAL, EMPTY, null, NAN, na, INF, FIN, FACTOR.}
+    counts: COLUMNS, ROWS, TOTAL, EMPTY, null, NAN, na, INF, FIN, FACTOR.}
   \item{\code{$check}}{A per-column \code{data.frame} with the following
     fields:
     \describe{

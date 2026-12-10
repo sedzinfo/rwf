@@ -152,8 +152,8 @@ plot_cfa_gg <- function(model,
 
   # -- 6. Build plot --------------------------------------------------------
   plot_title <- switch(what,
-    std = "Standardised Estimates",
-    est = "Unstandardised Estimates",
+    std = "Standardized Estimates",
+    est = "Unstandardized Estimates",
     eq  = "Parameters with Equality Constraints"
   )
 
@@ -277,7 +277,7 @@ plot_cfa <- function(model, ...) {
   what_key <- c(
     est = "estimates",
     std = "standard_estimates",
-    eq = "parameters_wih_equality_constraints"
+    eq = "parameters_with_equality_constraints"
   )
 
   plots <- list()
@@ -332,7 +332,7 @@ report_cfa <- function(model, file = NULL, w = 10, h = 10) {
   group <- data.frame()
   if (model@Model@ngroups > 1) {
     group <- data.frame(
-      data.frame(GROUP_COLLUMN = lavaan::inspect(model, what = "group", add.labels = TRUE, add.class = TRUE, list.by.group = TRUE, drop.list.single.group = TRUE)),
+      data.frame(GROUP_COLUMN = lavaan::inspect(model, what = "group", add.labels = TRUE, add.class = TRUE, list.by.group = TRUE, drop.list.single.group = TRUE)),
       data.frame(GROUPS = lavaan::inspect(model, what = "group.label", add.labels = TRUE, add.class = TRUE, list.by.group = TRUE, drop.list.single.group = TRUE)),
       data.frame(NGROUPS = lavaan::inspect(model, what = "ngroups", add.labels = TRUE, add.class = TRUE, list.by.group = TRUE, drop.list.single.group = TRUE)),
       data.frame(OBSERVATIONS = lavaan::inspect(model, what = "nobs", add.labels = TRUE, add.class = TRUE, list.by.group = TRUE, drop.list.single.group = TRUE)),

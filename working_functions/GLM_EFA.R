@@ -107,7 +107,7 @@ plot_loadings<-function(model,matrix_type=NULL,title="",base_size=10,color=c("#5
 ##########################################################################################
 # PLOT SCREE
 ##########################################################################################
-#' @title Scree plot displaying the Kaiser and Jolife criteria for factor extraction
+#' @title Scree plot displaying the Kaiser and Jolliffe criteria for factor extraction
 #' @param df dataframe
 #' @param title plot title
 #' @param base_size base font size
@@ -148,7 +148,7 @@ plot_scree<-function(df,base_size=15,title="",color=c("#5F2C91","#5E912C")) {
 #' @param matrix_type "pattern" "structure" "all"
 #' @param sort if TRUE it will sort loadings
 #' @param ... arguments passed to psych::fa.sort
-#' @note Check to see if you have multicolinearity values above .8 in the matrix are problematic \cr
+#' @note Check to see if you have multicollinearity values above .8 in the matrix are problematic \cr
 #' Structure matrix represents Loadings after rotation \cr
 #' Pattern matrix represents Loadings before rotation \cr
 #' @importFrom psych fa.sort

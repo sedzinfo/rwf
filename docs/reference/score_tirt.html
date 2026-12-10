@@ -362,16 +362,18 @@ is assumed and a warning is issued.</p>
 <span class="r-in"><span>                                family <span class="op">=</span> <span class="st">"bernoulli"</span>, </span></span>
 <span class="r-in"><span>                                range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">scores_thurstonianIRT</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>lavaan-&gt;lav_predict_theta_blocks():  </span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span>    The (residual) variance matrix THETA is not positive definite; for the indicators involved, the factor scores ignore the residual covariances (and assume conditional independence).</span>
 <span class="r-in"><span><span class="va">scores</span><span class="op">&lt;-</span><span class="fu">score_tirt</span><span class="op">(</span><span class="va">patterns</span>,lambda<span class="op">=</span><span class="va">pars</span><span class="op">$</span><span class="va">lambda</span>,theta_diag<span class="op">=</span><span class="va">pars</span><span class="op">$</span><span class="va">theta_diag</span>,</span></span>
 <span class="r-in"><span>        tau<span class="op">=</span><span class="va">pars</span><span class="op">$</span><span class="va">tau</span>,Psi<span class="op">=</span><span class="va">pars</span><span class="op">$</span><span class="va">Psi</span>,nu<span class="op">=</span><span class="cn">NULL</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">reshape2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/reshape2/man/recast.html" class="external-link">recast</a></span><span class="op">(</span><span class="va">scores_thurstonianIRT</span>,formula<span class="op">=</span><span class="va">id</span><span class="op">~</span><span class="va">trait</span>,id.var<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   id  trait1   trait2   trait3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  1  0.2996 -1.20767  0.14264</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2 -0.9155  0.85794  0.64017</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  3 -0.6305  1.34407  0.87695</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  4 -0.9523 -0.40027  0.06206</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  5  0.9106 -0.01306 -0.10390</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  6  0.5347 -0.65726 -1.49623</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  1  0.2872 -1.10600  0.28669</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2 -1.0000  0.89186  0.54114</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  3 -0.6399  1.34287  0.89659</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  4 -0.9054 -0.39601  0.05922</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  5  0.8857 -0.05919 -0.21094</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  6  0.4649 -0.71926 -1.47569</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">scores</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    trait1   trait2   trait3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.2996 -1.20768  0.14263</span>

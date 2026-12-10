@@ -2,7 +2,7 @@
 % Please edit documentation in R/ML_NLP.R
 \name{clear_stopwords}
 \alias{clear_stopwords}
-\title{Remove stopwods}
+\title{Remove stopwords}
 \usage{
 clear_stopwords(text, stopwords = stopwords::stopwords("english"))
 }
@@ -12,7 +12,7 @@ clear_stopwords(text, stopwords = stopwords::stopwords("english"))
 \item{stopwords}{character words to remove}
 }
 \description{
-Remove stopwods
+Remove stopwords
 }
 \examples{
 text1<-"word_one word_two word_three"

@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_LOGISTIC_REGRESSION.R
 \name{output_compare_model_logistic}
 \alias{output_compare_model_logistic}
-\title{Compare logistic regression models models}
+\title{Compare logistic regression models}
 \usage{
 output_compare_model_logistic(model1, model2)
 }
@@ -12,7 +12,7 @@ output_compare_model_logistic(model1, model2)
 \item{model2}{object glm model}
 }
 \description{
-Compare logistic regression models models
+Compare logistic regression models
 }
 \examples{
 modelcategoricalpredictor <- glm(case ~ education, data = infert, family = binomial)

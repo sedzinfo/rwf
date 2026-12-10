@@ -7,7 +7,7 @@
 excel_confusion_matrix(
   df,
   workbook,
-  title = "Rows: Expected Collumns: Observed"
+  title = "Rows: Expected Columns: Observed"
 )
 }
 \arguments{

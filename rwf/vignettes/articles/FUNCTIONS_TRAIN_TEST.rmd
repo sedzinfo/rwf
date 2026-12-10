@@ -110,7 +110,7 @@ confusion(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
 confusion(observed=c(1,2,2,2,2),predicted=c(1,1,2,2,2))
 ```
 
-## Proportion Accutate
+## Proportion Accurate
 ```{r proportion_accurate}
 proportion_accurate(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
 ```

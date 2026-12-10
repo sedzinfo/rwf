@@ -20,7 +20,7 @@ A data frame with one row per element of \code{vector} and one column
 }
 \description{
 Splits each element of a character vector by a separator and
-returns theparts as columns of a data frame, one row per input element.
+returns the parts as columns of a data frame, one row per input element.
 }
 \examples{
 string <- paste0(

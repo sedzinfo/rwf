@@ -23,7 +23,7 @@ clear_text<-function(text) {
 ##########################################################################################
 # REMOVE STOPWORDS
 ##########################################################################################
-#' @title Remove stopwods
+#' @title Remove stopwords
 #' @param text character vector
 #' @param stopwords character words to remove
 #' @importFrom tm stopwords

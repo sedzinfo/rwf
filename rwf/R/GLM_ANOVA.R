@@ -932,10 +932,10 @@ report_factorial_anova <- function(df, dv, wid, within = NULL, within_full = NUL
   on.exit(options(old_options), add = TRUE)
   result <- emf <- list()
   post_hoc <- omnibus <- omnibus_effect_size <- data.frame()
-  collumn_design <- unique(c(wid, within, within_full, between, within_covariates, between_covariates))
-  testdata[, collumn_design] <- lapply(testdata[, collumn_design], as.factor)
+  column_design <- unique(c(wid, within, within_full, between, within_covariates, between_covariates))
+  testdata[, column_design] <- lapply(testdata[, column_design], as.factor)
 
-  testdata <- plyr::ddply(testdata, collumn_design, plyr::numcolwise(mean, na.rm = TRUE))
+  testdata <- plyr::ddply(testdata, column_design, plyr::numcolwise(mean, na.rm = TRUE))
   factor_index <- which(names(testdata) %in% unique(c(within, within_full, between)))
   descriptives <- compute_aggregate(df = testdata, iv = factor_index, file = NULL)
 

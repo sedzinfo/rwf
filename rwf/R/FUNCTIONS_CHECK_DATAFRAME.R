@@ -30,7 +30,7 @@
 #' @return A named \code{list} with two elements:
 #' \describe{
 #'   \item{\code{$summary}}{A single-row \code{data.frame} with whole-dataframe
-#'     counts: COLLUMNS, ROWS, TOTAL, EMPTY, null, NAN, na, INF, FIN, FACTOR.}
+#'     counts: COLUMNS, ROWS, TOTAL, EMPTY, null, NAN, na, INF, FIN, FACTOR.}
 #'   \item{\code{$check}}{A per-column \code{data.frame} with the following
 #'     fields:
 #'     \describe{
@@ -111,7 +111,7 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
   check_df <- data.frame(NAMES = names(df), do.call(rbind, lapply(check_df, function(x) 
     as.data.frame(x, stringsAsFactors = FALSE))), stringsAsFactors = FALSE, check.names = FALSE)
   summary_dataframe <- data.frame(
-    COLLUMNS = length(df),
+    COLUMNS = length(df),
     ROWS = nrow(df),
     TOTAL = length(df) * nrow(df),
     EMPTY = sum(as.numeric(check_df$EMPTY), na.rm = TRUE),
@@ -297,7 +297,7 @@ cdff <- function(df, name_length = (getOption("width") / 3), digits = 2, nunique
 
   # Summary — reuse check_df instead of re-scanning df
   summary_dataframe <- data.frame(
-    COLLUMNS = length(df),
+    COLUMNS = length(df),
     ROWS = nrow(df),
     TOTAL = length(df) * nrow(df),
     EMPTY = sum(as.numeric(check_df$EMPTY), na.rm = TRUE),

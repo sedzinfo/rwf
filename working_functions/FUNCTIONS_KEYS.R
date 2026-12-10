@@ -26,7 +26,7 @@ questions_by_keys <- function(key) {
 ##########################################################################################
 #' @title Build a question-to-dimension mapping table
 #' @description Returns a data frame that maps each question to its dimension,
-#' including questionrder, short dimension name, and full dimension
+#' including question order, short dimension name, and full dimension
 #' description. Useful for documenting scoring keys and validating test
 #' structure.
 #' @inheritParams questions_by_keys

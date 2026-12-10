@@ -200,10 +200,10 @@ result_confusion_performance<-function(observed,predicted,step=.1,base_size=10,t
   for(i in seq(min_predicted,max_predicted,by=step)) {
     confusion(observed=observed,predicted=ifelse(predicted>i,1,0))
     cmatrix<-confusion_matrix_percent(observed=observed,predicted=ifelse(predicted>i,1,0))
-    collumn_proportion<-data.frame(Collumn_Observed=t(as.numeric(cmatrix[1:(nrow(cmatrix)-2),length(cmatrix)])))
+    column_proportion<-data.frame(Column_Observed=t(as.numeric(cmatrix[1:(nrow(cmatrix)-2),length(cmatrix)])))
     row_proportion<-data.frame(Row_Predicted=t(as.numeric(cmatrix[nrow(cmatrix),1:(length(cmatrix)-2)])))
     overall<-as.numeric(cmatrix[nrow(cmatrix),length(cmatrix)])
-    result<-data.frame(cut_point=i,Overall=overall,collumn_proportion,row_proportion)
+    result<-data.frame(cut_point=i,Overall=overall,column_proportion,row_proportion)
     df_cut_performance<-plyr::rbind.fill(df_cut_performance,result)
   }
   cp<-reshape2::melt(df_cut_performance,id.vars="cut_point")

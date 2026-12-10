@@ -53,7 +53,7 @@ Stevens (2002) recommends investigating cases with values greater than three tim
 ASSUMPTIONS  \cr
 (1) Linearity between continuous predictors and the logit (test whether the interaction term between the predictor and its log transformation is significant) \cr
 (2) Independence of errors \cr
-(3) No multicolinearity \cr
+(3) No multicollinearity \cr
 }
 \examples{
 modelcategoricalpredictor0 <- glm(case ~ education, data = infert, family = binomial)

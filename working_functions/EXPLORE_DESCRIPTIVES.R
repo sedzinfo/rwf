@@ -50,7 +50,7 @@ compute_descriptives <- function(df, dv, iv = NULL, file = NULL) {
   comment <- list(
     factor = "independent variable",
     levels = "levels of independent variable\n\ndiscrete variables observed in independent variable",
-    variable = "dependent variable\n\ncontinous variable",
+    variable = "dependent variable\n\ncontinuous variable",
     n = "sample size",
     mean = "measure of central tendency\n\nmean",
     sd = "measure of dispersion\nstandard deviation\n\nlow values indicate low dispersion of observations from the mean",
@@ -63,7 +63,7 @@ compute_descriptives <- function(df, dv, iv = NULL, file = NULL) {
     skew = "skewness\nnegative values indicate a left skewed distribution\n\npositive values indicate a right skewed distribution\n\ndeviations from 0 indicate deviation from normality",
     kurtosis = "kurtosis\n\nnegative values generally indicate flat peak\n\npositive values generally indicate sharp peak\n\ndeviations from 0 indicate deviation from normality",
     se = "measure of dispersion\n\nstandard error\n\nlow values indicate low dispersion of observations from the mean",
-    IQR = "measure of dispersion\n\ninterquantile range\n\nthe range around the median where 50% of observations fall",
+    IQR = "measure of dispersion\n\ninterquartile range\n\nthe range around the median where 50% of observations fall",
     Q0.1 = "percentile\n\n10% of observations fall bellow this value",
     Q0.25 = "percentile\n\n25% of observations fall bellow this value",
     Q0.5 = "percentile\n\n50% of observations fall bellow this value",

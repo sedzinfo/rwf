@@ -48,7 +48,7 @@ round_dataframe <- function(df, digits = 0, type = "round") {
   return(df)
 }
 ##########################################################################################
-# CHANGE DATA TYPE OF COLLUMNS IN DATA FRAME
+# CHANGE DATA TYPE OF COLUMNS IN DATA FRAME
 ##########################################################################################
 #' @title Convert column data types in a data frame
 #' @description Converts all or selected columns in a data frame to a

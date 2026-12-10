@@ -9,7 +9,7 @@ data_frame_index(nrow, ncol)
 \arguments{
 \item{nrow}{number of rows}
 
-\item{ncol}{number of collumns}
+\item{ncol}{number of columns}
 }
 \description{
 dataframe index

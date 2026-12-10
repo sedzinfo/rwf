@@ -405,7 +405,7 @@ excel_critical_value <- function(df, workbook, sheet = "output", title = NULL, c
 #' wb <- openxlsx::createWorkbook()
 #' excel_confusion_matrix(cm, wb)
 #' openxlsx::saveWorkbook(wb, file, TRUE)
-excel_confusion_matrix <- function(df, workbook, title = "Rows: Expected Collumns: Observed") {
+excel_confusion_matrix <- function(df, workbook, title = "Rows: Expected Columns: Observed") {
   numFmt <- "#0"
   sheet <- "Confusion Matrix"
   comment <- NULL
@@ -478,7 +478,7 @@ report_dataframe <- function(df, file = NULL, type = "critical_value", ...) {
 ##########################################################################################
 #' @title dataframe index
 #' @param nrow number of rows
-#' @param ncol number of collumns
+#' @param ncol number of columns
 #' @keywords functions
 #' @export
 #' @examples

@@ -386,8 +386,8 @@ reference_cut_performance <- function(observed, predicted, step) {
     recall[is.nan(recall)] <- 0
     data.frame(cut_point = cut,
                Overall = round(sum(diag(counts)) / sum(counts), 2),
-               Collumn_Observed.1 = round(precision[[1]], 2),
-               Collumn_Observed.2 = round(precision[[2]], 2),
+               Column_Observed.1 = round(precision[[1]], 2),
+               Column_Observed.2 = round(precision[[2]], 2),
                Row_Predicted.1 = round(recall[[1]], 2),
                Row_Predicted.2 = round(recall[[2]], 2))
   })

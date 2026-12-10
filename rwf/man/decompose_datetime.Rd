@@ -2,7 +2,7 @@
 % Please edit documentation in R/FUNCTIONS_UNIX_TIME.R
 \name{decompose_datetime}
 \alias{decompose_datetime}
-\title{Decompose datetime objects to dataframe collumns}
+\title{Decompose datetime objects to dataframe columns}
 \usage{
 decompose_datetime(
   x,
@@ -33,7 +33,7 @@ WEEKDAY MONTH JULIAN QUARTER DAY_PERIOD}
 This argument is used if extended=TRUE}
 }
 \description{
-Decompose datetime objects to dataframe collumns
+Decompose datetime objects to dataframe columns
 }
 \examples{
 # a fixed date and time, so that the output is the same on every run

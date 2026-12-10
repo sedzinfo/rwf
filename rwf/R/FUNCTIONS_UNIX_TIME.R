@@ -16,7 +16,7 @@ convert_excel_unix_timestamp <- function(timestamp) {
 ##########################################################################################
 # DECOMPOSE DATE TIME
 ##########################################################################################
-#' @title Decompose datetime objects to dataframe collumns
+#' @title Decompose datetime objects to dataframe columns
 #' @param x datetime object
 #' @param format date time format
 #' @param origin Starting date. The default is the unix time origin "1970-01-01"
@@ -54,7 +54,7 @@ convert_excel_unix_timestamp <- function(timestamp) {
 #' )
 decompose_datetime <- function(x, format = "", origin = "1970-01-01", tz = "GMT", extended = FALSE, breaks = c(-1, 5, 13, 16, 20, 23), ...) {
   dt_pad <- function(x) stringr::str_pad(x, 2, pad = "0")
-  collumn_names <- c("YEAR", "MONTH_NUMERIC", "DAY_NUMERIC", "HOUR", "MINUTE", "SECOND", "MILLISECOND")
+  column_names <- c("YEAR", "MONTH_NUMERIC", "DAY_NUMERIC", "HOUR", "MINUTE", "SECOND", "MILLISECOND")
   dt <- as.POSIXct(x, format = format, origin = origin, tz = tz, na.rm = TRUE, ...)
   date_data <- str_mgsub(dt, c(" ", ":", "/", "-", ".", "."), ";", fixed = TRUE)
   separators_n <- max(stringr::str_count(date_data, ";"), na.rm = TRUE)
@@ -64,7 +64,7 @@ decompose_datetime <- function(x, format = "", origin = "1970-01-01", tz = "GMT"
     }
   }
   converted_date <- str_split(date_data, split = ";", include_original = FALSE)
-  names(converted_date)[1:length(converted_date)] <- collumn_names[1:length(converted_date)]
+  names(converted_date)[1:length(converted_date)] <- column_names[1:length(converted_date)]
   converted_date$FULL_DATE <- paste0(converted_date$YEAR, "-", dt_pad(converted_date$MONTH), "-", dt_pad(converted_date$DAY))
   if (length(converted_date) > 4) {
     converted_date$FULL_TIME <- paste0(dt_pad(converted_date$HOUR), ":", dt_pad(converted_date$MINUTE))

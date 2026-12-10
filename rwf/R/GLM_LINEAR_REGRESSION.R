@@ -346,7 +346,7 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
       output_separator("Outliers", output = result$outlier_test)
       output_separator("Durbin Watson", output = result$durbin_watson, instruction = instruction_durbin)
       if (nrow(vif) > 0) {
-        output_separator("MULTICOLINEARITY", output = result$vif, instruction = instruction_vif)
+        output_separator("MULTICOLLINEARITY", output = result$vif, instruction = instruction_vif)
       }
       output_separator("CALL", output = result$call)
     },
