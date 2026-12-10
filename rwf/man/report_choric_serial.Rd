@@ -33,11 +33,8 @@ d) a vector with elements of the two marginal frequencies (row and column) and t
 
 \item{...}{arguments passed to psych::polychoric}
 }
-\value{
-for tetrachoric and polychoric, the result of \code{psych::tetrachoric} or \code{psych::polychoric} (a list with \code{rho}, \code{tau} and others); for polyserial and biserial, a data frame of correlations
-}
 \description{
-Computes tetrachoric, polychoric, polyserial or biserial correlations; tetrachoric, polychoric and biserial ones are also plotted and written to PDF and Excel files when \code{file} is given.
+Report polychoric tetrachoric polyserial biserial correlation
 }
 \examples{
 report_choric_serial(generate_data(min=0,max=1,type="uniform"),

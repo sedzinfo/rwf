@@ -9,11 +9,8 @@ clear_text(text)
 \arguments{
 \item{text}{character vector}
 }
-\value{
-character vector of cleaned text
-}
 \description{
-Removes digits and punctuation from text, collapses spaces and changes it to lowercase.
+Clear text
 }
 \examples{
 text1<-"word_one word_two word_three"

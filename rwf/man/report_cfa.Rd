@@ -15,11 +15,8 @@ report_cfa(model, file = NULL, w = 10, h = 10)
 
 \item{h}{height of pdf file}
 }
-\value{
-list with \code{r_squared}, \code{fit_indices}, \code{parameters}, \code{modification_indices}, \code{sample_covariance}, \code{unstandardized_estimates}, \code{standardized_estimates}, \code{group}, \code{predict} (the data with the factor scores) and \code{call}
-}
 \description{
-Reports a lavaan CFA model: fit indices, R squared, parameters, modification indices and factor scores, with the path diagrams, printed and written to text, PDF and Excel files when \code{file} is given.
+Report
 }
 \examples{
 file = file.path(tempdir(), "cfa")

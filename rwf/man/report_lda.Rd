@@ -11,11 +11,8 @@ report_lda(model, file = NULL)
 
 \item{file}{output filename}
 }
-\value{
-list with \code{prior_counts}, \code{means}, \code{coefficients}, \code{terms}, \code{model_description}, \code{cmatrix} (from \code{confusion_matrix_percent}) and \code{call}
-}
 \description{
-Reports a linear discriminant analysis from \code{MASS::lda}: priors, group means, coefficients and the confusion matrix of its predictions, and writes them to an Excel file when \code{file} is given.
+Report for MASS::lda
 }
 \examples{
 model<-MASS::lda(case~.,data=infert)

@@ -15,11 +15,8 @@ plot_logistic_model(df, outcome = "outcome", title = "", base_size = 10)
 
 \item{base_size}{base font size}
 }
-\value{
-ggplot object
-}
 \description{
-Plots the outcome against each predictor, with the fitted logistic curve and the observed values.
+Logistic model plot
 }
 \examples{
 df <- data.frame(

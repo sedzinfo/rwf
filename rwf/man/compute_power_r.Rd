@@ -26,11 +26,8 @@ compute_power_r(
 
 \item{base_size}{base font size}
 }
-\value{
-list with \code{plot}, the power curve, and \code{power_table}, the power at each sample size
-}
 \description{
-Computes the power of the test of a correlation for every sample size from 10 to \code{n}, and plots the power curve.
+Compute r power curve
 }
 \examples{
 compute_power_r(n=100,r=.5,sig.level=.05,alternative=c("two.sided"))

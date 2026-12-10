@@ -29,9 +29,6 @@ compute_ability(
 
 \item{map}{vector from compute_map}
 }
-\value{
-list with \code{product} (the likelihood at each \code{eta}), \code{icc} (the likelihood, the posterior and the item curves), \code{ability_ml} (the maximum likelihood estimate) and \code{ability_map} (the maximum a posteriori estimate)
-}
 \description{
 Computes person ability for binary thurstonian coded items for a single dimension
 }

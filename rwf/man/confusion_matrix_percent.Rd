@@ -11,9 +11,6 @@ confusion_matrix_percent(observed, predicted)
 
 \item{predicted}{Vector of predicted variables. These are the predicted class labels.}
 }
-\value{
-data frame with the counts, the row and column sums, the proportion correct of each row and column (\code{p}) and the overall accuracy, as text with two decimals
-}
 \description{
 Generates a confusion matrix from observed and predicted values,including row and column percentages.
 }
@@ -22,13 +19,11 @@ This function creates a confusion matrix by comparing the observed (true) class 
 it calculates row and column percentages to provide a more detailed performance analysis.
 
 The function performs the following steps:
-\enumerate{
-  \item Computes the confusion matrix from the observed and predicted values.
-  \item Calculates the overall accuracy by dividing the sum of diagonal elements by the total number of observations.
-  \item Appends row and column sums to the confusion matrix.
-  \item Computes precision and recall for each class and appends these metrics to the matrix.
-  \item Returns a formatted data frame with the confusion matrix,row and column percentages,and overall accuracy.
-}
+1. Computes the confusion matrix from the observed and predicted values.
+2. Calculates the overall accuracy by dividing the sum of diagonal elements by the total number of observations.
+3. Appends row and column sums to the confusion matrix.
+4. Computes precision and recall for each class and appends these metrics to the matrix.
+5. Returns a formatted data frame with the confusion matrix,row and column percentages,and overall accuracy.
 }
 \note{
 Total measures-Accuracy: (TP+TN)/total\cr

@@ -24,9 +24,6 @@ sorted level (matches rwf's \code{confusion()} convention).}
 
 \item{title}{Plot title suffix.}
 }
-\value{
-ggplot object
-}
 \description{
 Draws a 2x2 confusion matrix (raw counts, shaded blue by magnitude)
 alongside the row, column and overall measures:

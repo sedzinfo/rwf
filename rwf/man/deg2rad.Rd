@@ -9,11 +9,8 @@ deg2rad(degrees)
 \arguments{
 \item{degrees}{degrees}
 }
-\value{
-angles in radians
-}
 \description{
-Converts angles from degrees to radians.
+Convert degrees to radians
 }
 \examples{
 deg2rad(180)

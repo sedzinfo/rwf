@@ -9,11 +9,8 @@ compute_dummy_comparisons(items)
 \arguments{
 \item{items}{number of items per block}
 }
-\value{
-number of comparisons
-}
 \description{
-Computes the number of pairwise comparisons among the items of a block, n(n-1)/2.
+Compute number of dummy comparisons
 }
 \examples{
 compute_dummy_comparisons(1)

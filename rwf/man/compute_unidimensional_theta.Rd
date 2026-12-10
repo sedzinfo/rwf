@@ -19,11 +19,8 @@ compute_unidimensional_theta(a, b = 0, g = 0, i = 1, d = 1.702, theta = 0)
 
 \item{theta}{numeric or vector theta}
 }
-\value{
-probability of a correct answer, one value for each theta
-}
 \description{
-Computes the probability of a correct answer at each theta with the four-parameter logistic model.
+Compute theta for unidimensional models
 }
 \note{
 when scaling constant=1 it has no effect in equation\cr

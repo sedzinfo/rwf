@@ -13,11 +13,8 @@ rank_df_to_binary(mydata, items, reverse = TRUE)
 
 \item{reverse}{if TRUE assumes that the highest value is first item in rank if FALSE the lowest value is the first item in rank}
 }
-\value{
-data frame with the binary comparisons of every block, as from \code{rank_to_binary}
-}
 \description{
-Converts a questionnaire of several blocks into binary pairwise comparisons, block by block.
+Convert scale to thurstonian binary with n items per block and n blocks
 }
 \examples{
 set.seed(12345)

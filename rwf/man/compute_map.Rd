@@ -13,11 +13,8 @@ compute_map(eta, mean = 0, sd = 1)
 
 \item{sd}{numeric}
 }
-\value{
-vector of prior weights, one for each value of \code{eta}, that sum to 1
-}
 \description{
-Computes normal prior weights for a grid of ability values, scaled to sum to 1.
+Simulate prior distribution
 }
 \examples{
 eta<-seq(-6,6,by=0.1)

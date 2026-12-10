@@ -11,11 +11,8 @@ generate_matrix_A(blocks = 3, items = 3)
 
 \item{items}{number of items per block}
 }
-\value{
-matrix with one row per comparison and one column per item: 1 for the first item of the pair, -1 for the second and 0 otherwise
-}
 \description{
-Generates the design matrix A of a forced-choice questionnaire, which codes every pairwise comparison of the items within each block.
+Generate Matrix A
 }
 \examples{
 generate_matrix_A(blocks=3,items=3)

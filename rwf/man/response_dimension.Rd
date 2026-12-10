@@ -13,11 +13,8 @@ response_dimension(response, dimensions, items)
 
 \item{items}{item comparisons}
 }
-\value{
-vector of the picked elements, group by group
-}
 \description{
-Picks the elements at the given positions from each consecutive group of \code{dimensions} elements of a vector.
+index parameter and items relative to their dimensions
 }
 \examples{
 response_dimension(c(1:18),3,c(1,2))

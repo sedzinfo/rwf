@@ -9,11 +9,8 @@ tag_pos(text)
 \arguments{
 \item{text}{character vector}
 }
-\value{
-list with \code{POStagged}, the text with a tag after each word, and \code{POStags}, the tags
-}
 \description{
-Tags the part of speech of every word with the openNLP maximum entropy tagger.
+Part of speech tagging
 }
 \examples{
 text1<-"word_one word_two word_three"

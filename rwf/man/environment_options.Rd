@@ -6,11 +6,8 @@
 \usage{
 environment_options()
 }
-\value{
-invisible list with the previous value of the \code{verbose} option; called to set the options
-}
 \description{
-Sets session options: UTF-8 encoding, 4 significant digits, no scientific notation, longer printing and warning limits, and no verbose output.
+Load environment options
 }
 \examples{
 environment_options()

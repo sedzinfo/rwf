@@ -15,9 +15,6 @@ report_dataframe(df, file = NULL, type = "critical_value", ...)
 
 \item{...}{arguments passed to excel_critical_value or to excel_matrix}
 }
-\value{
-\code{df} when \code{file} is \code{NULL}; otherwise no useful value, and \code{df} is written to an Excel file
-}
 \description{
 Useful for generic data where conditional formatting of a specific column is required
 }

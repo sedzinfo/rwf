@@ -15,9 +15,6 @@ plot_roc(observed, predicted, base_size = 10, title = "")
 
 \item{title}{String representing the title of the plot. Defaults to an empty string.}
 }
-\value{
-list of two ggplot objects, one for each order of the class levels, printed and returned invisibly
-}
 \description{
 Generates a ROC curve from observed outcomes and predicted probabilities.
 }
@@ -26,11 +23,9 @@ This function generates a ROC curve to evaluate the performance of a binary clas
 The ROC curve is a plot of the true positive rate (TPR) against the false positive rate (FPR) at various threshold settings.
 
 The function performs the following steps:
-\enumerate{
-  \item Computes the ROC curve and its confidence interval using \code{pROC::roc}.
-  \item Generates ROC plots for both reversed and non-reversed order of class levels.
-  \item Creates a list of ROC plots,each with an AUC value,control level,and direction.
-}
+1. Computes the ROC curve and its confidence interval using `pROC::roc`.
+2. Generates ROC plots for both reversed and non-reversed order of class levels.
+3. Creates a list of ROC plots,each with an AUC value,control level,and direction.
 
 The output is a list of ggplot objects representing the ROC curves for different class level orders.
 }

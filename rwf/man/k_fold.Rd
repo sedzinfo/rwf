@@ -13,18 +13,6 @@ k_fold(df, model_formula, k = 10)
 
 \item{k}{Integer value representing the number of folds. Defaults to 10.}
 }
-\value{
-list with
-\describe{
-  \item{f}{the folds: \code{index}, \code{train}, \code{test}, \code{x_test} and \code{y_test}, each a list with one element per fold (\code{f1}, \code{f2}, ...)}
-  \item{index}{the fold of each row}
-  \item{model_formula}{the model formula}
-  \item{variables}{names of the variables in the model formula}
-  \item{predictors}{names of the predictors}
-  \item{outcome}{name of the outcome}
-  \item{xgb}{xgboost data for each fold: \code{train} and \code{test} DMatrix objects, \code{evals}, \code{watchlist}, \code{ytrain} and \code{ytest}}
-}
-}
 \description{
 Splits a dataframe into train and test dataframes for model evaluation. Prepared data include data objects for xgboost.
 }
@@ -33,6 +21,15 @@ This function performs k-fold cross-validation by splitting the input dataframe 
 Each fold serves as a test set once,while the remaining k-1 folds form the training set.
 
 The function prepares data objects for xgboost model training and evaluation, including train / test datasets and xgboost DMatrix objects.
+
+The output is a list containing the following elements:
+-`f`: List of train and test datasets for each fold.
+-`index`: Vector of fold indices.
+-`model_formula`: Model formula used for generating the datasets.
+-`variables`: Names of the variables in the model formula.
+-`predictors`: Names of the predictor variables.
+-`outcome`: Name of the outcome variable.
+-`xgb`: List of xgboost DMatrix objects for training and testing.
 }
 \examples{
 # Example with the 'infert' dataset

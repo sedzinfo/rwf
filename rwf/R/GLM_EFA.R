@@ -2,14 +2,12 @@
 # LOADINGS PLOT STACKED WITH CORRELATION
 ##########################################################################################
 #' @title Plot loadings
-#' @description Plots the loadings of a psych EFA model as bar charts, next to a heatmap of the correlation matrix.
 #' @param model psych EFA model
 #' @param matrix_type "pattern" "structure"
 #' @param title plot title
 #' @param base_size base font size
 #' @param color color ranges for heatmap
 #' @param sort TRUE or FALSE sort loadings
-#' @return list with \code{correlation_loadings}, the correlation heatmap beside the stacked loadings, and \code{plot_barplot}, the loadings of each factor; the plots are printed and the list is returned invisibly
 #' @import ggplot2
 #' @import grid
 #' @importFrom reshape2 melt
@@ -110,12 +108,10 @@ plot_loadings<-function(model,matrix_type=NULL,title="",base_size=10,color=c("#5
 # PLOT SCREE
 ##########################################################################################
 #' @title Scree plot displaying the Kaiser and Jolife criteria for factor extraction
-#' @description Plots the eigenvalues of the correlation matrix, with lines at 1 (Kaiser criterion) and 0.7 (Jolliffe criterion).
 #' @param df dataframe
 #' @param title plot title
 #' @param base_size base font size
 #' @param color color of line and point outline
-#' @return ggplot object
 #' @import ggplot2
 #' @importFrom reshape2 melt
 #' @keywords EFA
@@ -147,13 +143,11 @@ plot_scree<-function(df,base_size=15,title="",color=c("#5F2C91","#5E912C")) {
 # FACTOR PATTERN STRUCTURE MATRIX
 ##########################################################################################
 #' @title Pattern and structure matrix
-#' @description Returns the pattern or structure loadings of a psych EFA model as a table, leaving loadings below the cut point blank.
 #' @param model psych EFA model
 #' @param cut cut point for loadings
 #' @param matrix_type "pattern" "structure" "all"
 #' @param sort if TRUE it will sort loadings
 #' @param ... arguments passed to psych::fa.sort
-#' @return data frame with the matrix type, the variable and one column per factor; loadings below \code{cut} are empty strings
 #' @note Check to see if you have multicolinearity values above .8 in the matrix are problematic \cr
 #' Structure matrix represents Loadings after rotation \cr
 #' Pattern matrix represents Loadings before rotation \cr
@@ -203,7 +197,6 @@ model_loadings<-function(model,cut=NULL,matrix_type="pattern",sort=TRUE,...) {
 #' @description Root Mean Squared Residual Number of absolute residuals > 0.05  Proportion of absolute residuals > 0.05. It can either accept a psych EFA model or it can compare two correlation or covariance matrices
 #' @param model psych EFA model. It has to be a correlation or covariance matrix if data is not NULL
 #' @param data correlation or covariance matrix
-#' @return data frame with the root mean squared residual and the number and proportion of absolute residuals above 0.05, with their formulas
 #' @keywords EFA
 #' @export
 #' @examples
@@ -232,7 +225,6 @@ compute_residual_stats<-function(model,data=NULL) {
 # REPORT EFA
 ##########################################################################################
 #' @title Output EFA model
-#' @description Reports a psych EFA model with its plots, loadings, residuals, Bartlett's test, determinant and KMO, and writes them to PDF and Excel files when \code{file} is given.
 #' @param model psych EFA model
 #' @param df dataframe
 #' @param file output filename
@@ -241,7 +233,6 @@ compute_residual_stats<-function(model,data=NULL) {
 #' @param cut cut point for loadings
 #' @param base_size base font size
 #' @param scores if TRUE it will output factor scores in excel file
-#' @return list of tables: \code{correlations}, \code{npobs}, \code{residual_stats}, \code{determinant_test}, \code{bartlett_test} and \code{kmo_test}; also \code{loadings}, \code{instruction_loading_critical_values} and \code{weights} when the model has eigenvalues, and \code{scores} when \code{scores=TRUE}
 #' @note Orthogonal=varimax, Oblique=oblimin
 #' @keywords EFA
 #' @export

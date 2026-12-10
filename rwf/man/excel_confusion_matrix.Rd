@@ -17,9 +17,6 @@ excel_confusion_matrix(
 
 \item{title}{comment}
 }
-\value{
-no useful value; adds a sheet named "Confusion Matrix" to \code{workbook}
-}
 \description{
 Useful for correlation matrices since it uses conditional formatting for matrices
 }

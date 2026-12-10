@@ -23,15 +23,6 @@ result_confusion_performance(
 
 \item{title}{String representing the title of the plot. Defaults to an empty string.}
 }
-\value{
-list with
-\describe{
-  \item{plot_performance}{ggplot object of the proportion correct at each cut point}
-  \item{cut_performance}{data frame of the proportion correct at each cut point}
-  \item{cut}{the cut point with the highest mean proportion correct}
-  \item{confusion_matrix}{the confusion matrix at that cut point, from \code{confusion_matrix_percent}}
-}
-}
 \description{
 This function generates a plot to visualize the performance of a confusion matrix at various cut-off points. 
 It evaluates the proportion of correct classifications and identifies the optimal cut-off point.
@@ -41,12 +32,10 @@ This function evaluates the performance of a confusion matrix at different cut-o
 calculates the confusion matrix,and evaluates the proportion of correct classifications for each cut-off.
 
 The function generates a plot that includes:
-\itemize{
-  \item The proportion of correct classifications for different cut-off points.
-  \item Vertical lines indicating the optimal cut-off point.
-  \item A legend representing different performance metrics.
-  \item A caption showing the number of observations and the optimal cut-off point.
-}
+-The proportion of correct classifications for different cut-off points.
+-Vertical lines indicating the optimal cut-off point.
+-A legend representing different performance metrics.
+-A caption showing the number of observations and the optimal cut-off point.
 
 The function returns a list containing the plot,the data frame with cut-off performance,the optimal cut-off point,
 and the confusion matrix at the optimal cut-off.

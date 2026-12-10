@@ -26,11 +26,8 @@ plot_loadings(
 
 \item{sort}{TRUE or FALSE sort loadings}
 }
-\value{
-list with \code{correlation_loadings}, the correlation heatmap beside the stacked loadings, and \code{plot_barplot}, the loadings of each factor; the plots are printed and the list is returned invisibly
-}
 \description{
-Plots the loadings of a psych EFA model as bar charts, next to a heatmap of the correlation matrix.
+Plot loadings
 }
 \examples{
 model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)

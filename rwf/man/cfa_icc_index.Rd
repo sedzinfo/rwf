@@ -11,11 +11,8 @@ cfa_icc_index(nitems, nfactors = 3)
 
 \item{nfactors}{number of factors}
 }
-\value{
-list with \code{index_vector}, the new order of the items, and \code{index_matrix}, the item numbers with one column per factor
-}
 \description{
-Generates the order that turns items listed factor by factor, as in lavaan, into blocks with one item from each factor.
+index of items to convert from lavaan to thurstonian order for analysis
 }
 \examples{
 cfa_icc_index(nitems=18,nfactors=3)

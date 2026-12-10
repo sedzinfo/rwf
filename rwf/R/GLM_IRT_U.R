@@ -2,14 +2,12 @@
 # COMPUTE THETA
 ##########################################################################################
 #' @title Compute theta for unidimensional models
-#' @description Computes the probability of a correct answer at each theta with the four-parameter logistic model.
 #' @param a numeric discrimination parameter
 #' @param b numeric difficulty parameter
 #' @param g numeric guessing parameter
 #' @param i numeric inattentiveness parameter
 #' @param d numeric scaling constant usually a value 1.749 or 1.702
 #' @param theta numeric or vector theta
-#' @return probability of a correct answer, one value for each theta
 #' @note when scaling constant=1 it has no effect in equation\cr
 #'       when inattentiveness=1 and guessing=0 function computes a 2PL score\cr
 #'       when inattentiveness=1 and guessing!=0 function computes a 3PL score\cr
@@ -43,14 +41,12 @@ compute_unidimensional_theta <- function(a, b = 0, g = 0, i = 1, d = 1.702, thet
 # ESTIMATE ABILITY
 ##########################################################################################
 #' @title Compute theta for unidimensional models
-#' @description Estimates a person's ability from item responses with Newton-Raphson, under the 2PL or 3PL model.
 #' @param a numeric vector discrimination parameters
 #' @param b numeric vector difficulty parameters
 #' @param g numeric vector guessing parameters
 #' @param d numeric scaling constant usually it is a value that approximating 1.749
 #' @param u numeric vector responses
 #' @param lim_theta vector minimum and maximum value of theta
-#' @return ability estimate, kept within \code{lim_theta}
 #' @keywords IRT unidimensional
 #' @export
 #' @examples
@@ -120,10 +116,8 @@ compute_unidimensional_ability<-function(a,b,g=NULL,d=1.702,u,lim_theta=c(-6,6))
 # COMPUTE ITEM INFORMATION 1PL
 ##########################################################################################
 #' @title Compute item information for 1PL model
-#' @description Computes the information of a 1PL item at each theta.
 #' @param b numeric difficulty parameter
 #' @param theta numeric theta
-#' @return item information, one value for each theta
 #' @keywords IRT unidimensional
 #' @export
 #' @examples
@@ -146,11 +140,9 @@ compute_info_1pl<-function(b,theta) {
 # COMPUTE ITEM INFORMATION 2PL
 ##########################################################################################
 #' @title Compute item information for 2PL model
-#' @description Computes the information of a 2PL item at each theta.
 #' @param a numeric discrimination parameter
 #' @param b numeric difficulty parameter
 #' @param theta numeric theta
-#' @return item information, one value for each theta
 #' @keywords IRT unidimensional
 #' @export
 #' @examples
@@ -177,12 +169,10 @@ compute_info_2pl<-function(a,b,theta) {
 # COMPUTE ITEM INFORMATION 3PL
 ##########################################################################################
 #' @title Compute item information for 3PL model
-#' @description Computes the information of a 3PL item at each theta.
 #' @param a numeric discrimination parameter
 #' @param b numeric difficulty parameter
 #' @param g numeric guessing parameter
 #' @param theta numeric theta
-#' @return item information, one value for each theta
 #' @keywords IRT unidimensional
 #' @export
 #' @examples
@@ -205,9 +195,7 @@ compute_info_3pl<-function(a,b,g,theta) {
 # COMPUTE SE THETA
 ##########################################################################################
 #' @title Compute the SE of theta
-#' @description Computes the standard error of theta from the test information, as one over its square root.
 #' @param info numeric information
-#' @return standard error, one value for each information value
 #' @keywords IRT unidimensional
 #' @export
 #' @examples

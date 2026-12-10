@@ -2,12 +2,10 @@
 # CORRELATION MATRIX PLOT
 ##########################################################################################
 #' @title Correlation matrix plots
-#' @description Plots the upper triangle of a correlation matrix as a heatmap, with the coefficients in the cells.
 #' @param mydata correlation matrix
 #' @param title plot title
 #' @param base_size base font size
 #' @param fill_limits lower and upper limit for fill
-#' @return ggplot object
 #' @import ggplot2
 #' @importFrom reshape2 melt
 #' @keywords correlation
@@ -42,14 +40,12 @@ plot_corrplot<-function(mydata,title="",base_size=10,fill_limits=c(-1,0,1)) {
 # POWER
 ##########################################################################################
 #' @title Compute r power curve
-#' @description Computes the power of the test of a correlation for every sample size from 10 to \code{n}, and plots the power curve.
 #' @param n number of observations
 #' @param r correlation coefficient
 #' @param sig.level alpha (type I error probability)
 #' @param alternative a character string specifying the alternative hypothesis, which must be one of "two.sided" (default), "greater" or "less"
 #' @param title plot title
 #' @param base_size base font size
-#' @return list with \code{plot}, the power curve, and \code{power_table}, the power at each sample size
 #' @import ggplot2
 #' @importFrom pwr pwr.r.test
 #' @importFrom plyr rbind.fill
@@ -80,10 +76,8 @@ compute_power_r<-function(n=100,r=NULL,sig.level=0.05,alternative=c("two.sided",
 # POWER
 ##########################################################################################
 #' @title Compute correlation matrix 
-#' @description Computes power curves for the smallest, largest, mean and median absolute correlation of a correlation matrix.
 #' @param m correlation matrix
 #' @param ... arguments passed to compute_power_r
-#' @return list with \code{plot}, the four power curves on one page (a list of recorded plots), and \code{power_table}, the power at each sample size for the four correlations
 #' @keywords correlation
 #' @export
 #' @examples
@@ -111,7 +105,6 @@ compute_power_r_matrix<-function(m,...) {
 # CORRELATION MATRIX
 ##########################################################################################
 #' @title Report correlation matrix
-#' @description Computes correlations with p values, adjusted p values and confidence intervals, plots them, and writes them to PDF and Excel files when \code{file} is given.
 #' @param x	matrix or dataframe
 #' @param y	a second matrix or dataframe with the same number of rows as x
 #' @param file output filename
@@ -124,7 +117,6 @@ compute_power_r_matrix<-function(m,...) {
 #' @param alpha	alpha level of confidence intervals
 #' @param ci By default, confidence intervals are found. However, this leads to a great slowdown of speed. So, for just the rs, ts and ps, set ci=FALSE
 #' @param scatterplot if TRUE it will output scatterplots
-#' @return list of data frames: \code{r_lower}, \code{r_squared_lower}, \code{p_lower}, \code{p_lower_adjusted}, \code{t_lower}, \code{n_lower} and \code{se_lower} (the lower triangles of the matrices), \code{ci} (the confidence intervals) and \code{call} (the arguments used)
 #' @importFrom psych corr.test
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords correlation
@@ -189,7 +181,6 @@ report_correlation<-function(x,y=NULL,use="pairwise",method="pearson",adjust="ho
 # TETRACHORIC POLYCHORIC BISERIAL POLYSERIAL
 ##########################################################################################
 #' @title Report polychoric tetrachoric polyserial biserial correlation
-#' @description Computes tetrachoric, polychoric, polyserial or biserial correlations; tetrachoric, polychoric and biserial ones are also plotted and written to PDF and Excel files when \code{file} is given.
 #' @param x The input may be in one of four forms:\cr
 #' a) a data frame or matrix of dichotomous data (e.g., the lsat6 from the bock data set) or discrete numerical (i.e., not too many levels, e.g., the big 5 data set, bfi) for polychoric, or continuous for the case of biserial and polyserial\cr
 #' b) a 2 x 2 table of cell counts or cell frequencies (for tetrachoric) or an n x m table of cell counts (for both tetrachoric and polychoric)\cr
@@ -201,7 +192,6 @@ report_correlation<-function(x,y=NULL,use="pairwise",method="pearson",adjust="ho
 #' @param h height of pdf file
 #' @param type "tetrachoric" "polychoric" "polyserial" "biserial"
 #' @param ... arguments passed to psych::polychoric
-#' @return for tetrachoric and polychoric, the result of \code{psych::tetrachoric} or \code{psych::polychoric} (a list with \code{rho}, \code{tau} and others); for polyserial and biserial, a data frame of correlations
 #' @importFrom psych tetrachoric polyserial
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords correlation

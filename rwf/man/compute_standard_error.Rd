@@ -13,7 +13,7 @@ compute_standard_error(vector)
 A numeric scalar. The standard error of the mean.
 }
 \description{
-Computes the standard error of the mean, the standard deviation divided by the square root of the number of values.
+Compute the standard error of the mean
 }
 \examples{
 set.seed(1)

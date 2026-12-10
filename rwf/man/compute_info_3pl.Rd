@@ -15,11 +15,8 @@ compute_info_3pl(a, b, g, theta)
 
 \item{theta}{numeric theta}
 }
-\value{
-item information, one value for each theta
-}
 \description{
-Computes the information of a 3PL item at each theta.
+Compute item information for 3PL model
 }
 \examples{
 compute_info_3pl(a=1.5,b=1,g=.2,theta=-3)

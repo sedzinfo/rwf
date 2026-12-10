@@ -11,11 +11,8 @@ report_irt(model, file = NULL)
 
 \item{file}{output filename}
 }
-\value{
-list with \code{model_coefficients}, \code{model_coefficients_oblimin}, \code{model_options}, \code{model_call}, \code{q3_matrix}, \code{exp_residuals}, \code{item_fit}, \code{g2_fit} and \code{m2_fit} (an error message when M2 cannot be computed)
-}
 \description{
-Reports a mirt model: coefficients, item fit, local independence (Q3), residuals and model fit, and writes them to an Excel file when \code{file} is given.
+Output for irt model
 }
 \examples{
 set.seed(12345)

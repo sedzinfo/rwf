@@ -20,9 +20,4 @@ Uninstalls every package that is not part of the R base or
   \strong{Warning:} this operation is irreversible. All third-party packages
   will need to be reinstalled afterwards.
 }
-\examples{
-\dontrun{
-remove_user_packages()
-}
-}
 \keyword{functions}

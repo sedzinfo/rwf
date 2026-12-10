@@ -17,9 +17,4 @@ Compares the set of currently installed packages against the
   CRAN contains thousands of packages, so this function can take a very
   long time and requires a large amount of disk space.
 }
-\examples{
-\dontrun{
-install_all_packages()
-}
-}
 \keyword{functions}

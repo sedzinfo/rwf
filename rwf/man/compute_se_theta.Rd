@@ -9,11 +9,8 @@ compute_se_theta(info)
 \arguments{
 \item{info}{numeric information}
 }
-\value{
-standard error, one value for each information value
-}
 \description{
-Computes the standard error of theta from the test information, as one over its square root.
+Compute the SE of theta
 }
 \examples{
 compute_se_theta(1)

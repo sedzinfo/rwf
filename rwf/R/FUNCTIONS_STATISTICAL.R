@@ -232,7 +232,6 @@ compute_kurtosis <- function(vector) {
 # COMPUTE STANDARD ERROR
 ##########################################################################################
 #' @title Compute the standard error of the mean
-#' @description Computes the standard error of the mean, the standard deviation divided by the square root of the number of values.
 #' @param vector Numeric vector. Missing values are removed before computation.
 #' @return A numeric scalar. The standard error of the mean.
 #' @export
@@ -249,9 +248,7 @@ compute_standard_error <- function(vector) {
 # COMPUTE CONFIDENCE INTERVAL
 ##########################################################################################
 #' @title Compute confidence interval
-#' @description Computes the half-width of the 95\% confidence interval of the mean, from the normal distribution.
 #' @param vector vector
-#' @return half-width of the 95\% confidence interval, 1.96 times the standard error
 #' @keywords functions statistical
 #' @export
 #' @examples

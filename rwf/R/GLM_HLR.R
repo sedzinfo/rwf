@@ -2,7 +2,6 @@
 # REPORT HLR
 ##########################################################################################
 #' @title Report HLR
-#' @description Compares nested multilevel models of each outcome with likelihood-ratio tests: intercept only, random intercept, random intercept with the predictor and, when it can be fitted, random slope.
 #' @param df dataframe
 #' @param corlist Numeric outcome index
 #' @param factorlist Numeric predictor index
@@ -10,7 +9,6 @@
 #' @param random_effect Character random effect name
 #' @param file Character file
 #' @param sheet Character sheet
-#' @return data frame with one row per model and outcome: the outcome, the model, its fixed and random formulas, and the \code{anova} comparison (AIC, BIC, log likelihood, likelihood ratio and p value)
 #' @importFrom nlme gls
 #' @importFrom nlme lme
 #' @importFrom plyr rbind.fill

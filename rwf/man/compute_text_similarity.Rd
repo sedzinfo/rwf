@@ -11,11 +11,8 @@ compute_text_similarity(text1, text2)
 
 \item{text2}{character vector}
 }
-\value{
-one-row data frame: \code{tversky}, \code{intersect} (number of shared words), \code{intersect_weight} (sum of the products of their counts), \code{setdiff1} and \code{setdiff2} (number of words found only in \code{text1} or only in \code{text2}), and \code{lengtht1} and \code{lengtht2} (number of words in each)
-}
 \description{
-Compares two vectors of words: their Tversky index, the words they share and the words found in only one of them.
+Text similarity measures
 }
 \examples{
 text1<-"word_one word_two word_three"

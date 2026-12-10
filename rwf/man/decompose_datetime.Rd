@@ -32,11 +32,8 @@ WEEKDAY MONTH JULIAN QUARTER DAY_PERIOD}
 \item{...}{arguments passed to as.POSIXct
 This argument is used if extended=TRUE}
 }
-\value{
-data frame with YEAR, MONTH_NUMERIC and DAY_NUMERIC, HOUR, MINUTE and SECOND when the input has a time, FULL_DATE and, with a time, FULL_TIME; with \code{extended=TRUE}, QUARTER, MONTH, JULIAN, WEEKDAY and DAY_PERIOD come first
-}
 \description{
-Splits dates and times into columns for the year, month, day, hour, minute and second, and with \code{extended=TRUE} adds the quarter, month name, Julian day, weekday and part of the day.
+Decompose datetime objects to dataframe collumns
 }
 \examples{
 # a fixed date and time, so that the output is the same on every run
