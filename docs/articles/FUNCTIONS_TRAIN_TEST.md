@@ -285,7 +285,7 @@ Scale all data between 0 and 1
     ##         1 1 1
     ##         2 0 3
 
-## Proportion Accutate
+## Proportion Accurate
 
 [`proportion_accurate`](https://sedzinfo.github.io/rwf/reference/proportion_accurate.md)`(``observed``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``4``,``5``,``10``)``,predicted``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``4``,``5``,``11``)``)`
 
