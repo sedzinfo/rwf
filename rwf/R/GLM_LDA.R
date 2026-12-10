@@ -2,8 +2,10 @@
 # LDA
 ##########################################################################################
 #' @title Report for MASS::lda
+#' @description Reports a linear discriminant analysis from \code{MASS::lda}: priors, group means, coefficients and the confusion matrix of its predictions, and writes them to an Excel file when \code{file} is given.
 #' @param model object from MASS::lda
 #' @param file output filename
+#' @return list with \code{prior_counts}, \code{means}, \code{coefficients}, \code{terms}, \code{model_description}, \code{cmatrix} (from \code{confusion_matrix_percent}) and \code{call}
 #' @importFrom stats get_all_vars
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords ML

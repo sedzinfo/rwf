@@ -29,8 +29,11 @@ report_hlr(
 
 \item{sheet}{Character sheet}
 }
+\value{
+data frame with one row per model and outcome: the outcome, the model, its fixed and random formulas, and the \code{anova} comparison (AIC, BIC, log likelihood, likelihood ratio and p value)
+}
 \description{
-Report HLR
+Compares nested multilevel models of each outcome with likelihood-ratio tests: intercept only, random intercept, random intercept with the predictor and, when it can be fitted, random slope.
 }
 \examples{
 report_hlr(df=infert,corlist=8,factorlist=1,

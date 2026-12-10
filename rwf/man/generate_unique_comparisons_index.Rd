@@ -9,8 +9,11 @@ generate_unique_comparisons_index(items)
 \arguments{
 \item{items}{number of items}
 }
+\value{
+two-column matrix (\code{i1}, \code{i2}) with one row per pair
+}
 \description{
-Generate index for unique comparisons
+Generates every pair of items in a block, with the lower item number first.
 }
 \examples{
 generate_unique_comparisons_index(1)

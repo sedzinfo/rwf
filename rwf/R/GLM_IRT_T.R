@@ -2,8 +2,10 @@
 # GENERATE MATRIX A
 ##########################################################################################
 #' @title Generate Matrix A
+#' @description Generates the design matrix A of a forced-choice questionnaire, which codes every pairwise comparison of the items within each block.
 #' @param blocks number of blocks
 #' @param items number of items per block
+#' @return matrix with one row per comparison and one column per item: 1 for the first item of the pair, -1 for the second and 0 otherwise
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -23,7 +25,9 @@ generate_matrix_A<-function(blocks=3,items=3) {
 # GENERATE INDEX FOR ITEM COMPARISONS
 ##########################################################################################
 #' @title Compute number of dummy comparisons
+#' @description Computes the number of pairwise comparisons among the items of a block, n(n-1)/2.
 #' @param items number of items per block
+#' @return number of comparisons
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -41,7 +45,9 @@ compute_dummy_comparisons<-function(items) {
 # GENERATE INDEX FOR ITEM COMPARISONS
 ##########################################################################################
 #' @title Generate index for unique comparisons
+#' @description Generates every pair of items in a block, with the lower item number first.
 #' @param items number of items
+#' @return two-column matrix (\code{i1}, \code{i2}) with one row per pair
 #' @importFrom plyr rbind.fill
 #' @keywords tirt irt
 #' @export
@@ -66,7 +72,9 @@ generate_unique_comparisons_index<-function(items) {
 # INCREASE INDEX
 ##########################################################################################
 #' @title index dataframe picks
+#' @description Generates the item positions of each block, one row per block.
 #' @inheritParams generate_matrix_A
+#' @return matrix with one row per block and one column per item, numbering the items of all blocks in sequence
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -86,7 +94,9 @@ increase_index<-function(blocks,items){
 # GENERATE COMPARISONS MATRIX
 ##########################################################################################
 #' @title Generate comparisons matrix
+#' @description Generates the comparison matrix of one block: one row per pair of items, with 1 for the first item and -1 for the second.
 #' @inheritParams generate_unique_comparisons_index
+#' @return matrix with one row per pair of items and one column per item
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -109,7 +119,9 @@ generate_comparisons_matrix<-function(items) {
 # GENERATE MATRIX lambda HAT
 ##########################################################################################
 #' @title Generate matrix lambda for specified number of comparisons
+#' @description Generates the comparison matrices of all blocks, stacked on top of each other.
 #' @inheritParams generate_matrix_A
+#' @return matrix with one row per comparison of all blocks and one column per item of a block
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -124,9 +136,11 @@ generate_matrix_lambda_hat<-function(blocks=3,items=3) {
 # RANK BLOCK TO BINARY
 ##########################################################################################
 #' @title Convert scale to thurstonian binary with n items per ranking block
+#' @description Converts the scores or ranks of the items of one block into the binary outcome of every pairwise comparison.
 #' @param mydata dataframe
 #' @param items number of items in block
 #' @param reverse if TRUE assumes that the highest value is first item in rank if FALSE the lowest value is the first item in rank
+#' @return 0/1 matrix with one column per pair of items, named like \code{i12}: 1 when the first item has the higher value, or with \code{reverse=FALSE} when it does not
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -159,7 +173,9 @@ rank_to_binary<-function(mydata,items,reverse=TRUE) {
 # RANK DATAFRAME TO BINARY
 ##########################################################################################
 #' @title Convert scale to thurstonian binary with n items per block and n blocks
+#' @description Converts a questionnaire of several blocks into binary pairwise comparisons, block by block.
 #' @inheritParams rank_to_binary
+#' @return data frame with the binary comparisons of every block, as from \code{rank_to_binary}
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -264,7 +280,9 @@ name_triplet_pairs<-function(n,prefix="i",sep="",strict=TRUE) {
 # RANK BINARY TO TRIPLETS
 ##########################################################################################
 #' @title Convert thurstonian binary triplets to scale
+#' @description Converts the three binary comparisons of a triplet back into the rank of each item.
 #' @param mydata dataframe
+#' @return data frame with the columns \code{item1}, \code{item2} and \code{item3}, holding ranks from 1 (lowest) to 3 (highest)
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -298,9 +316,11 @@ rank3_to_triplets<-function(mydata) {
 # RESPONSE DIMENSION
 ##########################################################################################
 #' @title index parameter and items relative to their dimensions
+#' @description Picks the elements at the given positions from each consecutive group of \code{dimensions} elements of a vector.
 #' @param response vector one to number of items
 #' @param dimensions number of dimensions
 #' @param items item comparisons
+#' @return vector of the picked elements, group by group
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -319,8 +339,10 @@ response_dimension<-function(response,dimensions,items) {
 # INDEX FROM LAVAAN TO THURSTONIAN
 ##########################################################################################
 #' @title index of items to convert from lavaan to thurstonian order for analysis
+#' @description Generates the order that turns items listed factor by factor, as in lavaan, into blocks with one item from each factor.
 #' @param nitems number of items in the questionnaire
 #' @param nfactors number of factors
+#' @return list with \code{index_vector}, the new order of the items, and \code{index_matrix}, the item numbers with one column per factor
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -343,10 +365,12 @@ cfa_icc_index<-function(nitems,nfactors=3) {
 # ITEM CHARACTERISTIC CURVE FOR CFA INPUT
 ##########################################################################################
 #' @title Select responses for each dimension
+#' @description Computes the probability of a binary outcome at each ability level, from the threshold, loading and error variance of a Thurstonian item.
 #' @param eta eta or ability
 #' @param gamma gamma or threshold
 #' @param lambda lambda or loading
 #' @param psi psi or error
+#' @return vector of probabilities, one for each value of \code{eta}
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -362,6 +386,7 @@ icc_cfa<-function(eta,gamma,lambda,psi) {
 #' @description Plot icc curves, computed with the compute_icc_thurstonian function, for binary thurstonian coded items for a single dimension
 #' @param mydata dataframe from compute_icc_thurstonian function
 #' @param title plot title
+#' @return ggplot object
 #' @import ggplot2
 #' @importFrom reshape2 melt
 #' @keywords tirt irt
@@ -392,6 +417,7 @@ plot_icc_thurstonian<-function(mydata,title="Item Characteristic Curve") {
 #' @param lambda lambda or loading
 #' @param psi psi or error
 #' @param plot if TRUE plots icc curves using the plot_icc_thurstonian function
+#' @return list with \code{icc}, a data frame with one column per item and \code{eta}, and \code{plot}, the ggplot object when \code{plot=TRUE} and \code{FALSE} otherwise
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -426,6 +452,7 @@ compute_icc_thurstonian<-function(eta,gamma,lambda,psi,plot=FALSE) {
 #' @param plot if TRUE plots icc curves using the plot_icc_thurstonian function
 #' @param response item responses
 #' @param map vector from compute_map
+#' @return list with \code{product} (the likelihood at each \code{eta}), \code{icc} (the likelihood, the posterior and the item curves), \code{ability_ml} (the maximum likelihood estimate) and \code{ability_map} (the maximum a posteriori estimate)
 #' @keywords tirt irt
 #' @export
 #' @examples
@@ -484,6 +511,7 @@ compute_ability<-function(response,eta,gamma,lambda,psi,plot=FALSE,map=compute_m
 #' @description Computes person ability for binary thurstonian coded items for a single dimension
 #' @param mydata item responses
 #' @param ... arguments passed to compute_ability
+#' @return vector of MAP ability estimates, one per row of \code{mydata}
 #' @keywords IRT Thurstonian
 #' @export
 #' @examples
@@ -517,9 +545,11 @@ compute_scores<-function(mydata,...) {
 # COMPUTE MAP
 ##########################################################################################
 #' @title Simulate prior distribution
+#' @description Computes normal prior weights for a grid of ability values, scaled to sum to 1.
 #' @param eta vector
 #' @param mean numeric
 #' @param sd numeric
+#' @return vector of prior weights, one for each value of \code{eta}, that sum to 1
 #' @keywords tirt irt 
 #' @export
 #' @examples

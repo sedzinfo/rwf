@@ -11,8 +11,11 @@ compute_power_r_matrix(m, ...)
 
 \item{...}{arguments passed to compute_power_r}
 }
+\value{
+list with \code{plot}, the four power curves on one page (a list of recorded plots), and \code{power_table}, the power at each sample size for the four correlations
+}
 \description{
-Compute correlation matrix
+Computes power curves for the smallest, largest, mean and median absolute correlation of a correlation matrix.
 }
 \examples{
 compute_power_r_matrix(m=stats::cor(mtcars,use="pairwise.complete.obs"),n=100)

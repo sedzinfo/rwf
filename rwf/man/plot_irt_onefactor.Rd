@@ -15,8 +15,11 @@ plot_irt_onefactor(model, theta = seq(-6, 6, 0.1), title = "", base_size = 10)
 
 \item{base_size}{base size}
 }
+\value{
+ggplot object with three panels: item information, expected item scores, and the test information and expected total score
+}
 \description{
-Return data for irt plots
+Plots the item and test information and the expected item and test scores of a mirt model across theta.
 }
 \examples{
 cormatrix<-psych::sim.rasch(nvar=5,n=50000,low=-4,high=4,d=NULL,a=1,mu=0,sd=1)$items

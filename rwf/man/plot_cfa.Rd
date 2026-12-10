@@ -18,3 +18,15 @@ Named list of ggplot objects (same keys as the original \code{plot_cfa})
 Drop-in replacement for \code{plot_cfa()} - same signature,
   returns a named list of ggplot objects instead of base-graphics recordings.
 }
+\examples{
+model_sim<-"LATENT1=~X1+X2+X3
+            LATENT2=~X4+X5+X6"
+df<-lavaan::simulateData(model=model_sim,model.type="cfa",
+                         return.type="data.frame",sample.nobs=100)
+model<-"LATENT1=~X1+a*X2+a*X3
+        LATENT2=~X4+b*X5+b*X6"
+fit<-lavaan::cfa(model=model,data=df)
+plots<-plot_cfa(model=fit)
+names(plots)
+plots$tree_standard_estimates
+}

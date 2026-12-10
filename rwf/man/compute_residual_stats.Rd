@@ -11,6 +11,9 @@ compute_residual_stats(model, data = NULL)
 
 \item{data}{correlation or covariance matrix}
 }
+\value{
+data frame with the root mean squared residual and the number and proportion of absolute residuals above 0.05, with their formulas
+}
 \description{
 Root Mean Squared Residual Number of absolute residuals > 0.05  Proportion of absolute residuals > 0.05. It can either accept a psych EFA model or it can compare two correlation or covariance matrices
 }

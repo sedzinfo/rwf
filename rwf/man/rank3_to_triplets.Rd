@@ -9,8 +9,11 @@ rank3_to_triplets(mydata)
 \arguments{
 \item{mydata}{dataframe}
 }
+\value{
+data frame with the columns \code{item1}, \code{item2} and \code{item3}, holding ranks from 1 (lowest) to 3 (highest)
+}
 \description{
-Convert thurstonian binary triplets to scale
+Converts the three binary comparisons of a triplet back into the rank of each item.
 }
 \examples{
 set.seed(12345)

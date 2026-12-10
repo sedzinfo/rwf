@@ -55,7 +55,7 @@ Invisibly, a list with
   }
 }
 \description{
-Report for xgboost::xgb.train
+Reports a model from \code{xgboost::xgb.train}: feature importance, tree structure, the training log and, with validation data, prediction accuracy, and writes them to PDF and Excel files unless \code{file} is \code{NULL}.
 }
 \details{
 Works with xgboost 3, which stores the call, parameters and

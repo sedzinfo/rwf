@@ -392,6 +392,7 @@ excel_critical_value <- function(df, workbook, sheet = "output", title = NULL, c
 #' @param df dataframe or matrix
 #' @param workbook workbook
 #' @param title comment
+#' @return no useful value; adds a sheet named "Confusion Matrix" to \code{workbook}
 #' @import openxlsx
 #' @keywords functions
 #' @export
@@ -432,6 +433,7 @@ excel_confusion_matrix <- function(df, workbook, title = "Rows: Expected Columns
 #' @param file output filename of excel file
 #' @param type "critical_value" "matrix"
 #' @param ... arguments passed to excel_critical_value or to excel_matrix
+#' @return \code{df} when \code{file} is \code{NULL}; otherwise no useful value, and \code{df} is written to an Excel file
 #' @import openxlsx
 #' @keywords functions
 #' @export
@@ -477,8 +479,10 @@ report_dataframe <- function(df, file = NULL, type = "critical_value", ...) {
 # DATAFRAME INDEX
 ##########################################################################################
 #' @title dataframe index
+#' @description Generates the row and column numbers of every cell of a table with \code{nrow} rows and \code{ncol} columns, column by column.
 #' @param nrow number of rows
 #' @param ncol number of columns
+#' @return two-column matrix with the row (\code{ri}) and column (\code{ci}) number of each cell
 #' @keywords functions
 #' @export
 #' @examples

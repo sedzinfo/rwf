@@ -9,8 +9,11 @@ generate_comparisons_matrix(items)
 \arguments{
 \item{items}{number of items}
 }
+\value{
+matrix with one row per pair of items and one column per item
+}
 \description{
-Generate comparisons matrix
+Generates the comparison matrix of one block: one row per pair of items, with 1 for the first item and -1 for the second.
 }
 \examples{
 generate_comparisons_matrix(2)

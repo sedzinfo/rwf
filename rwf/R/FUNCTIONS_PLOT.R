@@ -87,6 +87,12 @@ plot_multiplot <- function(..., plotlist = NULL, cols = 2, layout = NULL) {
 #' @return The modified grob.
 #' @import grid gtable
 #' @keywords functions plot
+#' @examples
+#' p<-ggplot(mtcars,aes(x=wt,y=mpg))+
+#'   geom_point()
+#' g<-ggplot2::ggplotGrob(p)
+#' ylab<-g$grobs[[which(g$layout$name=="ylab-l")]]
+#' rwf:::plot_hinvert_title_grob(grob=ylab)
 plot_hinvert_title_grob <- function(grob) {
   widths <- grob$widths
   grob$widths[1] <- widths[3]

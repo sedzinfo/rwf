@@ -98,6 +98,7 @@ str_split_df <- function(df, split = "/", type = "row", index, ...) {
 # RETURN RIGHT LEFT CHARACTERS
 ##########################################################################################
 #' @title Extract n characters from the left or right of a string
+#' @description Returns the first or last \code{n} characters of each string.
 #' @param x Character vector.
 #' @param n Integer. Number of characters to extract. Default is \code{2}.
 #' @param type Character. One of \code{"left"} or \code{"right"}.

@@ -64,6 +64,7 @@ plot_trees_xgboost<-function(model,train,file="xgboost") {
 # XGBOOST
 ##########################################################################################
 #' @title Report for xgboost::xgb.train
+#' @description Reports a model from \code{xgboost::xgb.train}: feature importance, tree structure, the training log and, with validation data, prediction accuracy, and writes them to PDF and Excel files unless \code{file} is \code{NULL}.
 #' @param model object from xgboost::xgb.train
 #' @param validation_data validation data
 #' @param label outcome variable name

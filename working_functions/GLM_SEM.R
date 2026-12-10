@@ -2,6 +2,7 @@
 # MODEL PLOT
 ##########################################################################################
 #' @title Plot CFA model (semPlot-free)
+#' @description Draws the path diagram of a lavaan CFA model with ggplot2, with the loadings on the arrows and the factor covariances as curved arrows.
 #' @param model A fitted lavaan object
 #' @param what One of "std" (standardized), "est" (unstandardized), or "eq" (parameter labels)
 #' @param layout One of "tree", "circle", or "spring"
@@ -10,7 +11,7 @@
 #' @param color_latent Fill color for latent variable nodes
 #' @param color_observed Fill color for observed variable nodes
 #' @param ... Ignored (kept for API compatibility with plot_cfa)
-#' @return A named list of ggplot objects
+#' @return ggplot object
 #' @importFrom lavaan parameterEstimates lavNames
 #' @importFrom ggplot2 ggplot aes geom_segment geom_curve geom_rect geom_text annotate coord_fixed theme_void theme labs scale_x_continuous scale_y_continuous
 #' @importFrom igraph graph_from_data_frame layout_in_circle layout_as_tree layout_with_fr
@@ -271,6 +272,17 @@ plot_cfa_gg <- function(model,
 #' @param ... Extra arguments forwarded to \code{plot_cfa_gg()}
 #' @return Named list of ggplot objects (same keys as the original \code{plot_cfa})
 #' @export
+#' @examples
+#' model_sim<-"LATENT1=~X1+X2+X3
+#'             LATENT2=~X4+X5+X6"
+#' df<-lavaan::simulateData(model=model_sim,model.type="cfa",
+#'                          return.type="data.frame",sample.nobs=100)
+#' model<-"LATENT1=~X1+a*X2+a*X3
+#'         LATENT2=~X4+b*X5+b*X6"
+#' fit<-lavaan::cfa(model=model,data=df)
+#' plots<-plot_cfa(model=fit)
+#' names(plots)
+#' plots$tree_standard_estimates
 plot_cfa <- function(model, ...) {
   layouts <- c("circle", "tree", "spring")
   whats <- c("est", "std", "eq")
@@ -302,10 +314,12 @@ plot_cfa <- function(model, ...) {
 # MODEL
 ##########################################################################################
 #' @title Report
+#' @description Reports a lavaan CFA model: fit indices, R squared, parameters, modification indices and factor scores, with the path diagrams, printed and written to text, PDF and Excel files when \code{file} is given.
 #' @param model lavaan object
 #' @param file output filename
 #' @param w width of pdf file
 #' @param h height of pdf file
+#' @return list with \code{r_squared}, \code{fit_indices}, \code{parameters}, \code{modification_indices}, \code{sample_covariance}, \code{unstandardized_estimates}, \code{standardized_estimates}, \code{group}, \code{predict} (the data with the factor scores) and \code{call}
 #' @importFrom stats predict
 #' @importFrom lavaan inspect parameterEstimates modificationIndices
 #' @importFrom stringr str_replace_all fixed

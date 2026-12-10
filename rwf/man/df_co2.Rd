@@ -26,7 +26,7 @@ The CO2 data frame has 84 rows and 5 columns of data from an experiment on the c
 }
 \details{
 Grouped formulas like \code{uptake ~ conc | Plant} are useful in lattice graphics
-and mixed-effect models. The vertical bar (`|`) separates the grouping variable.
+and mixed-effect models. The vertical bar (\code{|}) separates the grouping variable.
 This allows modeling or plotting the response (\code{uptake}) versus the predictor
 (\code{conc}) within each level of \code{Plant}.
 }

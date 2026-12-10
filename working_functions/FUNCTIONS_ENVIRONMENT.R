@@ -2,6 +2,8 @@
 # LOAD ENVIRONMENT
 ##########################################################################################
 #' @title Load environment options
+#' @description Sets session options: UTF-8 encoding, 4 significant digits, no scientific notation, longer printing and warning limits, and no verbose output.
+#' @return invisible list with the previous value of the \code{verbose} option; called to set the options
 #' @keywords functions
 #' @export
 #' @examples
@@ -56,6 +58,10 @@ install_load <- function(package) {
 #' @importFrom utils installed.packages available.packages install.packages
 #' @keywords functions
 #' @export
+#' @examples
+#' \dontrun{
+#' install_all_packages()
+#' }
 install_all_packages <- function() {
   installed_packages <- data.frame(utils::installed.packages(), stringsAsFactors = FALSE)
   available_packages <- data.frame(utils::available.packages(), stringsAsFactors = FALSE)
@@ -82,6 +88,10 @@ install_all_packages <- function() {
 #' @importFrom utils remove.packages
 #' @keywords functions
 #' @export
+#' @examples
+#' \dontrun{
+#' remove_user_packages()
+#' }
 remove_user_packages <- function() {
   installed_packages <- data.frame(installed.packages())
   installed_packages <- subset(installed_packages, !grepl("MRO", installed_packages$LibPath))
@@ -103,6 +113,10 @@ remove_user_packages <- function() {
 #'   detaching the package.
 #' @keywords functions
 #' @export
+#' @examples
+#' \dontrun{
+#' detach_package(package="ggplot2")
+#' }
 detach_package <- function(package) {
   search_item <- paste("package", package, sep = ":")
   while (search_item %in% search()) {

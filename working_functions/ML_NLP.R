@@ -2,7 +2,9 @@
 # CLEAR TEXT
 ##########################################################################################
 #' @title Clear text
+#' @description Removes digits and punctuation from text, collapses spaces and changes it to lowercase.
 #' @param text character vector
+#' @return character vector of cleaned text
 #' @keywords NLP
 #' @export
 #' @examples
@@ -24,8 +26,10 @@ clear_text<-function(text) {
 # REMOVE STOPWORDS
 ##########################################################################################
 #' @title Remove stopwords
+#' @description Removes stopwords and one-letter words from text, then cleans it with \code{clear_text}.
 #' @param text character vector
 #' @param stopwords character words to remove
+#' @return character vector of cleaned text
 #' @importFrom tm stopwords
 #' @keywords NLP
 #' @export
@@ -52,7 +56,9 @@ clear_stopwords<-function(text,stopwords=stopwords::stopwords("english")) {
 # PART OF SPEECH TAGGING
 ##########################################################################################
 #' @title Part of speech tagging
+#' @description Tags the part of speech of every word with the openNLP maximum entropy tagger.
 #' @param text character vector
+#' @return list with \code{POStagged}, the text with a tag after each word, and \code{POStags}, the tags
 #' @importFrom openNLP Maxent_Word_Token_Annotator
 #' @importFrom NLP Annotation as.String
 #' @keywords NLP
@@ -83,8 +89,10 @@ tag_pos<-function(text) {
 # TEXT SIMILARITY
 ##########################################################################################
 #' @title Text similarity measures
+#' @description Compares two vectors of words: their Tversky index, the words they share and the words found in only one of them.
 #' @param text1 character vector
 #' @param text2 character vector
+#' @return one-row data frame: \code{tversky}, \code{intersect} (number of shared words), \code{intersect_weight} (sum of the products of their counts), \code{setdiff1} and \code{setdiff2} (number of words found only in \code{text1} or only in \code{text2}), and \code{lengtht1} and \code{lengtht2} (number of words in each)
 #' @keywords NLP
 #' @export
 #' @examples
@@ -131,7 +139,9 @@ compute_text_similarity<-function(text1,text2) {
 # STATISTICS FOR CHARACTERS AND WORDS
 ##########################################################################################
 #' @title Text similarity measures
+#' @description Counts the words of each text and summarizes their length in characters and their spelling errors.
 #' @param text character vector
+#' @return data frame with one row per text: \code{words}, the mean, standard deviation, maximum and minimum word length, and \code{spell_error}, the number of distinct misspelled words
 #' @importFrom future.apply future_sapply
 #' @importFrom stats sd
 #' @importFrom spelling spell_check_text

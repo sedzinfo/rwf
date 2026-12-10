@@ -13,8 +13,11 @@ compute_info_2pl(a, b, theta)
 
 \item{theta}{numeric theta}
 }
+\value{
+item information, one value for each theta
+}
 \description{
-Compute item information for 2PL model
+Computes the information of a 2PL item at each theta.
 }
 \examples{
 compute_info_2pl(a=1.5,b=1,theta=-3)

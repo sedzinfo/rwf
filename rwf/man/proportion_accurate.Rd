@@ -11,6 +11,16 @@ proportion_accurate(observed, predicted)
 
 \item{predicted}{Vector of predicted variables. These are the predicted class labels.}
 }
+\value{
+one-row data frame with
+\describe{
+  \item{cm_diagonal}{proportion of correct classifications (diagonal elements)}
+  \item{cm_off_diagonal}{proportion of observations on the diagonal or next to it, one class away}
+  \item{kappa_unweighted}{Cohen's kappa with no weights}
+  \item{kappa_linear}{Cohen's kappa with linear weights}
+  \item{kappa_squared}{Cohen's kappa with squared weights}
+}
+}
 \description{
 Calculates the overall accuracy and Cohen's kappa statistics of a confusion matrix.
 }
@@ -18,16 +28,11 @@ Calculates the overall accuracy and Cohen's kappa statistics of a confusion matr
 This function evaluates the performance of a confusion matrix by calculating the overall accuracy and Cohen's kappa statistics.
 
 The function performs the following steps:
-1. Computes the confusion matrix from the observed and predicted values.
-2. Calculates the diagonal proportion (overall accuracy) and the off-diagonal proportion.
-3. Computes Cohen's kappa statistics (unweighted,linear,and squared weights).
-
-The output is a data.frame containing the following metrics:
--`cm_diagonal`: Proportion of correct classifications (diagonal elements).
--`cm_off_diagonal`: Proportion of misclassified observations (off-diagonal elements).
--`kappa_unweighted`: Cohen's kappa statistic with no weights.
--`kappa_linear`: Cohen's kappa statistic with linear weights.
--`kappa_squared`: Cohen's kappa statistic with squared weights.
+\enumerate{
+  \item Computes the confusion matrix from the observed and predicted values.
+  \item Calculates the diagonal proportion (overall accuracy) and the off-diagonal proportion.
+  \item Computes Cohen's kappa statistics (unweighted,linear,and squared weights).
+}
 }
 \examples{
 # Example with numeric observed and predicted values

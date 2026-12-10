@@ -13,6 +13,9 @@ compute_y_logistic(intercept, coefficient, x)
 
 \item{x}{Numeric}
 }
+\value{
+values of the logistic function, between 0 and 1, one for each \code{x}
+}
 \description{
 This function requires x range to produce a vector with y values
 }

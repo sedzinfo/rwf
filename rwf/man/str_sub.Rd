@@ -17,7 +17,7 @@ str_sub(x, n = 2, type)
 A character vector of the same length as \code{x}.
 }
 \description{
-Extract n characters from the left or right of a string
+Returns the first or last \code{n} characters of each string.
 }
 \examples{
 str_sub("12345", n = 2, type = "right")

@@ -11,8 +11,11 @@ clear_stopwords(text, stopwords = stopwords::stopwords("english"))
 
 \item{stopwords}{character words to remove}
 }
+\value{
+character vector of cleaned text
+}
 \description{
-Remove stopwords
+Removes stopwords and one-letter words from text, then cleans it with \code{clear_text}.
 }
 \examples{
 text1<-"word_one word_two word_three"

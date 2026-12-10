@@ -13,8 +13,11 @@ rank_to_binary(mydata, items, reverse = TRUE)
 
 \item{reverse}{if TRUE assumes that the highest value is first item in rank if FALSE the lowest value is the first item in rank}
 }
+\value{
+0/1 matrix with one column per pair of items, named like \code{i12}: 1 when the first item has the higher value, or with \code{reverse=FALSE} when it does not
+}
 \description{
-Convert scale to thurstonian binary with n items per ranking block
+Converts the scores or ranks of the items of one block into the binary outcome of every pairwise comparison.
 }
 \examples{
 set.seed(12345)

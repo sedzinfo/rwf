@@ -11,6 +11,9 @@ compute_scores(mydata, ...)
 
 \item{...}{arguments passed to compute_ability}
 }
+\value{
+vector of MAP ability estimates, one per row of \code{mydata}
+}
 \description{
 Computes person ability for binary thurstonian coded items for a single dimension
 }

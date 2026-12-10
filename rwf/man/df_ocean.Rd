@@ -85,7 +85,7 @@ and also provided demographic and technical metadata. Responses were collected
 with informed consent, and missing data is coded as 0.
 }
 \details{
-Personality items were rated on a five-point Likert scale: #' 1=Disagree, 3=Neutral, 5=Agree. Missed=0.
+Personality items were rated on a five-point Likert scale: 1=Disagree, 3=Neutral, 5=Agree. Missed=0.
 
 \strong{race} Chosen from a drop down menu. 1=Mixed Race, 2=Arctic (Siberian, Eskimo), 3=Caucasian (European), 4=Caucasian (Indian), 5=Caucasian (Middle East), 6=Caucasian (North African, Other), 7=Indigenous Australian, 8=Native American, 9=North East Asian (Mongol, Tibetan, Korean Japanese, etc), 10=Pacific (Polynesian, Micronesian, etc), 11=South East Asian (Chinese, Thai, Malay, Filipino, etc), 12=West African, Bushmen, Ethiopian, 13=Other (0=missed)
 \strong{age}	Entered as text (individuals reporting age < 13 were not recorded)
@@ -130,7 +130,5 @@ head(df_ocean)
 # Compute Big Five average scores (after reverse scoring)
 # library(dplyr)
 # df_ocean <- df_ocean \%>\% mutate(E=rowMeans(select(., E1:E10), na.rm=TRUE))
-data(df_ocean)
-head(df_ocean)
 }
 \keyword{datasets}

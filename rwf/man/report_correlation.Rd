@@ -44,8 +44,11 @@ report_correlation(
 
 \item{scatterplot}{if TRUE it will output scatterplots}
 }
+\value{
+list of data frames: \code{r_lower}, \code{r_squared_lower}, \code{p_lower}, \code{p_lower_adjusted}, \code{t_lower}, \code{n_lower} and \code{se_lower} (the lower triangles of the matrices), \code{ci} (the confidence intervals) and \code{call} (the arguments used)
+}
 \description{
-Report correlation matrix
+Computes correlations with p values, adjusted p values and confidence intervals, plots them, and writes them to PDF and Excel files when \code{file} is given.
 }
 \examples{
 report_correlation(x=generate_missing(mtcars[,1:3],10))

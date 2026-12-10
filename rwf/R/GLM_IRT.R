@@ -2,10 +2,12 @@
 # PLOT MODEL
 ##########################################################################################
 #' @title Return data for irt plots
+#' @description Plots the item and test information and the expected item and test scores of a mirt model across theta.
 #' @param model object mirt
 #' @param theta theta
 #' @param title plot title 
 #' @param base_size base size
+#' @return ggplot object with three panels: item information, expected item scores, and the test information and expected total score
 #' @import ggplot2 
 #' @importFrom mirt testinfo extract.mirt expected.test
 #' @importFrom plyr rbind.fill
@@ -64,8 +66,10 @@ plot_irt_onefactor<-function(model,theta=seq(-6,6,.1),title="",base_size=10) {
 # REPORT
 ##########################################################################################
 #' @title Output for irt model
+#' @description Reports a mirt model: coefficients, item fit, local independence (Q3), residuals and model fit, and writes them to an Excel file when \code{file} is given.
 #' @param model object mirt
 #' @param file output filename
+#' @return list with \code{model_coefficients}, \code{model_coefficients_oblimin}, \code{model_options}, \code{model_call}, \code{q3_matrix}, \code{exp_residuals}, \code{item_fit}, \code{g2_fit} and \code{m2_fit} (an error message when M2 cannot be computed)
 #' @importFrom mirt coef residuals itemfit M2
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords IRT

@@ -29,8 +29,11 @@ report_regression(
 
 \item{plot_diagnostics}{if TRUE it will output linear model diagnostics plots}
 }
+\value{
+list with \code{r}, \code{coefficients}, \code{anova}, \code{deviance}, \code{variance_covariance}, \code{outlier_test}, \code{durbin_watson}, \code{vif}, \code{call} and \code{diagnostics} (the residuals and influence measures of each case)
+}
 \description{
-Regression
+Reports a linear model from \code{lm}: fit, coefficients, ANOVA, outliers, the Durbin-Watson test, VIF and case diagnostics, printed and written to text, PDF and Excel files when \code{file} is given.
 }
 \note{
 \enumerate{

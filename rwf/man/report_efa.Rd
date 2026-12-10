@@ -32,8 +32,11 @@ report_efa(
 
 \item{scores}{if TRUE it will output factor scores in excel file}
 }
+\value{
+list of tables: \code{correlations}, \code{npobs}, \code{residual_stats}, \code{determinant_test}, \code{bartlett_test} and \code{kmo_test}; also \code{loadings}, \code{instruction_loading_critical_values} and \code{weights} when the model has eigenvalues, and \code{scores} when \code{scores=TRUE}
+}
 \description{
-Output EFA model
+Reports a psych EFA model with its plots, loadings, residuals, Bartlett's test, determinant and KMO, and writes them to PDF and Excel files when \code{file} is given.
 }
 \note{
 Orthogonal=varimax, Oblique=oblimin

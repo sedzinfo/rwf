@@ -9,8 +9,11 @@ compute_confidence_inteval(vector)
 \arguments{
 \item{vector}{vector}
 }
+\value{
+half-width of the 95\% confidence interval, 1.96 times the standard error
+}
 \description{
-Compute confidence interval
+Computes the half-width of the 95\% confidence interval of the mean, from the normal distribution.
 }
 \examples{
 set.seed(1)
