@@ -7,6 +7,7 @@
 #' @param predicted Vector of predicted outcome probabilities. These are the predicted probabilities for the positive class.
 #' @param base_size Integer value representing the base font size for the plot. Defaults to 10.
 #' @param title String representing the title of the plot. Defaults to an empty string.
+#' @return list of two ggplot objects, one for each order of the class levels, printed and returned invisibly
 #' @importFrom pROC roc ggroc
 #' @keywords functions
 #' @export
@@ -15,9 +16,11 @@
 #' The ROC curve is a plot of the true positive rate (TPR) against the false positive rate (FPR) at various threshold settings.
 #'
 #' The function performs the following steps:
-#' 1. Computes the ROC curve and its confidence interval using `pROC::roc`.
-#' 2. Generates ROC plots for both reversed and non-reversed order of class levels.
-#' 3. Creates a list of ROC plots,each with an AUC value,control level,and direction.
+#' \enumerate{
+#'   \item Computes the ROC curve and its confidence interval using \code{pROC::roc}.
+#'   \item Generates ROC plots for both reversed and non-reversed order of class levels.
+#'   \item Creates a list of ROC plots,each with an AUC value,control level,and direction.
+#' }
 #'
 #' The output is a list of ggplot objects representing the ROC curves for different class level orders.
 #' @examples
@@ -65,6 +68,7 @@ plot_roc<-function(observed,predicted,base_size=10,title="") {
 #' @param predicted Vector of predicted outcomes. This should have the same length as the observed vector and represent the predicted class labels.
 #' @param base_size Integer value representing the base font size for the plot. Defaults to 10.
 #' @param title String representing the title of the plot. Defaults to an empty string.
+#' @return ggplot object
 #' @importFrom reshape2 melt
 #' @keywords functions
 #' @export
@@ -74,9 +78,11 @@ plot_roc<-function(observed,predicted,base_size=10,title="") {
 #' matrix are filled with the count of observations and annotated with the corresponding values.
 #'
 #' The plot also includes various accuracy metrics in the caption,such as:
-#'-Overall Accuracy: Proportion of correctly classified observations (diagonal elements).
-#'-Off-diagonal Accuracy: Proportion of misclassified observations (off-diagonal elements).
-#'-Cohen's Kappa (Unweighted,Linear,and Squared): Measures the agreement between observed and predicted outcomes.
+#' \itemize{
+#'   \item Overall Accuracy: Proportion of correctly classified observations (diagonal elements).
+#'   \item Off-diagonal Accuracy: Proportion of observations on the diagonal or next to it, one class away.
+#'   \item Cohen's Kappa (Unweighted,Linear,and Squared): Measures the agreement between observed and predicted outcomes.
+#' }
 #' @examples
 #' # Example with numeric class labels
 #' plot_confusion(observed=c(1,2,3,1,2,3),predicted=c(1,2,3,1,2,3))
@@ -126,6 +132,7 @@ plot_confusion<-function(observed,predicted,base_size=10,title="") {
 #' @param predicted Vector of predicted outcome probabilities. This should have the same length as the observed vector and represent the predicted probabilities.
 #' @param base_size Integer value representing the base font size for the plot. Defaults to 10.
 #' @param title String representing the title of the plot. Defaults to an empty string.
+#' @return ggplot object
 #' @keywords functions
 #' @export
 #' @details
@@ -133,9 +140,11 @@ plot_confusion<-function(observed,predicted,base_size=10,title="") {
 #' The plot helps to visualize how well the predicted probabilities separate the different observed categories.
 #'
 #' The plot includes the following components:
-#'-Density curves for each observed category, representing the distribution of predicted probabilities.
-#'-A legend indicating the observed categories.
-#'-The total number of observations is included in the plot caption.
+#' \itemize{
+#'   \item Density curves for each observed category, representing the distribution of predicted probabilities.
+#'   \item A legend indicating the observed categories.
+#'   \item The total number of observations is included in the plot caption.
+#' }
 #' @examples
 #' # Example with numeric class labels
 #' df1<-data.frame(matrix(.999,ncol=2,nrow=2))
@@ -164,6 +173,13 @@ plot_separability<-function(observed,predicted,base_size=10,title="") {
 #' It evaluates the proportion of correct classifications and identifies the optimal cut-off point.
 #' @inheritParams plot_roc
 #' @param step Numeric value representing the stepping for tested cut values. Defaults to 0.1.
+#' @return list with
+#' \describe{
+#'   \item{plot_performance}{ggplot object of the proportion correct at each cut point}
+#'   \item{cut_performance}{data frame of the proportion correct at each cut point}
+#'   \item{cut}{the cut point with the highest mean proportion correct}
+#'   \item{confusion_matrix}{the confusion matrix at that cut point, from \code{confusion_matrix_percent}}
+#' }
 #' @importFrom plyr rbind.fill
 #' @importFrom reshape2 melt
 #' @keywords functions
@@ -173,10 +189,12 @@ plot_separability<-function(observed,predicted,base_size=10,title="") {
 #' calculates the confusion matrix,and evaluates the proportion of correct classifications for each cut-off.
 #'
 #' The function generates a plot that includes:
-#'-The proportion of correct classifications for different cut-off points.
-#'-Vertical lines indicating the optimal cut-off point.
-#'-A legend representing different performance metrics.
-#'-A caption showing the number of observations and the optimal cut-off point.
+#' \itemize{
+#'   \item The proportion of correct classifications for different cut-off points.
+#'   \item Vertical lines indicating the optimal cut-off point.
+#'   \item A legend representing different performance metrics.
+#'   \item A caption showing the number of observations and the optimal cut-off point.
+#' }
 #'
 #' The function returns a list containing the plot,the data frame with cut-off performance,the optimal cut-off point,
 #' and the confusion matrix at the optimal cut-off.
@@ -236,6 +254,16 @@ result_confusion_performance<-function(observed,predicted,step=.1,base_size=10,t
 #' @param df Dataframe containing the dataset to be split.
 #' @param model_formula Model formula specifying the predictors and outcome variable.
 #' @param k Integer value representing the number of folds. Defaults to 10.
+#' @return list with
+#' \describe{
+#'   \item{f}{the folds: \code{index}, \code{train}, \code{test}, \code{x_test} and \code{y_test}, each a list with one element per fold (\code{f1}, \code{f2}, ...)}
+#'   \item{index}{the fold of each row}
+#'   \item{model_formula}{the model formula}
+#'   \item{variables}{names of the variables in the model formula}
+#'   \item{predictors}{names of the predictors}
+#'   \item{outcome}{name of the outcome}
+#'   \item{xgb}{xgboost data for each fold: \code{train} and \code{test} DMatrix objects, \code{evals}, \code{watchlist}, \code{ytrain} and \code{ytest}}
+#' }
 #' @importFrom xgboost xgb.DMatrix
 #' @importFrom stats get_all_vars
 #' @keywords functions
@@ -245,15 +273,6 @@ result_confusion_performance<-function(observed,predicted,step=.1,base_size=10,t
 #' Each fold serves as a test set once,while the remaining k-1 folds form the training set.
 #'
 #' The function prepares data objects for xgboost model training and evaluation, including train / test datasets and xgboost DMatrix objects.
-#'
-#' The output is a list containing the following elements:
-#'-`f`: List of train and test datasets for each fold.
-#'-`index`: Vector of fold indices.
-#'-`model_formula`: Model formula used for generating the datasets.
-#'-`variables`: Names of the variables in the model formula.
-#'-`predictors`: Names of the predictor variables.
-#'-`outcome`: Name of the outcome variable.
-#'-`xgb`: List of xgboost DMatrix objects for training and testing.
 #' @examples
 #' # Example with the 'infert' dataset
 #' infert_formula<-formula(case~education+spontaneous+induced)
@@ -309,6 +328,16 @@ k_fold<-function(df,model_formula,k=10) {
 #' @param df Dataframe containing the dataset to be split.
 #' @param model_formula Model formula specifying the predictors and outcome variable.
 #' @param k Integer value representing the number of folds. Defaults to 1 (train-test split).
+#' @return list with
+#' \describe{
+#'   \item{f}{the samples: \code{index} (the row numbers of \code{train}, \code{test} and \code{validation}), \code{train}, \code{test}, \code{validation}, \code{x_test}, \code{y_test}, \code{x_validation} and \code{y_validation}, each a list with one element per fold (\code{fold1}, \code{fold2}, ...)}
+#'   \item{index}{the fold of each row}
+#'   \item{model_formula}{the model formula}
+#'   \item{variables}{names of the variables in the model formula}
+#'   \item{predictors}{names of the predictors}
+#'   \item{outcome}{name of the outcome}
+#'   \item{xgb}{xgboost data for each fold: \code{train}, \code{test} and \code{validation} DMatrix objects, \code{evals}, \code{watchlist}, \code{ytrain}, \code{ytest} and \code{yvalidation}}
+#' }
 #' @importFrom xgboost xgb.DMatrix
 #' @importFrom stats get_all_vars
 #' @keywords functions
@@ -318,15 +347,6 @@ k_fold<-function(df,model_formula,k=10) {
 #' Each fold serves as a test set once,while the remaining k-1 folds form the training set.
 #'
 #' The function prepares data objects for xgboost model training and evaluation, including train, test, and validation datasets and xgboost DMatrix objects.
-#'
-#' The output is a list containing the following elements:
-#'-`f`: List of train,test,and validation datasets for each fold.
-#'-`index`: Vector of fold indices.
-#'-`model_formula`: Model formula used for generating the datasets.
-#'-`variables`: Names of the variables in the model formula.
-#'-`predictors`: Names of the predictor variables.
-#'-`outcome`: Name of the outcome variable.
-#'-`xgb`: List of xgboost DMatrix objects for training,testing,and validation.
 #' @examples
 #' # Example with the 'infert' dataset
 #' infert_formula<-formula(case~education+spontaneous+induced)
@@ -405,18 +425,21 @@ k_sample<-function(df,model_formula,k=1) {
 #' @description Scales numeric variables between 0 and 1 and creates dummy coding for character and factor variables.
 #' @param df Dataframe containing the dataset to be scaled and dummy coded.
 #' @param categories Numeric value representing the number of unique values a vector must have to perform dummy coding. Defaults to 10.
+#' @return data frame of dummy columns for the character and factor variables, followed by the numeric variables rescaled from 0 to 1
 #' @importFrom psych dummy.code
 #' @keywords functions
 #' @export
 #' @details
 #' This function processes a dataframe by scaling numeric variables and creating dummy codes for character and factor variables. 
 #' The numeric variables are scaled between 0 and 1,while the character and factor variables are converted to dummy variables if they have fewer unique values than 
-#' the specified `categories` parameter.
+#' the specified \code{categories} parameter.
 #'
 #' The function performs the following steps:
-#' 1. Identifies numeric variables in the dataframe and scales them.
-#' 2. Identifies character and factor variables and creates dummy variables if they meet the criteria.
-#' 3. Combines the scaled numeric variables and dummy variables into a single dataframe.
+#' \enumerate{
+#'   \item Identifies numeric variables in the dataframe and scales them.
+#'   \item Identifies character and factor variables and creates dummy variables if they meet the criteria.
+#'   \item Combines the scaled numeric variables and dummy variables into a single dataframe.
+#' }
 #'
 #' The output is a dataframe with scaled numeric variables and dummy-coded character / factor variables.
 #' @examples
@@ -457,6 +480,14 @@ recode_scale_dummy<-function(df,categories=10) {
 #' @title Proportion overall accuracy of a confusion matrix
 #' @description Calculates the overall accuracy and Cohen's kappa statistics of a confusion matrix.
 #' @inheritParams confusion
+#' @return one-row data frame with
+#' \describe{
+#'   \item{cm_diagonal}{proportion of correct classifications (diagonal elements)}
+#'   \item{cm_off_diagonal}{proportion of observations on the diagonal or next to it, one class away}
+#'   \item{kappa_unweighted}{Cohen's kappa with no weights}
+#'   \item{kappa_linear}{Cohen's kappa with linear weights}
+#'   \item{kappa_squared}{Cohen's kappa with squared weights}
+#' }
 #' @importFrom irr kappa2
 #' @keywords functions
 #' @export
@@ -464,16 +495,11 @@ recode_scale_dummy<-function(df,categories=10) {
 #' This function evaluates the performance of a confusion matrix by calculating the overall accuracy and Cohen's kappa statistics.
 #'
 #' The function performs the following steps:
-#' 1. Computes the confusion matrix from the observed and predicted values.
-#' 2. Calculates the diagonal proportion (overall accuracy) and the off-diagonal proportion.
-#' 3. Computes Cohen's kappa statistics (unweighted,linear,and squared weights).
-#' 
-#' The output is a data.frame containing the following metrics:
-#'-`cm_diagonal`: Proportion of correct classifications (diagonal elements).
-#'-`cm_off_diagonal`: Proportion of misclassified observations (off-diagonal elements).
-#'-`kappa_unweighted`: Cohen's kappa statistic with no weights.
-#'-`kappa_linear`: Cohen's kappa statistic with linear weights.
-#'-`kappa_squared`: Cohen's kappa statistic with squared weights.
+#' \enumerate{
+#'   \item Computes the confusion matrix from the observed and predicted values.
+#'   \item Calculates the diagonal proportion (overall accuracy) and the off-diagonal proportion.
+#'   \item Computes Cohen's kappa statistics (unweighted,linear,and squared weights).
+#' }
 #' @examples
 #' # Example with numeric observed and predicted values
 #' proportion_accurate(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
@@ -508,6 +534,7 @@ proportion_accurate<-function(observed,predicted) {
 #' @description Generates a confusion matrix from observed and predicted values.
 #' @param observed Vector of observed variables. These are the true class labels.
 #' @param predicted Vector of predicted variables. These are the predicted class labels.
+#' @return table of counts, with the predicted classes in rows and the observed classes in columns
 #' @importFrom gtools mixedsort
 #' @keywords functions
 #' @export
@@ -515,9 +542,11 @@ proportion_accurate<-function(observed,predicted) {
 #' This function creates a confusion matrix by comparing the observed (true) class labels with the predicted class labels.
 #' The confusion matrix is a table that is often used to describe the performance of a classification model.
 #' The function performs the following steps:
-#' 1. Identifies the unique class labels from both the observed and predicted vectors.
-#' 2. Sorts the class labels in a mixed order (if they are character variables) using `gtools::mixedsort`.
-#' 3. Constructs a table to represent the confusion matrix with the sorted class labels as levels.
+#' \enumerate{
+#'   \item Identifies the unique class labels from both the observed and predicted vectors.
+#'   \item Sorts the class labels in a mixed order (if they are character variables) using \code{gtools::mixedsort}.
+#'   \item Constructs a table to represent the confusion matrix with the sorted class labels as levels.
+#' }
 #' The output is a confusion matrix,where rows represent the predicted class labels and columns represent the observed class labels.
 #' @examples
 #' # Example with numeric observed and predicted values
@@ -536,6 +565,7 @@ confusion<-function(observed,predicted) {
 #' @title Confusion matrix with row and column percent
 #' @description Generates a confusion matrix from observed and predicted values,including row and column percentages.
 #' @inheritParams confusion
+#' @return data frame with the counts, the row and column sums, the proportion correct of each row and column (\code{p}) and the overall accuracy, as text with two decimals
 #' @keywords functions
 #' @note
 #' Total measures-Accuracy: (TP+TN)/total\cr
@@ -555,11 +585,13 @@ confusion<-function(observed,predicted) {
 #' it calculates row and column percentages to provide a more detailed performance analysis.
 #'
 #' The function performs the following steps:
-#' 1. Computes the confusion matrix from the observed and predicted values.
-#' 2. Calculates the overall accuracy by dividing the sum of diagonal elements by the total number of observations.
-#' 3. Appends row and column sums to the confusion matrix.
-#' 4. Computes precision and recall for each class and appends these metrics to the matrix.
-#' 5. Returns a formatted data frame with the confusion matrix,row and column percentages,and overall accuracy.
+#' \enumerate{
+#'   \item Computes the confusion matrix from the observed and predicted values.
+#'   \item Calculates the overall accuracy by dividing the sum of diagonal elements by the total number of observations.
+#'   \item Appends row and column sums to the confusion matrix.
+#'   \item Computes precision and recall for each class and appends these metrics to the matrix.
+#'   \item Returns a formatted data frame with the confusion matrix,row and column percentages,and overall accuracy.
+#' }
 #' @examples
 #' # Example with numeric observed and predicted values
 #' confusion_matrix_percent(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
@@ -593,9 +625,8 @@ confusion_matrix_percent<-function(observed,predicted) {
 ##########################################################################################
 # EXTENDED CONFUSION MATRIX PLOT (binary)
 ##########################################################################################
-#' Plot a confusion matrix with the full set of derived measures
-#'
-#' Draws a 2x2 confusion matrix (raw counts, shaded blue by magnitude)
+#' @title Plot a confusion matrix with the full set of derived measures
+#' @description Draws a 2x2 confusion matrix (raw counts, shaded blue by magnitude)
 #' alongside the row, column and overall measures:
 #' \describe{
 #'   \item{Total measures}{Accuracy, Prevalence, Proportion Incorrectly Classified}
@@ -629,6 +660,7 @@ confusion_matrix_percent<-function(observed,predicted) {
 #'   sorted level (matches rwf's \code{confusion()} convention).
 #' @param base_size Base font size. Default 10.
 #' @param title     Plot title suffix.
+#' @return ggplot object
 #' @export
 #' @importFrom rlang .data
 #' @examples

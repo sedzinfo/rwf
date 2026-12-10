@@ -11,8 +11,11 @@ compute_info_1pl(b, theta)
 
 \item{theta}{numeric theta}
 }
+\value{
+item information, one value for each theta
+}
 \description{
-Compute item information for 1PL model
+Computes the information of a 1PL item at each theta.
 }
 \examples{
 compute_info_1pl(b=1,theta=-3)

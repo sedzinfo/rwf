@@ -159,6 +159,7 @@ plot_scatterplot <- function(df, method = lm, formula = y ~ x, base_size = 10, c
 # REGRESSION
 ##########################################################################################
 #' @title Regression
+#' @description Reports a linear model from \code{lm}: fit, coefficients, ANOVA, outliers, the Durbin-Watson test, VIF and case diagnostics, printed and written to text, PDF and Excel files when \code{file} is given.
 #' @param model object ml
 #' @param base_size base font size
 #' @param title plot title
@@ -166,6 +167,7 @@ plot_scatterplot <- function(df, method = lm, formula = y ~ x, base_size = 10, c
 #' @param h height of pdf file. Relevant only when file string is not empty
 #' @param plot_diagnostics if TRUE it will output linear model diagnostics plots
 #' @param file output filename
+#' @return list with \code{r}, \code{coefficients}, \code{anova}, \code{deviance}, \code{variance_covariance}, \code{outlier_test}, \code{durbin_watson}, \code{vif}, \code{call} and \code{diagnostics} (the residuals and influence measures of each case)
 #' @note
 #' \enumerate{
 #' \item Problematic values for standardized residuals > +-1.96 \cr

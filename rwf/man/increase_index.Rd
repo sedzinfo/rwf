@@ -11,8 +11,11 @@ increase_index(blocks, items)
 
 \item{items}{number of items per block}
 }
+\value{
+matrix with one row per block and one column per item, numbering the items of all blocks in sequence
+}
 \description{
-index dataframe picks
+Generates the item positions of each block, one row per block.
 }
 \examples{
 increase_index(3,3)

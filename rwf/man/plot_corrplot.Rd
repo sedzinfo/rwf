@@ -15,8 +15,11 @@ plot_corrplot(mydata, title = "", base_size = 10, fill_limits = c(-1, 0, 1))
 
 \item{fill_limits}{lower and upper limit for fill}
 }
+\value{
+ggplot object
+}
 \description{
-Correlation matrix plots
+Plots the upper triangle of a correlation matrix as a heatmap, with the coefficients in the cells.
 }
 \examples{
 plot_corrplot(stats::cor(mtcars),title="Correlation")

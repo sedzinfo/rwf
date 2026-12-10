@@ -1,6 +1,5 @@
-#' Admission Data
-#'
-#' This data set contains information about graduate admission, 
+#' @title Admission Data
+#' @description This data set contains information about graduate admission, 
 #' including GRE scores, GPA, and the ranking of the undergraduate institution.
 #'
 #' @format A data frame with 8 rows and 4 variables:
@@ -16,9 +15,8 @@
 #' head(df_admission)
 "df_admission"
 
-#' Automotive Data
-#'
-#' This data set contains a range of automotive information including 
+#' @title Automotive Data
+#' @description This data set contains a range of automotive information including 
 #' engine location, dimensions, weight, engine type, number of cylinders, 
 #' and other specifications.
 #'
@@ -58,9 +56,8 @@
 #' head(df_automotive_data)
 "df_automotive_data"
 
-#' Blood Pressure Data
-#'
-#' This data set contains blood pressure readings for patients before and after a certain treatment or intervention.
+#' @title Blood Pressure Data
+#' @description This data set contains blood pressure readings for patients before and after a certain treatment or intervention.
 #'
 #' @format A data frame with 30 rows and 5 variables:
 #' \describe{
@@ -76,9 +73,8 @@
 #' head(df_blood_pressure)
 "df_blood_pressure"
 
-#' Crop Yield Data
-#'
-#' This data set contains information about crop yields based on different fertilizer types and water conditions.
+#' @title Crop Yield Data
+#' @description This data set contains information about crop yields based on different fertilizer types and water conditions.
 #'
 #' @format A data frame with 20 rows and 3 variables:
 #' \describe{
@@ -92,9 +88,8 @@
 #' head(df_crop_yield)
 "df_crop_yield"
 
-#' Difficile Data
-#'
-#' This data set contains information about the impact of different doses on libido.
+#' @title Difficile Data
+#' @description This data set contains information about the impact of different doses on libido.
 #'
 #' @format A data frame with 15 rows and 3 variables:
 #' \describe{
@@ -108,9 +103,8 @@
 #' head(df_difficile)
 "df_difficile"
 
-#' Insurance Data
-#'
-#' This data set contains information about insurance charges based on various factors 
+#' @title Insurance Data
+#' @description This data set contains information about insurance charges based on various factors 
 #' such as age, sex, BMI, number of children, smoking status, and region.
 #'
 #' @format A data frame with 19 rows and 7 variables:
@@ -129,9 +123,8 @@
 #' head(df_insurance)
 "df_insurance"
 
-#' Responses State Data
-#'
-#' This data set contains simulated state information paired with participant numbers from the responses data set.
+#' @title Responses State Data
+#' @description This data set contains simulated state information paired with participant numbers from the responses data set.
 #'
 #' @format A data frame with 28 rows and 2 variables:
 #' \describe{
@@ -144,9 +137,8 @@
 #' head(df_responses_state)
 "df_responses_state"
 
-#' Sexual Compatibility Data
-#'
-#' Responses from 3,376 participants to a 10-item sexual compatibility
+#' @title Sexual Compatibility Data
+#' @description Responses from 3,376 participants to a 10-item sexual compatibility
 #' questionnaire. The dataset is used as a teaching example in the researchpy
 #' Python statistics tutorials. The exact item wording is not publicly
 #' documented by the original source.
@@ -176,9 +168,8 @@
 #' head(df_sexual_comp)
 "df_sexual_comp"
 
-#' Big Five Inventory (BFI-44) Personality Dataset
-#'
-#' Responses from 433 participants to the Big Five Inventory (BFI-44), a
+#' @title Big Five Inventory (BFI-44) Personality Dataset
+#' @description Responses from 433 participants to the Big Five Inventory (BFI-44), a
 #' widely used measure of the five major dimensions of personality: Extraversion
 #' (E), Agreeableness (A), Conscientiousness (C), Neuroticism (N), and Openness
 #' to Experience (O). Items are rated on a 1-6 Likert scale. Reverse-scored
@@ -240,9 +231,8 @@
 #' head(df_personality)
 "df_personality"
 
-#' Titanic Dataset
-#'
-#' A dataset containing information about passengers on the Titanic.
+#' @title Titanic Dataset
+#' @description A dataset containing information about passengers on the Titanic.
 #'
 #' @format A data frame with the following variables:
 #' \describe{
@@ -267,9 +257,8 @@
 #' head(df_titanic)
 "df_titanic"
 
-#' Carbon Dioxide Uptake in Grass Plants
-#'
-#' The CO2 data frame has 84 rows and 5 columns of data from an experiment on the cold tolerance of the grass species Echinochloa crus-galli.
+#' @title Carbon Dioxide Uptake in Grass Plants
+#' @description The CO2 data frame has 84 rows and 5 columns of data from an experiment on the cold tolerance of the grass species Echinochloa crus-galli.
 #'
 #' @format A data frame with 84 rows and 5 variables:
 #' \describe{
@@ -282,7 +271,7 @@
 #'
 #' @details
 #' Grouped formulas like \code{uptake ~ conc | Plant} are useful in lattice graphics
-#' and mixed-effect models. The vertical bar (`|`) separates the grouping variable.
+#' and mixed-effect models. The vertical bar (\code{|}) separates the grouping variable.
 #' This allows modeling or plotting the response (\code{uptake}) versus the predictor
 #' (\code{conc}) within each level of \code{Plant}.
 #' 
@@ -295,9 +284,8 @@
 
 "df_co2"
 
-#' Big Five Personality Test Dataset
-#'
-#' This dataset contains responses to an interactive online Big Five personality test
+#' @title Big Five Personality Test Dataset
+#' @description This dataset contains responses to an interactive online Big Five personality test
 #' conducted around 2012. Participants rated themselves on 50 personality statements,
 #' and also provided demographic and technical metadata. Responses were collected
 #' with informed consent, and missing data is coded as 0.
@@ -369,7 +357,7 @@
 #' }
 #'
 #' @details
-#' Personality items were rated on a five-point Likert scale: #' 1=Disagree, 3=Neutral, 5=Agree. Missed=0.
+#' Personality items were rated on a five-point Likert scale: 1=Disagree, 3=Neutral, 5=Agree. Missed=0.
 #' 
 #' \strong{race} Chosen from a drop down menu. 1=Mixed Race, 2=Arctic (Siberian, Eskimo), 3=Caucasian (European), 4=Caucasian (Indian), 5=Caucasian (Middle East), 6=Caucasian (North African, Other), 7=Indigenous Australian, 8=Native American, 9=North East Asian (Mongol, Tibetan, Korean Japanese, etc), 10=Pacific (Polynesian, Micronesian, etc), 11=South East Asian (Chinese, Thai, Malay, Filipino, etc), 12=West African, Bushmen, Ethiopian, 13=Other (0=missed)
 #' \strong{age}	Entered as text (individuals reporting age < 13 were not recorded)
@@ -418,14 +406,10 @@
 #' # Compute Big Five average scores (after reverse scoring)
 #' # library(dplyr)
 #' # df_ocean <- df_ocean %>% mutate(E=rowMeans(select(., E1:E10), na.rm=TRUE))
-#' @examples
-#' data(df_ocean)
-#' head(df_ocean)
 "df_ocean"
 
-#' Young People Survey Responses
-#'
-#' Survey responses from 1010 young people (15-30 years old) on music preferences,
+#' @title Young People Survey Responses
+#' @description Survey responses from 1010 young people (15-30 years old) on music preferences,
 #' movie preferences, hobbies, phobias, health habits, personality traits,
 #' spending habits, and demographics.
 #'

@@ -9,8 +9,11 @@ rad2deg(radians)
 \arguments{
 \item{radians}{radians}
 }
+\value{
+angles in degrees
+}
 \description{
-Convert radians to degrees
+Converts angles from radians to degrees.
 }
 \examples{
 rad2deg(pi)

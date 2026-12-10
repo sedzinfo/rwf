@@ -32,15 +32,29 @@ report_logistic(
 
 \item{fast}{if TRUE it will not output individual scores and residuals}
 }
+\value{
+list with
+\describe{
+  \item{model_summary}{output of \code{summary(model)}}
+  \item{result_R2_logistic}{data frame of the Hosmer and Lemeshow, Cox and Snell, and Nagelkerke pseudo R squared}
+  \item{result_X2_logistic}{chi-square test of the model against the intercept-only model, with df, p value and R squared}
+  \item{coefficients}{coefficient table of \code{summary(model)}, with odds ratios}
+  \item{logistic_output}{one-row data frame with AIC, degrees of freedom, deviances and fitting details}
+  \item{scores}{model data with weights, linear predictors, fitted values, residuals, dfbeta, dffits and hat values for each case}
+  \item{score_descriptives}{descriptive statistics of the numeric columns of \code{scores}}
+  \item{VIF}{variance inflation factors, empty when the model has one predictor}
+  \item{model_call}{model call as text}
+}
+}
 \description{
-Report logistic regression
+Reports a model from \code{glm}: pseudo R squared, the chi-square test of the model, coefficients with odds ratios, residual diagnostics and classification performance, printed and written to text, PDF and Excel files when \code{file} is given.
 }
 \note{
 (1) Problematic values for standardized residuals > +-1.96 \cr
 Standardized residuals are residuals divided by an estimated standard deviation and they can be interpreted as z scores in that: \cr
-95% of z-scores should lie between -1.96 and +1.96 \cr
-99% of z-scores should lie between -2.58 and +2.58 \cr
-99.99% of z-scores should lie between -3.29 and +3.29 \cr
+95\% of z-scores should lie between -1.96 and +1.96 \cr
+99\% of z-scores should lie between -2.58 and +2.58 \cr
+99.99\% of z-scores should lie between -3.29 and +3.29 \cr
 (2) Problematic values for dfBeta >=1 \cr
 dfBeta estimates coefficients if the respective case is removed from the dataset \cr
 (3) Problematic values for Hat values (leverage) 2 or 3 times the average (k+1/n) \cr

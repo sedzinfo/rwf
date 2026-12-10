@@ -145,7 +145,6 @@ test_that("report_logistic xlsx output matches summary.glm, odds ratios, AIC, VI
 })
 
 test_that("report_logistic returns its results", {
-  skip("rwf bug: report_logistic never returns the result list (the function ends with if(!is.null(file)) {...}, so it returns NULL)")
   local_null_device_logistic()
   model <- stats::glm(case ~ spontaneous + induced, data = infert, family = stats::binomial)
   rwf <- quietly(report_logistic(model = model))

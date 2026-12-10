@@ -2,7 +2,9 @@
 # CONVERT EXCEL TIMESTAMP TO UNIX TIMESTAMP
 ##########################################################################################
 #' @title Convert UNIX EXCEL timestamp
+#' @description Converts a timestamp between Excel dates and Unix time, in both directions.
 #' @param timestamp unix or excel timestamp
+#' @return list with \code{unix_timestamp}, the input read as an Excel date (days since 1899-12-30) and given in seconds since 1970-01-01, and \code{excel_timestamp}, the input read as seconds since 1970-01-01 and given in days since 1904-01-01 (Excel's 1904 date system)
 #' @keywords timestamp
 #' @export
 #' @examples
@@ -17,6 +19,7 @@ convert_excel_unix_timestamp <- function(timestamp) {
 # DECOMPOSE DATE TIME
 ##########################################################################################
 #' @title Decompose datetime objects to dataframe collumns
+#' @description Splits dates and times into columns for the year, month, day, hour, minute and second, and with \code{extended=TRUE} adds the quarter, month name, Julian day, weekday and part of the day.
 #' @param x datetime object
 #' @param format date time format
 #' @param origin Starting date. The default is the unix time origin "1970-01-01"
@@ -27,6 +30,7 @@ convert_excel_unix_timestamp <- function(timestamp) {
 #' "Night", "Morning", "Noon", "Afternoon", "Evening". \cr
 #' @param ... arguments passed to as.POSIXct
 #' This argument is used if extended=TRUE
+#' @return data frame with YEAR, MONTH_NUMERIC and DAY_NUMERIC, HOUR, MINUTE and SECOND when the input has a time, FULL_DATE and, with a time, FULL_TIME; with \code{extended=TRUE}, QUARTER, MONTH, JULIAN, WEEKDAY and DAY_PERIOD come first
 #' @importFrom stringr str_pad str_count
 #' @keywords timestamp
 #' @export

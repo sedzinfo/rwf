@@ -17,4 +17,7 @@ A data frame combining all list elements row-wise, with an
 Converts a two-dimensional list to a data frame by applying
 \code{ldply} across the top-level elements.
 }
+\examples{
+flatten_list(mydata=list(a=list(x=1,y=2),b=list(x=3,y=4)))
+}
 \keyword{recode}

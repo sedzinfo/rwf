@@ -17,8 +17,11 @@ model_loadings(model, cut = NULL, matrix_type = "pattern", sort = TRUE, ...)
 
 \item{...}{arguments passed to psych::fa.sort}
 }
+\value{
+data frame with the matrix type, the variable and one column per factor; loadings below \code{cut} are empty strings
+}
 \description{
-Pattern and structure matrix
+Returns the pattern or structure loadings of a psych EFA model as a table, leaving loadings below the cut point blank.
 }
 \note{
 Check to see if you have multicolinearity values above .8 in the matrix are problematic \cr

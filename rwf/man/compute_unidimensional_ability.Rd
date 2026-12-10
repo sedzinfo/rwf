@@ -26,8 +26,11 @@ compute_unidimensional_ability(
 
 \item{lim_theta}{vector minimum and maximum value of theta}
 }
+\value{
+ability estimate, kept within \code{lim_theta}
+}
 \description{
-Compute theta for unidimensional models
+Estimates a person's ability from item responses with Newton-Raphson, under the 2PL or 3PL model.
 }
 \examples{
 a<-c(0.39,0.45,0.52,0.3,0.35,0.43,0.42,0.44,0.34,0.42)

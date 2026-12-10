@@ -15,8 +15,11 @@ icc_cfa(eta, gamma, lambda, psi)
 
 \item{psi}{psi or error}
 }
+\value{
+vector of probabilities, one for each value of \code{eta}
+}
 \description{
-Select responses for each dimension
+Computes the probability of a binary outcome at each ability level, from the threshold, loading and error variance of a Thurstonian item.
 }
 \examples{
 icc_cfa(seq(-6,6,.1),1,1,1)

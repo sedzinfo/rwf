@@ -17,6 +17,9 @@ compute_icc_thurstonian(eta, gamma, lambda, psi, plot = FALSE)
 
 \item{plot}{if TRUE plots icc curves using the plot_icc_thurstonian function}
 }
+\value{
+list with \code{icc}, a data frame with one column per item and \code{eta}, and \code{plot}, the ggplot object when \code{plot=TRUE} and \code{FALSE} otherwise
+}
 \description{
 Computes icc curves for binary thurstonian coded items for a single dimension
 }

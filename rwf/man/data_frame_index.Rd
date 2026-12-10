@@ -11,8 +11,11 @@ data_frame_index(nrow, ncol)
 
 \item{ncol}{number of collumns}
 }
+\value{
+two-column matrix with the row (\code{ri}) and column (\code{ci}) number of each cell
+}
 \description{
-dataframe index
+Generates the row and column numbers of every cell of a table with \code{nrow} rows and \code{ncol} columns, column by column.
 }
 \examples{
 data_frame_index(5, 5)

@@ -11,6 +11,9 @@ plot_icc_thurstonian(mydata, title = "Item Characteristic Curve")
 
 \item{title}{plot title}
 }
+\value{
+ggplot object
+}
 \description{
 Plot icc curves, computed with the compute_icc_thurstonian function, for binary thurstonian coded items for a single dimension
 }

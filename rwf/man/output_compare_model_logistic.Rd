@@ -11,8 +11,11 @@ output_compare_model_logistic(model1, model2)
 
 \item{model2}{object glm model}
 }
+\value{
+data frame with the chi-square statistic, its degrees of freedom and its p value
+}
 \description{
-Compare logistic regression models models
+Compares two nested logistic regression models with a likelihood-ratio chi-square test of their deviances.
 }
 \examples{
 modelcategoricalpredictor <- glm(case ~ education, data = infert, family = binomial)

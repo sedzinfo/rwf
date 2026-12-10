@@ -33,10 +33,10 @@ plot_cfa_gg(
 \item{...}{Ignored (kept for API compatibility with plot_cfa)}
 }
 \value{
-A named list of ggplot objects
+ggplot object
 }
 \description{
-Plot CFA model (semPlot-free)
+Draws the path diagram of a lavaan CFA model with ggplot2, with the loadings on the arrows and the factor covariances as curved arrows.
 }
 \examples{
 model <- "LATENT1=~X1+X2+X3

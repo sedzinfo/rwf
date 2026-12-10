@@ -11,6 +11,9 @@ confusion(observed, predicted)
 
 \item{predicted}{Vector of predicted variables. These are the predicted class labels.}
 }
+\value{
+table of counts, with the predicted classes in rows and the observed classes in columns
+}
 \description{
 Generates a confusion matrix from observed and predicted values.
 }
@@ -18,9 +21,11 @@ Generates a confusion matrix from observed and predicted values.
 This function creates a confusion matrix by comparing the observed (true) class labels with the predicted class labels.
 The confusion matrix is a table that is often used to describe the performance of a classification model.
 The function performs the following steps:
-1. Identifies the unique class labels from both the observed and predicted vectors.
-2. Sorts the class labels in a mixed order (if they are character variables) using `gtools::mixedsort`.
-3. Constructs a table to represent the confusion matrix with the sorted class labels as levels.
+\enumerate{
+  \item Identifies the unique class labels from both the observed and predicted vectors.
+  \item Sorts the class labels in a mixed order (if they are character variables) using \code{gtools::mixedsort}.
+  \item Constructs a table to represent the confusion matrix with the sorted class labels as levels.
+}
 The output is a confusion matrix,where rows represent the predicted class labels and columns represent the observed class labels.
 }
 \examples{

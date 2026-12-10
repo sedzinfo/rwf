@@ -21,6 +21,7 @@
 #' @param intercept Numeric
 #' @param coefficient Numeric
 #' @param x Numeric
+#' @return values of the logistic function, between 0 and 1, one for each \code{x}
 #' @keywords logistic regression
 #' @export
 #' @examples
@@ -38,10 +39,12 @@ compute_y_logistic <- function(intercept, coefficient, x) {
 # PLOT MODEL
 ##########################################################################################
 #' @title Logistic model plot
+#' @description Plots the outcome against each predictor, with the fitted logistic curve and the observed values.
 #' @param df dataframe with predictor and outcome outcome should be last
 #' @param outcome name of outcome variable
 #' @param title Character plot title
 #' @param base_size base font size
+#' @return ggplot object
 #' @import ggplot2
 #' @keywords logistic regression
 #' @export
@@ -69,8 +72,10 @@ plot_logistic_model <- function(df, outcome = "outcome", title = "", base_size =
 # COMPARE MODELS
 ##########################################################################################
 #' @title Compare logistic regression models models
+#' @description Compares two nested logistic regression models with a likelihood-ratio chi-square test of their deviances.
 #' @param model1 object glm model
 #' @param model2 object glm model
+#' @return data frame with the chi-square statistic, its degrees of freedom and its p value
 #' @importFrom stats pchisq
 #' @keywords logistic regression
 #' @export
@@ -103,6 +108,7 @@ output_compare_model_logistic <- function(model1, model2) {
 # LOGISTIC
 ##########################################################################################
 #' @title Report logistic regression
+#' @description Reports a model from \code{glm}: pseudo R squared, the chi-square test of the model, coefficients with odds ratios, residual diagnostics and classification performance, printed and written to text, PDF and Excel files when \code{file} is given.
 #' @param model object glm
 #' @param validation_data validation data
 #' @param base_size base font size
@@ -111,12 +117,24 @@ output_compare_model_logistic <- function(model1, model2) {
 #' @param h height of pdf file. Relevant only when file string is not empty
 #' @param file output filename
 #' @param fast if TRUE it will not output individual scores and residuals
+#' @return list with
+#' \describe{
+#'   \item{model_summary}{output of \code{summary(model)}}
+#'   \item{result_R2_logistic}{data frame of the Hosmer and Lemeshow, Cox and Snell, and Nagelkerke pseudo R squared}
+#'   \item{result_X2_logistic}{chi-square test of the model against the intercept-only model, with df, p value and R squared}
+#'   \item{coefficients}{coefficient table of \code{summary(model)}, with odds ratios}
+#'   \item{logistic_output}{one-row data frame with AIC, degrees of freedom, deviances and fitting details}
+#'   \item{scores}{model data with weights, linear predictors, fitted values, residuals, dfbeta, dffits and hat values for each case}
+#'   \item{score_descriptives}{descriptive statistics of the numeric columns of \code{scores}}
+#'   \item{VIF}{variance inflation factors, empty when the model has one predictor}
+#'   \item{model_call}{model call as text}
+#' }
 #' @note
 #' (1) Problematic values for standardized residuals > +-1.96 \cr
 #' Standardized residuals are residuals divided by an estimated standard deviation and they can be interpreted as z scores in that: \cr
-#' 95% of z-scores should lie between -1.96 and +1.96 \cr
-#' 99% of z-scores should lie between -2.58 and +2.58 \cr
-#' 99.99% of z-scores should lie between -3.29 and +3.29 \cr
+#' 95\% of z-scores should lie between -1.96 and +1.96 \cr
+#' 99\% of z-scores should lie between -2.58 and +2.58 \cr
+#' 99.99\% of z-scores should lie between -3.29 and +3.29 \cr
 #' (2) Problematic values for dfBeta >=1 \cr
 #' dfBeta estimates coefficients if the respective case is removed from the dataset \cr
 #' (3) Problematic values for Hat values (leverage) 2 or 3 times the average (k+1/n) \cr
@@ -314,6 +332,7 @@ report_logistic <- function(model, validation_data = NULL, file = NULL, title = 
     excel_critical_value(result$model_call, wb, "Call", numFmt = "#0.00")
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
   }
+  return(result)
 }
 ##########################################################################################
 # TESTING FOR LINEARITY OF THE LOGIT

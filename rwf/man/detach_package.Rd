@@ -19,4 +19,9 @@ Removes a package from the R search path and unloads its
   namespace. If the package was attached more than once, all instances are
   removed. Does nothing if the package is not currently attached.
 }
+\examples{
+\dontrun{
+detach_package(package="ggplot2")
+}
+}
 \keyword{functions}

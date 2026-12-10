@@ -9,8 +9,11 @@ stat_word_char(text)
 \arguments{
 \item{text}{character vector}
 }
+\value{
+data frame with one row per text: \code{words}, the mean, standard deviation, maximum and minimum word length, and \code{spell_error}, the number of distinct misspelled words
+}
 \description{
-Text similarity measures
+Counts the words of each text and summarizes their length in characters and their spelling errors.
 }
 \examples{
 text<-"There are many variations of passages of Lorem Ipsum available,

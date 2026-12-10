@@ -17,6 +17,9 @@ Returns the unevaluated expressions passed in \code{...} as
   character strings. Internal helper used by \code{\link{c_bind}} to name
   the columns of its output.
 }
+\examples{
+rwf:::dotnames(mtcars,iris)
+}
 \author{
 Ananda Mahto
 }
