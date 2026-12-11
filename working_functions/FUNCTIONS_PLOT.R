@@ -86,7 +86,7 @@ plot_multiplot <- function(..., plotlist = NULL, cols = 2, layout = NULL) {
 #' @param grob A grob object (titleGrob or similar) to invert.
 #' @return The modified grob.
 #' @import grid gtable
-#' @keywords functions plot
+#' @keywords functions plot internal
 #' @examples
 #' p<-ggplot(mtcars,aes(x=wt,y=mpg))+
 #'   geom_point()

@@ -138,7 +138,7 @@ compute_text_similarity<-function(text1,text2) {
 ##########################################################################################
 # STATISTICS FOR CHARACTERS AND WORDS
 ##########################################################################################
-#' @title Text similarity measures
+#' @title Compute word, character and spelling statistics
 #' @description Counts the words of each text and summarizes their length in characters and their spelling errors.
 #' @param text character vector
 #' @return data frame with one row per text: \code{words}, the mean, standard deviation, maximum and minimum word length, and \code{spell_error}, the number of distinct misspelled words

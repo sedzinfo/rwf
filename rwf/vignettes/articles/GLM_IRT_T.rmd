@@ -169,12 +169,12 @@ pars <- extract_tirt_params(fit_tirt)
 ```{r tirt_score}
 patterns <- as.matrix(triplets)
 scores_rwf <- score_tirt(patterns, lambda = pars$lambda, theta_diag = pars$theta_diag, tau = pars$tau, Psi = pars$Psi, nu = NULL)
-scores_reference <- predict(fit_tirt)
+scores_reference <- predict(fit_tirt, local_independence = TRUE)
 head(reshape2::recast(scores_reference, formula = id ~ trait, id.var = 1:2))
 head(scores_rwf)
 ```
 
-`score_tirt`'s output matches `thurstonianIRT::predict()`'s scores closely — confirming the hand-rolled BFGS optimizer recovers the same MAP estimates as the reference package, using only the extracted `lavaan` parameters.
+`score_tirt` assumes the responses are independent given the traits. From lavaan 0.7-4, `thurstonianIRT::predict()` does the same only with `local_independence = TRUE`, and then `score_tirt`'s output matches its scores closely — confirming the hand-rolled BFGS optimizer recovers the same MAP estimates as the reference package, using only the extracted `lavaan` parameters.
 
 ### The linear-algebra helper underneath
 

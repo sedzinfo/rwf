@@ -364,7 +364,7 @@ cfa_icc_index<-function(nitems,nfactors=3) {
 ##########################################################################################
 # ITEM CHARACTERISTIC CURVE FOR CFA INPUT
 ##########################################################################################
-#' @title Select responses for each dimension
+#' @title Compute item characteristic curve from CFA parameters
 #' @description Computes the probability of a binary outcome at each ability level, from the threshold, loading and error variance of a Thurstonian item.
 #' @param eta eta or ability
 #' @param gamma gamma or threshold
@@ -507,8 +507,8 @@ compute_ability<-function(response,eta,gamma,lambda,psi,plot=FALSE,map=compute_m
 ##########################################################################################
 # COMPUTE ICC THURSTONIAN
 ##########################################################################################
-#' @title Compute subject ability for thurstonian models
-#' @description Computes person ability for binary thurstonian coded items for a single dimension
+#' @title Compute ability scores for each respondent
+#' @description Computes the maximum a posteriori ability of each row of binary thurstonian coded responses, for a single dimension, with \code{compute_ability}.
 #' @param mydata item responses
 #' @param ... arguments passed to compute_ability
 #' @return vector of MAP ability estimates, one per row of \code{mydata}
@@ -939,14 +939,15 @@ compute_solve <- function(a, b) {
 #' patterns<-as.matrix(triplets)
 #' score_tirt(patterns,lambda=pars$lambda,theta_diag=pars$theta_diag,
 #'            tau=pars$tau,Psi=pars$Psi,nu=NULL)
-#' # Check same scores from thurstonianIRT package
+#' # Check same scores from thurstonianIRT package: from lavaan 0.7-4,
+#' # local_independence=TRUE makes predict() score as score_tirt does
 #' triplets_long <- make_TIRT_data(data = triplets,
 #'                                 blocks = blocks, 
 #'                                 direction = "larger",
 #'                                 format = "pairwise", 
 #'                                 family = "bernoulli", 
 #'                                 range = c(0, 1))
-#' scores_thurstonianIRT<-predict(fit)
+#' scores_thurstonianIRT<-predict(fit,local_independence=TRUE)
 #' scores<-score_tirt(patterns,lambda=pars$lambda,theta_diag=pars$theta_diag,
 #'         tau=pars$tau,Psi=pars$Psi,nu=NULL)
 #' head(reshape2::recast(scores_thurstonianIRT,formula=id~trait,id.var=1:2))

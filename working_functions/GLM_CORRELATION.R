@@ -79,7 +79,7 @@ compute_power_r<-function(n=100,r=NULL,sig.level=0.05,alternative=c("two.sided",
 ##########################################################################################
 # POWER
 ##########################################################################################
-#' @title Compute correlation matrix 
+#' @title Compute power curves for a correlation matrix
 #' @description Computes power curves for the smallest, largest, mean and median absolute correlation of a correlation matrix.
 #' @param m correlation matrix
 #' @param ... arguments passed to compute_power_r
@@ -195,7 +195,7 @@ report_correlation<-function(x,y=NULL,use="pairwise",method="pearson",adjust="ho
 #' b) a 2 x 2 table of cell counts or cell frequencies (for tetrachoric) or an n x m table of cell counts (for both tetrachoric and polychoric)\cr
 #' c) a vector with elements corresponding to the four cell frequencies (for tetrachoric)\cr
 #' d) a vector with elements of the two marginal frequencies (row and column) and the comorbidity (for tetrachoric)\cr
-#' @param y matrix or dataframe of discrete scores. In the case of tetrachoric, these should be dichotomous, for polychoric not too many levels, for biserial they should be discrete (e.g., item responses) with not too many (<10?) categories
+#' @param y matrix or dataframe of discrete scores, used only by polyserial (ordered categories, not too many) and biserial (dichotomous)
 #' @param file output filename
 #' @param w width of pdf file
 #' @param h height of pdf file
@@ -211,9 +211,9 @@ report_correlation<-function(x,y=NULL,use="pairwise",method="pearson",adjust="ho
 #'               type="tetrachoric",file=file.path(tempdir(),"tetrachoric"))
 #' report_choric_serial(generate_data(nrows=100,min=1,max=5,type="uniform"),
 #'               type="polychoric")
-#' report_choric_serial(x=psych::lsat6,y=psych::lsat6,
+#' report_choric_serial(x=mtcars[,c("mpg","hp","wt")],y=mtcars[,c("cyl","gear","carb")],
 #'                      type="polyserial",file=file.path(tempdir(),"polyserial"))
-#' report_choric_serial(x=psych::lsat6,y=psych::lsat6,
+#' report_choric_serial(x=mtcars[,c("mpg","hp","wt")],y=mtcars[,c("am","vs")],
 #'                      type="biserial",file=file.path(tempdir(),"biserial"))
 report_choric_serial<-function(x,y=NULL,file=NULL,w=10,h=10,type="tetrachoric",...) {
   if(type=="tetrachoric")

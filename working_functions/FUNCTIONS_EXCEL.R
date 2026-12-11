@@ -18,8 +18,7 @@
 #'   Names not found in \code{df} are silently ignored. Default is \code{NULL}.
 #' @param numFmt Character. Excel number format string applied to non-integer numeric
 #'   columns. Default is \code{"#0.00"}.
-#' @return Called for its side effects. Modifies \code{workbook} in place; returns
-#'   \code{NULL} invisibly.
+#' @return no useful value; formats \code{sheet} of \code{workbook} in place
 #' @details
 #' The function assumes that \code{openxlsx::writeData()} has already been used
 #' to write the data to the worksheet, with both \code{colNames = TRUE} and
@@ -387,11 +386,11 @@ excel_critical_value <- function(df, workbook, sheet = "output", title = NULL, c
 ##########################################################################################
 # DATAFRAME TO EXCEL CONFUSION MATRIX
 ##########################################################################################
-#' @title Write matrix or dataframe to excel sheet
-#' @description Useful for correlation matrices since it uses conditional formatting for matrices
+#' @title Write confusion matrix to excel sheet
+#' @description Writes a confusion matrix to a new sheet of a workbook, with conditional formatting.
 #' @param df dataframe or matrix
 #' @param workbook workbook
-#' @param title comment
+#' @param title comment added to the first cell of the sheet
 #' @return no useful value; adds a sheet named "Confusion Matrix" to \code{workbook}
 #' @import openxlsx
 #' @keywords functions

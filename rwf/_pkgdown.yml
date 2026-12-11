@@ -111,7 +111,6 @@ reference:
       - plot_corrplot
       - plot_crosstable
       - plot_duplicate_y_axis
-      - plot_hinvert_title_grob
       - plot_histogram
       - plot_icc_thurstonian
       - plot_interaction
@@ -209,8 +208,6 @@ reference:
       - display_upper_lower_triangle
       - drop_levels
       - dummy_arrange
-      - dotnames
-      - padNA
       - environment_options
       - extract_components
       - extract_tirt_params
