@@ -223,15 +223,15 @@ test described above between two fitted <code>glm</code> models.</p>
 <span><span class="co">## 2       246     316.17 -1 0.00080113</span></span></code></pre>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/output_compare_model_logistic.html">output_compare_model_logistic</a></span><span class="op">(</span>model1 <span class="op">=</span> <span class="va">modelcategoricalpredictor</span>, model2 <span class="op">=</span> <span class="va">modeltwopredictors</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##          X.2 df         p</span></span>
+<pre><code><span><span class="co">##          X^2 df         p</span></span>
 <span><span class="co">## 1 0.01543896  3 0.9994922</span></span></code></pre>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/output_compare_model_logistic.html">output_compare_model_logistic</a></span><span class="op">(</span>model1 <span class="op">=</span> <span class="va">modelcontinuouspredictor</span>, model2 <span class="op">=</span> <span class="va">modeltwopredictors</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##          X.2 df         p</span></span>
+<pre><code><span><span class="co">##          X^2 df         p</span></span>
 <span><span class="co">## 1 0.01463783  4 0.9999733</span></span></code></pre>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/output_compare_model_logistic.html">output_compare_model_logistic</a></span><span class="op">(</span>model1 <span class="op">=</span> <span class="va">modelcontinuouspredictor</span>, model2 <span class="op">=</span> <span class="va">modelcategoricalpredictor</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##             X.2 df p</span></span>
+<pre><code><span><span class="co">##             X^2 df p</span></span>
 <span><span class="co">## 1 -0.0008011253  1 1</span></span></code></pre>
 <p>Note the last comparison: <code>model1</code> and <code>model2</code>
 here are <strong>not nested</strong> (<code>education</code> and

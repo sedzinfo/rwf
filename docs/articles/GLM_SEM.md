@@ -116,9 +116,9 @@ diagrams and `fit_eq` gives all 9:
 
 [`names`](https://rdrr.io/r/base/names.html)`(``all_plots_eq``)`
 
-    ## [1] "circle_estimates"                           "circle_standard_estimates"                  "circle_parameters_wih_equality_constraints" "tree_estimates"                            
-    ## [5] "tree_standard_estimates"                    "tree_parameters_wih_equality_constraints"   "spring_estimates"                           "spring_standard_estimates"                 
-    ## [9] "spring_parameters_wih_equality_constraints"
+    ## [1] "circle_estimates"                            "circle_standard_estimates"                   "circle_parameters_with_equality_constraints" "tree_estimates"                             
+    ## [5] "tree_standard_estimates"                     "tree_parameters_with_equality_constraints"   "spring_estimates"                            "spring_standard_estimates"                  
+    ## [9] "spring_parameters_with_equality_constraints"
 
 Any diagram can be taken from the list by name:
 
@@ -327,7 +327,8 @@ The rest of the report holds the input data and model matrices:
     ## 1   lavaan::lavaan(model=model_syntax,data=df_cfa,model.type="cfa",
     ## 2 cmd="cfa",int.ov.free=TRUE,int.lv.free=FALSE,auto.fix.first=TRUE,
     ## 3            auto.fix.single=TRUE,auto.var=TRUE,auto.cov.lv.x=TRUE,
-    ## 4       auto.cov.y=TRUE,auto.th=TRUE,auto.delta=TRUE,auto.efa=TRUE)
+    ## 4    auto.cov.y=TRUE,auto.cov.rv=TRUE,auto.th=TRUE,auto.delta=TRUE,
+    ## 5                                                    auto.efa=TRUE)
 
 - **`sample_covariance`**: the observed covariance matrix of the
   indicators that the model tries to reproduce.
@@ -537,4 +538,4 @@ likelihood factor analysis. *Psychometrika, 38*(1), 1–10.
 
 ------------------------------------------------------------------------
 
-*Rendered with R 4.6.2 · lavaan 0.7.3*
+*Rendered with R 4.6.2 · lavaan 0.7.4*

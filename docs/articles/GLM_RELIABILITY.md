@@ -209,12 +209,12 @@ Shrout-Fleiss reliability coefficients:
 
 `vc`` ``<-`` ``result_vc``$``components`` `[`compute_shrout`](https://sedzinfo.github.io/rwf/reference/compute_shrout.md)`(`` `` sperson ``=`` ``vc``[``vc``$``component`` ``==`` ``"person"``, ``"VC"``]``,`` `` spersonitem ``=`` ``vc``[``vc``$``component`` ``==`` ``"item:person"``, ``"VC"``]``,`` `` stime ``=`` ``vc``[``vc``$``component`` ``==`` ``"time"``, ``"VC"``]``,`` `` spersontime ``=`` ``vc``[``vc``$``component`` ``==`` ``"time:person"``, ``"VC"``]``,`` `` serror ``=`` ``vc``[``vc``$``component`` ``==`` ``"Residuals"``, ``"VC"``]``,`` `` m ``=`` ``3``, k ``=`` ``3`` ``)`
 
-    ##   measure      result                                                                                         description
-    ## 1     r1f -0.05607748                            Reliability (between persons) of measures taken on the same fixed k time
-    ## 2     r1r -0.05607748                           Reliability (between persons) of measures taken on the same random k time
-    ## 3      rc -0.05607748                                                              Reliability (within persons) of change
-    ## 4     rkf -0.05607748        Reliability (between persons) of average measures taken over fixed m items and fixed k times
-    ## 5     rkr -0.05607748 Reliability (between persons) of different random time with same number of points k between periods
+    ##   measure      result                                                                                  description
+    ## 1     r1f -0.05607748                  Reliability (between persons) of the m-item average at one fixed time point
+    ## 2     r1r -0.05607748                 Reliability (between persons) of the m-item average at one random time point
+    ## 3      rc -0.05607748                                                       Reliability (within persons) of change
+    ## 4     rkf -0.05607748 Reliability (between persons) of average measures taken over fixed m items and fixed k times
+    ## 5     rkr -0.05607748           Reliability (between persons) of the average over m items and k random time points
 
 - **r1f/r1r**: reliability of a *single* measurement, at fixed
   vs. random time points.

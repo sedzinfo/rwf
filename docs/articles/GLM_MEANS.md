@@ -50,8 +50,8 @@ Source: researchpy repo
 [`cdf`](https://sedzinfo.github.io/rwf/reference/cdf.md)`(``df_insurance``)`
 
     ## $summary
-    ##   COLLUMNS ROWS TOTAL EMPTY null NAN na INF  FIN FACTOR
-    ## 1        7 1338  9366     0    0   0  0   0 5352      0
+    ##   COLUMNS ROWS TOTAL EMPTY null NAN na INF  FIN FACTOR
+    ## 1       7 1338  9366     0    0   0  0   0 5352      0
     ## 
     ## $check
     ##      NAMES EMPTY null na NOT_NA NAN INF  FIN RANGE     MEAN  MEDIAN       SD       MIN         MAX      MODE      TYPE     CLASS FACTOR

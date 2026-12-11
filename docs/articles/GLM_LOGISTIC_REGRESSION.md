@@ -111,17 +111,17 @@ above between two fitted `glm` models.
 
 [`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``modelcategoricalpredictor``, model2 ``=`` ``modeltwopredictors``)`
 
-    ##          X.2 df         p
+    ##          X^2 df         p
     ## 1 0.01543896  3 0.9994922
 
 [`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``modelcontinuouspredictor``, model2 ``=`` ``modeltwopredictors``)`
 
-    ##          X.2 df         p
+    ##          X^2 df         p
     ## 1 0.01463783  4 0.9999733
 
 [`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``modelcontinuouspredictor``, model2 ``=`` ``modelcategoricalpredictor``)`
 
-    ##             X.2 df p
+    ##             X^2 df p
     ## 1 -0.0008011253  1 1
 
 Note the last comparison: `model1` and `model2` here are **not nested**

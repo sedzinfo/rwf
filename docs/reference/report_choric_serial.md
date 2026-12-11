@@ -1,8 +1,7 @@
 # Report polychoric tetrachoric polyserial biserial correlation
 
-Computes tetrachoric, polychoric, polyserial or biserial correlations;
-tetrachoric, polychoric and biserial ones are also plotted and written
-to PDF and Excel files when `file` is given.
+Computes tetrachoric, polychoric, polyserial or biserial correlations,
+plots them, and writes them to PDF and Excel files when `file` is given.
 
 ## Usage
 
@@ -112,6 +111,7 @@ report_choric_serial(generate_data(nrows=100,min=1,max=5,type="uniform"),
 #> X5 -0.95 -0.228 0.28 0.92
 report_choric_serial(x=psych::lsat6,y=psych::lsat6,
                      type="polyserial",file=file.path(tempdir(),"polyserial"))
+
 #>         Q1     Q2      Q3      Q4      Q5
 #> Q1 1.00000 0.1368 0.18325 0.08203 0.04409
 #> Q2 0.09778 1.0000 0.15207 0.08253 0.11422

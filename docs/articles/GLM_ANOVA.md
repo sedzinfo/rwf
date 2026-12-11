@@ -199,10 +199,10 @@ computation; the formatted results are printed in the next chunk.
     ## [1] "Kruskal Wallis procedure does not assume normality but it is not an alternative for violations of heteroscedasticity"
     ## 
     ## $instructions$tukey
-    ## [1] "Posthoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
+    ## [1] "Post hoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
     ## 
     ## $instructions$games_howell
-    ## [1] "Posthoc Games Howell: good for unequal sample sizes and heteroscedasticity"
+    ## [1] "Post hoc Games Howell: good for unequal sample sizes and heteroscedasticity"
     ## 
     ## $instructions$homogeneity_instruction
     ## [1] "significant tests show heteroscedasticity and suggest the use of Welch or alternative procedures. Levene test depends on normality: Non normal distributions may result in false significant results. Sample size may affect test results"
@@ -305,10 +305,10 @@ computation; the formatted results are printed in the next chunk.
     ## [1] "Kruskal Wallis procedure does not assume normality but it is not an alternative for violations of heteroscedasticity"
     ## 
     ## $instructions$tukey
-    ## [1] "Posthoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
+    ## [1] "Post hoc Tukey (Tukey-Kramer): handles unequal sample sizes but assumes equal variances"
     ## 
     ## $instructions$games_howell
-    ## [1] "Posthoc Games Howell: good for unequal sample sizes and heteroscedasticity"
+    ## [1] "Post hoc Games Howell: good for unequal sample sizes and heteroscedasticity"
     ## 
     ## $instructions$homogeneity_instruction
     ## [1] "significant tests show heteroscedasticity and suggest the use of Welch or alternative procedures. Levene test depends on normality: Non normal distributions may result in false significant results. Sample size may affect test results"

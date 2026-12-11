@@ -215,7 +215,11 @@ based on `type`, and produces both a correlation heatmap and (when
     ## X4 -0.22606737  0.01504807 -0.37106659  1.00000000  0.13208526
     ## X5  0.06875757 -0.58026259  0.03417760  0.13208526  1.00000000
 
-`result_polyserial`` ``<-`` `[`report_choric_serial`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)`(``x ``=`` ``psych``::`[`lsat6`](https://rdrr.io/pkg/psych/man/bock.table.html)`, y ``=`` ``psych``::`[`lsat6`](https://rdrr.io/pkg/psych/man/bock.table.html)`, type ``=`` ``"polyserial"``)`` ``result_polyserial`
+`result_polyserial`` ``<-`` `[`report_choric_serial`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)`(``x ``=`` ``psych``::`[`lsat6`](https://rdrr.io/pkg/psych/man/bock.table.html)`, y ``=`` ``psych``::`[`lsat6`](https://rdrr.io/pkg/psych/man/bock.table.html)`, type ``=`` ``"polyserial"``)`
+
+![](GLM_CORRELATION_files/figure-html/polyserial-1.png)
+
+`result_polyserial`
 
     ##            Q1         Q2         Q3         Q4         Q5
     ## Q1 1.00000000 0.13678199 0.18325313 0.08203137 0.04408537

@@ -226,16 +226,16 @@ Sample data for train test validation procedures
 
 `infert_formula``<-`[`as.formula`](https://rdrr.io/r/stats/formula.html)`(`[`factor`](https://rdrr.io/r/base/factor.html)`(``case``)``~``age``+``parity``+``education``+``spontaneous``+``induced``)`` ``result``<-`[`k_sample`](https://sedzinfo.github.io/rwf/reference/k_sample.md)`(``df``=``infert``,k``=``10``,model_formula``=``infert_formula``)`
 
-    ## Fold Cases: 1 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
-    ## Fold Cases: 2 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
-    ## Fold Cases: 3 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+    ## Fold Cases: 1 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+    ## Fold Cases: 2 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+    ## Fold Cases: 3 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
     ## Fold Cases: 4 Train: 12 Test: 6 Validation: 6 Total: 24 Unique Train: 12 Unique Test: 6 Unique Validation: 6 
-    ## Fold Cases: 5 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
-    ## Fold Cases: 6 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+    ## Fold Cases: 5 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+    ## Fold Cases: 6 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
     ## Fold Cases: 7 Train: 12 Test: 6 Validation: 6 Total: 24 Unique Train: 12 Unique Test: 6 Unique Validation: 6 
-    ## Fold Cases: 8 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
-    ## Fold Cases: 9 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
-    ## Fold Cases: 10 Train: 12 Test: 6 Validation: 6 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7
+    ## Fold Cases: 8 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+    ## Fold Cases: 9 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
+    ## Fold Cases: 10 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7
 
 `model_formula``<-`[`as.formula`](https://rdrr.io/r/stats/formula.html)`(``mpg``~``cyl``+``disp``+``hp``+``drat``+``wt``+``qsec``+``vs``+``am``+``gear``+``carb``)`` ``result``<-`[`k_sample`](https://sedzinfo.github.io/rwf/reference/k_sample.md)`(``df``=``mtcars``,k``=``10``,model_formula``=``model_formula``)`
 

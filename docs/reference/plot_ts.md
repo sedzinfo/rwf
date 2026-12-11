@@ -68,5 +68,4 @@ forecast::gglagplot(data.frame(ts_data), do.lines = FALSE, lags = 100) +
 #>   fitted.ar              ggfortify
 #>   fortify.ts             ggfortify
 #>   residuals.ar           ggfortify
-#> Error in .Primitive("@")(NULL, properties): no applicable method for `@` applied to an object of class "NULL"
 ```
