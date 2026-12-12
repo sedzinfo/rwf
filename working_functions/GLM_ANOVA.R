@@ -63,7 +63,7 @@
 #' licensed GPL-2 | GPL-3). \code{etasq} and \code{epsilonsq} use the same
 #' formulas as \code{rstatix::kruskal_effsize} and
 #' \code{effectsize::rank_epsilon_squared}.
-#' 
+#'
 #' @importFrom stats pchisq quantile na.omit
 #' @references
 #' Ben-Shachar, M. S., \enc{Lüdecke}{Ludecke}, D., & Makowski, D. (2020). effectsize: Estimation of effect size indices and standardized parameters. Journal of Open Source Software, 5(56), 2815. \doi{10.21105/joss.02815}
@@ -77,7 +77,7 @@
 #' Sawilowsky, S. S. (2009). New effect size rules of thumb. Journal of Modern Applied Statistical Methods, 8(2), 597-599. \doi{10.22237/jmasm/1257035100}
 #'
 #' Tomczak, M., & Tomczak, E. (2014). The need to report effect size estimates revisited. An overview of some recommended measures of effect size. Trends in Sport Sciences, 21(1), 19-25.
-#' 
+#'
 #' @keywords ANOVA nonparametric kruskal
 #' @export
 #'
@@ -94,8 +94,10 @@
 #'   R = 1000,
 #'   digits = 3
 #' )
-#' rstatix::kruskal_effsize(df_blood_pressure, form, ci = TRUE, conf.level = 0.95,
-#'                          ci.type = "perc", nboot = 100)
+#' rstatix::kruskal_effsize(df_blood_pressure, form,
+#'   ci = TRUE, conf.level = 0.95,
+#'   ci.type = "perc", nboot = 100
+#' )
 #' compute_kruskal_wallis_test(formula = form, df = df_blood_pressure)
 #' set.seed(1)
 #' compute_kruskal_wallis_test(formula = form, df = df_blood_pressure, ci = TRUE)
@@ -132,10 +134,12 @@ compute_kruskal_wallis_test <- function(formula, df, ci = FALSE, conf.level = 0.
   probs <- c((1 - conf.level) / 2, 1 - (1 - conf.level) / 2)
   etasq_ci <- stats::quantile(boot_effects[, "etasq"], probs, na.rm = TRUE, names = FALSE)
   epsilonsq_ci <- stats::quantile(boot_effects[, "epsilonsq"], probs, na.rm = TRUE, names = FALSE)
-  result <- data.frame(formula = deparse(formula), method,
-                       etasq, etasq_lower = etasq_ci[1], etasq_upper = etasq_ci[2],
-                       epsilonsq, epsilonsq_lower = epsilonsq_ci[1], epsilonsq_upper = epsilonsq_ci[2],
-                       H = H, df = df, p = p, check.names = FALSE)
+  result <- data.frame(
+    formula = deparse(formula), method,
+    etasq, etasq_lower = etasq_ci[1], etasq_upper = etasq_ci[2],
+    epsilonsq, epsilonsq_lower = epsilonsq_ci[1], epsilonsq_upper = epsilonsq_ci[2],
+    H = H, df = df, p = p, check.names = FALSE
+  )
   return(result)
 }
 ##########################################################################################
@@ -214,15 +218,17 @@ compute_kruskal_wallis_test <- function(formula, df, ci = FALSE, conf.level = 0.
 #' Kendall, M. G., & Babington Smith, B. (1939). The problem of m rankings. The Annals of Mathematical Statistics, 10(3), 275-287. \doi{10.1214/aoms/1177732186}
 #'
 #' R Core Team (2026). R: A language and environment for statistical computing. R Foundation for Statistical Computing, Vienna, Austria. \doi{10.32614/R.manuals}
-#' 
+#'
 #' @keywords ANOVA nonparametric friedman
 #' @export
 #'
 #' @examples
 #' form <- formula(uptake ~ conc | Plant)
 #' friedman.test(formula = form, data = df_co2)
-#' rstatix::friedman_effsize(df_co2, form, ci = TRUE, conf.level = 0.95,
-#'                           ci.type = "perc", nboot = 100)
+#' rstatix::friedman_effsize(df_co2, form,
+#'   ci = TRUE, conf.level = 0.95,
+#'   ci.type = "perc", nboot = 100
+#' )
 #' effectsize::kendalls_w(form, data = df_co2)
 #' compute_friedman_test(formula = form, df = df_co2)
 #' set.seed(1)
@@ -260,9 +266,11 @@ compute_friedman_test <- function(formula, df, ci = FALSE, conf.level = 0.95, nb
   boot_kendall_w <- replicate(nboot, friedman_q(y[sample.int(n, replace = TRUE), , drop = FALSE]) / (n * (k - 1)))
   probs <- c((1 - conf.level) / 2, 1 - (1 - conf.level) / 2)
   kendall_w_ci <- stats::quantile(boot_kendall_w, probs, na.rm = TRUE, names = FALSE)
-  result <- data.frame(formula = deparse(formula), method,
-                       kendall_w, kendall_w_lower = kendall_w_ci[1], kendall_w_upper = kendall_w_ci[2],
-                       Q = Q, df = df, n = n, p = p, check.names = FALSE)
+  result <- data.frame(
+    formula = deparse(formula), method,
+    kendall_w, kendall_w_lower = kendall_w_ci[1], kendall_w_upper = kendall_w_ci[2],
+    Q = Q, df = df, n = n, p = p, check.names = FALSE
+  )
   return(result)
 }
 ##########################################################################################
@@ -365,7 +373,7 @@ compute_friedman_test <- function(formula, df, ci = FALSE, conf.level = 0.95, nb
 #' Sawilowsky, S. S. (2009). New effect size rules of thumb. Journal of Modern Applied Statistical Methods, 8(2), 597-599. \doi{10.22237/jmasm/1257035100}
 #'
 #' Welch, B. L. (1951). On the comparison of several mean values: An alternative approach. Biometrika, 38(3/4), 330-336. \doi{10.2307/2332579}
-#' 
+#'
 #' @keywords ANOVA
 #' @export
 #'
@@ -408,11 +416,11 @@ compute_one_way_test <- function(formula, df, var.equal = TRUE) {
     ss_error <- ms_error * df_error
     method <- "Assuming heteroscedasticity"
   }
-  
+
   ss_total <- sum(ss_effect + ss_error)
   statistic <- ms_effect / ms_error
   p <- stats::pf(q = statistic, df1 = df_effect, df2 = df_error, lower.tail = FALSE)
-  
+
   etasq <- ss_effect / ss_total
   partial.etasq <- ss_effect / (ss_effect + ss_error)
   omegasq <- (ss_effect - df_effect * ms_error) / (ss_total + ms_error)
@@ -532,7 +540,7 @@ compute_one_way_test <- function(formula, df, var.equal = TRUE) {
 #' Levene, H. (1960). Robust tests for equality of variances. In I. Olkin (Ed.), Contributions to probability and statistics: Essays in honor of Harold Hotelling (pp. 278-292). Stanford University Press.
 #'
 #' Welch, B. L. (1951). On the comparison of several mean values: An alternative approach. Biometrika, 38(3/4), 330-336. \doi{10.2307/2332579}
-#' 
+#'
 #' @importFrom car leveneTest
 #' @importFrom stats bartlett.test
 #' @importFrom utils txtProgressBar setTxtProgressBar
@@ -555,8 +563,10 @@ compute_one_way_test <- function(formula, df, var.equal = TRUE) {
 #'   plot_diagnostics = FALSE,
 #'   plot_means = FALSE
 #' )
-#' report_oneway(df = mtcars, dv = 2:4, iv = 9:10,
-#'               file = file.path(tempdir(), "anova_oneway_two_factor"))
+#' report_oneway(
+#'   df = mtcars, dv = 2:4, iv = 9:10,
+#'   file = file.path(tempdir(), "anova_oneway_two_factor")
+#' )
 #' report_oneway(df = mtcars, dv = 2:4, iv = 9, file = file.path(tempdir(), "anova_oneway_one_factor"))
 #' report_oneway(
 #'   df = mtcars, dv = 2:4, iv = 9, file = file.path(tempdir(), "anova_oneway_one_factor"),
@@ -571,9 +581,9 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
     games_howell = "Post hoc Games Howell: good for unequal sample sizes and heteroscedasticity",
     homogeneity_instruction = "significant tests show heteroscedasticity and suggest the use of Welch or alternative procedures. Levene test depends on normality: Non normal distributions may result in false significant results. Sample size may affect test results"
   )
-  
+
   df_fisher <- df_welch <- df_kruskal <- df_tukey <- df_games_howell <- df_levene <- df_bartlett <- data.frame()
-  
+
   combinations <- expand.grid(names(df)[iv], names(df)[dv])
   names(combinations) <- c("iv", "dv")
   row.names(combinations) <- paste0(combinations$iv, "_", combinations$dv)
@@ -844,7 +854,7 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
 #' \enc{Lüdecke}{Ludecke}, D. (2025). sjstats: Statistical functions for regression models (R package version 0.19.1). \doi{10.5281/zenodo.1284472}
 #'
 #' Mauchly, J. W. (1940). Significance test for sphericity of a normal n-variate distribution. The Annals of Mathematical Statistics, 11(2), 204-209. \doi{10.1214/aoms/1177731915}
-#' 
+#'
 #' @importFrom ez ezANOVA
 #' @keywords ANOVA
 #' @export
@@ -852,8 +862,10 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
 #' # 36 participants: B1 and B2 vary between participants (4 per cell),
 #' # W1 and W2 vary within participants (every participant has all 9 conditions)
 #' set.seed(12345)
-#' df <- expand.grid(W1 = c("A", "B", "C"), W2 = c("D", "E", "F"), id = 1:36,
-#'                   stringsAsFactors = FALSE)
+#' df <- expand.grid(
+#'   W1 = c("A", "B", "C"), W2 = c("D", "E", "F"), id = 1:36,
+#'   stringsAsFactors = FALSE
+#' )
 #' df$B1 <- c("G", "H", "I")[(df$id - 1) %% 3 + 1]
 #' df$B2 <- c("J", "K", "L")[(df$id - 1) %/% 3 %% 3 + 1]
 #' df <- df[, c("id", "B1", "B2", "W1", "W2")]
@@ -1115,7 +1127,7 @@ report_factorial_anova <- function(df, dv, wid, within = NULL, within_full = NUL
 #' Roy, S. N. (1953). On a heuristic method of test construction and its use in multivariate analysis. The Annals of Mathematical Statistics, 24(2), 220-238. \doi{10.1214/aoms/1177729029}
 #'
 #' Wilks, S. S. (1932). Certain generalizations in the analysis of variance. Biometrika, 24(3/4), 471-494. \doi{10.2307/2331979}
-#' 
+#'
 #' @keywords ANOVA
 #' @importFrom car Anova
 #' @importFrom openxlsx createWorkbook saveWorkbook
@@ -1125,7 +1137,7 @@ report_factorial_anova <- function(df, dv, wid, within = NULL, within_full = NUL
 #' op <- options(contrasts = c("contr.helmert", "contr.poly"))
 #' model_mixed <- manova(cbind(yield, foo) ~ N * P * K, within(npk, foo <- rnorm(24)))
 #' model_between <- manova(cbind(rnorm(24), rnorm(24)) ~
-#'                           round(rnorm(24), 0) * round(rnorm(24), 0))
+#'   round(rnorm(24), 0) * round(rnorm(24), 0))
 #' report_manova(model = model_mixed)
 #' result <- report_manova(model = model_between)
 #' result$multivariate
@@ -1272,7 +1284,7 @@ report_manova <- function(model, file = NULL) {
 #' Olejnik, S., & Algina, J. (2003). Generalized eta and omega squared statistics: Measures of effect size for some common research designs. Psychological Methods, 8(4), 434-447. \doi{10.1037/1082-989X.8.4.434}
 #'
 #' Sawilowsky, S. S. (2009). New effect size rules of thumb. Journal of Modern Applied Statistical Methods, 8(2), 597-599. \doi{10.22237/jmasm/1257035100}
-#' 
+#'
 #' @keywords ANOVA
 #' @export
 #' @examples
@@ -1429,7 +1441,7 @@ compute_aov_es <- function(model, ss = "I") {
 #' Peters, G.-J. Y. (2018). userfriendlyscience: Quantitative analysis made accessible (R package version 0.7.2). \url{https://github.com/Matherion/userfriendlyscience}
 #'
 #' Tukey, J. W. (1953). The problem of multiple comparisons. Unpublished manuscript, Princeton University.
-#' 
+#'
 #' @importFrom utils combn
 #' @importFrom stats ptukey complete.cases
 #' @keywords ANOVA

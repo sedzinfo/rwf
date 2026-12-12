@@ -108,8 +108,9 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
       FACTOR = is.factor(y)
     ))
   })
-  check_df <- data.frame(NAMES = names(df), do.call(rbind, lapply(check_df, function(x) 
-    as.data.frame(x, stringsAsFactors = FALSE))), stringsAsFactors = FALSE, check.names = FALSE)
+  check_df <- data.frame(NAMES = names(df), do.call(rbind, lapply(check_df, function(x) {
+    as.data.frame(x, stringsAsFactors = FALSE)
+  })), stringsAsFactors = FALSE, check.names = FALSE)
   summary_dataframe <- data.frame(
     COLUMNS = length(df),
     ROWS = nrow(df),
@@ -328,4 +329,3 @@ cdff <- function(df, name_length = (getOption("width") / 3), digits = 2, nunique
   row.names(check_df) <- NULL
   list(summary = summary_dataframe, check = check_df)
 }
-

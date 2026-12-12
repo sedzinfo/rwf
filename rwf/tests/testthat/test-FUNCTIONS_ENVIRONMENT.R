@@ -219,9 +219,11 @@ test_that("combine_files concatenates matching files recursively with headers", 
   expected_files <- list.files(input, pattern = "\\.[Rr]$", full.names = TRUE, recursive = TRUE)
   expect_identical(files, expected_files)
   expect_identical(basename(files), c("a.R", "c.r", "b.R"))
-  expected <- c(combined_block(files[1], "a <- 1"),
-                combined_block(files[2], "c <- 4"),
-                combined_block(files[3], c("b <- 2", "b2 <- 3")))
+  expected <- c(
+    combined_block(files[1], "a <- 1"),
+    combined_block(files[2], "c <- 4"),
+    combined_block(files[3], c("b <- 2", "b2 <- 3"))
+  )
   expect_identical(readLines(output), expected)
 })
 

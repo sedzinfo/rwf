@@ -66,7 +66,9 @@ test_that("report_lda writes an Excel workbook with one sheet per table", {
   model <- MASS::lda(Species ~ ., data = iris)
   rwf <- quietly(report_lda(model = model, file = file))
   expect_true(file.exists(paste0(file, ".xlsx")))
-  expect_setequal(openxlsx::getSheetNames(paste0(file, ".xlsx")),
-                  c("Coefficients", "Confusion Matrix", "Priors and Counts", "Means", "Descriptives", "Call"))
+  expect_setequal(
+    openxlsx::getSheetNames(paste0(file, ".xlsx")),
+    c("Coefficients", "Confusion Matrix", "Priors and Counts", "Means", "Descriptives", "Call")
+  )
   expect_equal(rwf, report_lda(model = model))
 })

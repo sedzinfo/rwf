@@ -99,7 +99,8 @@ test_that("dummy_arrange handles numeric, single-value, missing and Greek respon
   # columns are sorted alphabetically by name
   expect_named(result, c("1", "10", "3"))
   expect_equal(as_numeric_df(result), data.frame(`1` = c(1, 0, 0, 0), `10` = c(0, 0, 1, 0), `3` = c(0, 1, 0, 1), check.names = FALSE),
-               ignore_attr = "row.names")
+    ignore_attr = "row.names"
+  )
   greek <- c("Ναι,Όχι", "Όχι", NA, "")
   result <- dummy_arrange(greek)
   expect_named(result, sort(c("Ναι", "Όχι")))

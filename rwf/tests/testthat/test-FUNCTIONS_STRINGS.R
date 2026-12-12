@@ -88,8 +88,10 @@ test_that("str_split_df splits a column chosen by index", {
   df$id <- factor(df$id)
   expect_identical(str_split_df(df, split = "_", type = "column", index = 1)$X1, c("a", "b"))
   # ... is passed on to str_split
-  expect_identical(str_split_df(df, split = "_", type = "column", index = 1, include_original = TRUE)$vector,
-                   c("a_1", "b_2"))
+  expect_identical(
+    str_split_df(df, split = "_", type = "column", index = 1, include_original = TRUE)$vector,
+    c("a_1", "b_2")
+  )
 })
 
 ##########################################################################################
@@ -206,11 +208,15 @@ test_that("call_to_string falls back to the Call element", {
 test_that("call_to_string does not insert commas into long calls", {
   skip("rwf bug: call_to_string joins the lines of a long deparsed call with toString, which inserts a spurious comma")
   withr::local_seed(1)
-  df <- data.frame(alpha_long_name = stats::rnorm(10), beta_long_name = stats::rnorm(10),
-                   gamma_long_name = stats::rnorm(10), delta_long_name = stats::rnorm(10))
+  df <- data.frame(
+    alpha_long_name = stats::rnorm(10), beta_long_name = stats::rnorm(10),
+    gamma_long_name = stats::rnorm(10), delta_long_name = stats::rnorm(10)
+  )
   model <- stats::lm(alpha_long_name ~ beta_long_name + gamma_long_name + delta_long_name, data = df, weights = NULL)
-  expect_identical(call_to_string(model),
-                   "lm(formula=alpha_long_name~beta_long_name+gamma_long_name+delta_long_name,data=df,weights=NULL)")
+  expect_identical(
+    call_to_string(model),
+    "lm(formula=alpha_long_name~beta_long_name+gamma_long_name+delta_long_name,data=df,weights=NULL)"
+  )
 })
 
 ##########################################################################################
@@ -326,10 +332,12 @@ test_that("str_replace, str_replace_all and str_count treat Greek letters as wor
 # str_wrap
 ##########################################################################################
 test_that("str_wrap matches base::strwrap joined with newlines", {
-  x <- c("The quick brown fox jumped over the lazy dog",
-         "Short label",
-         "Η γρήγορη καφέ αλεπού πήδηξε πάνω από τον τεμπέλη σκύλο",
-         "")
+  x <- c(
+    "The quick brown fox jumped over the lazy dog",
+    "Short label",
+    "Η γρήγορη καφέ αλεπού πήδηξε πάνω από τον τεμπέλη σκύλο",
+    ""
+  )
   for (width in c(10, 20, 30, 80)) {
     result <- str_wrap(x, width = width)
     expect_type(result, "character")
@@ -347,8 +355,10 @@ test_that("str_wrap keeps words intact and lines shorter than the width", {
   expect_gt(length(lines), 1)
   expect_true(all(nchar(lines) < 20))
   expect_identical(paste(lines, collapse = " "), x)
-  expect_identical(str_wrap("The quick brown fox jumped over the lazy dog", width = 30),
-                   "The quick brown fox jumped\nover the lazy dog")
+  expect_identical(
+    str_wrap("The quick brown fox jumped over the lazy dog", width = 30),
+    "The quick brown fox jumped\nover the lazy dog"
+  )
 })
 
 test_that("str_wrap keeps NA as NA", {

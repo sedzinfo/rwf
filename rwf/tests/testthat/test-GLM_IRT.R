@@ -26,8 +26,10 @@ test_that("plot_irt_onefactor returns a faceted ggplot with total, item informat
   expect_setequal(unique(plot_data$type), c("total", "Item Information", "Expected Score"))
   # 2 total curves + 5 item information + 5 expected score curves, each over the theta grid
   expect_equal(nrow(plot_data), (2 + 5 + 5) * length(theta))
-  expect_setequal(as.character(unique(plot_data$variable)),
-                  c("information", "expected_score", paste0("Item_", 1:5)))
+  expect_setequal(
+    as.character(unique(plot_data$variable)),
+    c("information", "expected_score", paste0("Item_", 1:5))
+  )
 })
 
 test_that("plot_irt_onefactor curves match mirt test and item functions", {
@@ -38,10 +40,14 @@ test_that("plot_irt_onefactor curves match mirt test and item functions", {
   expect_equal(item_curve(plot_data, "total", "expected_score"), mirt::expected.test(model, Theta = matrix(theta)))
   for (j in 1:5) {
     item <- mirt::extract.item(model, j)
-    expect_equal(item_curve(plot_data, "Item Information", paste0("Item_", j)),
-                 mirt::iteminfo(item, Theta = theta))
-    expect_equal(item_curve(plot_data, "Expected Score", paste0("Item_", j)),
-                 mirt::probtrace(item, Theta = theta)[, 2])
+    expect_equal(
+      item_curve(plot_data, "Item Information", paste0("Item_", j)),
+      mirt::iteminfo(item, Theta = theta)
+    )
+    expect_equal(
+      item_curve(plot_data, "Expected Score", paste0("Item_", j)),
+      mirt::probtrace(item, Theta = theta)[, 2]
+    )
   }
   # item informations add up to the test information
   item_info <- sapply(1:5, function(j) item_curve(plot_data, "Item Information", paste0("Item_", j)))
@@ -54,8 +60,10 @@ test_that("plot_irt_onefactor item information is computed for each item separat
   theta <- seq(-3, 3, by = 1)
   plot_data <- plot_irt_onefactor(model = model, theta = theta)$data
   for (j in c(1, 10)) {
-    expect_equal(item_curve(plot_data, "Item Information", paste0("Item_", j)),
-                 mirt::iteminfo(mirt::extract.item(model, j), Theta = theta))
+    expect_equal(
+      item_curve(plot_data, "Item Information", paste0("Item_", j)),
+      mirt::iteminfo(mirt::extract.item(model, j), Theta = theta)
+    )
   }
 })
 
@@ -82,8 +90,10 @@ test_that("report_irt returns the documented elements, consistent with mirt", {
   model <- simulate_2pl_model()
   result <- quietly(report_irt(model = model))
   expect_type(result, "list")
-  expect_named(result, c("model_coefficients", "model_coefficients_oblimin", "model_options", "model_call",
-                         "q3_matrix", "exp_residuals", "item_fit", "g2_fit", "m2_fit"))
+  expect_named(result, c(
+    "model_coefficients", "model_coefficients_oblimin", "model_options", "model_call",
+    "q3_matrix", "exp_residuals", "item_fit", "g2_fit", "m2_fit"
+  ))
   expect_equal(as.matrix(result$model_coefficients), mirt::coef(model, simplify = TRUE)$items)
   expect_equal(as.data.frame(result$item_fit), as.data.frame(quietly(mirt::itemfit(model, na.rm = TRUE))))
   m2 <- mirt::M2(model, type = "M2*", calcNull = TRUE, QMC = TRUE, CI = 0.9)
@@ -125,8 +135,12 @@ test_that("report_irt writes an Excel workbook when a file name is given", {
   result <- quietly(report_irt(model = model, file = file))
   expect_true(file.exists(paste0(file, ".xlsx")))
   sheets <- openxlsx::getSheetNames(paste0(file, ".xlsx"))
-  expect_true(all(c("Coefficients", "Coefficients Oblimin", "item fit", "G2", "M2", "Q3",
-                    "Residuals", "Model Options") %in% sheets))
-  expect_named(result, c("model_coefficients", "model_coefficients_oblimin", "model_options", "model_call",
-                         "q3_matrix", "exp_residuals", "item_fit", "g2_fit", "m2_fit"))
+  expect_true(all(c(
+    "Coefficients", "Coefficients Oblimin", "item fit", "G2", "M2", "Q3",
+    "Residuals", "Model Options"
+  ) %in% sheets))
+  expect_named(result, c(
+    "model_coefficients", "model_coefficients_oblimin", "model_options", "model_call",
+    "q3_matrix", "exp_residuals", "item_fit", "g2_fit", "m2_fit"
+  ))
 })

@@ -60,8 +60,10 @@ test_that("compute_kruskal_wallis_test bootstrap intervals are reproducible and 
   set.seed(1)
   second <- compute_kruskal_wallis_test(formula = bp_before ~ agegrp, df = df_blood_pressure, ci = TRUE, nboot = 200)
   expect_identical(first, second)
-  expect_named(first, c("formula", "method", "etasq", "etasq_lower", "etasq_upper",
-                        "epsilonsq", "epsilonsq_lower", "epsilonsq_upper", "H", "df", "p"))
+  expect_named(first, c(
+    "formula", "method", "etasq", "etasq_lower", "etasq_upper",
+    "epsilonsq", "epsilonsq_lower", "epsilonsq_upper", "H", "df", "p"
+  ))
   expect_true(first$etasq_lower <= first$etasq && first$etasq <= first$etasq_upper)
   expect_true(first$epsilonsq_lower <= first$epsilonsq && first$epsilonsq <= first$epsilonsq_upper)
 })
@@ -70,16 +72,22 @@ test_that("compute_kruskal_wallis_test bootstrap intervals are reproducible and 
 # compute_friedman_test
 ##########################################################################################
 rounding_times <- function() {
-  times <- matrix(c(5.40, 5.50, 5.55, 5.85, 5.70, 5.75, 5.20, 5.60, 5.50, 5.55, 5.50, 5.40,
-                    5.90, 5.85, 5.70, 5.45, 5.55, 5.60, 5.40, 5.40, 5.35, 5.45, 5.50, 5.35,
-                    5.25, 5.15, 5.00, 5.85, 5.80, 5.70, 5.25, 5.20, 5.10, 5.65, 5.55, 5.45,
-                    5.60, 5.35, 5.45, 5.05, 5.00, 4.95, 5.50, 5.50, 5.40, 5.45, 5.55, 5.50,
-                    5.55, 5.55, 5.35, 5.45, 5.50, 5.55, 5.50, 5.45, 5.25, 5.65, 5.60, 5.40,
-                    5.70, 5.65, 5.55, 6.30, 6.30, 6.25),
-                  nrow = 22, byrow = TRUE)
-  data.frame(time = c(times),
-             method = rep(c("Round Out", "Narrow Angle", "Wide Angle"), each = 22),
-             player = rep(1:22, times = 3))
+  times <- matrix(
+    c(
+      5.40, 5.50, 5.55, 5.85, 5.70, 5.75, 5.20, 5.60, 5.50, 5.55, 5.50, 5.40,
+      5.90, 5.85, 5.70, 5.45, 5.55, 5.60, 5.40, 5.40, 5.35, 5.45, 5.50, 5.35,
+      5.25, 5.15, 5.00, 5.85, 5.80, 5.70, 5.25, 5.20, 5.10, 5.65, 5.55, 5.45,
+      5.60, 5.35, 5.45, 5.05, 5.00, 4.95, 5.50, 5.50, 5.40, 5.45, 5.55, 5.50,
+      5.55, 5.55, 5.35, 5.45, 5.50, 5.55, 5.50, 5.45, 5.25, 5.65, 5.60, 5.40,
+      5.70, 5.65, 5.55, 6.30, 6.30, 6.25
+    ),
+    nrow = 22, byrow = TRUE
+  )
+  data.frame(
+    time = c(times),
+    method = rep(c("Round Out", "Narrow Angle", "Wide Angle"), each = 22),
+    player = rep(1:22, times = 3)
+  )
 }
 
 test_that("compute_friedman_test matches stats::friedman.test, with and without ties", {
@@ -112,8 +120,10 @@ test_that("compute_friedman_test Kendall's W matches rstatix and effectsize", {
 
 test_that("compute_friedman_test does not depend on the row order", {
   shuffled <- OrchardSprays[c(64:1), ]
-  expect_equal(compute_friedman_test(decrease ~ treatment | rowpos, df = shuffled),
-               compute_friedman_test(decrease ~ treatment | rowpos, df = OrchardSprays))
+  expect_equal(
+    compute_friedman_test(decrease ~ treatment | rowpos, df = shuffled),
+    compute_friedman_test(decrease ~ treatment | rowpos, df = OrchardSprays)
+  )
 })
 
 test_that("compute_friedman_test drops incomplete blocks", {
@@ -127,8 +137,10 @@ test_that("compute_friedman_test drops incomplete blocks", {
 })
 
 test_that("compute_friedman_test rejects replicated designs", {
-  expect_error(compute_friedman_test(formula = uptake ~ conc | Plant, df = rbind(df_co2, df_co2[1, ])),
-               "at most one observation per group")
+  expect_error(
+    compute_friedman_test(formula = uptake ~ conc | Plant, df = rbind(df_co2, df_co2[1, ])),
+    "at most one observation per group"
+  )
 })
 
 test_that("compute_friedman_test bootstrap interval is reproducible and contains the estimate", {
@@ -359,8 +371,10 @@ test_that("report_oneway writes an Excel workbook", {
   withr::local_dir(withr::local_tempdir())
   quietly(report_oneway(df = df_blood_pressure, dv = 4:5, iv = 2:3, file = "anova"))
   expect_true(file.exists("anova.xlsx"))
-  expect_setequal(openxlsx::getSheetNames("anova.xlsx"),
-                  c("Fisher", "Welch", "Kruskal", "Homogeneity", "Tukey", "Games-Howell", "Descriptives"))
+  expect_setequal(
+    openxlsx::getSheetNames("anova.xlsx"),
+    c("Fisher", "Welch", "Kruskal", "Homogeneity", "Tukey", "Games-Howell", "Descriptives")
+  )
 })
 
 test_that("report_oneway writes the Tukey comparisons to the workbook", {
@@ -377,8 +391,10 @@ test_that("report_oneway writes the Tukey comparisons to the workbook", {
 test_that("report_factorial_anova passes a between-subjects design to ez::ezANOVA", {
   tooth <- transform(ToothGrowth, id = factor(seq_len(nrow(ToothGrowth))), dose = factor(dose))
   result <- quietly(report_factorial_anova(df = tooth, dv = "len", wid = "id", between = c("supp", "dose")))
-  ez <- quietly(ez::ezANOVA(data = tooth, dv = len, wid = id, between = .(supp, dose), type = 3,
-                            white.adjust = TRUE, detailed = TRUE))
+  ez <- quietly(ez::ezANOVA(
+    data = tooth, dv = len, wid = id, between = .(supp, dose), type = 3,
+    white.adjust = TRUE, detailed = TRUE
+  ))
   omnibus <- result$omnibus[match(ez$ANOVA$Effect, result$omnibus$Effect), ]
   expect_equal(omnibus$F, ez$ANOVA$F)
   expect_equal(omnibus$p, ez$ANOVA$p)
@@ -423,10 +439,14 @@ test_that("report_factorial_anova passes within-subjects and mixed designs to ez
   conc <- within$omnibus[within$omnibus$Effect == "conc", ]
   expect_equal(conc$F, ez_within$ANOVA$F[ez_within$ANOVA$Effect == "conc"])
   expect_equal(conc$`p[GG]`, ez_within$`Sphericity Corrections`$`p[GG]`)
-  mixed <- quietly(report_factorial_anova(df = co2, dv = "uptake", wid = "Plant", within = "conc", within_full = "conc",
-                                          between = c("Type", "Treatment")))
-  ez_mixed <- quietly(ez::ezANOVA(data = co2, dv = uptake, wid = Plant, within = conc, between = .(Type, Treatment),
-                                  type = 3, detailed = TRUE))
+  mixed <- quietly(report_factorial_anova(
+    df = co2, dv = "uptake", wid = "Plant", within = "conc", within_full = "conc",
+    between = c("Type", "Treatment")
+  ))
+  ez_mixed <- quietly(ez::ezANOVA(
+    data = co2, dv = uptake, wid = Plant, within = conc, between = .(Type, Treatment),
+    type = 3, detailed = TRUE
+  ))
   omnibus <- mixed$omnibus[match(ez_mixed$ANOVA$Effect, mixed$omnibus$Effect), ]
   expect_equal(omnibus$F, ez_mixed$ANOVA$F)
 })
@@ -494,8 +514,10 @@ test_that("report_oneway writes the means and diagnostics plots to PDF files", {
   expect_true(all(file.exists(c("anova.xlsx", "anova_means.pdf", "anova_diagnostics.pdf"))))
   expect_gt(file.size("anova_means.pdf"), 0)
   expect_gt(file.size("anova_diagnostics.pdf"), 0)
-  expect_equal(result$fisher$statistic[result$fisher$IV == "am"],
-               compute_one_way_test(formula = mpg ~ am, df = transform(mtcars, am = factor(am)))$statistic)
+  expect_equal(
+    result$fisher$statistic[result$fisher$IV == "am"],
+    compute_one_way_test(formula = mpg ~ am, df = transform(mtcars, am = factor(am)))$statistic
+  )
 })
 
 test_that("report_oneway prints a progress bar with pb = TRUE without changing the results", {
@@ -510,17 +532,25 @@ test_that("report_oneway prints a progress bar with pb = TRUE without changing t
 ##########################################################################################
 test_that("report_factorial_anova passes observed, type and white.adjust to ez::ezANOVA", {
   tooth <- transform(ToothGrowth, id = factor(seq_len(nrow(ToothGrowth))), dose = factor(dose))
-  observed <- quietly(report_factorial_anova(df = tooth, dv = "len", wid = "id", between = c("supp", "dose"),
-                                             observed = "supp", white.adjust = FALSE))
-  ez_observed <- quietly(ez::ezANOVA(data = tooth, dv = len, wid = id, between = .(supp, dose), observed = supp,
-                                     type = 3, white.adjust = FALSE, detailed = TRUE))
+  observed <- quietly(report_factorial_anova(
+    df = tooth, dv = "len", wid = "id", between = c("supp", "dose"),
+    observed = "supp", white.adjust = FALSE
+  ))
+  ez_observed <- quietly(ez::ezANOVA(
+    data = tooth, dv = len, wid = id, between = .(supp, dose), observed = supp,
+    type = 3, white.adjust = FALSE, detailed = TRUE
+  ))
   omnibus <- observed$omnibus[match(ez_observed$ANOVA$Effect, observed$omnibus$Effect), ]
   expect_equal(omnibus$ges, ez_observed$ANOVA$ges)
   expect_equal(omnibus$F, ez_observed$ANOVA$F)
-  type_two <- quietly(report_factorial_anova(df = tooth, dv = "len", wid = "id", between = c("supp", "dose"),
-                                             type = 2, white.adjust = FALSE))
-  ez_type_two <- quietly(ez::ezANOVA(data = tooth, dv = len, wid = id, between = .(supp, dose), type = 2,
-                                     white.adjust = FALSE, detailed = TRUE))
+  type_two <- quietly(report_factorial_anova(
+    df = tooth, dv = "len", wid = "id", between = c("supp", "dose"),
+    type = 2, white.adjust = FALSE
+  ))
+  ez_type_two <- quietly(ez::ezANOVA(
+    data = tooth, dv = len, wid = id, between = .(supp, dose), type = 2,
+    white.adjust = FALSE, detailed = TRUE
+  ))
   omnibus <- type_two$omnibus[match(ez_type_two$ANOVA$Effect, type_two$omnibus$Effect), ]
   expect_equal(omnibus$F, ez_type_two$ANOVA$F)
   expect_equal(omnibus$p, ez_type_two$ANOVA$p)
@@ -545,8 +575,10 @@ test_that("report_factorial_anova analyses every dependent variable separately",
 test_that("report_factorial_anova names the workbook sheet by design and can leave out the post hoc sheet", {
   withr::local_dir(withr::local_tempdir())
   co2 <- transform(df_co2, conc = factor(conc), Plant = factor(Plant))
-  result <- quietly(report_factorial_anova(df = co2, dv = "uptake", wid = "Plant", within = "conc", within_full = "conc",
-                                           file = "within", post_hoc_test = FALSE))
+  result <- quietly(report_factorial_anova(
+    df = co2, dv = "uptake", wid = "Plant", within = "conc", within_full = "conc",
+    file = "within", post_hoc_test = FALSE
+  ))
   expect_equal(openxlsx::getSheetNames("within.xlsx"), c("ANOVA within", "effect size", "descriptives", "call"))
   # the comparisons are still returned: 7 concentrations give 21 pairs
   expect_equal(nrow(result$post_hoc), 21)

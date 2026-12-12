@@ -57,8 +57,10 @@ test_that("plot_multiplot creates one page per filled layout", {
 
 test_that("plot_multiplot combines plots passed through ... and plotlist", {
   local_plot_device()
-  rwf <- plot_multiplot(plot_fixture("a"), plotlist = list(plot_fixture("b"), plot_fixture("c")),
-                        layout = matrix(1, ncol = 1))
+  rwf <- plot_multiplot(plot_fixture("a"),
+    plotlist = list(plot_fixture("b"), plot_fixture("c")),
+    layout = matrix(1, ncol = 1)
+  )
   expect_length(rwf, 3)
 })
 
@@ -96,8 +98,10 @@ test_that("plot_duplicate_y_axis works with a grouped, coloured plot", {
 test_that("report_pdf writes a multi-page pdf with one page per plot", {
   dir <- withr::local_tempdir()
   file <- file.path(dir, "report")
-  rwf <- report_pdf(plot_fixture("a"), plot_fixture("b"), plotlist = list(plot_fixture("c")),
-                    file = file, print_plot = FALSE)
+  rwf <- report_pdf(plot_fixture("a"), plot_fixture("b"),
+    plotlist = list(plot_fixture("c")),
+    file = file, print_plot = FALSE
+  )
   expect_null(rwf)
   expect_true(file.exists(paste0(file, ".pdf")))
   expect_gt(file.info(paste0(file, ".pdf"))$size, 0)

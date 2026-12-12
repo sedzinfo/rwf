@@ -1,5 +1,5 @@
 #' @title Admission Data
-#' @description This data set contains information about graduate admission, 
+#' @description This data set contains information about graduate admission,
 #' including GRE scores, GPA, and the ranking of the undergraduate institution.
 #'
 #' @format A data frame with 400 rows and 4 variables:
@@ -16,8 +16,8 @@
 "df_admission"
 
 #' @title Automotive Data
-#' @description This data set contains a range of automotive information including 
-#' engine location, dimensions, weight, engine type, number of cylinders, 
+#' @description This data set contains a range of automotive information including
+#' engine location, dimensions, weight, engine type, number of cylinders,
 #' and other specifications.
 #'
 #' @format A data frame with 205 rows and 26 variables:
@@ -49,7 +49,7 @@
 #'   \item{highway-mpg}{Miles per gallon on the highway}
 #'   \item{price}{Price of the vehicle}
 #'   }
-#' @source Downloaded from Kaggle.com by the user Ramakrishnan Srinivasan. 
+#' @source Downloaded from Kaggle.com by the user Ramakrishnan Srinivasan.
 #' see \url{https://www.kaggle.com/toramky/automobile-dataset}
 #' @examples
 #' data(df_automotive_data)
@@ -104,7 +104,7 @@
 "df_difficile"
 
 #' @title Insurance Data
-#' @description This data set contains information about insurance charges based on various factors 
+#' @description This data set contains information about insurance charges based on various factors
 #' such as age, sex, BMI, number of children, smoking status, and region.
 #'
 #' @format A data frame with 1338 rows and 7 variables:
@@ -274,14 +274,13 @@
 #' and mixed-effect models. The vertical bar (\code{|}) separates the grouping variable.
 #' This allows modeling or plotting the response (\code{uptake}) versus the predictor
 #' (\code{conc}) within each level of \code{Plant}.
-#' 
+#'
 #' @source
 #' Potvin, C., Lechowicz, M. J. and Tardif, S. (1990) “The statistical analysis of ecophysiological response curves obtained from experiments involving repeated measures”, Ecology, 71, 1389–1400.
 #' Pinheiro, J. C. and Bates, D. M. (2000) Mixed-effects Models in S and S-PLUS, Springer.
 #' @examples
 #' data(df_co2)
 #' head(df_co2)
-
 "df_co2"
 
 #' @title Big Five Personality Test Dataset
@@ -297,7 +296,7 @@
 #'   \item{engnat}{Is English your native language? (1=Yes, 2=No, 0=missing)}
 #'   \item{gender}{1=Male, 2=Female, 3=Other, 0=missing}
 #'   \item{hand}{Dominant writing hand: 1=Right, 2=Left, 3=Both, 0=missing}
-#'   \item{source}{How participant came to the test site: 
+#'   \item{source}{How participant came to the test site:
 #'     1=Internal link,
 #'     2=Google,
 #'     3=Facebook,
@@ -358,20 +357,20 @@
 #'
 #' @details
 #' Personality items were rated on a five-point Likert scale: 1=Disagree, 3=Neutral, 5=Agree. Missed=0.
-#' 
+#'
 #' \strong{race} Chosen from a drop down menu. 1=Mixed Race, 2=Arctic (Siberian, Eskimo), 3=Caucasian (European), 4=Caucasian (Indian), 5=Caucasian (Middle East), 6=Caucasian (North African, Other), 7=Indigenous Australian, 8=Native American, 9=North East Asian (Mongol, Tibetan, Korean, Japanese, etc), 10=Pacific (Polynesian, Micronesian, etc), 11=South East Asian (Chinese, Thai, Malay, Filipino, etc), 12=West African, Bushmen, Ethiopian, 13=Other (0=missed) \cr
 #' \strong{age}	Entered as text (individuals reporting age < 13 were not recorded) \cr
 #' \strong{engnat}	Response to "is English your native language?". 1=Yes, 2=No (0=missed) \cr
 #' \strong{gender}	Chosen from a drop down menu. 1=Male, 2=Female, 3=Other (0=missed) \cr
 #' \strong{hand}	"What hand do you use to write with?". 1=Right, 2=Left, 3=Both (0=missed)
-#' 
+#'
 #' On this page users were also asked to confirm that their answers were accurate and could be used for research. Participants who did not were not recorded. Some values were calculated from technical information.
-#' 
+#'
 #' \strong{country}	The participant's technical location. ISO country code.
 #' \strong{source}	How the participant came to the test. Based on HTTP Referrer. 1=from another page on the test website, 2=from google, 3=from facebook, 4=from any url with ".edu" in its domain name (e.g. xxx.edu, xxx.edu.au), 6=other source, or HTTP Referrer not provided.
-#' 
+#'
 #' In psychological trait theory, the Big Five personality traits, also known as the five-factor model (FFM) and the OCEAN model, is a suggested taxonomy, or grouping, for personality traits, developed from the 1980s onwards. When factor analysis (a statistical technique) is applied to personality survey data, some words used to describe aspects of personality are often applied to the same person. For example, someone described as conscientious is more likely to be described as "always prepared" rather than "messy". This theory is based therefore on semantic associations between words and not on neuropsychological experiments. This theory uses descriptors of common language and suggests five broad dimensions commonly used to describe the human personality and psyche.
-#' 
+#'
 #' The theory identifies five factors:
 #' \itemize{
 #'   \item \strong{Openness to experience (O)} (inventive / curious vs. consistent / cautious)
@@ -380,9 +379,9 @@
 #'   \item \strong{Agreeableness (A)} (friendly / compassionate vs. challenging / callous)
 #'   \item \strong{Neuroticism (N)} (sensitive / nervous vs. resilient / confident)
 #' }
-#' The five factors are represented using the acronyms OCEAN or CANOE. Beneath each proposed global factor, there are a number of correlated and more specific primary factors. For example, extroversion is typically associated with qualities such as gregariousness, assertiveness, excitement-seeking, warmth, activity, and positive emotions.  
+#' The five factors are represented using the acronyms OCEAN or CANOE. Beneath each proposed global factor, there are a number of correlated and more specific primary factors. For example, extroversion is typically associated with qualities such as gregariousness, assertiveness, excitement-seeking, warmth, activity, and positive emotions.
 #' Family life and the way someone was raised will affect these traits. Twin studies and other research have shown that about half of the variation between individuals results from their genetics and half from their environments. Researchers have found conscientiousness, extroversion, openness to experience, and neuroticism to be relatively stable from childhood through adulthood.
-#' 
+#'
 #' Items are grouped by Big Five traits:
 #' \itemize{
 #'   \item \strong{Extraversion (E)}: E1 to E10
@@ -398,11 +397,11 @@
 #' @source
 #' Collected via an online personality test with informed consent (~2012).
 #' Downloaded from Kaggle.com by the user Lucas Greenwell. see \url{https://www.kaggle.com/datasets/lucasgreenwell/ocean-five-factor-personality-test-responses}
-#' 
+#'
 #' @examples
 #' data(df_ocean)
 #' head(df_ocean)
-#' 
+#'
 #' # Compute Big Five average scores (after reverse scoring)
 #' # library(dplyr)
 #' # df_ocean <- df_ocean %>% mutate(E=rowMeans(select(., E1:E10), na.rm=TRUE))

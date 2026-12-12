@@ -13,8 +13,10 @@ triplets_fit <- function() {
       thurstonianIRT::set_block(c("i4", "i5", "i6"), traits = c("t1", "t2", "t3"), signs = c(-1, 1, 1)) +
       thurstonianIRT::set_block(c("i7", "i8", "i9"), traits = c("t1", "t2", "t3"), signs = c(1, 1, -1)) +
       thurstonianIRT::set_block(c("i10", "i11", "i12"), traits = c("t1", "t2", "t3"), signs = c(1, -1, 1))
-    triplets_long <- thurstonianIRT::make_TIRT_data(data = triplets, blocks = blocks, direction = "larger",
-                                                    format = "pairwise", family = "bernoulli", range = c(0, 1))
+    triplets_long <- thurstonianIRT::make_TIRT_data(
+      data = triplets, blocks = blocks, direction = "larger",
+      format = "pairwise", family = "bernoulli", range = c(0, 1)
+    )
     tirt_cache$triplets <- triplets
     tirt_cache$fit <- suppressWarnings(thurstonianIRT::fit_TIRT_lavaan(triplets_long))
   }
@@ -24,9 +26,9 @@ triplets_fit <- function() {
 # Scores a thurstonianIRT fit under local independence, as score_tirt does. From lavaan 0.7-4
 # lavPredict scores indicators with correlated residuals jointly, unless local_independence=TRUE;
 # earlier versions have no such argument and always assume local independence.
-predict_local_independence<-function(predictor,fit) {
-  if("local_independence"%in%names(formals(lavaan::lavPredict))) {
-    return(predictor(fit,local_independence=TRUE))
+predict_local_independence <- function(predictor, fit) {
+  if ("local_independence" %in% names(formals(lavaan::lavPredict))) {
+    return(predictor(fit, local_independence = TRUE))
   }
   return(predictor(fit))
 }
@@ -51,8 +53,10 @@ numeric_gradient <- function(f, x, h = 1e-5) {
 # A simulated two trait forced choice design with known parameters
 simulate_tirt <- function(nindicators = 40, npersons = 30, seed = 123) {
   withr::local_seed(seed)
-  lambda <- cbind(trait1 = stats::runif(nindicators, 0.8, 1.5) * sample(c(-1, 1), nindicators, replace = TRUE),
-                  trait2 = -stats::runif(nindicators, 0.8, 1.5) * sample(c(-1, 1), nindicators, replace = TRUE))
+  lambda <- cbind(
+    trait1 = stats::runif(nindicators, 0.8, 1.5) * sample(c(-1, 1), nindicators, replace = TRUE),
+    trait2 = -stats::runif(nindicators, 0.8, 1.5) * sample(c(-1, 1), nindicators, replace = TRUE)
+  )
   rownames(lambda) <- paste0("p", seq_len(nindicators))
   theta_diag <- stats::setNames(stats::runif(nindicators, 1, 2), rownames(lambda))
   tau <- stats::setNames(stats::rnorm(nindicators, 0, 0.5), rownames(lambda))
@@ -141,8 +145,10 @@ test_that("generate_matrix_A is the block diagonal design matrix of Brown & Mayd
 test_that("generate_matrix_lambda_hat stacks the comparisons matrix once per block", {
   for (b in 1:3) {
     for (k in 2:4) {
-      expect_equal(generate_matrix_lambda_hat(blocks = b, items = k),
-                   do.call(rbind, rep(list(generate_comparisons_matrix(k)), b)))
+      expect_equal(
+        generate_matrix_lambda_hat(blocks = b, items = k),
+        do.call(rbind, rep(list(generate_comparisons_matrix(k)), b))
+      )
     }
   }
   expect_equal(dim(generate_matrix_lambda_hat(blocks = 3, items = 4)), c(18, 4))
@@ -153,8 +159,10 @@ test_that("generate_matrix_lambda_hat stacks the comparisons matrix once per blo
 ##########################################################################################
 test_that("rank_to_binary codes 1 when the first item of the pair has the larger value", {
   withr::local_seed(12345)
-  scores <- data.frame(i1 = round(stats::rnorm(10, 2, 1), 2), i2 = round(stats::rnorm(10, 2, 1), 2),
-                       i3 = round(stats::rnorm(10, 2, 1), 2), i4 = round(stats::rnorm(10, 2, 1), 2))
+  scores <- data.frame(
+    i1 = round(stats::rnorm(10, 2, 1), 2), i2 = round(stats::rnorm(10, 2, 1), 2),
+    i3 = round(stats::rnorm(10, 2, 1), 2), i4 = round(stats::rnorm(10, 2, 1), 2)
+  )
   binary <- rank_to_binary(scores, items = 4)
   expect_true(is.matrix(binary))
   expect_equal(dim(binary), c(10, 6))
@@ -179,14 +187,18 @@ test_that("rank_to_binary and rank_df_to_binary match thurstonianIRT::make_TIRT_
     thurstonianIRT::set_block(c("i4", "i5", "i6"), traits = c("t1", "t2", "t3"), signs = c(1, 1, 1))
   directions <- c(larger = TRUE, smaller = FALSE)
   for (direction in names(directions)) {
-    long <- as.data.frame(thurstonianIRT::make_TIRT_data(data = ranks, blocks = blocks, direction = direction,
-                                                         format = "ranks", family = "bernoulli", range = c(0, 1)))
+    long <- as.data.frame(thurstonianIRT::make_TIRT_data(
+      data = ranks, blocks = blocks, direction = direction,
+      format = "ranks", family = "bernoulli", range = c(0, 1)
+    ))
     long$pair <- factor(paste0(long$item1, long$item2), levels = c("i1i2", "i1i3", "i2i3", "i4i5", "i4i6", "i5i6"))
     reference <- unclass(stats::xtabs(response ~ person + pair, data = long))
     rwf <- rank_df_to_binary(ranks, items = 3, reverse = directions[[direction]])
     expect_equal(unname(as.matrix(rwf)), unname(reference), ignore_attr = TRUE)
     expect_equal(unname(rank_to_binary(ranks[, 1:3], items = 3, reverse = directions[[direction]])),
-                 unname(reference[, 1:3]), ignore_attr = TRUE)
+      unname(reference[, 1:3]),
+      ignore_attr = TRUE
+    )
   }
 })
 
@@ -267,8 +279,10 @@ test_that("response_dimension picks the requested positions from each consecutiv
   expect_equal(response_dimension(1:18, 3, c(2, 3)), c(2, 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18))
   expect_equal(response_dimension(letters[1:12], 4, 2), c("b", "f", "j"))
   # the three pairs of triplet blocks partition the parameters twice over
-  all_pairs <- c(response_dimension(1:12, 3, c(1, 2)), response_dimension(1:12, 3, c(1, 3)),
-                 response_dimension(1:12, 3, c(2, 3)))
+  all_pairs <- c(
+    response_dimension(1:12, 3, c(1, 2)), response_dimension(1:12, 3, c(1, 3)),
+    response_dimension(1:12, 3, c(2, 3))
+  )
   expect_equal(as.vector(table(all_pairs)), rep(2, 12))
 })
 
@@ -308,9 +322,12 @@ test_that("icc_cfa is the normal ogive pnorm((lambda eta - gamma) / sqrt(psi))",
 test_that("icc_cfa equals the thurstonianIRT pair probability when one trait is fixed at zero", {
   # P(y = 1) = pnorm((-gamma + lambda_i eta_a - lambda_k eta_b) / sqrt(psi_i^2 + psi_k^2))
   eta <- seq(-3, 3, by = 0.5)
-  psi_i <- 0.8; psi_k <- 1.1
-  expect_equal(icc_cfa(eta, gamma = 0.4, lambda = 1.2, psi = psi_i^2 + psi_k^2),
-               stats::pnorm((-0.4 + 1.2 * eta - 0.9 * 0) / sqrt(psi_i^2 + psi_k^2)))
+  psi_i <- 0.8
+  psi_k <- 1.1
+  expect_equal(
+    icc_cfa(eta, gamma = 0.4, lambda = 1.2, psi = psi_i^2 + psi_k^2),
+    stats::pnorm((-0.4 + 1.2 * eta - 0.9 * 0) / sqrt(psi_i^2 + psi_k^2))
+  )
 })
 
 ##########################################################################################
@@ -319,9 +336,11 @@ test_that("icc_cfa equals the thurstonianIRT pair probability when one trait is 
 tirt_example_parameters <- function() {
   gamma <- c(0.556, -1.253, -1.729, 0.618, 0.937, 0.295, -0.672, -1.127, -0.446, 0.632, 1.147, 0.498)
   psi <- c(2.172, 1.883, 2.055, 1.869, 2.231, 2.100, 1.762, 1.803, 1.565, 1.892, 1.794, 1.686)
-  list(lambda = c(1.082, 1.082, -1.297, -1.297, 0.802, 0.802, 1.083, 1.083),
-       gamma = gamma[response_dimension(1:12, 3, c(1, 2))],
-       psi = psi[response_dimension(1:12, 3, c(1, 2))])
+  list(
+    lambda = c(1.082, 1.082, -1.297, -1.297, 0.802, 0.802, 1.083, 1.083),
+    gamma = gamma[response_dimension(1:12, 3, c(1, 2))],
+    psi = psi[response_dimension(1:12, 3, c(1, 2))]
+  )
 }
 
 test_that("compute_icc_thurstonian returns one icc_cfa curve per item", {
@@ -398,8 +417,10 @@ test_that("compute_ability returns the likelihood and the grid ML and MAP estima
     expect_lt(abs(result$ability_map - mode), 0.1)
   }
   # the default prior is the standard normal on the grid
-  expect_equal(compute_ability(responses[[3]], eta, pars$gamma, pars$lambda, pars$psi),
-               compute_ability(responses[[3]], eta, pars$gamma, pars$lambda, pars$psi, map = map))
+  expect_equal(
+    compute_ability(responses[[3]], eta, pars$gamma, pars$lambda, pars$psi),
+    compute_ability(responses[[3]], eta, pars$gamma, pars$lambda, pars$psi, map = map)
+  )
 })
 
 test_that("compute_ability MAP estimates shrink towards the prior mean", {
@@ -432,8 +453,10 @@ test_that("compute_scores returns the MAP ability of each response row", {
   pars <- tirt_example_parameters()
   eta <- seq(-6, 6, by = 0.1)
   map <- compute_map(eta = eta)
-  responses <- data.frame(rbind(c(0, 0, 0, 0, 0, 0, 0, 0), c(1, 1, 1, 1, 1, 1, 1, 1),
-                                c(1, 0, 1, 0, 1, 0, 1, 0), c(0, 1, 0, 1, 0, 1, 0, 1)))
+  responses <- data.frame(rbind(
+    c(0, 0, 0, 0, 0, 0, 0, 0), c(1, 1, 1, 1, 1, 1, 1, 1),
+    c(1, 0, 1, 0, 1, 0, 1, 0), c(0, 1, 0, 1, 0, 1, 0, 1)
+  ))
   scores <- quietly(compute_scores(responses, eta, pars$gamma, pars$lambda, pars$psi, map = map, plot = FALSE))
   expect_type(scores, "double")
   expect_length(scores, 4)
@@ -514,11 +537,13 @@ test_that("score_tirt_pattern reproduces lavaan EBM factor scores of a thurstoni
   skip_if_not_installed("thurstonianIRT")
   tirt <- triplets_fit()
   pars <- extract_tirt_params(tirt$fit)
-  reference<-predict_local_independence(lavaan::lavPredict,tirt$fit$fit)
+  reference <- predict_local_independence(lavaan::lavPredict, tirt$fit$fit)
   patterns <- as.matrix(tirt$data)[, rownames(pars$lambda)]
   for (i in 1:5) {
-    score <- score_tirt_pattern(patterns[i, ], lambda = pars$lambda, theta_diag = pars$theta_diag,
-                                tau = pars$tau, Psi = pars$Psi)
+    score <- score_tirt_pattern(patterns[i, ],
+      lambda = pars$lambda, theta_diag = pars$theta_diag,
+      tau = pars$tau, Psi = pars$Psi
+    )
     expect_named(score, colnames(pars$lambda))
     expect_equal(unname(score), unname(reference[i, ]), tolerance = 1e-3)
   }
@@ -527,8 +552,10 @@ test_that("score_tirt_pattern reproduces lavaan EBM factor scores of a thurstoni
 test_that("score_tirt_pattern minimises the negative log posterior", {
   sim <- simulate_tirt()
   for (i in 1:5) {
-    score <- score_tirt_pattern(sim$patterns[i, ], lambda = sim$lambda, theta_diag = sim$theta_diag,
-                                tau = sim$tau, Psi = sim$Psi)
+    score <- score_tirt_pattern(sim$patterns[i, ],
+      lambda = sim$lambda, theta_diag = sim$theta_diag,
+      tau = sim$tau, Psi = sim$Psi
+    )
     objective <- function(eta) tirt_neg_log_posterior(eta, sim$patterns[i, ], sim$lambda, sim$theta_diag, sim$tau, sim$Psi)
     expect_lt(max(abs(numeric_gradient(objective, unname(score)))), 1e-3)
     # an independent optimizer finds the same mode
@@ -539,8 +566,10 @@ test_that("score_tirt_pattern minimises the negative log posterior", {
 
 test_that("score_tirt_pattern recovers known trait scores in a long simulated test", {
   sim <- simulate_tirt(nindicators = 200, npersons = 25)
-  scores <- t(apply(sim$patterns, 1, score_tirt_pattern, lambda = sim$lambda, theta_diag = sim$theta_diag,
-                    tau = sim$tau, Psi = sim$Psi))
+  scores <- t(apply(sim$patterns, 1, score_tirt_pattern,
+    lambda = sim$lambda, theta_diag = sim$theta_diag,
+    tau = sim$tau, Psi = sim$Psi
+  ))
   expect_gt(stats::cor(scores[, 1], sim$eta[, 1]), 0.9)
   expect_gt(stats::cor(scores[, 2], sim$eta[, 2]), 0.9)
   expect_lt(sqrt(mean((scores - sim$eta)^2)), 0.35)
@@ -552,8 +581,10 @@ test_that("score_tirt_pattern ignores missing responses", {
   missing <- c(2, 5, 11, 30)
   pattern[missing] <- NA
   with_na <- score_tirt_pattern(pattern, sim$lambda, sim$theta_diag, sim$tau, sim$Psi)
-  dropped <- score_tirt_pattern(pattern[-missing], sim$lambda[-missing, ], sim$theta_diag[-missing],
-                                sim$tau[-missing], sim$Psi)
+  dropped <- score_tirt_pattern(
+    pattern[-missing], sim$lambda[-missing, ], sim$theta_diag[-missing],
+    sim$tau[-missing], sim$Psi
+  )
   expect_equal(with_na, dropped)
   objective <- function(eta) tirt_neg_log_posterior(eta, pattern, sim$lambda, sim$theta_diag, sim$tau, sim$Psi)
   expect_lt(max(abs(numeric_gradient(objective, unname(with_na)))), 1e-3)
@@ -570,11 +601,14 @@ test_that("score_tirt_pattern handles intercepts, starting values and optim cont
   # nu = NULL is the same as zero intercepts
   expect_equal(score_tirt_pattern(pattern, sim$lambda, sim$theta_diag, sim$tau, sim$Psi, nu = rep(0, 40)), base)
   # only tau - nu enters the model
-  expect_equal(score_tirt_pattern(pattern, sim$lambda, sim$theta_diag, sim$tau, sim$Psi, nu = nu),
-               score_tirt_pattern(pattern, sim$lambda, sim$theta_diag, sim$tau - nu, sim$Psi))
+  expect_equal(
+    score_tirt_pattern(pattern, sim$lambda, sim$theta_diag, sim$tau, sim$Psi, nu = nu),
+    score_tirt_pattern(pattern, sim$lambda, sim$theta_diag, sim$tau - nu, sim$Psi)
+  )
   # the mode does not depend on the starting values
   expect_equal(score_tirt_pattern(pattern, sim$lambda, sim$theta_diag, sim$tau, sim$Psi, init = c(2, -2)), base,
-               tolerance = 1e-5)
+    tolerance = 1e-5
+  )
   # control is passed to optim
   rough <- score_tirt_pattern(pattern, sim$lambda, sim$theta_diag, sim$tau, sim$Psi, control = list(maxit = 1))
   expect_false(isTRUE(all.equal(rough, base, tolerance = 1e-6)))
@@ -598,15 +632,17 @@ test_that("score_tirt reproduces thurstonianIRT predictions for a lavaan fit", {
   skip_if_not_installed("thurstonianIRT")
   tirt <- triplets_fit()
   pars <- extract_tirt_params(tirt$fit)
-  scores <- score_tirt(as.matrix(tirt$data), lambda = pars$lambda, theta_diag = pars$theta_diag,
-                       tau = pars$tau, Psi = pars$Psi)
+  scores <- score_tirt(as.matrix(tirt$data),
+    lambda = pars$lambda, theta_diag = pars$theta_diag,
+    tau = pars$tau, Psi = pars$Psi
+  )
   expect_true(is.matrix(scores))
   expect_equal(dim(scores), c(nrow(tirt$data), 3))
   expect_equal(colnames(scores), colnames(pars$lambda))
-  predicted<-as.data.frame(predict_local_independence(stats::predict,tirt$fit))
+  predicted <- as.data.frame(predict_local_independence(stats::predict, tirt$fit))
   reference <- matrix(predicted$estimate[order(predicted$id, predicted$trait)], ncol = 3, byrow = TRUE)
   expect_equal(unname(scores), reference, tolerance = 1e-3)
-  expect_equal(unname(scores),unname(predict_local_independence(lavaan::lavPredict,tirt$fit$fit)),tolerance=1e-3)
+  expect_equal(unname(scores), unname(predict_local_independence(lavaan::lavPredict, tirt$fit$fit)), tolerance = 1e-3)
 })
 
 test_that("score_tirt aligns pattern columns to lambda rows by name", {
@@ -624,9 +660,13 @@ test_that("score_tirt aligns pattern columns to lambda rows by name", {
   # missing responses are dropped person by person
   with_na <- sim$patterns
   with_na[1, 1:5] <- NA
-  expect_equal(score_tirt(with_na, sim$lambda, sim$theta_diag, sim$tau, sim$Psi)[1, ],
-               score_tirt_pattern(sim$patterns[1, -(1:5)], sim$lambda[-(1:5), ], sim$theta_diag[-(1:5)],
-                                  sim$tau[-(1:5)], sim$Psi))
+  expect_equal(
+    score_tirt(with_na, sim$lambda, sim$theta_diag, sim$tau, sim$Psi)[1, ],
+    score_tirt_pattern(
+      sim$patterns[1, -(1:5)], sim$lambda[-(1:5), ], sim$theta_diag[-(1:5)],
+      sim$tau[-(1:5)], sim$Psi
+    )
+  )
 })
 
 test_that("score_tirt validates names and warns on positional alignment", {
@@ -642,7 +682,8 @@ test_that("score_tirt validates names and warns on positional alignment", {
 ##########################################################################################
 test_that("check_heywood reports no issues for a well behaved CFA", {
   fit <- lavaan::cfa("visual =~ x1 + x2 + x3\n textual =~ x4 + x5 + x6\n speed =~ x7 + x8 + x9",
-                     data = lavaan::HolzingerSwineford1939)
+    data = lavaan::HolzingerSwineford1939
+  )
   expect_output(result <- check_heywood(fit, verbose = TRUE), "No Heywood cases")
   expect_named(result, c("has_issues", "issues", "converged"))
   expect_false(result$has_issues)

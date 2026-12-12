@@ -11,7 +11,7 @@
 #' @importFrom plyr ldply
 #' @export
 #' @examples
-#' flatten_list(mydata=list(a=list(x=1,y=2),b=list(x=3,y=4)))
+#' flatten_list(mydata = list(a = list(x = 1, y = 2), b = list(x = 3, y = 4)))
 flatten_list <- function(mydata) {
   result <- plyr::ldply(lapply(mydata, function(x) {
     data.frame(x, stringsAsFactors = FALSE)

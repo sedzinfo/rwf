@@ -44,8 +44,10 @@ test_that("compute_cohens_d drops rows with missing values", {
   df_missing <- two_age_groups()
   df_missing$bp_before[c(1, 45)] <- NA
   complete <- df_missing[!is.na(df_missing$bp_before), ]
-  expect_equal(compute_cohens_d(bp_before ~ agegrp, data = df_missing),
-               compute_cohens_d(bp_before ~ agegrp, data = complete))
+  expect_equal(
+    compute_cohens_d(bp_before ~ agegrp, data = df_missing),
+    compute_cohens_d(bp_before ~ agegrp, data = complete)
+  )
   expect_false(is.na(compute_cohens_d(bp_before ~ agegrp, data = df_missing)))
 })
 
@@ -98,16 +100,20 @@ test_that("compute_wilcoxon_effect_size counts only complete observations", {
   df_missing <- two_age_groups()
   df_missing$bp_before[c(2, 60)] <- NA
   complete <- df_missing[!is.na(df_missing$bp_before), ]
-  expect_equal(compute_wilcoxon_effect_size(bp_before ~ agegrp, data = df_missing, exact = FALSE),
-               compute_wilcoxon_effect_size(bp_before ~ agegrp, data = complete, exact = FALSE))
+  expect_equal(
+    compute_wilcoxon_effect_size(bp_before ~ agegrp, data = df_missing, exact = FALSE),
+    compute_wilcoxon_effect_size(bp_before ~ agegrp, data = complete, exact = FALSE)
+  )
 })
 
 ##########################################################################################
 # report_ttests
 ##########################################################################################
-ttest_columns <- c("DV", "IV", "level1", "level2", "n1", "n2", "t", "df", "p", "CI_l", "CI_u", "alternative",
-                   "method", "mean1", "mean2", "sd1", "sd2", "sd_pooled", "d", "r", "k_squared[bartlett]",
-                   "df[bartlett]", "p[bartlett]", "bonferroni_p", "significant")
+ttest_columns <- c(
+  "DV", "IV", "level1", "level2", "n1", "n2", "t", "df", "p", "CI_l", "CI_u", "alternative",
+  "method", "mean1", "mean2", "sd1", "sd2", "sd_pooled", "d", "r", "k_squared[bartlett]",
+  "df[bartlett]", "p[bartlett]", "bonferroni_p", "significant"
+)
 
 test_that("report_ttests returns one row per pair of levels with the documented columns", {
   result <- quietly(report_ttests(df = df_blood_pressure, dv = 4:5, iv = 2:3))
@@ -221,9 +227,11 @@ test_that("report_ttests writes an Excel workbook", {
 ##########################################################################################
 # report_wtests
 ##########################################################################################
-wtest_columns <- c("DV", "IV", "level1", "level2", "n1", "n2", "W", "p", "CI_l", "CI_u", "alternative",
-                   "method", "mean1", "mean2", "sd1", "sd2", "sd_pooled", "d", "r", "k_squared[bartlett]",
-                   "df[bartlett]", "p[bartlett]", "bonferroni_p", "significant")
+wtest_columns <- c(
+  "DV", "IV", "level1", "level2", "n1", "n2", "W", "p", "CI_l", "CI_u", "alternative",
+  "method", "mean1", "mean2", "sd1", "sd2", "sd_pooled", "d", "r", "k_squared[bartlett]",
+  "df[bartlett]", "p[bartlett]", "bonferroni_p", "significant"
+)
 
 test_that("report_wtests returns one row per pair of levels with the documented columns", {
   result <- quietly(report_wtests(df = df_blood_pressure, dv = 4:5, iv = 2:3, exact = FALSE))

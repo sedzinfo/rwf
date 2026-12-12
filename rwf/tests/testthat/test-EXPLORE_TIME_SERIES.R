@@ -77,8 +77,10 @@ test_that("plot_acf excludes missing values", {
   p <- plot_acf(df = x, lag.max = 5)
   expect_s3_class(p, "ggplot")
   expect_false(anyNA(p$data$value))
-  expect_equal(p$data$value[p$data$type == "Correlation"],
-               as.vector(stats::acf(stats::na.omit(x), lag.max = 5, plot = FALSE)$acf))
+  expect_equal(
+    p$data$value[p$data$type == "Correlation"],
+    as.vector(stats::acf(stats::na.omit(x), lag.max = 5, plot = FALSE)$acf)
+  )
 })
 
 ##########################################################################################

@@ -83,8 +83,10 @@ test_that("report_correlation matches stats::cor.test for r, t, p, n and confide
   local_null_device_correlation()
   x <- mtcars[, c("mpg", "hp", "wt", "qsec")]
   rwf <- quietly(report_correlation(x = x, scatterplot = FALSE))
-  expect_named(rwf, c("r_lower", "r_squared_lower", "p_lower", "p_lower_adjusted", "t_lower",
-                      "n_lower", "se_lower", "ci", "call"))
+  expect_named(rwf, c(
+    "r_lower", "r_squared_lower", "p_lower", "p_lower_adjusted", "t_lower",
+    "n_lower", "se_lower", "ci", "call"
+  ))
   expect_equal(dim(rwf$r_lower), c(4, 4))
   expect_equal(names(rwf$r_lower), names(x))
   expect_true(all(is.na(as.matrix(rwf$r_lower)[upper.tri(diag(4), diag = TRUE)])))
@@ -169,8 +171,10 @@ test_that("report_correlation writes pdf and xlsx output", {
   expect_true(file.exists(paste0(file, ".xlsx")))
   expect_true(file.exists(paste0(file, "_corrplot.pdf")))
   expect_true(file.exists(paste0(file, "_scatterplot.pdf")))
-  expect_equal(openxlsx::getSheetNames(paste0(file, ".xlsx")),
-               c("r", "r_squared", "p", "p_adjusted", "t", "N", "SE", "CI", "Call"))
+  expect_equal(
+    openxlsx::getSheetNames(paste0(file, ".xlsx")),
+    c("r", "r_squared", "p", "p_adjusted", "t", "N", "SE", "CI", "Call")
+  )
 })
 
 ##########################################################################################
@@ -206,8 +210,10 @@ test_that("report_choric_serial biserial and polyserial match psych", {
 
   polyserial <- quietly(report_choric_serial(x = mtcars[, c("mpg", "wt")], y = mtcars[, c("gear", "cyl")], type = "polyserial"))
   expect_s3_class(polyserial, "data.frame")
-  expect_equal(unname(as.matrix(polyserial)),
-               unname(as.matrix(suppressWarnings(psych::polyserial(mtcars[, c("mpg", "wt")], mtcars[, c("gear", "cyl")])))))
+  expect_equal(
+    unname(as.matrix(polyserial)),
+    unname(as.matrix(suppressWarnings(psych::polyserial(mtcars[, c("mpg", "wt")], mtcars[, c("gear", "cyl")]))))
+  )
 })
 
 test_that("report_choric_serial writes pdf and xlsx output for tetrachoric and biserial", {

@@ -38,8 +38,10 @@ test_that("compute_raw_alpha matches psych::alpha and the textbook formula", {
 test_that("compute_raw_alpha uses pairwise complete observations like psych::alpha", {
   items <- psych::bfi[1:400, paste0("C", 1:5)]
   expect_true(anyNA(items))
-  expect_equal(compute_raw_alpha(items),
-               psych::alpha(items, check.keys = FALSE, warnings = FALSE)$total$raw_alpha)
+  expect_equal(
+    compute_raw_alpha(items),
+    psych::alpha(items, check.keys = FALSE, warnings = FALSE)$total$raw_alpha
+  )
 })
 
 test_that("compute_raw_alpha is 1 for parallel identical items and invariant to item shifts", {
@@ -134,8 +136,10 @@ test_that("key_to_cfa_model produces the same lavaan model as hand-written synta
   expect_equal(table_rwf[, c("lhs", "op", "rhs", "free")], table_hand[, c("lhs", "op", "rhs", "free")])
   fit_rwf <- lavaan::cfa(key_to_cfa_model(key), data = lavaan::HolzingerSwineford1939)
   fit_hand <- lavaan::cfa(hand, data = lavaan::HolzingerSwineford1939)
-  expect_equal(lavaan::fitMeasures(fit_rwf, c("chisq", "df", "cfi", "rmsea")),
-               lavaan::fitMeasures(fit_hand, c("chisq", "df", "cfi", "rmsea")))
+  expect_equal(
+    lavaan::fitMeasures(fit_rwf, c("chisq", "df", "cfi", "rmsea")),
+    lavaan::fitMeasures(fit_hand, c("chisq", "df", "cfi", "rmsea"))
+  )
 })
 
 ##########################################################################################
@@ -196,7 +200,8 @@ test_that("report_alpha classifies alpha values", {
   key <- list(A = paste0("A", 1:5), C = paste0("C", 1:5), weak = c("A1", "C1"), all = names(items))
   result <- quietly(report_alpha(df = items, key = key, check.keys = FALSE))
   expected <- as.character(cut(result$result_total$raw_alpha, c(-Inf, 0.6, 0.7, 0.8, 0.9, Inf),
-                               labels = c("Unacceptable", "Acceptable", "Good and Acceptable", "Good", "Excellent")))
+    labels = c("Unacceptable", "Acceptable", "Good and Acceptable", "Good", "Excellent")
+  ))
   expect_equal(result$result_total$alpha_criterion, expected)
 })
 
@@ -226,8 +231,10 @@ test_that("report_alpha returns the psych::alpha bootstrap interval", {
   withr::local_seed(42)
   reference <- suppressWarnings(psych::alpha(items[, alpha_key$A], check.keys = FALSE, n.iter = 20))
   expect_equal(nrow(result$result_boot), 20)
-  expect_equal(unname(unlist(result$result_total[, grep("boot_ci", names(result$result_total))])),
-               unname(reference$boot.ci))
+  expect_equal(
+    unname(unlist(result$result_total[, grep("boot_ci", names(result$result_total))])),
+    unname(reference$boot.ci)
+  )
   expect_equal(result$result_boot$raw_alpha, unname(reference$boot[, "raw_alpha"]))
 })
 
@@ -249,12 +256,16 @@ mtmm_data <- function() {
   trait_a <- stats::rnorm(n)
   trait_b <- stats::rnorm(n)
   make_method <- function(method_effect) {
-    data.frame(x1 = trait_a + method_effect + stats::rnorm(n), x2 = trait_a + method_effect + stats::rnorm(n),
-               x3 = trait_b + method_effect + stats::rnorm(n), x4 = trait_b + method_effect + stats::rnorm(n))
+    data.frame(
+      x1 = trait_a + method_effect + stats::rnorm(n), x2 = trait_a + method_effect + stats::rnorm(n),
+      x3 = trait_b + method_effect + stats::rnorm(n), x4 = trait_b + method_effect + stats::rnorm(n)
+    )
   }
   shared <- stats::rnorm(n, sd = 0.5)
-  rbind(data.frame(make_method(shared), method = "m1", id = seq_len(n)),
-        data.frame(make_method(stats::rnorm(n, sd = 0.5)), method = "m2", id = seq_len(n)))
+  rbind(
+    data.frame(make_method(shared), method = "m1", id = seq_len(n)),
+    data.frame(make_method(stats::rnorm(n, sd = 0.5)), method = "m2", id = seq_len(n))
+  )
 }
 mtmm_key <- list(a = c("x1", "x2"), b = c("x3", "x4"))
 
@@ -300,11 +311,15 @@ test_that("plot_mtmm classifies every cell", {
   same_trait <- as.character(cells$trait_x) == as.character(cells$trait_y)
   same_method <- as.character(cells$method_x) == as.character(cells$method_y)
   expected <- ifelse(same_trait & same_method, "monotrait-monomethod (reliability)",
-                     ifelse(same_trait, "monotrait-heteromethod (validity)",
-                            ifelse(same_method, "heterotrait-monomethod", "heterotrait-heteromethod")))
+    ifelse(same_trait, "monotrait-heteromethod (validity)",
+      ifelse(same_method, "heterotrait-monomethod", "heterotrait-heteromethod")
+    )
+  )
   expect_equal(cells$type, expected)
-  expect_equal(as.vector(table(cells$type)[c("monotrait-monomethod (reliability)", "monotrait-heteromethod (validity)",
-                                             "heterotrait-monomethod", "heterotrait-heteromethod")]), c(4, 2, 2, 2))
+  expect_equal(as.vector(table(cells$type)[c(
+    "monotrait-monomethod (reliability)", "monotrait-heteromethod (validity)",
+    "heterotrait-monomethod", "heterotrait-heteromethod"
+  )]), c(4, 2, 2, 2))
 })
 
 test_that("plot_mtmm aligns the scores of the methods by subject", {
@@ -385,11 +400,15 @@ shrout_data <- function() {
 }
 
 test_that("compute_shrout matches the reliability coefficients of psych::mlr", {
-  reference <- suppressWarnings(psych::mlr(shrout_data(), grp = "id", Time = "time", items = c("i1", "i2", "i3"),
-                                           aov = TRUE, lmer = FALSE, lme = FALSE, alpha = FALSE, plot = FALSE))
+  reference <- suppressWarnings(psych::mlr(shrout_data(),
+    grp = "id", Time = "time", items = c("i1", "i2", "i3"),
+    aov = TRUE, lmer = FALSE, lme = FALSE, alpha = FALSE, plot = FALSE
+  ))
   vc <- reference$components
-  rwf <- compute_shrout(sperson = vc["ID", 1], spersonitem = vc["ID x items", 1], stime = vc["Time", 1],
-                        spersontime = vc["ID x time", 1], serror = vc["Residual", 1], m = 3, k = 4)
+  rwf <- compute_shrout(
+    sperson = vc["ID", 1], spersonitem = vc["ID x items", 1], stime = vc["Time", 1],
+    spersontime = vc["ID x time", 1], serror = vc["Residual", 1], m = 3, k = 4
+  )
   value <- stats::setNames(rwf$result, rwf$measure)
   expect_equal(unname(value["rkf"]), reference$RkF)
   expect_equal(unname(value["r1r"]), reference$R1R)
@@ -398,7 +417,13 @@ test_that("compute_shrout matches the reliability coefficients of psych::mlr", {
 })
 
 test_that("compute_shrout follows the Shrout and Lane formulas", {
-  sperson <- 2; spersonitem <- 0.4; stime <- 0.3; spersontime <- 0.6; serror <- 1.2; m <- 4; k <- 5
+  sperson <- 2
+  spersonitem <- 0.4
+  stime <- 0.3
+  spersontime <- 0.6
+  serror <- 1.2
+  m <- 4
+  k <- 5
   rwf <- compute_shrout(sperson, spersonitem, stime, spersontime, serror, m, k)
   value <- stats::setNames(rwf$result, rwf$measure)
   between <- sperson + spersonitem / m

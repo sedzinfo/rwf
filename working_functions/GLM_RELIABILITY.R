@@ -326,8 +326,10 @@ compute_mean_sd_alpha <- function(df, divisor = NULL) {
 #' )
 #' report_alpha(df = df, key = key, cumulative = TRUE, n.iter = 1)
 #' report_alpha(df = df, key = key, reverse = reverse, check.keys = FALSE, n.iter = 2)
-#' report_alpha(df = df, key = key, check.keys = FALSE, n.iter = 2,
-#'              file = file.path(tempdir(), "alpha"))
+#' report_alpha(
+#'   df = df, key = key, check.keys = FALSE, n.iter = 2,
+#'   file = file.path(tempdir(), "alpha")
+#' )
 #' options(op)
 report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini = NULL, maxi = NULL, file = NULL, ...) {
   comment <- list(
@@ -608,8 +610,8 @@ extract_components <- function(model, title = "") {
 #' @examples
 #' set.seed(1)
 #' design <- expand.grid(time = 1:3, item = 1:2, person = 1:10)
-#' person <- rnorm(10)               # stable differences between people
-#' person_time <- rnorm(30, 0, 0.7)  # people change differently over time
+#' person <- rnorm(10) # stable differences between people
+#' person_time <- rnorm(30, 0, 0.7) # people change differently over time
 #' response <- person[design$person] +
 #'   person_time[(design$person - 1) * 3 + design$time] +
 #'   rnorm(nrow(design), 0, 0.5)

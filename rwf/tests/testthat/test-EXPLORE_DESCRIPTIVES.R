@@ -32,8 +32,10 @@ test_that("compute_descriptives matches base R statistics on the full sample", {
   result <- compute_descriptives(df = df, dv = 1:3)
   expect_s3_class(result, "data.frame")
   expect_equal(nrow(result), 3)
-  expect_named(result, c("variable", "n", "mean", "sd", "median", "trimmed", "mad", "min", "max", "range",
-                         "skew", "kurtosis", "se", "IQR", "Q0.1", "Q0.25", "Q0.5", "Q0.75", "Q0.9"))
+  expect_named(result, c(
+    "variable", "n", "mean", "sd", "median", "trimmed", "mad", "min", "max", "range",
+    "skew", "kurtosis", "se", "IQR", "Q0.1", "Q0.25", "Q0.5", "Q0.75", "Q0.9"
+  ))
   expect_equal(result$variable, c("mpg", "cyl", "disp"))
   for (i in 1:3) expect_descriptives_row(result[i, ], df[[i]])
 })
@@ -66,8 +68,10 @@ test_that("compute_descriptives stratifies by grouping variables", {
 })
 
 test_that("compute_descriptives drops unused factor levels and accepts a character grouping variable", {
-  df <- data.frame(score = c(1, 2, 3, 4, 5, 6), group = factor(c("a", "a", "a", "b", "b", "b"), levels = c("a", "b", "c")),
-                   label = c("x", "y", "x", "y", "x", "y"))
+  df <- data.frame(
+    score = c(1, 2, 3, 4, 5, 6), group = factor(c("a", "a", "a", "b", "b", "b"), levels = c("a", "b", "c")),
+    label = c("x", "y", "x", "y", "x", "y")
+  )
   result <- compute_descriptives(df = df, dv = 1, iv = 2:3)
   expect_equal(result$levels, c("a", "b", "x", "y"))
   expect_equal(result$mean, c(2, 5, 3, 4))
@@ -94,8 +98,10 @@ test_that("compute_descriptives writes an Excel file", {
 test_that("compute_aggregate matches stats::aggregate for every statistic", {
   df <- mtcars[, c("mpg", "hp", "wt", "am", "vs")]
   result <- compute_aggregate(df = df, iv = 4:5)
-  statistics <- c("mean", "SD", "median", "mad", "trimmed mean", "N", "min", "max", "range",
-                  "skewness", "kurtosis", "IQR", "SE")
+  statistics <- c(
+    "mean", "SD", "median", "mad", "trimmed mean", "N", "min", "max", "range",
+    "skewness", "kurtosis", "IQR", "SE"
+  )
   expect_s3_class(result, "data.frame")
   expect_named(result, c("statistic", "am", "vs", "mpg", "hp", "wt"))
   expect_equal(nrow(result), length(statistics) * 4)

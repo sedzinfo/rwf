@@ -34,9 +34,11 @@ test_that("compute_y_logistic reproduces the fitted probabilities of a one-predi
 ##########################################################################################
 logistic_data <- function() {
   withr::local_seed(10)
-  data.frame(outcome = c(rep(1, 10), rep(0, 10)),
-             pc1 = c(stats::rnorm(10, mean = 5), stats::rnorm(10, mean = 6)),
-             pc2 = c(stats::rnorm(10, mean = 5), stats::rnorm(10, mean = 5.5)))
+  data.frame(
+    outcome = c(rep(1, 10), rep(0, 10)),
+    pc1 = c(stats::rnorm(10, mean = 5), stats::rnorm(10, mean = 6)),
+    pc2 = c(stats::rnorm(10, mean = 5), stats::rnorm(10, mean = 5.5))
+  )
 }
 
 test_that("plot_logistic_model draws one logistic curve per predictor", {
@@ -108,9 +110,13 @@ test_that("report_logistic xlsx output matches summary.glm, odds ratios, AIC, VI
   expect_true(file.exists(xlsx))
   expect_true(file.exists(paste0(file, "_.pdf")))
   expect_true(file.exists(paste0(file, ".log")))
-  expect_equal(openxlsx::getSheetNames(xlsx),
-               c("summary", "coefficients", "Confusion Matrix", "confusion matrix performance", "X^2",
-                 "pseudo R^2", "scores residuals", "score residual descriptives", "VIF", "Call"))
+  expect_equal(
+    openxlsx::getSheetNames(xlsx),
+    c(
+      "summary", "coefficients", "Confusion Matrix", "confusion matrix performance", "X^2",
+      "pseudo R^2", "scores residuals", "score residual descriptives", "VIF", "Call"
+    )
+  )
 
   coefficients <- read_sheet(xlsx, "coefficients")
   summary_table <- summary(model)$coefficients
@@ -147,8 +153,10 @@ test_that("report_logistic returns its results", {
   model <- stats::glm(case ~ spontaneous + induced, data = infert, family = stats::binomial)
   rwf <- quietly(report_logistic(model = model))
   expect_type(rwf, "list")
-  expect_true(all(c("model_summary", "result_R2_logistic", "result_X2_logistic", "coefficients",
-                    "logistic_output", "scores", "VIF") %in% names(rwf)))
+  expect_true(all(c(
+    "model_summary", "result_R2_logistic", "result_X2_logistic", "coefficients",
+    "logistic_output", "scores", "VIF"
+  ) %in% names(rwf)))
   expect_equal(rwf$coefficients$Estimate, unname(stats::coef(model)))
   expect_equal(rwf$coefficients[["Odds Ratio"]], unname(exp(stats::coef(model))))
   expect_equal(rwf$logistic_output$AIC, stats::AIC(model))

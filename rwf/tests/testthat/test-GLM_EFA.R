@@ -191,8 +191,10 @@ test_that("report_efa adequacy tests match psych::cortest.bartlett, psych::KMO a
   local_null_device_efa()
   model <- psych::fa(mtcars, nfactors = 2, rotate = "varimax", fm = "minres")
   rwf <- quietly(report_efa(model = model, df = mtcars))
-  expect_named(rwf, c("correlations", "npobs", "residual_stats", "determinant_test", "bartlett_test",
-                      "kmo_test", "loadings", "instruction_loading_critical_values", "weights"))
+  expect_named(rwf, c(
+    "correlations", "npobs", "residual_stats", "determinant_test", "bartlett_test",
+    "kmo_test", "loadings", "instruction_loading_critical_values", "weights"
+  ))
 
   r <- stats::cor(mtcars)
   n <- nrow(mtcars)
@@ -258,7 +260,9 @@ test_that("report_efa writes pdf and xlsx output", {
   quietly(report_efa(model = model, df = mtcars, file = file, scores = TRUE))
   expect_true(file.exists(paste0(file, ".pdf")))
   expect_true(file.exists(paste0(file, ".xlsx")))
-  expect_true(all(c("r", "n", "residual stats", "fit_index", "loadings", "weights", "determinant",
-                    "bartlett test", "msa", "communalities", "scores", "call") %in%
-                    openxlsx::getSheetNames(paste0(file, ".xlsx"))))
+  expect_true(all(c(
+    "r", "n", "residual stats", "fit_index", "loadings", "weights", "determinant",
+    "bartlett test", "msa", "communalities", "scores", "call"
+  ) %in%
+    openxlsx::getSheetNames(paste0(file, ".xlsx"))))
 })

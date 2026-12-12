@@ -53,8 +53,10 @@ check_summary <- function(result, df) {
   expect_equal(result$summary$FACTOR, sum(reference$FACTOR))
 }
 
-check_names <- c("NAMES", "EMPTY", "null", "na", "NOT_NA", "NAN", "INF", "FIN", "RANGE", "MEAN",
-                 "MEDIAN", "SD", "MIN", "MAX", "MODE", "TYPE", "CLASS", "FACTOR")
+check_names <- c(
+  "NAMES", "EMPTY", "null", "na", "NOT_NA", "NAN", "INF", "FIN", "RANGE", "MEAN",
+  "MEDIAN", "SD", "MIN", "MAX", "MODE", "TYPE", "CLASS", "FACTOR"
+)
 
 mtcars_missing <- function() {
   df <- mtcars

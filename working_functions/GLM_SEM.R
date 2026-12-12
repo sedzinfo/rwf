@@ -273,14 +273,16 @@ plot_cfa_gg <- function(model,
 #' @return Named list of ggplot objects (same keys as the original \code{plot_cfa})
 #' @export
 #' @examples
-#' model_sim<-"LATENT1=~X1+X2+X3
+#' model_sim <- "LATENT1=~X1+X2+X3
 #'             LATENT2=~X4+X5+X6"
-#' df<-lavaan::simulateData(model=model_sim,model.type="cfa",
-#'                          return.type="data.frame",sample.nobs=100)
-#' model<-"LATENT1=~X1+a*X2+a*X3
+#' df <- lavaan::simulateData(
+#'   model = model_sim, model.type = "cfa",
+#'   return.type = "data.frame", sample.nobs = 100
+#' )
+#' model <- "LATENT1=~X1+a*X2+a*X3
 #'         LATENT2=~X4+b*X5+b*X6"
-#' fit<-lavaan::cfa(model=model,data=df)
-#' plots<-plot_cfa(model=fit)
+#' fit <- lavaan::cfa(model = model, data = df)
+#' plots <- plot_cfa(model = fit)
 #' names(plots)
 #' plots$tree_standard_estimates
 plot_cfa <- function(model, ...) {
@@ -327,7 +329,7 @@ plot_cfa <- function(model, ...) {
 #' @keywords SEM
 #' @export
 #' @examples
-#' file = file.path(tempdir(), "cfa")
+#' file <- file.path(tempdir(), "cfa")
 #' model <- "LATENT=~ITEM1+ITEM2+ITEM3+ITEM4+ITEM5"
 #' df <- lavaan::simulateData(
 #'   model = model, model.type = "cfa",
@@ -450,13 +452,14 @@ report_cfa <- function(model, file = NULL, w = 10, h = 10) {
 #' @keywords SEM
 #' @export
 #' @examples
-#' file = file.path(tempdir(), "report")
+#' file <- file.path(tempdir(), "report")
 #' model_sim <- "LATENT =~ 1*X1 + 0.5*X2 + 1.5*X3 + 1.5*X4 + X5"
 #' model <- "LATENT =~ X1 + X2 + X3 + X4 + X5"
 #' # Coefficient-based: generate data from known population parameters
 #' result <- simulate_cfa_fit(
 #'   model_sim = model_sim, model = model,
-#'   minnobs = 50, maxnobs = 1000, stepping = 100, file = file)
+#'   minnobs = 50, maxnobs = 1000, stepping = 100, file = file
+#' )
 #' plot_multiplot(plotlist = result[[2]][1:2], cols = 2)
 #' # Correlation-based: resample from observed data
 #' df <- lavaan::simulateData(

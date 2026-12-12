@@ -27,9 +27,11 @@ reference_clear_stopwords <- function(text, stopwords) {
   }, character(1))
 }
 
-lower_case_text <- c("all the lorem ipsum generators on the internet tend to repeat predefined chunks as necessary",
-                     "it uses a dictionary of over latin words combined with a handful of model sentence structures",
-                     "the generated lorem ipsum is therefore always free from repetition injected humour or words")
+lower_case_text <- c(
+  "all the lorem ipsum generators on the internet tend to repeat predefined chunks as necessary",
+  "it uses a dictionary of over latin words combined with a handful of model sentence structures",
+  "the generated lorem ipsum is therefore always free from repetition injected humour or words"
+)
 
 test_that("clear_stopwords removes the english stopwords and one-letter words", {
   english <- stopwords::stopwords("english")
@@ -151,11 +153,14 @@ skip_if_no_opennlp <- function() {
   skip_if_not_installed("rJava")
   skip_if_not_installed("openNLP")
   skip_if_not_installed("openNLPdata")
-  java <- tryCatch({
-    rJava::.jinit()
-    openNLP::Maxent_Word_Token_Annotator()
-    TRUE
-  }, error = function(e) conditionMessage(e))
+  java <- tryCatch(
+    {
+      rJava::.jinit()
+      openNLP::Maxent_Word_Token_Annotator()
+      TRUE
+    },
+    error = function(e) conditionMessage(e)
+  )
   if (!isTRUE(java)) skip(paste("openNLP / rJava could not be loaded:", java))
 }
 

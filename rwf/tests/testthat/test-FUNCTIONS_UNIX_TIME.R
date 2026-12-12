@@ -12,8 +12,10 @@ test_that("convert_excel_unix_timestamp converts Excel serial dates to unix seco
   expect_equal(rwf$unix_timestamp, excel_to_unix_reference(serial))
   expect_equal(convert_excel_unix_timestamp(25569)$unix_timestamp, 0)
   # fractional serials are times of day: 0.5 is noon
-  expect_equal(convert_excel_unix_timestamp(43831.5)$unix_timestamp,
-               as.numeric(as.POSIXct("2020-01-01 12:00:00", tz = "UTC")))
+  expect_equal(
+    convert_excel_unix_timestamp(43831.5)$unix_timestamp,
+    as.numeric(as.POSIXct("2020-01-01 12:00:00", tz = "UTC"))
+  )
 })
 
 test_that("convert_excel_unix_timestamp returns a named list of vectors the length of its input", {
@@ -49,8 +51,10 @@ test_that("decompose_datetime splits date-times into the components given by for
   times <- random_times()
   rwf <- decompose_datetime(x = times)
   expect_s3_class(rwf, "data.frame")
-  expect_identical(names(rwf), c("YEAR", "MONTH_NUMERIC", "DAY_NUMERIC", "HOUR", "MINUTE", "SECOND",
-                                 "FULL_DATE", "FULL_TIME"))
+  expect_identical(names(rwf), c(
+    "YEAR", "MONTH_NUMERIC", "DAY_NUMERIC", "HOUR", "MINUTE", "SECOND",
+    "FULL_DATE", "FULL_TIME"
+  ))
   expect_identical(nrow(rwf), length(times))
   reference <- function(fmt) format(times, fmt, tz = "GMT")
   expect_identical(rwf$YEAR, reference("%Y"))
@@ -124,8 +128,10 @@ test_that("decompose_datetime returns NA components for missing date-times", {
 })
 
 test_that("decompose_datetime extended adds calendar fields matching base R", {
-  times <- as.POSIXct(c("2020-01-15 13:45:30", "2020-04-15 02:00:00", "2020-07-15 18:00:00",
-                        "2020-10-31 21:10:00", "2020-12-01 15:59:59"), tz = "GMT")
+  times <- as.POSIXct(c(
+    "2020-01-15 13:45:30", "2020-04-15 02:00:00", "2020-07-15 18:00:00",
+    "2020-10-31 21:10:00", "2020-12-01 15:59:59"
+  ), tz = "GMT")
   rwf <- decompose_datetime(x = times, extended = TRUE)
   expect_identical(names(rwf)[1:5], c("QUARTER", "MONTH", "JULIAN", "WEEKDAY", "DAY_PERIOD"))
   expect_identical(nrow(rwf), length(times))
@@ -135,8 +141,10 @@ test_that("decompose_datetime extended adds calendar fields matching base R", {
   expect_equal(as.numeric(rwf$JULIAN), as.numeric(julian(times)))
   expect_identical(rwf$DAY_PERIOD, c("Morning", "Night", "Afternoon", "Evening", "Noon"))
   hours <- as.integer(format(times, "%H", tz = "GMT"))
-  expect_identical(rwf$DAY_PERIOD, as.character(cut(hours, breaks = c(-1, 5, 13, 16, 20, 23),
-                                                    labels = c("Night", "Morning", "Noon", "Afternoon", "Evening"))))
+  expect_identical(rwf$DAY_PERIOD, as.character(cut(hours,
+    breaks = c(-1, 5, 13, 16, 20, 23),
+    labels = c("Night", "Morning", "Noon", "Afternoon", "Evening")
+  )))
 })
 
 test_that("decompose_datetime extended uses custom breaks", {

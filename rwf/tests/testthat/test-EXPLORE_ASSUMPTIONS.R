@@ -58,10 +58,14 @@ test_that("plot_outlier flags the same observations as the documented rules", {
   iqr <- stats::IQR(x, na.rm = TRUE)
   expected <- list(
     mean = list(flag = abs(x - m) > 2 * s, lines = c(m, m - 2 * s, m + 2 * s)),
-    median = list(flag = abs(x - med) > 2 * raw_mad / 0.6745,
-                  lines = c(med, med - 2 * raw_mad / 0.6745, med + 2 * raw_mad / 0.6745)),
-    boxplot = list(flag = x < q[1] - 1.5 * iqr | x > q[2] + 1.5 * iqr,
-                   lines = unname(c(med, q[1] - 1.5 * iqr, q[2] + 1.5 * iqr)))
+    median = list(
+      flag = abs(x - med) > 2 * raw_mad / 0.6745,
+      lines = c(med, med - 2 * raw_mad / 0.6745, med + 2 * raw_mad / 0.6745)
+    ),
+    boxplot = list(
+      flag = x < q[1] - 1.5 * iqr | x > q[2] + 1.5 * iqr,
+      lines = unname(c(med, q[1] - 1.5 * iqr, q[2] + 1.5 * iqr))
+    )
   )
   for (method in names(expected)) {
     plots <- quietly(plot_outlier(df = x, method = method))
@@ -107,8 +111,10 @@ test_that("plot_histogram returns one histogram per numeric column with correct 
     expect_equal(nrow(built$data[[1]]), 10)
     expect_equal(sum(built$data[[1]]$count), length(x))
     expect_equal(p$labels$x, v)
-    expect_equal(p$labels$caption, paste0("\nObservations=", length(x), "\nMean=", round(mean(x), 2),
-                                          "\nSD=", round(stats::sd(x), 2), "\nMedian=", round(stats::median(x), 2)))
+    expect_equal(p$labels$caption, paste0(
+      "\nObservations=", length(x), "\nMean=", round(mean(x), 2),
+      "\nSD=", round(stats::sd(x), 2), "\nMedian=", round(stats::median(x), 2)
+    ))
   }
 })
 

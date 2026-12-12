@@ -266,8 +266,8 @@ replace_na_with_previous <- function(vector) {
 #' @author Ananda Mahto
 #' @keywords functions internal
 #' @examples
-#' rwf:::padNA(df=data.frame(a=1:2,b=3:4),rowsneeded=4)
-#' rwf:::padNA(df=data.frame(a=1:2,b=3:4),rowsneeded=4,first=FALSE)
+#' rwf:::padNA(df = data.frame(a = 1:2, b = 3:4), rowsneeded = 4)
+#' rwf:::padNA(df = data.frame(a = 1:2, b = 3:4), rowsneeded = 4, first = FALSE)
 padNA <- function(df, rowsneeded, first = TRUE) {
   column_names <- colnames(df)
   rowsneeded <- rowsneeded - nrow(df)
@@ -287,7 +287,7 @@ padNA <- function(df, rowsneeded, first = TRUE) {
 #' @author Ananda Mahto
 #' @keywords functions internal
 #' @examples
-#' rwf:::dotnames(mtcars,iris)
+#' rwf:::dotnames(mtcars, iris)
 dotnames <- function(...) {
   vnames <- as.list(substitute(list(...)))[-1L]
   result <- unlist(lapply(vnames, deparse), FALSE, FALSE)

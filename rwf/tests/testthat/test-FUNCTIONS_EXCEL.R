@@ -9,7 +9,9 @@ cell_styles <- function(wb, sheet, row, col) {
 # Number format of the style that applies last to a cell (NULL when unstyled)
 cell_numfmt <- function(wb, sheet, row, col) {
   styles <- cell_styles(wb, sheet, row, col)
-  if (length(styles) == 0) return(NULL)
+  if (length(styles) == 0) {
+    return(NULL)
+  }
   utils::tail(styles, 1)[[1]]$numFmt$formatCode
 }
 
@@ -28,8 +30,10 @@ save_and_reload <- function(wb) {
   file
 }
 
-mtcars_comments <- list(mpg = "Miles/(US) gallon", cyl = "Number of cylinders", hp = "Gross horsepower",
-                        not_a_column = "ignored")
+mtcars_comments <- list(
+  mpg = "Miles/(US) gallon", cyl = "Number of cylinders", hp = "Gross horsepower",
+  not_a_column = "ignored"
+)
 
 ##########################################################################################
 # excel_generic_format
@@ -290,8 +294,10 @@ test_that("report_dataframe returns the data unchanged when file is NULL", {
 test_that("report_dataframe writes a critical-value workbook", {
   dir <- withr::local_tempdir()
   file <- file.path(dir, "cars")
-  report_dataframe(mtcars, file = file, sheet = "report", comment = mtcars_comments,
-                   critical = list(am = "<0.05"))
+  report_dataframe(mtcars,
+    file = file, sheet = "report", comment = mtcars_comments,
+    critical = list(am = "<0.05")
+  )
   path <- paste0(file, ".xlsx")
   expect_true(file.exists(path))
   expect_equal(openxlsx::getSheetNames(path), "report")

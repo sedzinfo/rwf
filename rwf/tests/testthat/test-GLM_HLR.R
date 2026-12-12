@@ -60,8 +60,10 @@ test_that("report_hlr drops incomplete cases before fitting", {
 test_that("report_hlr writes an xlsx file", {
   dir <- withr::local_tempdir()
   file <- file.path(dir, "hlr")
-  quietly(report_hlr(df = orthodont(), corlist = 1, factorlist = 3, predictor = "age",
-                     random_effect = "Subject", file = file, sheet = "models"))
+  quietly(report_hlr(
+    df = orthodont(), corlist = 1, factorlist = 3, predictor = "age",
+    random_effect = "Subject", file = file, sheet = "models"
+  ))
   expect_true(file.exists(paste0(file, ".xlsx")))
   expect_equal(openxlsx::getSheetNames(paste0(file, ".xlsx")), "models")
 })

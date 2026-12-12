@@ -6,8 +6,10 @@ ocean_dimensions <- function() {
   items <- c(paste0("E", 1:4), paste0("N", 1:4))
   df <- df_ocean[1:1000, items]
   df[df == 0] <- NA
-  list(df = df, dimensions = data.frame(dimension = substr(items, 1, 1), subquestion_text = items,
-                                        key = ifelse(items %in% c("E2", "E4", "N2", "N4"), 1, -1)))
+  list(df = df, dimensions = data.frame(
+    dimension = substr(items, 1, 1), subquestion_text = items,
+    key = ifelse(items %in% c("E2", "E4", "N2", "N4"), 1, -1)
+  ))
 }
 
 # Runs compute_efa_cfa without printing its messages, and returns its result and messages
@@ -39,8 +41,9 @@ test_that("compute_efa_cfa keeps Model 4 of a dimension whose Model 5 does not c
   # one iteration is not enough for Model 5 (the model with the random intercept factor RI) of E to converge
   cfa <- lavaan::cfa
   local_mocked_bindings(cfa = function(model, ...) {
-    if (startsWith(model, "E=~") && grepl("RI=~", model, fixed = TRUE))
+    if (startsWith(model, "E=~") && grepl("RI=~", model, fixed = TRUE)) {
       return(cfa(model, ..., control = list(iter.max = 1)))
+    }
     cfa(model, ...)
   }, .package = "lavaan")
   run <- run_efa_cfa(data, file)
@@ -63,8 +66,9 @@ test_that("compute_efa_cfa leaves out the whole CFA of a dimension whose Model 4
 
   cfa <- lavaan::cfa
   local_mocked_bindings(cfa = function(model, ...) {
-    if (startsWith(model, "E=~") && !grepl("RI=~", model, fixed = TRUE))
+    if (startsWith(model, "E=~") && !grepl("RI=~", model, fixed = TRUE)) {
       stop("Model 4 failed")
+    }
     cfa(model, ...)
   }, .package = "lavaan")
   run <- run_efa_cfa(data, file)

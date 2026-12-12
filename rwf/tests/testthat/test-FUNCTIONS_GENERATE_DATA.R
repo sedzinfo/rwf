@@ -147,9 +147,11 @@ test_that("generate_multiple_response_vector with a single 'responded' value sel
 # generate_correlation_matrix
 ##########################################################################################
 target_correlation <- function() {
-  matrix(c(1.0, 0.6, -0.3,
-           0.6, 1.0, 0.2,
-           -0.3, 0.2, 1.0), nrow = 3)
+  matrix(c(
+    1.0, 0.6, -0.3,
+    0.6, 1.0, 0.2,
+    -0.3, 0.2, 1.0
+  ), nrow = 3)
 }
 
 test_that("generate_correlation_matrix reproduces the target correlation matrix", {

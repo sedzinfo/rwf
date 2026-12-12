@@ -366,8 +366,10 @@ test_that("get_script_directory returns the script's directory under Rscript", {
   skip_on_cran()
   directory <- withr::local_tempdir()
   script <- file.path(directory, "script.R")
-  writeLines(c(paste("get_script_directory <-", paste(deparse(get_script_directory), collapse = "\n")),
-               "cat(get_script_directory())"), script)
+  writeLines(c(
+    paste("get_script_directory <-", paste(deparse(get_script_directory), collapse = "\n")),
+    "cat(get_script_directory())"
+  ), script)
   output <- system2(file.path(R.home("bin"), "Rscript"), shQuote(script), stdout = TRUE)
   expect_identical(output, paste0(dirname(normalizePath(script)), "/"))
 })

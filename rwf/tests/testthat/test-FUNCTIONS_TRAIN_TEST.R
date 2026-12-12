@@ -23,9 +23,10 @@ reference_kappa <- function(observed, predicted, levels, weight = c("unweighted"
   proportions <- table(factor(o[keep], levels = 1:k), factor(p[keep], levels = 1:k)) / sum(keep)
   distance <- abs(outer(1:k, 1:k, "-"))
   w <- switch(weight,
-              unweighted = (distance == 0) * 1,
-              linear = 1 - distance / (k - 1),
-              squared = 1 - distance^2 / (k - 1)^2)
+    unweighted = (distance == 0) * 1,
+    linear = 1 - distance / (k - 1),
+    squared = 1 - distance^2 / (k - 1)^2
+  )
   po <- sum(w * proportions)
   pe <- sum(w * outer(rowSums(proportions), colSums(proportions)))
   (po - pe) / (1 - pe)
@@ -65,8 +66,10 @@ test_that("confusion counts every case and puts predicted in rows and observed i
 test_that("confusion matches the table of caret::confusionMatrix", {
   skip_if_not_installed("caret")
   levels <- c("1", "2", "3")
-  cm <- caret::confusionMatrix(data = factor(predicted_3, levels = levels),
-                               reference = factor(observed_3, levels = levels))
+  cm <- caret::confusionMatrix(
+    data = factor(predicted_3, levels = levels),
+    reference = factor(observed_3, levels = levels)
+  )
   rwf <- confusion(observed = observed_3, predicted = predicted_3)
   expect_equal(dimnames(rwf), list(predicted = levels, observed = levels))
   expect_equal(unname(matrix(rwf, 3)), unname(matrix(cm$table, 3)))
@@ -86,7 +89,8 @@ test_that("confusion sorts string labels like '10' and '11' naturally", {
   expect_equal(rownames(rwf), c("2", "10", "11"))
   expect_equal(colnames(rwf), c("2", "10", "11"))
   expect_equal(unclass(rwf), reference_counts(c("10", "2", "11", "2"), c("2", "10", "11", "2"), c("2", "10", "11")),
-               ignore_attr = "class")
+    ignore_attr = "class"
+  )
 })
 
 test_that("confusion gives the same table for factor, character and numeric labels", {
@@ -146,8 +150,10 @@ test_that("confusion_matrix_percent matches hand-computed counts, precision, rec
 test_that("confusion_matrix_percent precision and recall match caret", {
   skip_if_not_installed("caret")
   levels <- c("1", "2", "3")
-  cm <- caret::confusionMatrix(data = factor(predicted_3, levels = levels),
-                               reference = factor(observed_3, levels = levels))
+  cm <- caret::confusionMatrix(
+    data = factor(predicted_3, levels = levels),
+    reference = factor(observed_3, levels = levels)
+  )
   m <- as_numeric_matrix(confusion_matrix_percent(observed = observed_3, predicted = predicted_3))
   expect_equal(unname(m[levels, "p"]), round(unname(cm$byClass[, "Precision"]), 2))
   expect_equal(unname(m["p", levels]), round(unname(cm$byClass[, "Recall"]), 2))
@@ -206,8 +212,10 @@ test_that("proportion_accurate is 1 everywhere for perfect agreement", {
 test_that("proportion_accurate ignores pairs with a missing value", {
   observed <- c(observed_3, NA, 2)
   predicted <- c(predicted_3, 1, NA)
-  expect_equal(proportion_accurate(observed = observed, predicted = predicted),
-               proportion_accurate(observed = observed_3, predicted = predicted_3))
+  expect_equal(
+    proportion_accurate(observed = observed, predicted = predicted),
+    proportion_accurate(observed = observed_3, predicted = predicted_3)
+  )
 })
 
 test_that("proportion_accurate weighted kappa orders numeric labels numerically", {
@@ -367,8 +375,10 @@ test_that("plot_separability draws one stats::density curve per observed class",
   expect_equal(sort(unique(built$group)), 1:2)
   for (g in 1:2) {
     x <- roc_predicted[roc_observed == c(0, 1)[g]]
-    reference <- stats::density(x, bw = stats::bw.nrd0(x), n = 512,
-                                from = min(roc_predicted), to = max(roc_predicted))
+    reference <- stats::density(x,
+      bw = stats::bw.nrd0(x), n = 512,
+      from = min(roc_predicted), to = max(roc_predicted)
+    )
     expect_equal(built$y[built$group == g], reference$y, tolerance = 1e-6)
   }
 })
@@ -384,12 +394,14 @@ reference_cut_performance <- function(observed, predicted, step) {
     recall <- diag(counts) / colSums(counts)
     precision[is.nan(precision)] <- 0
     recall[is.nan(recall)] <- 0
-    data.frame(cut_point = cut,
-               Overall = round(sum(diag(counts)) / sum(counts), 2),
-               Column_Observed.1 = round(precision[[1]], 2),
-               Column_Observed.2 = round(precision[[2]], 2),
-               Row_Predicted.1 = round(recall[[1]], 2),
-               Row_Predicted.2 = round(recall[[2]], 2))
+    data.frame(
+      cut_point = cut,
+      Overall = round(sum(diag(counts)) / sum(counts), 2),
+      Column_Observed.1 = round(precision[[1]], 2),
+      Column_Observed.2 = round(precision[[2]], 2),
+      Row_Predicted.1 = round(recall[[1]], 2),
+      Row_Predicted.2 = round(recall[[2]], 2)
+    )
   })
   result <- do.call(rbind, rows)
   result$Mean_proportion <- rowMeans(result[, 3:6])
@@ -404,8 +416,10 @@ test_that("result_confusion_performance matches precision and recall recomputed 
   expect_equal(rwf$cut_performance, reference)
   best <- reference$cut_point[reference$Mean_proportion == max(reference$Mean_proportion)]
   expect_equal(rwf$cut, best)
-  expect_equal(rwf$confusion_matrix,
-               confusion_matrix_percent(observed = roc_observed, predicted = as.numeric(roc_predicted > mean(best))))
+  expect_equal(
+    rwf$confusion_matrix,
+    confusion_matrix_percent(observed = roc_observed, predicted = as.numeric(roc_predicted > mean(best)))
+  )
 })
 
 test_that("result_confusion_performance uses the requested step", {
@@ -569,10 +583,12 @@ test_that("recode_scale_dummy min-max scales numeric columns and dummy codes a s
 })
 
 test_that("recode_scale_dummy dummy codes several categorical columns below the category limit", {
-  df <- data.frame(a = 1:12, b = c(5, 3, 8, 1, 9, 2, 7, 4, 6, 10, 12, 11),
-                   f = factor(rep(c("A", "B", "C"), 4)),
-                   g = rep(c("x", "y"), 6),
-                   id = paste0("id", 1:12))
+  df <- data.frame(
+    a = 1:12, b = c(5, 3, 8, 1, 9, 2, 7, 4, 6, 10, 12, 11),
+    f = factor(rep(c("A", "B", "C"), 4)),
+    g = rep(c("x", "y"), 6),
+    id = paste0("id", 1:12)
+  )
   rwf <- recode_scale_dummy(df, categories = 10)
   expect_setequal(names(rwf), c("f.A", "f.B", "f.C", "g.x", "g.y", "a", "b"))
   for (level in c("A", "B", "C")) expect_equal(rwf[[paste0("f.", level)]], as.numeric(df$f == level), ignore_attr = TRUE)

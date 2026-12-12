@@ -93,8 +93,10 @@ test_that("report_regression coefficients match summary.lm, confint and standard
   local_null_device_regression()
   model <- stats::lm(mpg ~ wt + hp + qsec, data = mtcars)
   rwf <- quietly(report_regression(model = model, plot_diagnostics = FALSE))
-  expect_named(rwf, c("r", "coefficients", "anova", "deviance", "variance_covariance", "outlier_test",
-                      "durbin_watson", "vif", "call", "diagnostics"))
+  expect_named(rwf, c(
+    "r", "coefficients", "anova", "deviance", "variance_covariance", "outlier_test",
+    "durbin_watson", "vif", "call", "diagnostics"
+  ))
   coefs <- rwf$coefficients
   coefs <- coefs[match(names(stats::coef(model)), coefs$Row.names), ]
   summary_table <- summary(model)$coefficients
@@ -194,8 +196,10 @@ test_that("report_regression writes pdf, log and xlsx output", {
   expect_true(file.exists(paste0(file, "_cars.pdf")))
   expect_true(file.exists(paste0(file, ".log")))
   expect_true(file.exists(paste0(file, ".xlsx")))
-  expect_true(all(c("r", "Coefficients", "ANOVA", "Variance Covariance", "Outliers", "Durbin Watson", "VIF",
-                    "Diagnostics", "Call") %in% openxlsx::getSheetNames(paste0(file, ".xlsx"))))
+  expect_true(all(c(
+    "r", "Coefficients", "ANOVA", "Variance Covariance", "Outliers", "Durbin Watson", "VIF",
+    "Diagnostics", "Call"
+  ) %in% openxlsx::getSheetNames(paste0(file, ".xlsx"))))
 })
 
 test_that("report_regression handles factor predictors", {

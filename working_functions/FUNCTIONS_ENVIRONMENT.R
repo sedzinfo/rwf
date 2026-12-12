@@ -115,7 +115,7 @@ remove_user_packages <- function() {
 #' @export
 #' @examples
 #' \dontrun{
-#' detach_package(package="ggplot2")
+#' detach_package(package = "ggplot2")
 #' }
 detach_package <- function(package) {
   search_item <- paste("package", package, sep = ":")
@@ -190,23 +190,25 @@ write_txt <- function(input, file = NULL) {
 #' # combine_files(input_dir = input_dir, output_file = output_file)
 #' # cat(readLines(output_file), sep = "\n")
 #' # combine_files(input_dir = input_dir, output_file = output_file, recursive = FALSE)
-combine_files<-function(input_dir="working_functions",
-                        output_file="all_functions.R",
-                        pattern="\\.[Rr]$",
-                        recursive=TRUE) {
-  files<-list.files(input_dir,pattern=pattern,full.names=TRUE,recursive=recursive)
-  files<-files[!dir.exists(files)]
-  files<-files[normalizePath(files)!=normalizePath(output_file,mustWork=FALSE)]
-  contents<-lapply(files,function(f) {
-    c("##########################################################################################",
-      paste0("# FILE: ",f),
+combine_files <- function(input_dir = "working_functions",
+                          output_file = "all_functions.R",
+                          pattern = "\\.[Rr]$",
+                          recursive = TRUE) {
+  files <- list.files(input_dir, pattern = pattern, full.names = TRUE, recursive = recursive)
+  files <- files[!dir.exists(files)]
+  files <- files[normalizePath(files) != normalizePath(output_file, mustWork = FALSE)]
+  contents <- lapply(files, function(f) {
+    c(
       "##########################################################################################",
-      readLines(f,warn=FALSE,encoding="UTF-8"),
-      "")
+      paste0("# FILE: ", f),
+      "##########################################################################################",
+      readLines(f, warn = FALSE, encoding = "UTF-8"),
+      ""
+    )
   })
   # as.character() turns NULL (no matching files) into character(0), so an empty file is written
-  writeLines(as.character(unlist(contents)),output_file,useBytes=TRUE)
-  cat("Combined",length(files),"files into",output_file,"\n")
+  writeLines(as.character(unlist(contents)), output_file, useBytes = TRUE)
+  cat("Combined", length(files), "files into", output_file, "\n")
   invisible(files)
 }
 ##########################################################################################
@@ -231,7 +233,7 @@ combine_files<-function(input_dir="working_functions",
 #' @keywords functions
 #' @export
 #' @examples
-#' filename<-get_fwd()
+#' filename <- get_fwd()
 #' filename
 get_fwd <- function() {
   # https://stackoverflow.com/a/36777602/6247402
@@ -302,4 +304,3 @@ get_script_directory <- function() {
   # last resort
   return(paste0(getwd(), "/"))
 }
-

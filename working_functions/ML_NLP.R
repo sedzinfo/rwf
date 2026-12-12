@@ -8,18 +8,18 @@
 #' @keywords NLP
 #' @export
 #' @examples
-#' text1<-"word_one word_two word_three"
-#' text2<-"word_three word_four word_six"
-#' text3<-"All the Lorem Ipsum generators on the Internet tend to repeat predefined 
+#' text1 <- "word_one word_two word_three"
+#' text2 <- "word_three word_four word_six"
+#' text3 <- "All the Lorem Ipsum generators on the Internet tend to repeat predefined 
 #' chunks as necessary, making this the first true generator on the Internet."
-#' text4<-"It uses a dictionary of over 200 Latin words, combined with a handful of 
+#' text4 <- "It uses a dictionary of over 200 Latin words, combined with a handful of 
 #' model sentence structures, to generate Lorem Ipsum which looks reasonable."
-#' text5<-"The generated Lorem Ipsum is therefore always free from repetition, 
+#' text5 <- "The generated Lorem Ipsum is therefore always free from repetition, 
 #' injected humour, or non-characteristic words etc."
-#' text<-c(text1,text2,text3,text4,text5)
+#' text <- c(text1, text2, text3, text4, text5)
 #' clear_text(text)
-clear_text<-function(text) {
-  text<-tolower(trimws(gsub("\\s+"," ",gsub("[[:punct:]]+"," ",gsub("[[:digit:]]+"," ",text)))))
+clear_text <- function(text) {
+  text <- tolower(trimws(gsub("\\s+", " ", gsub("[[:punct:]]+", " ", gsub("[[:digit:]]+", " ", text)))))
   return(text)
 }
 ##########################################################################################
@@ -34,22 +34,22 @@ clear_text<-function(text) {
 #' @keywords NLP
 #' @export
 #' @examples
-#' text1<-"word_one word_two word_three"
-#' text2<-"word_three word_four word_six"
-#' text3<-"All the Lorem Ipsum generators on the Internet tend to repeat predefined 
+#' text1 <- "word_one word_two word_three"
+#' text2 <- "word_three word_four word_six"
+#' text3 <- "All the Lorem Ipsum generators on the Internet tend to repeat predefined 
 #' chunks as necessary, making this the first true generator on the Internet."
-#' text4<-"It uses a dictionary of over 200 Latin words, combined with a handful of 
+#' text4 <- "It uses a dictionary of over 200 Latin words, combined with a handful of 
 #' model sentence structures, to generate Lorem Ipsum which looks reasonable."
-#' text5<-"The generated Lorem Ipsum is therefore always free from repetition, 
+#' text5 <- "The generated Lorem Ipsum is therefore always free from repetition, 
 #' injected humour, or non-characteristic words etc."
-#' stopwords<-stopwords::stopwords("english")
-#' text<-c(text1,text2,text3,text4,text5)
-#' clear_stopwords(text,stopwords=stopwords)
-clear_stopwords<-function(text,stopwords=stopwords::stopwords("english")) {
-  stopwords_regex=paste(stopwords,collapse='\\b|\\b')
-  stopwords_regex=paste0('\\b',stopwords_regex,'\\b')
-  text<-str_replace_all(text,stopwords_regex,'')
-  text<-clear_text(gsub(" *\\b[[:alpha:]]{1}\\b *"," ",text)) # Remove 1 letter words
+#' stopwords <- stopwords::stopwords("english")
+#' text <- c(text1, text2, text3, text4, text5)
+#' clear_stopwords(text, stopwords = stopwords)
+clear_stopwords <- function(text, stopwords = stopwords::stopwords("english")) {
+  stopwords_regex <- paste(stopwords, collapse = "\\b|\\b")
+  stopwords_regex <- paste0("\\b", stopwords_regex, "\\b")
+  text <- str_replace_all(text, stopwords_regex, "")
+  text <- clear_text(gsub(" *\\b[[:alpha:]]{1}\\b *", " ", text)) # Remove 1 letter words
   return(text)
 }
 ##########################################################################################
@@ -64,26 +64,26 @@ clear_stopwords<-function(text,stopwords=stopwords::stopwords("english")) {
 #' @keywords NLP
 #' @export
 #' @examples
-#' text1<-"word_one word_two word_three"
-#' text2<-"word_three word_four word_six"
-#' text3<-"All the Lorem Ipsum generators on the Internet tend to repeat predefined 
+#' text1 <- "word_one word_two word_three"
+#' text2 <- "word_three word_four word_six"
+#' text3 <- "All the Lorem Ipsum generators on the Internet tend to repeat predefined 
 #' chunks as necessary, making this the first true generator on the Internet."
-#' text4<-"It uses a dictionary of over 200 Latin words, combined with a handful of 
+#' text4 <- "It uses a dictionary of over 200 Latin words, combined with a handful of 
 #' model sentence structures, to generate Lorem Ipsum which looks reasonable."
-#' text5<-"The generated Lorem Ipsum is therefore always free from repetition, 
+#' text5 <- "The generated Lorem Ipsum is therefore always free from repetition, 
 #' injected humour, or non-characteristic words etc."
-#' text<-c(text1,text2,text3,text4,text5)
+#' text <- c(text1, text2, text3, text4, text5)
 #' tag_pos(text)
-tag_pos<-function(text) {
-  s<-NLP::as.String(text)
-  word_token_annotator<-openNLP::Maxent_Word_Token_Annotator()
-  a2<-NLP::Annotation(1L,"sentence",1L,nchar(s))
-  a2<-NLP::annotate(s,word_token_annotator,a2)
-  a3<-NLP::annotate(s,openNLP::Maxent_POS_Tag_Annotator(),a2)
-  a3w<-a3[a3$type=="word"]
-  POStags<-unlist(lapply(a3w$features,`[[`,"POS"))
-  POStagged<-paste(sprintf("%s/%s",s[a3w],POStags),collapse=" ")
-  list(POStagged=POStagged,POStags=POStags)
+tag_pos <- function(text) {
+  s <- NLP::as.String(text)
+  word_token_annotator <- openNLP::Maxent_Word_Token_Annotator()
+  a2 <- NLP::Annotation(1L, "sentence", 1L, nchar(s))
+  a2 <- NLP::annotate(s, word_token_annotator, a2)
+  a3 <- NLP::annotate(s, openNLP::Maxent_POS_Tag_Annotator(), a2)
+  a3w <- a3[a3$type == "word"]
+  POStags <- unlist(lapply(a3w$features, `[[`, "POS"))
+  POStagged <- paste(sprintf("%s/%s", s[a3w], POStags), collapse = " ")
+  list(POStagged = POStagged, POStags = POStags)
 }
 ##########################################################################################
 # TEXT SIMILARITY
@@ -96,43 +96,44 @@ tag_pos<-function(text) {
 #' @keywords NLP
 #' @export
 #' @examples
-#' text1<-"word_one word_two word_three"
-#' text2<-"word_three word_four word_six"
-#' text3<-"All the Lorem Ipsum generators on the Internet tend to repeat predefined 
+#' text1 <- "word_one word_two word_three"
+#' text2 <- "word_three word_four word_six"
+#' text3 <- "All the Lorem Ipsum generators on the Internet tend to repeat predefined 
 #' chunks as necessary, making this the first true generator on the Internet."
-#' text4<-"It uses a dictionary of over 200 Latin words, combined with a handful of 
+#' text4 <- "It uses a dictionary of over 200 Latin words, combined with a handful of 
 #' model sentence structures, to generate Lorem Ipsum which looks reasonable."
-#' text5<-"The generated Lorem Ipsum is therefore always free from repetition, 
+#' text5 <- "The generated Lorem Ipsum is therefore always free from repetition, 
 #' injected humour, or non-characteristic words etc."
-#' text<-c(text1,text2,text3,text4,text5)
-#' text<-unlist(strsplit(text,split=" "))
-#' text1<-unlist(strsplit(text1,split=" "))
-#' text2<-unlist(strsplit(text2,split=" "))
-#' text3<-unlist(strsplit(text3,split=" "))
-#' text4<-unlist(strsplit(text4,split=" "))
-#' text5<-unlist(strsplit(text5,split=" "))
-#' compute_text_similarity(text1,text1)
-#' compute_text_similarity(text1,text2)
-#' compute_text_similarity(text1,text3)
-#' compute_text_similarity(text1,text4)
-compute_text_similarity<-function(text1,text2) {
-  tversky<-compute_tversky_index(text1,text2)
-  intersect<-length(intersect(text1,text2))
-  tb1<-table(text1)
-  tb2<-table(text2)
-  df_intersect<-data.frame(rbind(tb1[intersect(names(tb1),names(tb2))],
-                                 tb2[intersect(names(tb1),names(tb2))]))
-  if(length(df_intersect)>0) {
-    intersect_weight<-sum(df_intersect[1,]*df_intersect[2,])
+#' text <- c(text1, text2, text3, text4, text5)
+#' text <- unlist(strsplit(text, split = " "))
+#' text1 <- unlist(strsplit(text1, split = " "))
+#' text2 <- unlist(strsplit(text2, split = " "))
+#' text3 <- unlist(strsplit(text3, split = " "))
+#' text4 <- unlist(strsplit(text4, split = " "))
+#' text5 <- unlist(strsplit(text5, split = " "))
+#' compute_text_similarity(text1, text1)
+#' compute_text_similarity(text1, text2)
+#' compute_text_similarity(text1, text3)
+#' compute_text_similarity(text1, text4)
+compute_text_similarity <- function(text1, text2) {
+  tversky <- compute_tversky_index(text1, text2)
+  intersect <- length(intersect(text1, text2))
+  tb1 <- table(text1)
+  tb2 <- table(text2)
+  df_intersect <- data.frame(rbind(
+    tb1[intersect(names(tb1), names(tb2))],
+    tb2[intersect(names(tb1), names(tb2))]
+  ))
+  if (length(df_intersect) > 0) {
+    intersect_weight <- sum(df_intersect[1, ] * df_intersect[2, ])
+  } else {
+    intersect_weight <- 0
   }
-  else {
-    intersect_weight<-0
-  }
-  setdiff1<-length(setdiff(text1,text2))
-  setdiff2<-length(setdiff(text2,text1))
-  lengtht1<-length(text1)
-  lengtht2<-length(text2)
-  df<-data.frame(tversky,intersect,intersect_weight,setdiff1,setdiff2,lengtht1,lengtht2)
+  setdiff1 <- length(setdiff(text1, text2))
+  setdiff2 <- length(setdiff(text2, text1))
+  lengtht1 <- length(text1)
+  lengtht2 <- length(text2)
+  df <- data.frame(tversky, intersect, intersect_weight, setdiff1, setdiff2, lengtht1, lengtht2)
   return(df)
 }
 ##########################################################################################
@@ -148,21 +149,22 @@ compute_text_similarity<-function(text1,text2) {
 #' @keywords NLP
 #' @export
 #' @examples
-#' text<-"There are many variations of passages of Lorem Ipsum available,
+#' text <- "There are many variations of passages of Lorem Ipsum available,
 #' but the majority have suffered alteration in some form, by injected humour,
 #' or randomised words which don't look even slightly believable."
 #' stat_word_char(text)
-stat_word_char<-function(text) {
-  text<-clear_text(text)
-  data<-strsplit(text," ")
-  words<-future.apply::future_sapply(data,length)
-  mean_char<-future.apply::future_sapply(data,function(x) mean(nchar(x)[!nchar(x)==0]))
-  sd_char<-future.apply::future_sapply(data,function(x) stats::sd(nchar(x)[!nchar(x)==0]))
-  max_char<-future.apply::future_sapply(data,function(x) max(nchar(x)[!nchar(x)==0]))
-  min_char<-future.apply::future_sapply(data,function(x) min(nchar(x)[!nchar(x)==0]))
-  spell_error<-future.apply::future_sapply(data,function(x)
-    nrow(spelling::spell_check_text(x,ignore=character(),lang="en_US")))
-  result<-data.frame(words,mean_char,sd_char,max_char,min_char,spell_error)
+stat_word_char <- function(text) {
+  text <- clear_text(text)
+  data <- strsplit(text, " ")
+  words <- future.apply::future_sapply(data, length)
+  mean_char <- future.apply::future_sapply(data, function(x) mean(nchar(x)[!nchar(x) == 0]))
+  sd_char <- future.apply::future_sapply(data, function(x) stats::sd(nchar(x)[!nchar(x) == 0]))
+  max_char <- future.apply::future_sapply(data, function(x) max(nchar(x)[!nchar(x) == 0]))
+  min_char <- future.apply::future_sapply(data, function(x) min(nchar(x)[!nchar(x) == 0]))
+  spell_error <- future.apply::future_sapply(data, function(x) {
+    nrow(spelling::spell_check_text(x, ignore = character(), lang = "en_US"))
+  })
+  result <- data.frame(words, mean_char, sd_char, max_char, min_char, spell_error)
   return(result)
 }
 ##########################################################################################
@@ -223,10 +225,10 @@ stat_word_char<-function(text) {
 compute_tversky_index <- function(x, y, alpha = 0.5, beta = 0.5) {
   x <- as.character(x)
   y <- as.character(y)
-  
+
   intersection <- length(intersect(x, y))
-  x_only       <- length(setdiff(x, y))
-  y_only       <- length(setdiff(y, x))
-  
+  x_only <- length(setdiff(x, y))
+  y_only <- length(setdiff(y, x))
+
   intersection / (intersection + alpha * x_only + beta * y_only)
 }

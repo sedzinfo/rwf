@@ -102,8 +102,10 @@ test_that("plot_cfa_gg omits covariance arcs for a single factor and rejects unk
 ##########################################################################################
 # plot_cfa
 ##########################################################################################
-plot_cfa_names <- paste0(rep(c("circle", "tree", "spring"), each = 3), "_",
-                         c("estimates", "standard_estimates", "parameters_with_equality_constraints"))
+plot_cfa_names <- paste0(
+  rep(c("circle", "tree", "spring"), each = 3), "_",
+  c("estimates", "standard_estimates", "parameters_with_equality_constraints")
+)
 
 test_that("plot_cfa returns a named list with one ggplot per layout and display", {
   withr::local_seed(1)
@@ -142,8 +144,10 @@ report_cfa_quietly <- function(...) {
 
 test_that("report_cfa returns the documented elements", {
   result <- report_cfa_quietly(hs_fit())
-  expect_named(result, c("r_squared", "fit_indices", "parameters", "modification_indices", "sample_covariance",
-                         "unstandardized_estimates", "standardized_estimates", "group", "predict", "call"))
+  expect_named(result, c(
+    "r_squared", "fit_indices", "parameters", "modification_indices", "sample_covariance",
+    "unstandardized_estimates", "standardized_estimates", "group", "predict", "call"
+  ))
   expect_equal(nrow(result$group), 0)
   expect_equal(dim(result$sample_covariance), c(9, 9))
   expect_equal(dim(result$predict), c(301, 12))
@@ -195,8 +199,10 @@ test_that("report_cfa writes the workbook, the diagram and the log", {
   withr::local_dir(withr::local_tempdir())
   report_cfa_quietly(hs_fit(), file = "cfa")
   expect_true(all(file.exists(c("cfa.xlsx", "cfa_diagram.pdf", "cfa.log"))))
-  expect_equal(openxlsx::getSheetNames("cfa.xlsx"),
-               c("R_Squared", "Fit_Indices", "Parameters", "Modification_Indices", "Groups", "Sample_Covariance", "Scores", "Call"))
+  expect_equal(
+    openxlsx::getSheetNames("cfa.xlsx"),
+    c("R_Squared", "Fit_Indices", "Parameters", "Modification_Indices", "Groups", "Sample_Covariance", "Scores", "Call")
+  )
   expect_true(any(grepl("Comparative Fit Index", readLines("cfa.log"))))
 })
 
@@ -219,8 +225,10 @@ test_that("simulate_cfa_fit fits the model at every sample size from population 
   withr::local_seed(2024)
   model_sim <- "LATENT =~ 1*X1 + 0.5*X2 + 1.5*X3 + 1.5*X4 + X5"
   model <- "LATENT =~ X1 + X2 + X3 + X4 + X5"
-  result <- quietly(simulate_cfa_fit(model_sim = model_sim, model = model, minnobs = 100, maxnobs = 300,
-                                     stepping = 100, file = "simulation"))
+  result <- quietly(simulate_cfa_fit(
+    model_sim = model_sim, model = model, minnobs = 100, maxnobs = 300,
+    stepping = 100, file = "simulation"
+  ))
   expect_type(result, "list")
   expect_length(result, 2)
   fits <- result[[1]]

@@ -11,16 +11,20 @@ xgb_formula <- case ~ spontaneous + induced + age
 fit_classification <- function() {
   withr::local_seed(1)
   split <- quietly(k_fold(df = infert, model_formula = xgb_formula, k = 2))
-  model <- xgboost::xgb.train(params = list(objective = "binary:logistic", nthread = 1, max_depth = 2, eta = 0.3),
-                              data = split$xgb$f1$train, nrounds = 5, evals = split$xgb$f1$evals, verbose = 0)
+  model <- xgboost::xgb.train(
+    params = list(objective = "binary:logistic", nthread = 1, max_depth = 2, eta = 0.3),
+    data = split$xgb$f1$train, nrounds = 5, evals = split$xgb$f1$evals, verbose = 0
+  )
   list(split = split, model = model)
 }
 
 fit_regression <- function() {
   withr::local_seed(2)
   split <- quietly(k_fold(df = mtcars, model_formula = mpg ~ cyl + wt + hp, k = 2))
-  model <- xgboost::xgb.train(params = list(objective = "reg:squarederror", nthread = 1, max_depth = 2, eta = 0.3),
-                              data = split$xgb$f1$train, nrounds = 5, evals = split$xgb$f1$evals, verbose = 0)
+  model <- xgboost::xgb.train(
+    params = list(objective = "reg:squarederror", nthread = 1, max_depth = 2, eta = 0.3),
+    data = split$xgb$f1$train, nrounds = 5, evals = split$xgb$f1$evals, verbose = 0
+  )
   list(split = split, model = model)
 }
 
@@ -39,8 +43,10 @@ test_that("report_xgboost predictions match predict() on the held-out fold", {
   expect_equal(rwf$predicted, predict(fit$model, fit$split$xgb$f1$test))
   expect_true(all(rwf$predicted > 0 & rwf$predicted < 1))
   expect_true(all(c("regression", "performance", "depth", "cover", "weight", "importance") %in% names(rwf$plots)))
-  expect_equal(rwf$plots$performance$cut_performance,
-               suppressWarnings(result_confusion_performance(observed = test$case, predicted = rwf$predicted)$cut_performance))
+  expect_equal(
+    rwf$plots$performance$cut_performance,
+    suppressWarnings(result_confusion_performance(observed = test$case, predicted = rwf$predicted)$cut_performance)
+  )
 })
 
 test_that("report_xgboost importance and depth plots carry xgboost's own tables", {
@@ -71,8 +77,10 @@ test_that("report_xgboost validates its inputs", {
   expect_error(report_xgboost(model = lm(mpg ~ wt, data = mtcars)), "xgboost booster")
   expect_error(report_xgboost(model = fit$model, validation_data = test, file = NULL), "label must be provided")
   expect_error(report_xgboost(model = fit$model, validation_data = test, label = "outcome", file = NULL), "label must be provided")
-  expect_error(report_xgboost(model = fit$model, validation_data = test[, c("case", "age")], label = "case", file = NULL),
-               "missing required features")
+  expect_error(
+    report_xgboost(model = fit$model, validation_data = test[, c("case", "age")], label = "case", file = NULL),
+    "missing required features"
+  )
 })
 
 test_that("report_xgboost writes the pdf and Excel reports", {
@@ -161,8 +169,10 @@ test_that("plot_trees_xgboost writes a self-contained html file", {
   skip_if_no_xgboost()
   withr::local_pdf(file.path(withr::local_tempdir(), "plots.pdf"))
   skip_if_not_installed("DiagrammeR")
-  skip_if_not(requireNamespace("rmarkdown", quietly = TRUE) && rmarkdown::pandoc_available(),
-              "pandoc is needed to save a self-contained widget")
+  skip_if_not(
+    requireNamespace("rmarkdown", quietly = TRUE) && rmarkdown::pandoc_available(),
+    "pandoc is needed to save a self-contained widget"
+  )
   fit <- fit_classification()
   dir <- withr::local_tempdir()
   withr::local_dir(dir)
