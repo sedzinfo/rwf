@@ -38,7 +38,7 @@ questions_by_keys <- function(key) {
 #'   Length must equal \code{length(key)}.
 #' @return A data frame with one row per question and four columns:
 #'   \describe{
-#'     \item{ORDER}{The question's position index within its dimension.}
+#'     \item{ORDER}{The question's position in the questionnaire, its index in \code{key}.}
 #'     \item{DIMENSION}{The short dimension name the question belongs to.}
 #'     \item{ELABORATE DIMENSION}{The full dimension description.}
 #'     \item{QUESTION}{The question label.}
@@ -47,10 +47,11 @@ questions_by_keys <- function(key) {
 #' @export
 #' @examples
 #' key <- c(1, 2, 3, 4, 5, 1, 2, 3, 4, 5)
-#' dimensions <- paste0("Dimension", 1:10)
-#' elaborate_dimensions <- paste0("Elaborated_Dimension", 1:10)
-#' questions <- paste0("Question", 1:65)
-#' questions_dimensions_dataframe(key, dimensions, elaborate_dimensions, questions)
+#' dimensions <- paste0("Dimension", 1:5)
+#' elaborate_dimensions <- paste0("Elaborated_Dimension", 1:5)
+#' questions <- paste0("Question", 1:10)
+#' questions_dimensions_dataframe(key = key, dimensions = dimensions,
+#'                                elaborate_dimensions = elaborate_dimensions, questions = questions)
 questions_dimensions_dataframe <- function(key, dimensions, elaborate_dimensions, questions) {
   key_list <- questions_by_keys(key)
   questions_dataframe <- questions_bind_dataframe <- list()

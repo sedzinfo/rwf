@@ -1,7 +1,7 @@
 ##########################################################################################
 # COMPUTE THETA
 ##########################################################################################
-#' @title Compute theta for unidimensional models
+#' @title Compute probability of a correct answer for unidimensional models
 #' @description Computes the probability of a correct answer at each theta with the four-parameter logistic model.
 #' @param a numeric discrimination parameter
 #' @param b numeric difficulty parameter

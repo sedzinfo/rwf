@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_IRT_T.R
 \name{compute_scores}
 \alias{compute_scores}
-\title{Compute subject ability for thurstonian models}
+\title{Compute ability scores for each respondent}
 \usage{
 compute_scores(mydata, ...)
 }
@@ -15,7 +15,7 @@ compute_scores(mydata, ...)
 vector of MAP ability estimates, one per row of \code{mydata}
 }
 \description{
-Computes person ability for binary thurstonian coded items for a single dimension
+Computes the maximum a posteriori ability of each row of binary thurstonian coded responses, for a single dimension, with \code{compute_ability}.
 }
 \examples{
 gamma<-c(0.556,-1.253,-1.729,0.618,0.937,0.295,

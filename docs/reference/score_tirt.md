@@ -284,26 +284,25 @@ score_tirt(patterns,lambda=pars$lambda,theta_diag=pars$theta_diag,
 #> 198 -1.461796  0.919056  0.361938
 #> 199  0.610524 -0.161365  0.500117
 #> 200  0.344034 -1.670651 -0.223795
-# Check same scores from thurstonianIRT package
+# Check same scores from thurstonianIRT package: from lavaan 0.7-4,
+# local_independence=TRUE makes predict() score as score_tirt does
 triplets_long <- make_TIRT_data(data = triplets,
                                 blocks = blocks, 
                                 direction = "larger",
                                 format = "pairwise", 
                                 family = "bernoulli", 
                                 range = c(0, 1))
-scores_thurstonianIRT<-predict(fit)
-#> Warning: lavaan->lav_predict_theta_blocks():  
-#>    The (residual) variance matrix THETA is not positive definite; for the indicators involved, the factor scores ignore the residual covariances (and assume conditional independence).
+scores_thurstonianIRT<-predict(fit,local_independence=TRUE)
 scores<-score_tirt(patterns,lambda=pars$lambda,theta_diag=pars$theta_diag,
         tau=pars$tau,Psi=pars$Psi,nu=NULL)
 head(reshape2::recast(scores_thurstonianIRT,formula=id~trait,id.var=1:2))
 #>   id  trait1   trait2   trait3
-#> 1  1  0.2872 -1.10600  0.28669
-#> 2  2 -1.0000  0.89186  0.54114
-#> 3  3 -0.6399  1.34287  0.89659
-#> 4  4 -0.9054 -0.39601  0.05922
-#> 5  5  0.8857 -0.05919 -0.21094
-#> 6  6  0.4649 -0.71926 -1.47569
+#> 1  1  0.2996 -1.20767  0.14264
+#> 2  2 -0.9155  0.85794  0.64017
+#> 3  3 -0.6305  1.34407  0.87695
+#> 4  4 -0.9523 -0.40027  0.06206
+#> 5  5  0.9106 -0.01306 -0.10390
+#> 6  6  0.5347 -0.65726 -1.49623
 head(scores)
 #>    trait1   trait2   trait3
 #> 1  0.2996 -1.20768  0.14263

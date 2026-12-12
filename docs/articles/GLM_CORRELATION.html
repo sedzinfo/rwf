@@ -322,28 +322,29 @@ export.</p>
 <span><span class="co">## X3  0.76948238 -0.02604481  1.00000000 -0.37106659  0.03417760</span></span>
 <span><span class="co">## X4 -0.22606737  0.01504807 -0.37106659  1.00000000  0.13208526</span></span>
 <span><span class="co">## X5  0.06875757 -0.58026259  0.03417760  0.13208526  1.00000000</span></span></code></pre>
+<p>Polyserial and biserial correlations take continuous variables in
+<code>x</code> and discrete ones in <code>y</code>: here the continuous
+<code>mpg</code>, <code>hp</code> and <code>wt</code> of
+<code>mtcars</code>, against its ordered <code>cyl</code>,
+<code>gear</code> and <code>carb</code>, and its binary <code>am</code>
+and <code>vs</code>.</p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result_polyserial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_choric_serial.html">report_choric_serial</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu">psych</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/psych/man/bock.table.html" class="external-link">lsat6</a></span>, y <span class="op">=</span> <span class="fu">psych</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/psych/man/bock.table.html" class="external-link">lsat6</a></span>, type <span class="op">=</span> <span class="st">"polyserial"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">result_polyserial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_choric_serial.html">report_choric_serial</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">mtcars</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mpg"</span>, <span class="st">"hp"</span>, <span class="st">"wt"</span><span class="op">)</span><span class="op">]</span>, y <span class="op">=</span> <span class="va">mtcars</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyl"</span>, <span class="st">"gear"</span>, <span class="st">"carb"</span><span class="op">)</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"polyserial"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="GLM_CORRELATION_files/figure-html/polyserial-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_polyserial</span></span></code></pre></div>
-<pre><code><span><span class="co">##            Q1         Q2         Q3         Q4         Q5</span></span>
-<span><span class="co">## Q1 1.00000000 0.13678199 0.18325313 0.08203137 0.04408537</span></span>
-<span><span class="co">## Q2 0.09778090 1.00000000 0.15207478 0.08253264 0.11422015</span></span>
-<span><span class="co">## Q3 0.12433121 0.14433140 1.00000000 0.13714718 0.06685219</span></span>
-<span><span class="co">## Q4 0.06096647 0.08580483 0.15023434 1.00000000 0.13666538</span></span>
-<span><span class="co">## Q5 0.03781726 0.13706077 0.08452447 0.15774041 1.00000000</span></span></code></pre>
+<pre><code><span><span class="co">##             mpg         hp         wt</span></span>
+<span><span class="co">## cyl  -0.9829243  0.9601846  0.9025680</span></span>
+<span><span class="co">## gear  0.5472949 -0.1432427 -0.6646682</span></span>
+<span><span class="co">## carb -0.6003962  0.8171430  0.4660035</span></span></code></pre>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result_biserial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_choric_serial.html">report_choric_serial</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu">psych</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/psych/man/bock.table.html" class="external-link">lsat6</a></span>, y <span class="op">=</span> <span class="fu">psych</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/psych/man/bock.table.html" class="external-link">lsat6</a></span>, type <span class="op">=</span> <span class="st">"biserial"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">result_biserial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_choric_serial.html">report_choric_serial</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">mtcars</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mpg"</span>, <span class="st">"hp"</span>, <span class="st">"wt"</span><span class="op">)</span><span class="op">]</span>, y <span class="op">=</span> <span class="va">mtcars</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"am"</span>, <span class="st">"vs"</span><span class="op">)</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"biserial"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="GLM_CORRELATION_files/figure-html/biserial-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_biserial</span></span></code></pre></div>
-<pre><code><span><span class="co">##            Q1         Q2         Q3         Q4         Q5</span></span>
-<span><span class="co">## Q1 1.00000000 0.13671358 0.18316148 0.08199035 0.04406333</span></span>
-<span><span class="co">## Q2 0.09773200 1.00000000 0.15199872 0.08249136 0.11416303</span></span>
-<span><span class="co">## Q3 0.12426903 0.14425922 1.00000000 0.13707859 0.06681876</span></span>
-<span><span class="co">## Q4 0.06093598 0.08576191 0.15015921 1.00000000 0.13659703</span></span>
-<span><span class="co">## Q5 0.03779835 0.13699222 0.08448219 0.15766152 1.00000000</span></span></code></pre>
+<pre><code><span><span class="co">##         mpg         hp         wt</span></span>
+<span><span class="co">## am 0.747553 -0.3030981 -0.8630359</span></span>
+<span><span class="co">## vs 0.822836 -0.8960168 -0.6876172</span></span></code></pre>
 <p>Notice the tetrachoric/polychoric correlations tend to run <em>higher
 in magnitude</em> than a naive Pearson correlation on the same raw codes
 would — this is the latent-variable correction described above, not an

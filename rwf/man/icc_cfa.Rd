@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_IRT_T.R
 \name{icc_cfa}
 \alias{icc_cfa}
-\title{Select responses for each dimension}
+\title{Compute item characteristic curve from CFA parameters}
 \usage{
 icc_cfa(eta, gamma, lambda, psi)
 }

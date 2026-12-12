@@ -1,4 +1,4 @@
-# Compute correlation matrix
+# Compute power curves for a correlation matrix
 
 Computes power curves for the smallest, largest, mean and median
 absolute correlation of a correlation matrix.

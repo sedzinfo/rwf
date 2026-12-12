@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_IRT_U.R
 \name{compute_unidimensional_theta}
 \alias{compute_unidimensional_theta}
-\title{Compute theta for unidimensional models}
+\title{Compute probability of a correct answer for unidimensional models}
 \usage{
 compute_unidimensional_theta(a, b = 0, g = 0, i = 1, d = 1.702, theta = 0)
 }

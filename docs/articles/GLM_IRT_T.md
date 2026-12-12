@@ -269,7 +269,7 @@ many traits and many items at once.
 
 [`data`](https://rdrr.io/r/utils/data.html)`(``"triplets"``)`` ``blocks`` ``<-`` `[`set_block`](https://rdrr.io/pkg/thurstonianIRT/man/set_block.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"i1"``, ``"i2"``, ``"i3"``)``, traits ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"t1"``, ``"t2"``, ``"t3"``)``, signs ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``1``, ``1``)``)`` ``+`` `` `[`set_block`](https://rdrr.io/pkg/thurstonianIRT/man/set_block.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"i4"``, ``"i5"``, ``"i6"``)``, traits ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"t1"``, ``"t2"``, ``"t3"``)``, signs ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``-``1``, ``1``, ``1``)``)`` ``+`` `` `[`set_block`](https://rdrr.io/pkg/thurstonianIRT/man/set_block.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"i7"``, ``"i8"``, ``"i9"``)``, traits ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"t1"``, ``"t2"``, ``"t3"``)``, signs ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``1``, ``-``1``)``)`` ``+`` `` `[`set_block`](https://rdrr.io/pkg/thurstonianIRT/man/set_block.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"i10"``, ``"i11"``, ``"i12"``)``, traits ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"t1"``, ``"t2"``, ``"t3"``)``, signs ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``-``1``, ``1``)``)`` ``triplets_long`` ``<-`` `[`make_TIRT_data`](https://rdrr.io/pkg/thurstonianIRT/man/make_TIRT_data.html)`(``data ``=`` ``triplets``, blocks ``=`` ``blocks``, direction ``=`` ``"larger"``, format ``=`` ``"pairwise"``, family ``=`` ``"bernoulli"``, range ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``1``)``)`` ``fit_tirt`` ``<-`` `[`fit_TIRT_lavaan`](https://rdrr.io/pkg/thurstonianIRT/man/fit_TIRT_lavaan.html)`(``triplets_long``)`` ``pars`` ``<-`` `[`extract_tirt_params`](https://sedzinfo.github.io/rwf/reference/extract_tirt_params.md)`(``fit_tirt``)`
 
-`patterns`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``triplets``)`` ``scores_rwf`` ``<-`` `[`score_tirt`](https://sedzinfo.github.io/rwf/reference/score_tirt.md)`(``patterns``, lambda ``=`` ``pars``$``lambda``, theta_diag ``=`` ``pars``$``theta_diag``, tau ``=`` ``pars``$``tau``, Psi ``=`` ``pars``$``Psi``, nu ``=`` ``NULL``)`` ``scores_reference`` ``<-`` `[`predict`](https://rdrr.io/r/stats/predict.html)`(``fit_tirt``)`` `[`head`](https://rdrr.io/r/utils/head.html)`(``reshape2``::`[`recast`](https://rdrr.io/pkg/reshape2/man/recast.html)`(``scores_reference``, formula ``=`` ``id`` ``~`` ``trait``, id.var ``=`` ``1``:``2``)``)`
+`patterns`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``triplets``)`` ``scores_rwf`` ``<-`` `[`score_tirt`](https://sedzinfo.github.io/rwf/reference/score_tirt.md)`(``patterns``, lambda ``=`` ``pars``$``lambda``, theta_diag ``=`` ``pars``$``theta_diag``, tau ``=`` ``pars``$``tau``, Psi ``=`` ``pars``$``Psi``, nu ``=`` ``NULL``)`` ``scores_reference`` ``<-`` `[`predict`](https://rdrr.io/r/stats/predict.html)`(``fit_tirt``, local_independence ``=`` ``TRUE``)`` `[`head`](https://rdrr.io/r/utils/head.html)`(``reshape2``::`[`recast`](https://rdrr.io/pkg/reshape2/man/recast.html)`(``scores_reference``, formula ``=`` ``id`` ``~`` ``trait``, id.var ``=`` ``1``:``2``)``)`
 
     ##   id     trait1      trait2     trait3
     ## 1  1  0.2995961 -1.20767032  0.1426395
@@ -289,9 +289,11 @@ many traits and many items at once.
     ## 5  0.9106711 -0.01303085 -0.10381123
     ## 6  0.5347021 -0.65723999 -1.49623069
 
-`score_tirt`’s output matches `thurstonianIRT::predict()`’s scores
-closely — confirming the hand-rolled BFGS optimizer recovers the same
-MAP estimates as the reference package, using only the extracted
+`score_tirt` assumes the responses are independent given the traits.
+From lavaan 0.7-4, `thurstonianIRT::predict()` does the same only with
+`local_independence = TRUE`, and then `score_tirt`’s output matches its
+scores closely — confirming the hand-rolled BFGS optimizer recovers the
+same MAP estimates as the reference package, using only the extracted
 `lavaan` parameters.
 
 ### The linear-algebra helper underneath

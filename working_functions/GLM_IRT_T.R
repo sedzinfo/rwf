@@ -505,7 +505,7 @@ compute_ability<-function(response,eta,gamma,lambda,psi,plot=FALSE,map=compute_m
   return(list(product=product,icc=icc_df,ability_ml=ability_ml,ability_map=ability_map))
 }
 ##########################################################################################
-# COMPUTE ICC THURSTONIAN
+# COMPUTE SCORES
 ##########################################################################################
 #' @title Compute ability scores for each respondent
 #' @description Computes the maximum a posteriori ability of each row of binary thurstonian coded responses, for a single dimension, with \code{compute_ability}.

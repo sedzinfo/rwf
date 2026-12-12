@@ -24,3 +24,4 @@ rwf:::dotnames(mtcars,iris)
 Ananda Mahto
 }
 \keyword{functions}
+\keyword{internal}

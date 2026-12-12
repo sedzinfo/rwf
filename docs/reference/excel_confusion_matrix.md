@@ -1,7 +1,7 @@
-# Write matrix or dataframe to excel sheet
+# Write confusion matrix to excel sheet
 
-Useful for correlation matrices since it uses conditional formatting for
-matrices
+Writes a confusion matrix to a new sheet of a workbook, with conditional
+formatting.
 
 ## Usage
 
@@ -25,7 +25,7 @@ excel_confusion_matrix(
 
 - title:
 
-  comment
+  comment added to the first cell of the sheet
 
 ## Value
 

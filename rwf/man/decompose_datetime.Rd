@@ -27,10 +27,10 @@ decompose_datetime(
 WEEKDAY MONTH JULIAN QUARTER DAY_PERIOD}
 
 \item{breaks}{Numeric vector Breaks define hour of day for classifying into  \cr
-"Night", "Morning", "Noon", "Afternoon", "Evening". \cr}
-
-\item{...}{arguments passed to as.POSIXct
+"Night", "Morning", "Noon", "Afternoon", "Evening". \cr
 This argument is used if extended=TRUE}
+
+\item{...}{arguments passed to as.POSIXct}
 }
 \value{
 data frame with YEAR, MONTH_NUMERIC and DAY_NUMERIC, HOUR, MINUTE and SECOND when the input has a time, FULL_DATE and, with a time, FULL_TIME; with \code{extended=TRUE}, QUARTER, MONTH, JULIAN, WEEKDAY and DAY_PERIOD come first

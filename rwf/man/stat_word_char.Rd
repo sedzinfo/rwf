@@ -2,7 +2,7 @@
 % Please edit documentation in R/ML_NLP.R
 \name{stat_word_char}
 \alias{stat_word_char}
-\title{Text similarity measures}
+\title{Compute word, character and spelling statistics}
 \usage{
 stat_word_char(text)
 }

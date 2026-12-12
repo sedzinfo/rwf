@@ -120,13 +120,15 @@ result_polychoric <- report_choric_serial(ordinal_data, type = "polychoric")
 result_polychoric$rho
 ```
 
+Polyserial and biserial correlations take continuous variables in `x` and discrete ones in `y`: here the continuous `mpg`, `hp` and `wt` of `mtcars`, against its ordered `cyl`, `gear` and `carb`, and its binary `am` and `vs`.
+
 ```{r polyserial,fig.width=6,fig.height=6,dev='png',fig.retina=2}
-result_polyserial <- report_choric_serial(x = psych::lsat6, y = psych::lsat6, type = "polyserial")
+result_polyserial <- report_choric_serial(x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("cyl", "gear", "carb")], type = "polyserial")
 result_polyserial
 ```
 
 ```{r biserial,fig.width=6,fig.height=6,dev='png',fig.retina=2}
-result_biserial <- report_choric_serial(x = psych::lsat6, y = psych::lsat6, type = "biserial")
+result_biserial <- report_choric_serial(x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("am", "vs")], type = "biserial")
 result_biserial
 ```
 

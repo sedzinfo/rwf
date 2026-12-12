@@ -36,10 +36,8 @@ report_choric_serial(
 
 - y:
 
-  matrix or dataframe of discrete scores. In the case of tetrachoric,
-  these should be dichotomous, for polychoric not too many levels, for
-  biserial they should be discrete (e.g., item responses) with not too
-  many (\<10?) categories
+  matrix or dataframe of discrete scores, used only by polyserial
+  (ordered categories, not too many) and biserial (dichotomous)
 
 - file:
 
@@ -109,28 +107,18 @@ report_choric_serial(generate_data(nrows=100,min=1,max=5,type="uniform"),
 #> X3 -0.71 -0.025 0.52 0.99
 #> X4 -0.92 -0.228 0.31 0.95
 #> X5 -0.95 -0.228 0.28 0.92
-report_choric_serial(x=psych::lsat6,y=psych::lsat6,
+report_choric_serial(x=mtcars[,c("mpg","hp","wt")],y=mtcars[,c("cyl","gear","carb")],
                      type="polyserial",file=file.path(tempdir(),"polyserial"))
 
-#>         Q1     Q2      Q3      Q4      Q5
-#> Q1 1.00000 0.1368 0.18325 0.08203 0.04409
-#> Q2 0.09778 1.0000 0.15207 0.08253 0.11422
-#> Q3 0.12433 0.1443 1.00000 0.13715 0.06685
-#> Q4 0.06097 0.0858 0.15023 1.00000 0.13667
-#> Q5 0.03782 0.1371 0.08452 0.15774 1.00000
-report_choric_serial(x=psych::lsat6,y=psych::lsat6,
+#>          mpg      hp      wt
+#> cyl  -0.9829  0.9602  0.9026
+#> gear  0.5473 -0.1432 -0.6647
+#> carb -0.6004  0.8171  0.4660
+report_choric_serial(x=mtcars[,c("mpg","hp","wt")],y=mtcars[,c("am","vs")],
                      type="biserial",file=file.path(tempdir(),"biserial"))
-#> Warning: For x = 1 y = 1 x seems to be dichotomous, not continuous
-#> Warning: For x = 2 y = 2 x seems to be dichotomous, not continuous
-#> Warning: For x = 3 y = 3 x seems to be dichotomous, not continuous
-#> Warning: For x = 4 y = 4 x seems to be dichotomous, not continuous
-#> Warning: For x = 5 y = 5 x seems to be dichotomous, not continuous
 #> 
 
-#>         Q1      Q2      Q3      Q4      Q5
-#> Q1 1.00000 0.13671 0.18316 0.08199 0.04406
-#> Q2 0.09773 1.00000 0.15200 0.08249 0.11416
-#> Q3 0.12427 0.14426 1.00000 0.13708 0.06682
-#> Q4 0.06094 0.08576 0.15016 1.00000 0.13660
-#> Q5 0.03780 0.13699 0.08448 0.15766 1.00000
+#>       mpg      hp      wt
+#> am 0.7476 -0.3031 -0.8630
+#> vs 0.8228 -0.8960 -0.6876
 ```

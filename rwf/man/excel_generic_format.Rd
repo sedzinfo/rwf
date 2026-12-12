@@ -34,8 +34,7 @@ Names not found in \code{df} are silently ignored. Default is \code{NULL}.}
 columns. Default is \code{"#0.00"}.}
 }
 \value{
-Called for its side effects. Modifies \code{workbook} in place; returns
-  \code{NULL} invisibly.
+no useful value; formats \code{sheet} of \code{workbook} in place
 }
 \description{
 Applies consistent formatting to an existing worksheet in an openxlsx workbook.

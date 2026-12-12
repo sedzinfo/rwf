@@ -383,7 +383,7 @@ many traits and many items at once.</p>
 <div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patterns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">triplets</span><span class="op">)</span></span>
 <span><span class="va">scores_rwf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/score_tirt.html">score_tirt</a></span><span class="op">(</span><span class="va">patterns</span>, lambda <span class="op">=</span> <span class="va">pars</span><span class="op">$</span><span class="va">lambda</span>, theta_diag <span class="op">=</span> <span class="va">pars</span><span class="op">$</span><span class="va">theta_diag</span>, tau <span class="op">=</span> <span class="va">pars</span><span class="op">$</span><span class="va">tau</span>, Psi <span class="op">=</span> <span class="va">pars</span><span class="op">$</span><span class="va">Psi</span>, nu <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
-<span><span class="va">scores_reference</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">fit_tirt</span><span class="op">)</span></span>
+<span><span class="va">scores_reference</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">fit_tirt</span>, local_independence <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">reshape2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/reshape2/man/recast.html" class="external-link">recast</a></span><span class="op">(</span><span class="va">scores_reference</span>, formula <span class="op">=</span> <span class="va">id</span> <span class="op">~</span> <span class="va">trait</span>, id.var <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   id     trait1      trait2     trait3</span></span>
 <span><span class="co">## 1  1  0.2995961 -1.20767032  0.1426395</span></span>
@@ -401,9 +401,11 @@ many traits and many items at once.</p>
 <span><span class="co">## 4 -0.9523082 -0.40025408  0.06205322</span></span>
 <span><span class="co">## 5  0.9106711 -0.01303085 -0.10381123</span></span>
 <span><span class="co">## 6  0.5347021 -0.65723999 -1.49623069</span></span></code></pre>
-<p><code>score_tirt</code>’s output matches
-<code>thurstonianIRT::predict()</code>’s scores closely — confirming the
-hand-rolled BFGS optimizer recovers the same MAP estimates as the
+<p><code>score_tirt</code> assumes the responses are independent given
+the traits. From lavaan 0.7-4, <code>thurstonianIRT::predict()</code>
+does the same only with <code>local_independence = TRUE</code>, and then
+<code>score_tirt</code>’s output matches its scores closely — confirming
+the hand-rolled BFGS optimizer recovers the same MAP estimates as the
 reference package, using only the extracted <code>lavaan</code>
 parameters.</p>
 <div class="section level3">

@@ -264,7 +264,7 @@ replace_na_with_previous <- function(vector) {
 #' @return A data frame with \code{rowsneeded} rows and the same columns as
 #'   \code{df}.
 #' @author Ananda Mahto
-#' @keywords functions
+#' @keywords functions internal
 #' @examples
 #' rwf:::padNA(df=data.frame(a=1:2,b=3:4),rowsneeded=4)
 #' rwf:::padNA(df=data.frame(a=1:2,b=3:4),rowsneeded=4,first=FALSE)
@@ -285,7 +285,7 @@ padNA <- function(df, rowsneeded, first = TRUE) {
 #' @param ... Objects whose expressions should be returned as names.
 #' @return A character vector with one element per argument in \code{...}.
 #' @author Ananda Mahto
-#' @keywords functions
+#' @keywords functions internal
 #' @examples
 #' rwf:::dotnames(mtcars,iris)
 dotnames <- function(...) {

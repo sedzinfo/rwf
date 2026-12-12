@@ -1,7 +1,8 @@
-# Compute subject ability for thurstonian models
+# Compute ability scores for each respondent
 
-Computes person ability for binary thurstonian coded items for a single
-dimension
+Computes the maximum a posteriori ability of each row of binary
+thurstonian coded responses, for a single dimension, with
+`compute_ability`.
 
 ## Usage
 

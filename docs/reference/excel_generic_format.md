@@ -54,8 +54,7 @@ excel_generic_format(
 
 ## Value
 
-Called for its side effects. Modifies `workbook` in place; returns
-`NULL` invisibly.
+no useful value; formats `sheet` of `workbook` in place
 
 ## Details
 

@@ -215,31 +215,31 @@ based on `type`, and produces both a correlation heatmap and (when
     ## X4 -0.22606737  0.01504807 -0.37106659  1.00000000  0.13208526
     ## X5  0.06875757 -0.58026259  0.03417760  0.13208526  1.00000000
 
-`result_polyserial`` ``<-`` `[`report_choric_serial`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)`(``x ``=`` ``psych``::`[`lsat6`](https://rdrr.io/pkg/psych/man/bock.table.html)`, y ``=`` ``psych``::`[`lsat6`](https://rdrr.io/pkg/psych/man/bock.table.html)`, type ``=`` ``"polyserial"``)`
+Polyserial and biserial correlations take continuous variables in `x`
+and discrete ones in `y`: here the continuous `mpg`, `hp` and `wt` of
+`mtcars`, against its ordered `cyl`, `gear` and `carb`, and its binary
+`am` and `vs`.
+
+`result_polyserial`` ``<-`` `[`report_choric_serial`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)`(``x ``=`` ``mtcars``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"mpg"``, ``"hp"``, ``"wt"``)``]``, y ``=`` ``mtcars``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"cyl"``, ``"gear"``, ``"carb"``)``]``, type ``=`` ``"polyserial"``)`
 
 ![](GLM_CORRELATION_files/figure-html/polyserial-1.png)
 
 `result_polyserial`
 
-    ##            Q1         Q2         Q3         Q4         Q5
-    ## Q1 1.00000000 0.13678199 0.18325313 0.08203137 0.04408537
-    ## Q2 0.09778090 1.00000000 0.15207478 0.08253264 0.11422015
-    ## Q3 0.12433121 0.14433140 1.00000000 0.13714718 0.06685219
-    ## Q4 0.06096647 0.08580483 0.15023434 1.00000000 0.13666538
-    ## Q5 0.03781726 0.13706077 0.08452447 0.15774041 1.00000000
+    ##             mpg         hp         wt
+    ## cyl  -0.9829243  0.9601846  0.9025680
+    ## gear  0.5472949 -0.1432427 -0.6646682
+    ## carb -0.6003962  0.8171430  0.4660035
 
-`result_biserial`` ``<-`` `[`report_choric_serial`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)`(``x ``=`` ``psych``::`[`lsat6`](https://rdrr.io/pkg/psych/man/bock.table.html)`, y ``=`` ``psych``::`[`lsat6`](https://rdrr.io/pkg/psych/man/bock.table.html)`, type ``=`` ``"biserial"``)`
+`result_biserial`` ``<-`` `[`report_choric_serial`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)`(``x ``=`` ``mtcars``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"mpg"``, ``"hp"``, ``"wt"``)``]``, y ``=`` ``mtcars``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"am"``, ``"vs"``)``]``, type ``=`` ``"biserial"``)`
 
 ![](GLM_CORRELATION_files/figure-html/biserial-1.png)
 
 `result_biserial`
 
-    ##            Q1         Q2         Q3         Q4         Q5
-    ## Q1 1.00000000 0.13671358 0.18316148 0.08199035 0.04406333
-    ## Q2 0.09773200 1.00000000 0.15199872 0.08249136 0.11416303
-    ## Q3 0.12426903 0.14425922 1.00000000 0.13707859 0.06681876
-    ## Q4 0.06093598 0.08576191 0.15015921 1.00000000 0.13659703
-    ## Q5 0.03779835 0.13699222 0.08448219 0.15766152 1.00000000
+    ##         mpg         hp         wt
+    ## am 0.747553 -0.3030981 -0.8630359
+    ## vs 0.822836 -0.8960168 -0.6876172
 
 Notice the tetrachoric/polychoric correlations tend to run *higher in
 magnitude* than a naive Pearson correlation on the same raw codes would

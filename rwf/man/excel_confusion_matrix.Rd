@@ -2,7 +2,7 @@
 % Please edit documentation in R/FUNCTIONS_EXCEL.R
 \name{excel_confusion_matrix}
 \alias{excel_confusion_matrix}
-\title{Write matrix or dataframe to excel sheet}
+\title{Write confusion matrix to excel sheet}
 \usage{
 excel_confusion_matrix(
   df,
@@ -15,13 +15,13 @@ excel_confusion_matrix(
 
 \item{workbook}{workbook}
 
-\item{title}{comment}
+\item{title}{comment added to the first cell of the sheet}
 }
 \value{
 no useful value; adds a sheet named "Confusion Matrix" to \code{workbook}
 }
 \description{
-Useful for correlation matrices since it uses conditional formatting for matrices
+Writes a confusion matrix to a new sheet of a workbook, with conditional formatting.
 }
 \examples{
 file <- file.path(tempdir(), "excel_confusion_matrix.xlsx")

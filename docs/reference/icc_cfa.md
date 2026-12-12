@@ -1,4 +1,4 @@
-# Select responses for each dimension
+# Compute item characteristic curve from CFA parameters
 
 Computes the probability of a binary outcome at each ability level, from
 the threshold, loading and error variance of a Thurstonian item.

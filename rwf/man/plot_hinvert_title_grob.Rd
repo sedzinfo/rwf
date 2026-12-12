@@ -25,4 +25,5 @@ ylab<-g$grobs[[which(g$layout$name=="ylab-l")]]
 rwf:::plot_hinvert_title_grob(grob=ylab)
 }
 \keyword{functions}
+\keyword{internal}
 \keyword{plot}

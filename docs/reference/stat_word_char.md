@@ -1,4 +1,4 @@
-# Text similarity measures
+# Compute word, character and spelling statistics
 
 Counts the words of each text and summarizes their length in characters
 and their spelling errors.

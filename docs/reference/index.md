@@ -55,13 +55,13 @@
 - [`compute_power_r()`](https://sedzinfo.github.io/rwf/reference/compute_power_r.md)
   : Compute r power curve
 - [`compute_power_r_matrix()`](https://sedzinfo.github.io/rwf/reference/compute_power_r_matrix.md)
-  : Compute correlation matrix
+  : Compute power curves for a correlation matrix
 - [`compute_raw_alpha()`](https://sedzinfo.github.io/rwf/reference/compute_raw_alpha.md)
   : Cronbach's alpha (raw)
 - [`compute_residual_stats()`](https://sedzinfo.github.io/rwf/reference/compute_residual_stats.md)
   : Residuals for matrices
 - [`compute_scores()`](https://sedzinfo.github.io/rwf/reference/compute_scores.md)
-  : Compute subject ability for thurstonian models
+  : Compute ability scores for each respondent
 - [`compute_se_theta()`](https://sedzinfo.github.io/rwf/reference/compute_se_theta.md)
   : Compute the SE of theta
 - [`compute_shrout()`](https://sedzinfo.github.io/rwf/reference/compute_shrout.md)
@@ -81,7 +81,7 @@
 - [`compute_unidimensional_ability()`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_ability.md)
   : Compute theta for unidimensional models
 - [`compute_unidimensional_theta()`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)
-  : Compute theta for unidimensional models
+  : Compute probability of a correct answer for unidimensional models
 - [`compute_wilcoxon_effect_size()`](https://sedzinfo.github.io/rwf/reference/compute_wilcoxon_effect_size.md)
   : Compute Wilcoxon Effect Size
 - [`compute_y_logistic()`](https://sedzinfo.github.io/rwf/reference/compute_y_logistic.md)
@@ -90,7 +90,7 @@
 ## Excel output
 
 - [`excel_confusion_matrix()`](https://sedzinfo.github.io/rwf/reference/excel_confusion_matrix.md)
-  : Write matrix or dataframe to excel sheet
+  : Write confusion matrix to excel sheet
 - [`excel_critical_value()`](https://sedzinfo.github.io/rwf/reference/excel_critical_value.md)
   : Write a data frame to Excel with per-column conditional formatting
   thresholds
@@ -120,8 +120,6 @@
   : Bubble plots for pairwise cross-tabulations
 - [`plot_duplicate_y_axis()`](https://sedzinfo.github.io/rwf/reference/plot_duplicate_y_axis.md)
   : Duplicate the y axis on the right side of a ggplot
-- [`plot_hinvert_title_grob()`](https://sedzinfo.github.io/rwf/reference/plot_hinvert_title_grob.md)
-  : Invert a title grob horizontally
 - [`plot_histogram()`](https://sedzinfo.github.io/rwf/reference/plot_histogram.md)
   : Histograms per numeric column
 - [`plot_icc_thurstonian()`](https://sedzinfo.github.io/rwf/reference/plot_icc_thurstonian.md)
@@ -308,10 +306,6 @@
   : Drop unused factor levels and collapse rare levels into "Other"
 - [`dummy_arrange()`](https://sedzinfo.github.io/rwf/reference/dummy_arrange.md)
   : Dummy-code a multiple response vector into a binary data frame
-- [`dotnames()`](https://sedzinfo.github.io/rwf/reference/dotnames.md) :
-  Get the names of objects passed through dots
-- [`padNA()`](https://sedzinfo.github.io/rwf/reference/padNA.md) : Pad a
-  data frame to a target number of rows with NAs
 - [`environment_options()`](https://sedzinfo.github.io/rwf/reference/environment_options.md)
   : Load environment options
 - [`extract_components()`](https://sedzinfo.github.io/rwf/reference/extract_components.md)
@@ -327,7 +321,7 @@
 - [`get_fwd()`](https://sedzinfo.github.io/rwf/reference/get_fwd.md) :
   Get the file path of the currently running script
 - [`icc_cfa()`](https://sedzinfo.github.io/rwf/reference/icc_cfa.md) :
-  Select responses for each dimension
+  Compute item characteristic curve from CFA parameters
 - [`increase_index()`](https://sedzinfo.github.io/rwf/reference/increase_index.md)
   : index dataframe picks
 - [`install_all_packages()`](https://sedzinfo.github.io/rwf/reference/install_all_packages.md)
@@ -401,7 +395,7 @@
   : Simulate data preserving the correlation structure of an input data
   frame
 - [`stat_word_char()`](https://sedzinfo.github.io/rwf/reference/stat_word_char.md)
-  : Text similarity measures
+  : Compute word, character and spelling statistics
 - [`swap()`](https://sedzinfo.github.io/rwf/reference/swap.md) :
   Reverse-score a numeric vector
 - [`symmetric_matrix()`](https://sedzinfo.github.io/rwf/reference/symmetric_matrix.md)

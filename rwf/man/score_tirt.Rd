@@ -69,14 +69,15 @@ pars <- extract_tirt_params(fit)
 patterns<-as.matrix(triplets)
 score_tirt(patterns,lambda=pars$lambda,theta_diag=pars$theta_diag,
            tau=pars$tau,Psi=pars$Psi,nu=NULL)
-# Check same scores from thurstonianIRT package
+# Check same scores from thurstonianIRT package: from lavaan 0.7-4,
+# local_independence=TRUE makes predict() score as score_tirt does
 triplets_long <- make_TIRT_data(data = triplets,
                                 blocks = blocks, 
                                 direction = "larger",
                                 format = "pairwise", 
                                 family = "bernoulli", 
                                 range = c(0, 1))
-scores_thurstonianIRT<-predict(fit)
+scores_thurstonianIRT<-predict(fit,local_independence=TRUE)
 scores<-score_tirt(patterns,lambda=pars$lambda,theta_diag=pars$theta_diag,
         tau=pars$tau,Psi=pars$Psi,nu=NULL)
 head(reshape2::recast(scores_thurstonianIRT,formula=id~trait,id.var=1:2))

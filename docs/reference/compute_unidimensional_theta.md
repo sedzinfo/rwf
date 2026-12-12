@@ -1,4 +1,4 @@
-# Compute theta for unidimensional models
+# Compute probability of a correct answer for unidimensional models
 
 Computes the probability of a correct answer at each theta with the
 four-parameter logistic model.

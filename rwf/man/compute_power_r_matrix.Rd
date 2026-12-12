@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_CORRELATION.R
 \name{compute_power_r_matrix}
 \alias{compute_power_r_matrix}
-\title{Compute correlation matrix}
+\title{Compute power curves for a correlation matrix}
 \usage{
 compute_power_r_matrix(m, ...)
 }

@@ -45,10 +45,11 @@ decompose_datetime(
 
   Numeric vector Breaks define hour of day for classifying into\
   "Night", "Morning", "Noon", "Afternoon", "Evening".\
+  This argument is used if extended=TRUE
 
 - ...:
 
-  arguments passed to as.POSIXct This argument is used if extended=TRUE
+  arguments passed to as.POSIXct
 
 ## Value
 
