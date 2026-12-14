@@ -9,6 +9,11 @@
   them out of the tarball.
 - **CI** (`.github/workflows/r.yml`): Ubuntu only, and no `workflow_dispatch`.
 - The `Title` in DESCRIPTION is not in title case. No `NEWS.md`.
+- **Uppercase names**: `Var1` and `Var2` in [GLM_CORRELATION.R](working_functions/GLM_CORRELATION.R)
+  (3 times) and [GLM_RELIABILITY.R](working_functions/GLM_RELIABILITY.R) (7), against
+  AGENTS.md's "All function names and variables are lowercase" (2026-12-14). They are the
+  default column names of `reshape2::melt()` on a matrix; `varnames = c("var1", "var2")` makes
+  them lowercase.
 
 ## Bugs
 
