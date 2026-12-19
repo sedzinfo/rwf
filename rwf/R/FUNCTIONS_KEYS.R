@@ -50,8 +50,10 @@ questions_by_keys <- function(key) {
 #' dimensions <- paste0("Dimension", 1:5)
 #' elaborate_dimensions <- paste0("Elaborated_Dimension", 1:5)
 #' questions <- paste0("Question", 1:10)
-#' questions_dimensions_dataframe(key = key, dimensions = dimensions,
-#'                                elaborate_dimensions = elaborate_dimensions, questions = questions)
+#' questions_dimensions_dataframe(
+#'   key = key, dimensions = dimensions,
+#'   elaborate_dimensions = elaborate_dimensions, questions = questions
+#' )
 questions_dimensions_dataframe <- function(key, dimensions, elaborate_dimensions, questions) {
   key_list <- questions_by_keys(key)
   questions_dataframe <- questions_bind_dataframe <- list()

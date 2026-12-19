@@ -41,7 +41,7 @@
 #' @keywords descriptives
 #' @export
 #' @examples
-#' file = file.path(tempdir(), "descriptives_factor")
+#' file <- file.path(tempdir(), "descriptives_factor")
 #' compute_descriptives(df = mtcars, dv = 1:5)
 #' compute_descriptives(df = mtcars, dv = 1:2, iv = 9:10)
 #' compute_descriptives(df = mtcars, dv = 1:2)
@@ -138,7 +138,7 @@ compute_descriptives <- function(df, dv, iv = NULL, file = NULL) {
 #' @keywords descriptives
 #' @export
 #' @examples
-#' file = file.path(tempdir(), "descriptives")
+#' file <- file.path(tempdir(), "descriptives")
 #' compute_aggregate(df = mtcars, iv = 9)
 #' compute_aggregate(df = mtcars, iv = 9:10)
 #' compute_aggregate(df = mtcars, iv = 11)
@@ -193,7 +193,7 @@ compute_aggregate <- function(df, iv, file = NULL) {
 #' @keywords descriptives
 #' @export
 #' @examples
-#' file = file.path(tempdir(), "descriptives")
+#' file <- file.path(tempdir(), "descriptives")
 #' set.seed(123)
 #' df <- generate_missing(generate_factor(nrows = 10, ncols = 10), missing = 5)
 #' compute_frequencies(df = df)
@@ -259,24 +259,29 @@ compute_frequencies <- function(df, file = NULL) {
 #' @keywords descriptives
 #' @export
 #' @examples
-#' file = file.path(tempdir(), "descriptives")
-#' df_ocean_N<-df_ocean[,grep("N",names(df_ocean))]
+#' file <- file.path(tempdir(), "descriptives")
+#' df_ocean_N <- df_ocean[, grep("N", names(df_ocean))]
 #' response_frequency(df_ocean_N)
 #' response_frequency(df_ocean_N,
-#'                    uniqueitems = 1:5)
+#'   uniqueitems = 1:5
+#' )
 #' response_frequency(df_ocean_N,
-#'                    uniqueitems = 1:5,
-#'                    type = "proportion")
+#'   uniqueitems = 1:5,
+#'   type = "proportion"
+#' )
 #' response_frequency(df_ocean_N,
-#'                    uniqueitems = 1:5,
-#'                    type = "percent")
+#'   uniqueitems = 1:5,
+#'   type = "percent"
+#' )
 #' response_frequency(df_ocean_N,
-#'                    uniqueitems = 1:5,
-#'                    type = "all")
+#'   uniqueitems = 1:5,
+#'   type = "all"
+#' )
 #' response_frequency(df_ocean_N,
-#'                    uniqueitems = 1:5,
-#'                    type = "all",
-#'   file = file)
+#'   uniqueitems = 1:5,
+#'   type = "all",
+#'   file = file
+#' )
 response_frequency <- function(df, max = 10, uniqueitems = NULL, type = "percent", file = NULL) {
   df <- data.frame(df)
   min.item <- min(df, na.rm = TRUE)
@@ -345,11 +350,15 @@ response_frequency <- function(df, max = 10, uniqueitems = NULL, type = "percent
 #' @keywords descriptives
 #' @export
 #' @examples
-#' combinations <- data.frame(index1 = c("vs", "am", "gear"), 
-#'                            index2 = c("cyl", "cyl", "cyl"))
+#' combinations <- data.frame(
+#'   index1 = c("vs", "am", "gear"),
+#'   index2 = c("cyl", "cyl", "cyl")
+#' )
 #' compute_crosstable(df = mtcars, combinations = combinations)
-#' combinations <- data.frame(index1 = c("vs", "am"), 
-#'                            index2 = c("cyl", "cyl"))
+#' combinations <- data.frame(
+#'   index1 = c("vs", "am"),
+#'   index2 = c("cyl", "cyl")
+#' )
 #' compute_crosstable(df = mtcars, combinations = combinations)
 #' compute_crosstable(df = mtcars, factor_index = 8:10)
 compute_crosstable <- function(df, factor_index = NULL, combinations = NULL) {
@@ -418,8 +427,10 @@ compute_crosstable <- function(df, factor_index = NULL, combinations = NULL) {
 #' @keywords descriptives
 #' @export
 #' @examples
-#' combinations <- data.frame(index1 = c("vs", "am"),
-#'                            index2 = c("cyl", "cyl"))
+#' combinations <- data.frame(
+#'   index1 = c("vs", "am"),
+#'   index2 = c("cyl", "cyl")
+#' )
 #' plot_crosstable(df = mtcars, factor_index = 8:9)
 #' plot_crosstable(df = mtcars, combinations = combinations)
 #' plot_crosstable(df = mtcars, combinations = combinations, pb = TRUE)
@@ -436,11 +447,12 @@ plot_crosstable <- function(df, factor_index, combinations = NULL, shape = 16, a
   if (!is.null(combinations)) {
     combinations <- change_data_type(combinations, type = "character")
   }
-  if(pb)
+  if (pb) {
     progress <- txtProgressBar(min = 0, max = nrow(combinations), style = 3)
+  }
   for (i in 1:nrow(combinations)) {
     counter <- counter + 1
-    if(pb) setTxtProgressBar(progress, counter)
+    if (pb) setTxtProgressBar(progress, counter)
     df_table <- data.frame(table(df[, as.character(combinations[i, 1])], df[, as.character(combinations[i, 2])]))
     names(df_table) <- c("variable1", "variable2", "Frequency")
     if (sum(df_table$Frequency) > 0) {
@@ -454,8 +466,8 @@ plot_crosstable <- function(df, factor_index, combinations = NULL, shape = 16, a
         labs(title = title, caption = paste("Observations:", sum(df_table$Frequency)))
     }
   }
-  if(pb) close(progress)
-  invisible(lapply(plot,print))
+  if (pb) close(progress)
+  invisible(lapply(plot, print))
   return(invisible(plot))
 }
 ##########################################################################################
@@ -497,11 +509,12 @@ plot_mosaic <- function(df, factor_index, base_size = 10, title = "", pb = FALSE
   var1Center <- var2height <- NULL
   plot <- list()
   counter <- 0
-  if(pb) 
+  if (pb) {
     progress <- txtProgressBar(min = 0, max = length(names(df[, factor_index])), style = 3)
+  }
   for (i in names(df[, factor_index])) {
     counter <- counter + 1
-    if(pb) setTxtProgressBar(progress, counter)
+    if (pb) setTxtProgressBar(progress, counter)
     for (y in names(df[, factor_index])) {
       if (!i == y) {
         tempdata <- df[complete.cases(df[, c(i, y)]), c(i, y)]
@@ -541,7 +554,7 @@ plot_mosaic <- function(df, factor_index, base_size = 10, title = "", pb = FALSE
     }
   }
   if (pb) close(progress)
-  invisible(lapply(plot,print))
+  invisible(lapply(plot, print))
   return(invisible(plot))
 }
 ##########################################################################################
@@ -572,7 +585,7 @@ plot_mosaic <- function(df, factor_index, base_size = 10, title = "", pb = FALSE
 #' @keywords descriptives
 #' @export
 #' @examples
-#' df_ocean_N<-df_ocean[,grep("N",names(df_ocean))]
+#' df_ocean_N <- df_ocean[, grep("N", names(df_ocean))]
 #' plot_response_frequencies(df = df_ocean_N)
 #' plot_response_frequencies(df = df_ocean_N, factor_index = 1)
 plot_response_frequencies <- function(df, factor_index, base_size = 10, title = "", width = 100, reorder = FALSE) {
@@ -597,6 +610,6 @@ plot_response_frequencies <- function(df, factor_index, base_size = 10, title = 
       }
     }
   }
-  invisible(lapply(plots,print))
+  invisible(lapply(plots, print))
   return(invisible(plots))
 }

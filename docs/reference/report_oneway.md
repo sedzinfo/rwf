@@ -301,8 +301,10 @@ report_oneway(
 #> 7 Bartlett  bp_after    sex    3.9380    1   NA 0.04721       0.0125       FALSE
 #> 8 Bartlett  bp_after agegrp    1.8026    2   NA 0.40603       0.0125       FALSE
 #> 
-report_oneway(df = mtcars, dv = 2:4, iv = 9:10,
-              file = file.path(tempdir(), "anova_oneway_two_factor"))
+report_oneway(
+  df = mtcars, dv = 2:4, iv = 9:10,
+  file = file.path(tempdir(), "anova_oneway_two_factor")
+)
 #> $instructions
 #> $instructions$fisher
 #> [1] "Fisher assumes homoscedasticity (equal variances)"

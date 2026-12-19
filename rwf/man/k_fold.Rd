@@ -29,18 +29,18 @@ list with
 Splits a dataframe into train and test dataframes for model evaluation. Prepared data include data objects for xgboost.
 }
 \details{
-This function performs k-fold cross-validation by splitting the input dataframe into k folds. 
+This function performs k-fold cross-validation by splitting the input dataframe into k folds.
 Each fold serves as a test set once,while the remaining k-1 folds form the training set.
 
 The function prepares data objects for xgboost model training and evaluation, including train / test datasets and xgboost DMatrix objects.
 }
 \examples{
 # Example with the 'infert' dataset
-infert_formula<-formula(case~education+spontaneous+induced)
-result<-k_fold(infert,k=10,model_formula=infert_formula)
+infert_formula <- formula(case ~ education + spontaneous + induced)
+result <- k_fold(infert, k = 10, model_formula = infert_formula)
 
 # Example with the 'mtcars' dataset
-model_formula<-as.formula(mpg~cyl+disp+hp+drat+wt+qsec+vs+am+gear+carb)
-result<-k_fold(mtcars,k=2,model_formula=model_formula)
+model_formula <- as.formula(mpg ~ cyl + disp + hp + drat + wt + qsec + vs + am + gear + carb)
+result <- k_fold(mtcars, k = 2, model_formula = model_formula)
 }
 \keyword{functions}

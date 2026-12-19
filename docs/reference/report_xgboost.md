@@ -103,10 +103,10 @@ Hyperparameters and, unless `fast = TRUE`, Evaluation Log).
 ## Examples
 
 ``` r
-infert_formula<-formula(case~education+spontaneous+induced)
-boston_formula<-formula(medv~crim+zn+indus+chas+nox+rm+age+
-                         dis+rad+tax+ptratio+black+lstat)
-train_test_classification<-k_fold(df=infert,model_formula=infert_formula)
+infert_formula <- formula(case ~ education + spontaneous + induced)
+boston_formula <- formula(medv ~ crim + zn + indus + chas + nox + rm + age +
+  dis + rad + tax + ptratio + black + lstat)
+train_test_classification <- k_fold(df = infert, model_formula = infert_formula)
 #> Fold Cases: 1 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 #> Fold Cases: 2 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 #> Fold Cases: 3 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
@@ -117,7 +117,7 @@ train_test_classification<-k_fold(df=infert,model_formula=infert_formula)
 #> Fold Cases: 8 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 #> Fold Cases: 9 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 #> Fold Cases: 10 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
-train_test_regression<-k_fold(df=MASS::Boston,model_formula=boston_formula)
+train_test_regression <- k_fold(df = MASS::Boston, model_formula = boston_formula)
 #> Fold Cases: 1 Train: 455 Test: 51 Total: 506 Unique Train: 455 Unique Test: 51 
 #> Fold Cases: 2 Train: 455 Test: 51 Total: 506 Unique Train: 455 Unique Test: 51 
 #> Fold Cases: 3 Train: 456 Test: 50 Total: 506 Unique Train: 456 Unique Test: 50 
@@ -128,11 +128,12 @@ train_test_regression<-k_fold(df=MASS::Boston,model_formula=boston_formula)
 #> Fold Cases: 8 Train: 455 Test: 51 Total: 506 Unique Train: 455 Unique Test: 51 
 #> Fold Cases: 9 Train: 456 Test: 50 Total: 506 Unique Train: 456 Unique Test: 50 
 #> Fold Cases: 10 Train: 455 Test: 51 Total: 506 Unique Train: 455 Unique Test: 51 
-xgb_classification<-xgboost::xgb.train(
-                    params=xgboost::xgb.params(objective="binary:logistic"),
-                    data=train_test_classification$xgb$f1$train,
-                    evals=train_test_classification$xgb$f1$watchlist,
-                    nround=20)
+xgb_classification <- xgboost::xgb.train(
+  params = xgboost::xgb.params(objective = "binary:logistic"),
+  data = train_test_classification$xgb$f1$train,
+  evals = train_test_classification$xgb$f1$watchlist,
+  nround = 20
+)
 #> [1]  train-logloss:0.601567  test-logloss:0.535093 
 #> [2]  train-logloss:0.575618  test-logloss:0.521200 
 #> [3]  train-logloss:0.559581  test-logloss:0.515340 
@@ -153,10 +154,11 @@ xgb_classification<-xgboost::xgb.train(
 #> [18] train-logloss:0.528678  test-logloss:0.520694 
 #> [19] train-logloss:0.528140  test-logloss:0.515638 
 #> [20] train-logloss:0.527980  test-logloss:0.518252 
-xgb_regression<-xgboost::xgb.train(
-                data=train_test_regression$xgb$f1$train,
-                evals=train_test_regression$xgb$f1$watchlist,
-                nround=20)
+xgb_regression <- xgboost::xgb.train(
+  data = train_test_regression$xgb$f1$train,
+  evals = train_test_regression$xgb$f1$watchlist,
+  nround = 20
+)
 #> [1]  train-rmse:6.877490 test-rmse:6.881132 
 #> [2]  train-rmse:5.207159 test-rmse:5.844378 
 #> [3]  train-rmse:4.026195 test-rmse:5.177089 
@@ -177,10 +179,12 @@ xgb_regression<-xgboost::xgb.train(
 #> [18] train-rmse:0.731270 test-rmse:3.686072 
 #> [19] train-rmse:0.691505 test-rmse:3.695998 
 #> [20] train-rmse:0.676991 test-rmse:3.684742 
-report_xgboost(model=xgb_classification,
-               validation_data=train_test_classification$f$test$f1,
-               label=train_test_classification$outcome,
-               file=file.path(tempdir(),"Classification"))
+report_xgboost(
+  model = xgb_classification,
+  validation_data = train_test_classification$f$test$f1,
+  label = train_test_classification$outcome,
+  file = file.path(tempdir(), "Classification")
+)
 #> $observed_predicted
 #> 
 #> $plot_performance
@@ -232,10 +236,12 @@ report_xgboost(model=xgb_classification,
 
 
 
-report_xgboost(model=xgb_regression,
-               validation_data=train_test_regression$f$test$f1,
-               label=train_test_regression$outcome,
-               file=file.path(tempdir(),"Regression"))
+report_xgboost(
+  model = xgb_regression,
+  validation_data = train_test_regression$f$test$f1,
+  label = train_test_regression$outcome,
+  file = file.path(tempdir(), "Regression")
+)
 #> $observed_predicted
 #> 
 #> $observed_predicted

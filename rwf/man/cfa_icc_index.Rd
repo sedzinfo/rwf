@@ -18,7 +18,7 @@ list with \code{index_vector}, the new order of the items, and \code{index_matri
 Generates the order that turns items listed factor by factor, as in lavaan, into blocks with one item from each factor.
 }
 \examples{
-cfa_icc_index(nitems=18,nfactors=3)
+cfa_icc_index(nitems = 18, nfactors = 3)
 }
 \keyword{irt}
 \keyword{tirt}

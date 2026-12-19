@@ -12,7 +12,7 @@ A data frame with 19719 rows and 57 variables:
   \item{engnat}{Is English your native language? (1=Yes, 2=No, 0=missing)}
   \item{gender}{1=Male, 2=Female, 3=Other, 0=missing}
   \item{hand}{Dominant writing hand: 1=Right, 2=Left, 3=Both, 0=missing}
-  \item{source}{How participant came to the test site: 
+  \item{source}{How participant came to the test site:
     1=Internal link,
     2=Google,
     3=Facebook,
@@ -108,7 +108,7 @@ The theory identifies five factors:
   \item \strong{Agreeableness (A)} (friendly / compassionate vs. challenging / callous)
   \item \strong{Neuroticism (N)} (sensitive / nervous vs. resilient / confident)
 }
-The five factors are represented using the acronyms OCEAN or CANOE. Beneath each proposed global factor, there are a number of correlated and more specific primary factors. For example, extroversion is typically associated with qualities such as gregariousness, assertiveness, excitement-seeking, warmth, activity, and positive emotions.  
+The five factors are represented using the acronyms OCEAN or CANOE. Beneath each proposed global factor, there are a number of correlated and more specific primary factors. For example, extroversion is typically associated with qualities such as gregariousness, assertiveness, excitement-seeking, warmth, activity, and positive emotions.
 Family life and the way someone was raised will affect these traits. Twin studies and other research have shown that about half of the variation between individuals results from their genetics and half from their environments. Researchers have found conscientiousness, extroversion, openness to experience, and neuroticism to be relatively stable from childhood through adulthood.
 
 Items are grouped by Big Five traits:

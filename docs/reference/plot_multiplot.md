@@ -68,8 +68,10 @@ plot_multiplot(plotlist = plot_histogram(mtcars[, 1:2]), cols = 2)
 
 
 
-plot_multiplot(plotlist = plot_histogram(mtcars[, 1:4]),
-               layout = matrix(1:4, ncol = 2, byrow = TRUE))
+plot_multiplot(
+  plotlist = plot_histogram(mtcars[, 1:4]),
+  layout = matrix(1:4, ncol = 2, byrow = TRUE)
+)
 
 
 

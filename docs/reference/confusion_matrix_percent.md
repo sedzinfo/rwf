@@ -66,7 +66,7 @@ Vertical measures-False Discovery Rate: FP/(TP+FP)\
 
 ``` r
 # Example with numeric observed and predicted values
-confusion_matrix_percent(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
+confusion_matrix_percent(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
 #>        1    2    3    4    5   10   11  sum    p
 #> 1   1.00 0.00 0.00 0.00 0.00 0.00 0.00 1.00 1.00
 #> 2   0.00 1.00 0.00 0.00 0.00 0.00 0.00 1.00 1.00
@@ -79,7 +79,7 @@ confusion_matrix_percent(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
 #> p   1.00 1.00 1.00 1.00 1.00 0.00 0.00 1.00 0.83
 
 # Example with repeated observed and predicted values
-confusion_matrix_percent(observed=c(1,2,2,2,2),predicted=c(1,1,2,2,2))
+confusion_matrix_percent(observed = c(1, 2, 2, 2, 2), predicted = c(1, 1, 2, 2, 2))
 #>        1    2  sum    p
 #> 1   1.00 1.00 2.00 0.50
 #> 2   0.00 3.00 3.00 1.00
@@ -87,9 +87,9 @@ confusion_matrix_percent(observed=c(1,2,2,2,2),predicted=c(1,1,2,2,2))
 #> p   1.00 0.75 1.00 0.80
 
 # Example with random observed and predicted values
-observed<-factor(round(rnorm(10000,m=10,sd=1)))
-predicted<-factor(round(rnorm(10000,m=10,sd=1)))
-confusion_matrix_percent(observed,predicted)
+observed <- factor(round(rnorm(10000, m = 10, sd = 1)))
+predicted <- factor(round(rnorm(10000, m = 10, sd = 1)))
+confusion_matrix_percent(observed, predicted)
 #>        6     7      8       9      10      11     12    13   14      sum    p
 #> 6   0.00  0.00   0.00    0.00    1.00    0.00   0.00  0.00 0.00     1.00 0.00
 #> 7   0.00  0.00   3.00    6.00   25.00   13.00   5.00  0.00 0.00    52.00 0.00

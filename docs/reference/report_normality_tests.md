@@ -36,7 +36,7 @@ results and optionally writing output files.
 ## Examples
 
 ``` r
-file = file.path(tempdir(), "normality_tests")
+file <- file.path(tempdir(), "normality_tests")
 vector <- generate_missing(rnorm(50), missing = 10)
 df <- generate_missing(mtcars[, 1:2], missing = 10)
 report_normality_tests(df = df)

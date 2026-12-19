@@ -158,8 +158,10 @@ between" or "ANOVA"), "effect size", "post hoc" (if \code{post_hoc_test = TRUE})
 # 36 participants: B1 and B2 vary between participants (4 per cell),
 # W1 and W2 vary within participants (every participant has all 9 conditions)
 set.seed(12345)
-df <- expand.grid(W1 = c("A", "B", "C"), W2 = c("D", "E", "F"), id = 1:36,
-                  stringsAsFactors = FALSE)
+df <- expand.grid(
+  W1 = c("A", "B", "C"), W2 = c("D", "E", "F"), id = 1:36,
+  stringsAsFactors = FALSE
+)
 df$B1 <- c("G", "H", "I")[(df$id - 1) \%\% 3 + 1]
 df$B2 <- c("J", "K", "L")[(df$id - 1) \%/\% 3 \%\% 3 + 1]
 df <- df[, c("id", "B1", "B2", "W1", "W2")]

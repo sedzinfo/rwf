@@ -113,8 +113,10 @@
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">report_hlr</span><span class="op">(</span>df<span class="op">=</span><span class="va">infert</span>,corlist<span class="op">=</span><span class="fl">8</span>,factorlist<span class="op">=</span><span class="fl">1</span>,</span></span>
-<span class="r-in"><span>           predictor<span class="op">=</span><span class="st">"case"</span>,random_effect<span class="op">=</span><span class="st">"case"</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">report_hlr</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  df <span class="op">=</span> <span class="va">infert</span>, corlist <span class="op">=</span> <span class="fl">8</span>, factorlist <span class="op">=</span> <span class="fl">1</span>,</span></span>
+<span class="r-in"><span>  predictor <span class="op">=</span> <span class="st">"case"</span>, random_effect <span class="op">=</span> <span class="st">"case"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               dv                      model                 fixed       random                                                                                                call Model df  AIC  BIC</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 pooled.stratum                       base    pooled.stratum ~ 1         &lt;NA&gt;                                   nlme::gls(model = formula(fbaseline), data = temp, method = "ML")     1  2 2120 2127</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2 pooled.stratum           random_intercept    pooled.stratum ~ 1    ~1 | case lme.formula(fixed = formula(fbaseline), data = temp, random = frandom_intercept,     method = "ML")     2  3 2122 2132</span>

@@ -1,4 +1,4 @@
-# Output EFA model
+# Report EFA model
 
 Reports a psych EFA model with its plots, loadings, residuals,
 Bartlett's test, determinant and KMO, and writes them to PDF and Excel
@@ -60,6 +60,36 @@ list of tables: `correlations`, `npobs`, `residual_stats`,
 `instruction_loading_critical_values` and `weights` when the model has
 eigenvalues, and `scores` when `scores=TRUE`
 
+## Details
+
+Every sheet of the Excel file has help comments: on the column headers,
+or on the first cell when the columns are items or factors. With \\p\\
+items, \\N\\ cases, observed correlations \\r\_{ij}\\, residual
+correlations \\r^\*\_{ij}\\, loadings \\a\_{ik}\\ and communalities
+\\h^2_i\\, the item statistics are \$\$complexity_i = \frac{(\sum_k
+a\_{ik}^2)^2}{\sum_k a\_{ik}^4}, \quad u_i = 1 - h^2_i\$\$ Bartlett's
+test of sphericity and the Kaiser-Meyer-Olkin measure of sampling
+adequacy, with \\R\\ the correlation matrix and \\q\_{ij}\\ the partial
+correlations, are \$\$\chi^2 = -\left(N - 1 - \frac{2p + 5}{6}\right)
+\log \|R\|, \quad df = \frac{p(p - 1)}{2}, \quad MSA = \frac{\sum\_{i
+\ne j} r\_{ij}^2}{\sum\_{i \ne j} r\_{ij}^2 + \sum\_{i \ne j}
+q\_{ij}^2}\$\$ psych computes the fit indices from the model chi square
+\\\chi^2\\ with \\df\\ degrees of freedom, the chi square \\\chi^2_0\\
+of the null model with \\df_0 = p(p - 1) / 2\\, and the empirical chi
+square \\\chi^2_e = N \sum\_{i \< j} r^{\*2}\_{ij}\\: \$\$RMSEA =
+\sqrt{\max\left(\frac{\chi^2}{df N} - \frac{1}{N - 1}, 0\right)}, \quad
+CFI = \frac{\max(\chi^2_0 - df_0, 0) - \max(\chi^2 - df,
+0)}{\max(\chi^2_0 - df_0, 0)}\$\$ \$\$RMS = \sqrt{\frac{2 \sum\_{i \< j}
+r^{\*2}\_{ij}}{p(p - 1)}}, \quad CRMS = \sqrt{\frac{\sum\_{i \< j}
+r^{\*2}\_{ij}}{df}}\$\$ \$\$BIC = \chi^2 - df \log N, \quad SABIC =
+\chi^2 - df \log \frac{N + 2}{24}, \quad EBIC = \chi^2_e - df \log N,
+\quad ESABIC = \chi^2_e - df \log \frac{N + 2}{24}\$\$ \$\$fit = 1 -
+\frac{\sum\_{i, j} r^{\*2}\_{ij}}{\sum\_{i, j} r^2\_{ij}}, \quad fit.off
+= 1 - \frac{\sum\_{i \ne j} r^{\*2}\_{ij}}{\sum\_{i \ne j}
+r^2\_{ij}}\$\$ With missing data, psych weights each squared correlation
+by its number of pairwise observations and uses their harmonic mean for
+\\N\\.
+
 ## Note
 
 Orthogonal=varimax, Oblique=oblimin\
@@ -68,8 +98,8 @@ Correlations above .8 between items suggest multicollinearity.
 ## Examples
 
 ``` r
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="minres",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars,file=file.path(tempdir(),"efa"))
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minres", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars, file = file.path(tempdir(), "efa"))
 
 
 
@@ -236,8 +266,8 @@ report_efa(model=model,df=mtcars,file=file.path(tempdir(),"efa"))
 #> gear  0.29636  0.32215
 #> carb -0.06294 -0.05850
 #> 
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="uls",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "uls", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
 
 
 
@@ -394,8 +424,8 @@ report_efa(model=model,df=mtcars)
 #> gear  0.29637  0.32215
 #> carb -0.06294 -0.05850
 #> 
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="ols",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "ols", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
 
 
 
@@ -552,8 +582,8 @@ report_efa(model=model,df=mtcars)
 #> gear  0.29636  0.32215
 #> carb -0.06294 -0.05850
 #> 
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="wls",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "wls", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
 
 
 
@@ -710,8 +740,8 @@ report_efa(model=model,df=mtcars)
 #> gear  0.29046  0.32941
 #> carb -0.02599 -0.04586
 #> 
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="gls",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "gls", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
 
 
 
@@ -868,8 +898,8 @@ report_efa(model=model,df=mtcars)
 #> gear  0.29491  0.35148
 #> carb -0.04401 -0.08598
 #> 
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
 
 
 
@@ -1026,8 +1056,8 @@ report_efa(model=model,df=mtcars)
 #> gear  0.29479  0.32111
 #> carb -0.05545 -0.05342
 #> 
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="ml",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "ml", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
 
 
 
@@ -1184,8 +1214,8 @@ report_efa(model=model,df=mtcars)
 #> gear  0.14913  0.21073
 #> carb  0.11072  0.07832
 #> 
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="minchi",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minchi", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
 
 
 
@@ -1342,9 +1372,9 @@ report_efa(model=model,df=mtcars)
 #> gear  0.18521  0.26599
 #> carb  0.13757  0.10421
 #> 
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="minrank",oblique.scores=TRUE)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minrank", oblique.scores = TRUE)
 #> Loading required namespace: Rcsdp
-report_efa(model=model,df=mtcars)
+report_efa(model = model, df = mtcars)
 
 
 
@@ -1501,8 +1531,8 @@ report_efa(model=model,df=mtcars)
 #> gear  0.12166  0.06904
 #> carb  0.34645  0.48165
 #> 
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="old.min",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "old.min", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
 
 
 
@@ -1659,6 +1689,6 @@ report_efa(model=model,df=mtcars)
 #> gear  0.27461  0.29736
 #> carb -0.05401 -0.04296
 #> 
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="alpha",oblique.scores=TRUE)
-#report_efa(model=model,df=mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "alpha", oblique.scores = TRUE)
+# report_efa(model=model,df=mtcars)
 ```

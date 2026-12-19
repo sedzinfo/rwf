@@ -64,7 +64,7 @@ The function performs the following steps:
 
 ``` r
 # Example with numeric observed and predicted values
-proportion_accurate(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
+proportion_accurate(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
 #>   cm_diagonal cm_off_diagonal kappa_unweighted kappa_linear kappa_squared
 #> 1      0.8333               1           0.8065       0.9286        0.9801
 ```

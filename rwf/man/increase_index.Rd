@@ -18,7 +18,7 @@ matrix with one row per block and one column per item, numbering the items of al
 Generates the item positions of each block, one row per block.
 }
 \examples{
-increase_index(3,3)
+increase_index(3, 3)
 }
 \keyword{irt}
 \keyword{tirt}

@@ -74,8 +74,10 @@ dropped.
 ## Examples
 
 ``` r
-combinations <- data.frame(index1 = c("vs", "am"),
-                           index2 = c("cyl", "cyl"))
+combinations <- data.frame(
+  index1 = c("vs", "am"),
+  index2 = c("cyl", "cyl")
+)
 plot_crosstable(df = mtcars, factor_index = 8:9)
 
 plot_crosstable(df = mtcars, combinations = combinations)

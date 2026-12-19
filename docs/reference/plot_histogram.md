@@ -82,7 +82,7 @@ plot_histogram(df = df, xlims = c(0, 50))
 plot_histogram(df = df)
 
 
-plot_multiplot(plotlist = plot_histogram(df = mtcars[,1:2]), cols = 2)
+plot_multiplot(plotlist = plot_histogram(df = mtcars[, 1:2]), cols = 2)
 
 
 ```

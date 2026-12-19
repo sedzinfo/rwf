@@ -40,8 +40,10 @@
 #' cars_plot <- plot_histogram(mtcars[1:2])
 #' plot_multiplot(p1, p2, p3, p4, cols = 2)
 #' plot_multiplot(plotlist = plot_histogram(mtcars[, 1:2]), cols = 2)
-#' plot_multiplot(plotlist = plot_histogram(mtcars[, 1:4]),
-#'                layout = matrix(1:4, ncol = 2, byrow = TRUE))
+#' plot_multiplot(
+#'   plotlist = plot_histogram(mtcars[, 1:4]),
+#'   layout = matrix(1:4, ncol = 2, byrow = TRUE)
+#' )
 #' plot_multiplot(plotlist = cars_plot, layout = matrix(1:2, ncol = 2, byrow = TRUE))
 #' plot_multiplot(plotlist = cars_plot, cols = 3)
 plot_multiplot <- function(..., plotlist = NULL, cols = 2, layout = NULL) {
@@ -73,7 +75,7 @@ plot_multiplot <- function(..., plotlist = NULL, cols = 2, layout = NULL) {
       p[[page]] <- grDevices::recordPlot()
     }
   }
-  invisible(lapply(p,print))
+  invisible(lapply(p, print))
   return(invisible(p))
 }
 ##########################################################################################
@@ -88,11 +90,11 @@ plot_multiplot <- function(..., plotlist = NULL, cols = 2, layout = NULL) {
 #' @import grid gtable
 #' @keywords functions plot internal
 #' @examples
-#' p<-ggplot(mtcars,aes(x=wt,y=mpg))+
+#' p <- ggplot(mtcars, aes(x = wt, y = mpg)) +
 #'   geom_point()
-#' g<-ggplot2::ggplotGrob(p)
-#' ylab<-g$grobs[[which(g$layout$name=="ylab-l")]]
-#' rwf:::plot_hinvert_title_grob(grob=ylab)
+#' g <- ggplot2::ggplotGrob(p)
+#' ylab <- g$grobs[[which(g$layout$name == "ylab-l")]]
+#' rwf:::plot_hinvert_title_grob(grob = ylab)
 plot_hinvert_title_grob <- function(grob) {
   widths <- grob$widths
   grob$widths[1] <- widths[3]
@@ -180,7 +182,7 @@ plot_duplicate_y_axis <- function(p1, p2) {
 #' @importFrom purrr walk
 #' @export
 #' @examples
-#' file = file.path(tempdir(), "report")
+#' file <- file.path(tempdir(), "report")
 #' p1 <- ggplot(ChickWeight, aes(x = Time, y = weight, colour = Diet, group = Chick)) +
 #'   geom_line() +
 #'   ggtitle("Growth curve for individual chicks") +
@@ -195,8 +197,10 @@ plot_duplicate_y_axis <- function(p1, p2) {
 #' report_pdf(p1, p2, print_plot = TRUE)
 #' report_pdf(p1, p2, file = file, print_plot = FALSE)
 #' report_pdf(plotlist = cars_plot_multiplot, print_plot = TRUE)
-#' report_pdf(plotlist = cars_plot_multiplot, file = file, title = "report",
-#'            print_plot = FALSE)
+#' report_pdf(
+#'   plotlist = cars_plot_multiplot, file = file, title = "report",
+#'   print_plot = FALSE
+#' )
 #' report_pdf(plotlist = cars_plot_base, print_plot = TRUE)
 #' report_pdf(plotlist = cars_plot_base, file = file, print_plot = FALSE)
 report_pdf <- function(..., plotlist = NULL, file = NULL, title = NULL, w = 10, h = 10, print_plot = TRUE) {

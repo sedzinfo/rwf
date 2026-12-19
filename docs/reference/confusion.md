@@ -47,7 +47,7 @@ class labels and columns represent the observed class labels.
 
 ``` r
 # Example with numeric observed and predicted values
-confusion(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
+confusion(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
 #>          observed
 #> predicted 1 2 3 4 5 10 11
 #>        1  1 0 0 0 0  0  0
@@ -58,7 +58,7 @@ confusion(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
 #>        10 0 0 0 0 0  0  0
 #>        11 0 0 0 0 0  1  0
 # Example with repeated observed and predicted values
-confusion(observed=c(1,2,2,2,2),predicted=c(1,1,2,2,2))
+confusion(observed = c(1, 2, 2, 2, 2), predicted = c(1, 1, 2, 2, 2))
 #>          observed
 #> predicted 1 2
 #>         1 1 1

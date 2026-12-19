@@ -83,8 +83,8 @@ Returns `NULL` if the number of unique values exceeds `max`.
 ## Examples
 
 ``` r
-file = file.path(tempdir(), "descriptives")
-df_ocean_N<-df_ocean[,grep("N",names(df_ocean))]
+file <- file.path(tempdir(), "descriptives")
+df_ocean_N <- df_ocean[, grep("N", names(df_ocean))]
 response_frequency(df_ocean_N)
 #>       type variable        0      1     2     3     4     5 miss responses
 #> 1  Percent       N1 0.005071 11.446 19.68 21.93 25.10 21.85    0     19719
@@ -98,7 +98,8 @@ response_frequency(df_ocean_N)
 #> 9  Percent       N9 0.005071 13.104 21.67 21.24 26.53 17.45    0     19719
 #> 10 Percent      N10 0.005071 19.367 24.56 22.58 20.29 13.20    0     19719
 response_frequency(df_ocean_N,
-                   uniqueitems = 1:5)
+  uniqueitems = 1:5
+)
 #>       type variable      1     2     3     4     5     miss responses
 #> 1  Percent       N1 11.446 19.68 21.93 25.10 21.85 0.005071     19718
 #> 2  Percent       N2  8.145 20.07 27.70 28.33 15.75 0.005071     19718
@@ -111,8 +112,9 @@ response_frequency(df_ocean_N,
 #> 9  Percent       N9 13.105 21.68 21.24 26.53 17.45 0.005071     19718
 #> 10 Percent      N10 19.368 24.56 22.58 20.29 13.20 0.005071     19718
 response_frequency(df_ocean_N,
-                   uniqueitems = 1:5,
-                   type = "proportion")
+  uniqueitems = 1:5,
+  type = "proportion"
+)
 #>          type variable       1      2      3      4      5       miss responses
 #> 1  Proportion       N1 0.11446 0.1968 0.2193 0.2510 0.2185 0.00005071     19718
 #> 2  Proportion       N2 0.08145 0.2007 0.2770 0.2833 0.1575 0.00005071     19718
@@ -125,8 +127,9 @@ response_frequency(df_ocean_N,
 #> 9  Proportion       N9 0.13105 0.2168 0.2124 0.2653 0.1745 0.00005071     19718
 #> 10 Proportion      N10 0.19368 0.2456 0.2258 0.2029 0.1320 0.00005071     19718
 response_frequency(df_ocean_N,
-                   uniqueitems = 1:5,
-                   type = "percent")
+  uniqueitems = 1:5,
+  type = "percent"
+)
 #>       type variable      1     2     3     4     5     miss responses
 #> 1  Percent       N1 11.446 19.68 21.93 25.10 21.85 0.005071     19718
 #> 2  Percent       N2  8.145 20.07 27.70 28.33 15.75 0.005071     19718
@@ -139,8 +142,9 @@ response_frequency(df_ocean_N,
 #> 9  Percent       N9 13.105 21.68 21.24 26.53 17.45 0.005071     19718
 #> 10 Percent      N10 19.368 24.56 22.58 20.29 13.20 0.005071     19718
 response_frequency(df_ocean_N,
-                   uniqueitems = 1:5,
-                   type = "all")
+  uniqueitems = 1:5,
+  type = "all"
+)
 #>          type variable          1         2         3         4         5       miss responses
 #> 1   Frequency       N1 2257.00000 3880.0000 4324.0000 4949.0000 4308.0000 1.00000000     19718
 #> 2   Frequency       N2 1606.00000 3958.0000 5461.0000 5587.0000 3106.0000 1.00000000     19718
@@ -173,9 +177,10 @@ response_frequency(df_ocean_N,
 #> 29    Percent       N9   13.10478   21.6756   21.2395   26.5341   17.4460 0.00507125     19718
 #> 30    Percent      N10   19.36809   24.5613   22.5834   20.2860   13.2011 0.00507125     19718
 response_frequency(df_ocean_N,
-                   uniqueitems = 1:5,
-                   type = "all",
-  file = file)
+  uniqueitems = 1:5,
+  type = "all",
+  file = file
+)
 #>          type variable          1         2         3         4         5       miss responses
 #> 1   Frequency       N1 2257.00000 3880.0000 4324.0000 4949.0000 4308.0000 1.00000000     19718
 #> 2   Frequency       N2 1606.00000 3958.0000 5461.0000 5587.0000 3106.0000 1.00000000     19718

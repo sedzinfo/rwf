@@ -14,87 +14,84 @@ cdf(
 )
 }
 \arguments{
-\item{df}{A \code{data.frame} to inspect. Accepts any column types: numeric,
-integer, character, factor, logical, \code{Date}, \code{POSIXct}.}
+\item{df}{dataframe to inspect, with columns of any type: numeric, integer, character, factor, logical, \code{Date} or \code{POSIXct}}
 
-\item{name_length}{Integer. Maximum number of characters shown for column
-names and for the MIN and MAX values in the printed output; longer strings
-are truncated. The default is one third of the console width,
-\code{getOption("width") / 3}.}
+\item{name_length}{maximum number of characters shown of the column names and of MIN and MAX, a third of the console width by default}
 
-\item{digits}{Integer. Number of decimal places used when rounding MEAN,
-MEDIAN, and SD for numeric columns. Defaults to \code{2}.}
+\item{digits}{number of decimal places of MEAN, MEDIAN and SD}
 
-\item{nuniques}{Integer. If \code{> 0}, appends a UNIQUES column to the
-output, plus a LEVELS column when at least one column is a factor. Columns
-with more distinct entries than \code{nuniques} are
-summarized as \code{"N Uniques"} / \code{"N Levels"}. Set to \code{0} to
-skip (faster). Defaults to \code{0}.}
+\item{nuniques}{if above 0, adds the columns UNIQUES and LEVELS (see Details); 0 leaves them out, which is faster}
 
-\item{parallel}{Logical. If \code{TRUE}, uses \code{future.apply} with a
-\code{multisession} plan across all available cores. Recommended for wide
-dataframes (> 100 columns) or very large \code{n}. Defaults to
-\code{FALSE}.}
+\item{parallel}{if \code{TRUE}, summarizes the columns in parallel on every available core, which pays off for wide dataframes (over 100 columns) or many rows}
 
-\item{file}{Character or \code{NULL}. If a string is provided, exports
-results to \code{<file>.xlsx} with two sheets: \code{variables} and
-\code{summary}. Any existing file with the same name is overwritten.
-Defaults to \code{NULL}.}
+\item{file}{output filename, without extension; an existing file of that name is replaced}
 }
 \value{
-A named \code{list} with two elements:
-\describe{
-  \item{\code{$summary}}{A single-row \code{data.frame} with whole-dataframe
-    counts: COLUMNS, ROWS, TOTAL, EMPTY, null, NAN, na, INF, FIN, FACTOR.}
-  \item{\code{$check}}{A per-column \code{data.frame} with the following
-    fields:
-    \describe{
-      \item{NAMES}{Column name (truncated to \code{name_length}).}
-      \item{EMPTY}{Count of \code{""} empty strings.}
-      \item{null}{Count of \code{NULL} values (always 0 for dataframe columns).}
-      \item{na}{Count of \code{NA} values.}
-      \item{NOT_NA}{Count of non-\code{NA} values.}
-      \item{NAN}{Count of \code{NaN} values.}
-      \item{INF}{Count of \code{Inf} and \code{-Inf} values.}
-      \item{FIN}{Count of finite values.}
-      \item{RANGE}{Number of distinct values.}
-      \item{MEAN}{Arithmetic mean, rounded to \code{digits}. \code{NA} for non-numeric columns.}
-      \item{MEDIAN}{Median, rounded to \code{digits}. \code{NA} for non-numeric columns.}
-      \item{SD}{Standard deviation, rounded to \code{digits}. \code{NA} for non-numeric columns.}
-      \item{MIN}{Minimum value or first label in sorted order.}
-      \item{MAX}{Maximum value or last label in sorted order.}
-      \item{MODE}{Storage mode as returned by \code{mode()}.}
-      \item{TYPE}{Type as returned by \code{typeof()}.}
-      \item{CLASS}{Class as returned by \code{class()}; several classes are
-        joined with \code{", "} (e.g. \code{"ordered, factor"}).}
-      \item{FACTOR}{Logical; \code{TRUE} if the column is a factor.}
-    }
-  }
-}
+named list of the whole-dataframe counts (\code{summary}) and the table of the columns (\code{check})
 }
 \description{
-Produces a column-level diagnostic summary of a dataframe, reporting missing
-values, data types, range statistics, and optionally unique values and factor
-levels. Returns a named list with a per-column table and a whole-dataframe
-summary. Can optionally export results to an \code{.xlsx} file.
+Summarizes the missing values, types and ranges of every column of a dataframe, and writes them to an Excel file when \code{file} is given.
+}
+\details{
+\code{summary} has one row with the counts of the whole dataframe: COLUMNS,
+ROWS, TOTAL, EMPTY, null, NAN, na, INF, FIN and FACTOR.
+
+\code{check} has one row per column of \code{df}:
+\describe{
+  \item{NAMES}{Column name (truncated to \code{name_length}).}
+  \item{EMPTY}{Count of \code{""} empty strings.}
+  \item{null}{Count of \code{NULL} values (always 0 for dataframe columns).}
+  \item{na}{Count of \code{NA} values.}
+  \item{NOT_NA}{Count of non-\code{NA} values.}
+  \item{NAN}{Count of \code{NaN} values.}
+  \item{INF}{Count of \code{Inf} and \code{-Inf} values.}
+  \item{FIN}{Count of finite values.}
+  \item{RANGE}{Number of distinct values.}
+  \item{MEAN}{Arithmetic mean, rounded to \code{digits}. \code{NA} for non-numeric columns.}
+  \item{MEDIAN}{Median, rounded to \code{digits}. \code{NA} for non-numeric columns.}
+  \item{SD}{Standard deviation, rounded to \code{digits}. \code{NA} for non-numeric columns.}
+  \item{MIN}{Minimum value or first label in sorted order.}
+  \item{MAX}{Maximum value or last label in sorted order.}
+  \item{MODE}{Storage mode as returned by \code{mode()}.}
+  \item{TYPE}{Type as returned by \code{typeof()}.}
+  \item{CLASS}{Class as returned by \code{class()}; several classes are
+    joined with \code{", "} (e.g. \code{"ordered, factor"}).}
+  \item{FACTOR}{Logical; \code{TRUE} if the column is a factor.}
+}
+With \code{nuniques} above 0, UNIQUES lists the distinct values of each
+column and LEVELS the levels of each factor. A column with more than
+\code{nuniques} of them shows their number instead, as \code{"12 Uniques"}
+or \code{"5 Levels"}. LEVELS is left out when no column is a factor.
+
+MEAN, MEDIAN and SD use the observed values \eqn{x_1, \ldots, x_n} of a
+numeric column, leaving out missing values:
+\deqn{\bar{x} = \frac{1}{n} \sum_{i = 1}^{n} x_i, \qquad s = \sqrt{\frac{1}{n - 1} \sum_{i = 1}^{n} (x_i - \bar{x})^2}}
+
+The columns are summarized with \code{future.apply::future_lapply()}. With
+\code{parallel = TRUE} it runs on a \code{future::multisession} plan with
+\code{parallelly::availableCores()} workers, which respects
+\code{options(mc.cores)}; otherwise on a sequential plan. The caller's plan
+is restored when the function returns.
+
+The Excel file has two sheets: \code{variables} with \code{check} and
+\code{summary} with \code{summary}.
 }
 \note{
-MEAN, MEDIAN, and SD are \code{NA} for non-numeric columns. MIN and
-  MAX for non-double columns are derived from \code{sort()} on character
-  representations — natural sort ordering is not guaranteed for mixed
-  alphanumeric strings.
+MEAN, MEDIAN and SD are \code{NA} for non-numeric columns. MIN and
+  MAX of columns that are not double come from \code{gtools::mixedsort()}
+  of their values as text, so \code{"x2"} comes before \code{"x10"}.
 }
 \examples{
 # cdf(df = mtcars, parallel = TRUE)
-cdf(df = change_data_type(mtcars, "factor"), nuniques = 3)
+cdf(df = change_data_type(df = mtcars, type = "factor"), nuniques = 3)
 cdf(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
 cdf(df = mtcars)
-cdf(df = generate_missing(mtcars))
+cdf(df = generate_missing(df = mtcars))
 cdf(df = infert, nuniques = 10)
 cdf(df = infert)
 df <- data.frame(infert,
-  date = seq(as.Date("2010-1-1"),
-    as.Date("2020-1-1"),
+  date = seq(
+    from = as.Date("2010-1-1"), to = as.Date("2020-1-1"),
     length.out = nrow(infert)
   )
 )

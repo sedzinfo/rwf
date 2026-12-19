@@ -22,7 +22,7 @@ ggplot object
 Plots the upper triangle of a correlation matrix as a heatmap, with the coefficients in the cells.
 }
 \examples{
-plot_corrplot(stats::cor(mtcars),title="Correlation")
-plot_corrplot(stats::cor(mtcars),base_size=20)
+plot_corrplot(stats::cor(mtcars), title = "Correlation")
+plot_corrplot(stats::cor(mtcars), base_size = 20)
 }
 \keyword{correlation}

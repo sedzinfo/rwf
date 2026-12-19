@@ -135,8 +135,10 @@ friedman.test(formula = form, data = df_co2)
 #> data:  uptake and conc and Plant
 #> Friedman chi-squared = 59.677, df = 6, p-value = 5.236e-11
 #> 
-rstatix::friedman_effsize(df_co2, form, ci = TRUE, conf.level = 0.95,
-                          ci.type = "perc", nboot = 100)
+rstatix::friedman_effsize(df_co2, form,
+  ci = TRUE, conf.level = 0.95,
+  ci.type = "perc", nboot = 100
+)
 #> # A tibble: 1 × 7
 #>   .y.        n effsize conf.low conf.high method    magnitude
 #> * <chr>  <int>   <dbl>    <dbl>     <dbl> <chr>     <ord>    

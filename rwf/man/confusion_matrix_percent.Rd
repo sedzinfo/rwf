@@ -45,14 +45,14 @@ Vertical measures-False Discovery Rate: FP/(TP+FP)\cr
 }
 \examples{
 # Example with numeric observed and predicted values
-confusion_matrix_percent(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
+confusion_matrix_percent(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
 
 # Example with repeated observed and predicted values
-confusion_matrix_percent(observed=c(1,2,2,2,2),predicted=c(1,1,2,2,2))
+confusion_matrix_percent(observed = c(1, 2, 2, 2, 2), predicted = c(1, 1, 2, 2, 2))
 
 # Example with random observed and predicted values
-observed<-factor(round(rnorm(10000,m=10,sd=1)))
-predicted<-factor(round(rnorm(10000,m=10,sd=1)))
-confusion_matrix_percent(observed,predicted)
+observed <- factor(round(rnorm(10000, m = 10, sd = 1)))
+predicted <- factor(round(rnorm(10000, m = 10, sd = 1)))
+confusion_matrix_percent(observed, predicted)
 }
 \keyword{functions}

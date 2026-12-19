@@ -132,20 +132,28 @@ Most of the run time is spent writing the Excel file, because
 }
 \examples{
 \donttest{
-items<-c(paste0("E",1:10),paste0("N",1:10),paste0("A",1:10),
-         paste0("C",1:10),paste0("O",1:10))
-reverse_items<-c("E2","E4","E6","E8","E10","N2","N4","A1","A3","A5",
-                 "A7","C2","C4","C6","C8","O2","O4","O6")
-df<-df_ocean[,items]
-df[df==0]<-NA # 0 is the missing-data code of df_ocean
-dimensions<-data.frame(dimension=substr(items,1,1),
-                       subquestion_text=items,
-                       key=ifelse(items\%in\%reverse_items,1,-1))
-result<-compute_efa_cfa(dimensions=dimensions,
-                        df_response=df[1:2000,],
-                        filename=file.path(tempdir(),"efa_cfa_ocean.xlsx"))
+items <- c(
+  paste0("E", 1:10), paste0("N", 1:10), paste0("A", 1:10),
+  paste0("C", 1:10), paste0("O", 1:10)
+)
+reverse_items <- c(
+  "E2", "E4", "E6", "E8", "E10", "N2", "N4", "A1", "A3", "A5",
+  "A7", "C2", "C4", "C6", "C8", "O2", "O4", "O6"
+)
+df <- df_ocean[, items]
+df[df == 0] <- NA # 0 is the missing-data code of df_ocean
+dimensions <- data.frame(
+  dimension = substr(items, 1, 1),
+  subquestion_text = items,
+  key = ifelse(items \%in\% reverse_items, 1, -1)
+)
+result <- compute_efa_cfa(
+  dimensions = dimensions,
+  df_response = df[1:2000, ],
+  filename = file.path(tempdir(), "efa_cfa_ocean.xlsx")
+)
 head(result$efa_cfa_models)
-round(cor(result$cfa_scores,use="pairwise.complete.obs"),2)
+round(cor(result$cfa_scores, use = "pairwise.complete.obs"), 2)
 }
 }
 \keyword{CFA}

@@ -36,6 +36,8 @@ data frame with one row per model and outcome: the outcome, the model, its fixed
 Compares nested multilevel models of each outcome with likelihood-ratio tests: intercept only, random intercept, random intercept with the predictor and, when it can be fitted, random slope.
 }
 \examples{
-report_hlr(df=infert,corlist=8,factorlist=1,
-           predictor="case",random_effect="case")
+report_hlr(
+  df = infert, corlist = 8, factorlist = 1,
+  predictor = "case", random_effect = "case"
+)
 }

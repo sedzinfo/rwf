@@ -69,7 +69,9 @@ plot_interaction(df = mtcars, dv = 2, iv = 8:9, base_size = 20, type = "se")
 plot_interaction(df = mtcars, dv = 2:3, iv = 8:9, base_size = 20, type = "se")
 
 # No error bars, unordered factor axis
-plot_interaction(df = mtcars, dv = 2, iv = 9:10, base_size = 20, type = "",
-                 order_factor = FALSE)
+plot_interaction(
+  df = mtcars, dv = 2, iv = 9:10, base_size = 20, type = "",
+  order_factor = FALSE
+)
 }
 \keyword{ANOVA}

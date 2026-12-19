@@ -57,8 +57,10 @@ likelihood, likelihood ratio and p value)
 ## Examples
 
 ``` r
-report_hlr(df=infert,corlist=8,factorlist=1,
-           predictor="case",random_effect="case")
+report_hlr(
+  df = infert, corlist = 8, factorlist = 1,
+  predictor = "case", random_effect = "case"
+)
 #>               dv                      model                 fixed       random                                                                                                call Model df  AIC  BIC
 #> 1 pooled.stratum                       base    pooled.stratum ~ 1         <NA>                                   nlme::gls(model = formula(fbaseline), data = temp, method = "ML")     1  2 2120 2127
 #> 2 pooled.stratum           random_intercept    pooled.stratum ~ 1    ~1 | case lme.formula(fixed = formula(fbaseline), data = temp, random = frandom_intercept,     method = "ML")     2  3 2122 2132

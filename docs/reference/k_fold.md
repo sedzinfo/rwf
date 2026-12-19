@@ -70,8 +70,8 @@ evaluation, including train / test datasets and xgboost DMatrix objects.
 
 ``` r
 # Example with the 'infert' dataset
-infert_formula<-formula(case~education+spontaneous+induced)
-result<-k_fold(infert,k=10,model_formula=infert_formula)
+infert_formula <- formula(case ~ education + spontaneous + induced)
+result <- k_fold(infert, k = 10, model_formula = infert_formula)
 #> Fold Cases: 1 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 #> Fold Cases: 2 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 #> Fold Cases: 3 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
@@ -84,8 +84,8 @@ result<-k_fold(infert,k=10,model_formula=infert_formula)
 #> Fold Cases: 10 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 
 # Example with the 'mtcars' dataset
-model_formula<-as.formula(mpg~cyl+disp+hp+drat+wt+qsec+vs+am+gear+carb)
-result<-k_fold(mtcars,k=2,model_formula=model_formula)
+model_formula <- as.formula(mpg ~ cyl + disp + hp + drat + wt + qsec + vs + am + gear + carb)
+result <- k_fold(mtcars, k = 2, model_formula = model_formula)
 #> Fold Cases: 1 Train: 16 Test: 16 Total: 32 Unique Train: 16 Unique Test: 16 
 #> Fold Cases: 2 Train: 16 Test: 16 Total: 32 Unique Train: 16 Unique Test: 16 
 ```

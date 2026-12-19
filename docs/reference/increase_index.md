@@ -26,7 +26,7 @@ items of all blocks in sequence
 ## Examples
 
 ``` r
-increase_index(3,3)
+increase_index(3, 3)
 #>      [,1] [,2] [,3]
 #> [1,]    1    2    3
 #> [2,]    4    5    6

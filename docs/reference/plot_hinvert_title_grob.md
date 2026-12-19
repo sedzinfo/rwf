@@ -23,10 +23,10 @@ The modified grob.
 ## Examples
 
 ``` r
-p<-ggplot(mtcars,aes(x=wt,y=mpg))+
+p <- ggplot(mtcars, aes(x = wt, y = mpg)) +
   geom_point()
-g<-ggplot2::ggplotGrob(p)
-ylab<-g$grobs[[which(g$layout$name=="ylab-l")]]
-rwf:::plot_hinvert_title_grob(grob=ylab)
+g <- ggplot2::ggplotGrob(p)
+ylab <- g$grobs[[which(g$layout$name == "ylab-l")]]
+rwf:::plot_hinvert_title_grob(grob = ylab)
 #> titleGrob[axis.title.y.left..titleGrob.1348] 
 ```

@@ -59,11 +59,11 @@ The plot also includes various accuracy metrics in the caption,such as:
 
 ``` r
 # Example with numeric class labels
-plot_confusion(observed=c(1,2,3,1,2,3),predicted=c(1,2,3,1,2,3))
+plot_confusion(observed = c(1, 2, 3, 1, 2, 3), predicted = c(1, 2, 3, 1, 2, 3))
 
 
 # Example with factor class labels
-observed<-c(rep("male",10),rep("female",10),"male","male")
-predicted<-c(rep("male",10),rep("female",10),"female","female")
-plot_confusion(observed=observed,predicted=predicted)
+observed <- c(rep("male", 10), rep("female", 10), "male", "male")
+predicted <- c(rep("male", 10), rep("female", 10), "female", "female")
+plot_confusion(observed = observed, predicted = predicted)
 ```

@@ -175,8 +175,10 @@ report_alpha(df = df, key = key, reverse = reverse, check.keys = FALSE, n.iter =
 #> 5        f2       X5      0.7094    0.6161    0.6161  0.4452    0.4452 1.605  0.02428    NA 0.4452
 #> 6        f2       X6      0.7094    0.5949    0.5950  0.4234    0.4234 1.469  0.02562    NA 0.4234
 #> 
-report_alpha(df = df, key = key, check.keys = FALSE, n.iter = 2,
-             file = file.path(tempdir(), "alpha"))
+report_alpha(
+  df = df, key = key, check.keys = FALSE, n.iter = 2,
+  file = file.path(tempdir(), "alpha")
+)
 #>   |                                                                                                                                                                                                      |                                                                                                                                                                                              |   0%  |                                                                                                                                                                                                      |==============================================================================================================================================================================================| 100%
 #> $result_total
 #>   dimension items kaiser_criterion raw_alpha std_alpha g6(smc) average_r   s/n     ase  mean     sd median_r boot_ci_2_5% boot_ci_50% boot_ci_97_5%     alpha_criterion

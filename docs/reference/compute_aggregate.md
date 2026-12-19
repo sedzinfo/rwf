@@ -94,7 +94,7 @@ in `df`. The `statistic` column takes the following values:
 ## Examples
 
 ``` r
-file = file.path(tempdir(), "descriptives")
+file <- file.path(tempdir(), "descriptives")
 compute_aggregate(df = mtcars, iv = 9)
 #>       statistic am         mpg        cyl         disp           hp        drat         wt       qsec         vs        gear       carb
 #> 1          mean  0 17.14736842  6.9473684 290.37894737 160.26315789  3.28631579  3.7688947 18.1831579  0.3684211  3.21052632  2.7368421

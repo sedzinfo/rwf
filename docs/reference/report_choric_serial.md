@@ -70,8 +70,9 @@ frame of correlations
 ## Examples
 
 ``` r
-report_choric_serial(generate_data(min=0,max=1,type="uniform"),
-              type="tetrachoric",file=file.path(tempdir(),"tetrachoric"))
+report_choric_serial(generate_data(min = 0, max = 1, type = "uniform"),
+  type = "tetrachoric", file = file.path(tempdir(), "tetrachoric")
+)
 #> For i = 4 j = 3  A cell entry of 0 was replaced with correct =  0.5.  Check your data!
 #> Warning: Matrix was not positive definite, smoothing was done
 #> 
@@ -88,8 +89,9 @@ report_choric_serial(generate_data(min=0,max=1,type="uniform"),
 #>  with tau of 
 #>    X1    X2    X3    X4    X5 
 #>  0.00  0.00 -0.25  0.25 -0.52 
-report_choric_serial(generate_data(nrows=100,min=1,max=5,type="uniform"),
-              type="polychoric")
+report_choric_serial(generate_data(nrows = 100, min = 1, max = 5, type = "uniform"),
+  type = "polychoric"
+)
 
 #> Call: psych::polychoric(x = x)
 #> Polychoric correlations 
@@ -107,15 +109,19 @@ report_choric_serial(generate_data(nrows=100,min=1,max=5,type="uniform"),
 #> X3 -0.71 -0.025 0.52 0.99
 #> X4 -0.92 -0.228 0.31 0.95
 #> X5 -0.95 -0.228 0.28 0.92
-report_choric_serial(x=mtcars[,c("mpg","hp","wt")],y=mtcars[,c("cyl","gear","carb")],
-                     type="polyserial",file=file.path(tempdir(),"polyserial"))
+report_choric_serial(
+  x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("cyl", "gear", "carb")],
+  type = "polyserial", file = file.path(tempdir(), "polyserial")
+)
 
 #>          mpg      hp      wt
 #> cyl  -0.9829  0.9602  0.9026
 #> gear  0.5473 -0.1432 -0.6647
 #> carb -0.6004  0.8171  0.4660
-report_choric_serial(x=mtcars[,c("mpg","hp","wt")],y=mtcars[,c("am","vs")],
-                     type="biserial",file=file.path(tempdir(),"biserial"))
+report_choric_serial(
+  x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("am", "vs")],
+  type = "biserial", file = file.path(tempdir(), "biserial")
+)
 #> 
 
 #>       mpg      hp      wt

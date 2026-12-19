@@ -36,11 +36,11 @@ The function prepares data objects for xgboost model training and evaluation, in
 }
 \examples{
 # Example with the 'infert' dataset
-infert_formula<-formula(case~education+spontaneous+induced)
-result<-k_sample(df=infert,k=10,model_formula=infert_formula)
+infert_formula <- formula(case ~ education + spontaneous + induced)
+result <- k_sample(df = infert, k = 10, model_formula = infert_formula)
 
 # Example with the 'mtcars' dataset
-model_formula<-formula(mpg~cyl+disp+hp+drat+wt+qsec+vs+am+gear+carb)
-result<-k_sample(df=mtcars,k=10,model_formula=model_formula)
+model_formula <- formula(mpg ~ cyl + disp + hp + drat + wt + qsec + vs + am + gear + carb)
+result <- k_sample(df = mtcars, k = 10, model_formula = model_formula)
 }
 \keyword{functions}

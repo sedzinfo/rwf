@@ -111,14 +111,20 @@ FP + FN\\ the total number of cases:
 ## Examples
 
 ``` r
-plot_confusion_extended(observed=c(0,0,0,1,1,1,1),
-                        predicted=c(0,0,0,1,1,1,1))
+plot_confusion_extended(
+  observed = c(0, 0, 0, 1, 1, 1, 1),
+  predicted = c(0, 0, 0, 1, 1, 1, 1)
+)
 
-plot_confusion_extended(observed=c(0,0,0,1,1,1,1),
-                        predicted=c(0,0,0,1,1,1,0),
-                        positive=0)
+plot_confusion_extended(
+  observed = c(0, 0, 0, 1, 1, 1, 1),
+  predicted = c(0, 0, 0, 1, 1, 1, 0),
+  positive = 0
+)
 
-plot_confusion_extended(observed=c(0,0,0,1,1,1,1),
-                        predicted=c(0,0,0,1,1,1,0),
-                        positive=1)
+plot_confusion_extended(
+  observed = c(0, 0, 0, 1, 1, 1, 1),
+  predicted = c(0, 0, 0, 1, 1, 1, 0),
+  positive = 1
+)
 ```

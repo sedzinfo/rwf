@@ -417,6 +417,8 @@ test_that("report_factorial_anova post hoc comparisons match emmeans", {
   result <- quietly(report_factorial_anova(df = tooth, dv = "len", wid = "id", between = c("supp", "dose")))
   # supp: 1 pair, dose: 3 pairs, supp by dose: 15 pairs
   expect_equal(nrow(result$post_hoc), 1 + 3 + 15)
+  # dose interacts with supp, so emmeans notes that the dose means average over supp
+  withr::local_options(emmeans = list(msg.interaction = FALSE))
   dose_pairs <- as.data.frame(graphics::pairs(emmeans::emmeans(result$object$len$aov, ~dose)))
   expect_equal(result$post_hoc$p.value[2:4], dose_pairs$p.value)
   expect_equal(result$post_hoc$contrast[2:4], as.character(dose_pairs$contrast))

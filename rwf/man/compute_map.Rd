@@ -20,8 +20,8 @@ vector of prior weights, one for each value of \code{eta}, that sum to 1
 Computes normal prior weights for a grid of ability values, scaled to sum to 1.
 }
 \examples{
-eta<-seq(-6,6,by=0.1)
-compute_map(eta=eta,mean=0,sd=1)
+eta <- seq(-6, 6, by = 0.1)
+compute_map(eta = eta, mean = 0, sd = 1)
 }
 \keyword{irt}
 \keyword{tirt}

@@ -36,15 +36,15 @@ A data frame with 205 rows and 26 variables:
   }
 }
 \source{
-Downloaded from Kaggle.com by the user Ramakrishnan Srinivasan. 
+Downloaded from Kaggle.com by the user Ramakrishnan Srinivasan.
 see \url{https://www.kaggle.com/toramky/automobile-dataset}
 }
 \usage{
 df_automotive_data
 }
 \description{
-This data set contains a range of automotive information including 
-engine location, dimensions, weight, engine type, number of cylinders, 
+This data set contains a range of automotive information including
+engine location, dimensions, weight, engine type, number of cylinders,
 and other specifications.
 }
 \examples{

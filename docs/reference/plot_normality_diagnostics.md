@@ -66,7 +66,7 @@ returned invisibly. Each element is a plot recorded with
 ## Examples
 
 ``` r
-file = file.path(tempdir(), "rnorm")
+file <- file.path(tempdir(), "rnorm")
 vector <- generate_missing(rnorm(50), missing = 10)
 df <- generate_missing(mtcars[, 1:2], missing = 10)
 plot_normality_diagnostics(df = vector, file = file, breaks = 30)

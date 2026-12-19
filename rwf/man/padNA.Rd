@@ -25,8 +25,8 @@ Extends a data frame to \code{rowsneeded} rows by appending
   \code{\link{c_bind}}.
 }
 \examples{
-rwf:::padNA(df=data.frame(a=1:2,b=3:4),rowsneeded=4)
-rwf:::padNA(df=data.frame(a=1:2,b=3:4),rowsneeded=4,first=FALSE)
+rwf:::padNA(df = data.frame(a = 1:2, b = 3:4), rowsneeded = 4)
+rwf:::padNA(df = data.frame(a = 1:2, b = 3:4), rowsneeded = 4, first = FALSE)
 }
 \author{
 Ananda Mahto

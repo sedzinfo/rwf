@@ -17,13 +17,15 @@ Converts the three binary comparisons of a triplet back into the rank of each it
 }
 \examples{
 set.seed(12345)
-mydata<-data.frame(i1=rnorm(10,mean=2,sd=.5),
-                   i2=rnorm(10,mean=2,sd=.5),
-                   i3=rnorm(10,mean=2,sd=.5),
-                   i4=rnorm(10,mean=2,sd=.5),
-                   i5=rnorm(10,mean=2,sd=.5),
-                   i6=rnorm(10,mean=2,sd=.5))
-result<-rank_to_binary(mydata[,1:3])
+mydata <- data.frame(
+  i1 = rnorm(10, mean = 2, sd = .5),
+  i2 = rnorm(10, mean = 2, sd = .5),
+  i3 = rnorm(10, mean = 2, sd = .5),
+  i4 = rnorm(10, mean = 2, sd = .5),
+  i5 = rnorm(10, mean = 2, sd = .5),
+  i6 = rnorm(10, mean = 2, sd = .5)
+)
+result <- rank_to_binary(mydata[, 1:3])
 rank3_to_triplets(result)
 }
 \keyword{irt}

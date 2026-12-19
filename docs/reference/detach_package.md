@@ -26,6 +26,6 @@ package.
 
 ``` r
 if (FALSE) { # \dontrun{
-detach_package(package="ggplot2")
+detach_package(package = "ggplot2")
 } # }
 ```

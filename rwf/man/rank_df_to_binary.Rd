@@ -21,14 +21,16 @@ Converts a questionnaire of several blocks into binary pairwise comparisons, blo
 }
 \examples{
 set.seed(12345)
-mydata<-data.frame(i1=rnorm(10,mean=2,sd=.5),
-                   i2=rnorm(10,mean=2,sd=.5),
-                   i3=rnorm(10,mean=2,sd=.5),
-                   i4=rnorm(10,mean=2,sd=.5),
-                   i5=rnorm(10,mean=2,sd=.5),
-                   i6=rnorm(10,mean=2,sd=.5))
-rank_df_to_binary(mydata[,c("i1","i2","i3","i4")],4)
-rank_df_to_binary(mydata,3)
+mydata <- data.frame(
+  i1 = rnorm(10, mean = 2, sd = .5),
+  i2 = rnorm(10, mean = 2, sd = .5),
+  i3 = rnorm(10, mean = 2, sd = .5),
+  i4 = rnorm(10, mean = 2, sd = .5),
+  i5 = rnorm(10, mean = 2, sd = .5),
+  i6 = rnorm(10, mean = 2, sd = .5)
+)
+rank_df_to_binary(mydata[, c("i1", "i2", "i3", "i4")], 4)
+rank_df_to_binary(mydata, 3)
 }
 \keyword{irt}
 \keyword{tirt}

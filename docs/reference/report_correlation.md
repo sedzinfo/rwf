@@ -85,7 +85,7 @@ triangles of the matrices), `ci` (the confidence intervals) and `call`
 ## Examples
 
 ``` r
-report_correlation(x=generate_missing(mtcars[,1:3],10))
+report_correlation(x = generate_missing(mtcars[, 1:3], 10))
 
 
 
@@ -146,8 +146,10 @@ report_correlation(x=generate_missing(mtcars[,1:3],10))
 #> 4                             Alpha            0.05
 #> 5               Confidence Interval            TRUE
 #> 
-report_correlation(x=generate_missing(mtcars[,1:3],10),
-                   file=file.path(tempdir(),"correlation"),scatterplot=TRUE)
+report_correlation(
+  x = generate_missing(mtcars[, 1:3], 10),
+  file = file.path(tempdir(), "correlation"), scatterplot = TRUE
+)
 
 
 
@@ -208,7 +210,7 @@ report_correlation(x=generate_missing(mtcars[,1:3],10),
 #> 4                             Alpha            0.05
 #> 5               Confidence Interval            TRUE
 #> 
-report_correlation(x=mtcars[,1:3],file=file.path(tempdir(),"correlation"))
+report_correlation(x = mtcars[, 1:3], file = file.path(tempdir(), "correlation"))
 
 
 

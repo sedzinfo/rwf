@@ -67,27 +67,33 @@ Works with xgboost 3, which stores the call, parameters and
   Importance, Hyperparameters and, unless \code{fast = TRUE}, Evaluation Log).
 }
 \examples{
-infert_formula<-formula(case~education+spontaneous+induced)
-boston_formula<-formula(medv~crim+zn+indus+chas+nox+rm+age+
-                         dis+rad+tax+ptratio+black+lstat)
-train_test_classification<-k_fold(df=infert,model_formula=infert_formula)
-train_test_regression<-k_fold(df=MASS::Boston,model_formula=boston_formula)
-xgb_classification<-xgboost::xgb.train(
-                    params=xgboost::xgb.params(objective="binary:logistic"),
-                    data=train_test_classification$xgb$f1$train,
-                    evals=train_test_classification$xgb$f1$watchlist,
-                    nround=20)
-xgb_regression<-xgboost::xgb.train(
-                data=train_test_regression$xgb$f1$train,
-                evals=train_test_regression$xgb$f1$watchlist,
-                nround=20)
-report_xgboost(model=xgb_classification,
-               validation_data=train_test_classification$f$test$f1,
-               label=train_test_classification$outcome,
-               file=file.path(tempdir(),"Classification"))
-report_xgboost(model=xgb_regression,
-               validation_data=train_test_regression$f$test$f1,
-               label=train_test_regression$outcome,
-               file=file.path(tempdir(),"Regression"))
+infert_formula <- formula(case ~ education + spontaneous + induced)
+boston_formula <- formula(medv ~ crim + zn + indus + chas + nox + rm + age +
+  dis + rad + tax + ptratio + black + lstat)
+train_test_classification <- k_fold(df = infert, model_formula = infert_formula)
+train_test_regression <- k_fold(df = MASS::Boston, model_formula = boston_formula)
+xgb_classification <- xgboost::xgb.train(
+  params = xgboost::xgb.params(objective = "binary:logistic"),
+  data = train_test_classification$xgb$f1$train,
+  evals = train_test_classification$xgb$f1$watchlist,
+  nround = 20
+)
+xgb_regression <- xgboost::xgb.train(
+  data = train_test_regression$xgb$f1$train,
+  evals = train_test_regression$xgb$f1$watchlist,
+  nround = 20
+)
+report_xgboost(
+  model = xgb_classification,
+  validation_data = train_test_classification$f$test$f1,
+  label = train_test_classification$outcome,
+  file = file.path(tempdir(), "Classification")
+)
+report_xgboost(
+  model = xgb_regression,
+  validation_data = train_test_regression$f$test$f1,
+  label = train_test_regression$outcome,
+  file = file.path(tempdir(), "Regression")
+)
 }
 \keyword{ML}

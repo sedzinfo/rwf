@@ -49,7 +49,7 @@ For each numeric column of \code{df}, produces a 2×2 panel of
   are also written to a PDF.
 }
 \examples{
-file = file.path(tempdir(), "rnorm")
+file <- file.path(tempdir(), "rnorm")
 vector <- generate_missing(rnorm(50), missing = 10)
 df <- generate_missing(mtcars[, 1:2], missing = 10)
 plot_normality_diagnostics(df = vector, file = file, breaks = 30)

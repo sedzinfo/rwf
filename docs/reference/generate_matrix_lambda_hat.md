@@ -27,7 +27,7 @@ of a block
 ## Examples
 
 ``` r
-generate_matrix_lambda_hat(blocks=3,items=4)
+generate_matrix_lambda_hat(blocks = 3, items = 4)
 #>       [,1] [,2] [,3] [,4]
 #>  [1,]    1   -1    0    0
 #>  [2,]    1    0   -1    0

@@ -29,7 +29,7 @@ proportion of absolute residuals above 0.05, with their formulas
 ## Examples
 
 ``` r
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
 compute_residual_stats(model)
 #>                       residual_statistics       value critical                              formula
 #> 1              Root Mean Squared Residual  0.04419293       NA              sqrt(mean(residuals^2))

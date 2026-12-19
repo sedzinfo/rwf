@@ -21,15 +21,17 @@ Converts the scores or ranks of the items of one block into the binary outcome o
 }
 \examples{
 set.seed(12345)
-mydata<-data.frame(i1=round(rnorm(10,mean=2,sd=1),2),
-                   i2=round(rnorm(10,mean=2,sd=1),2),
-                   i3=round(rnorm(10,mean=2,sd=1),2),
-                   i4=round(rnorm(10,mean=2,sd=1),2),
-                   i5=round(rnorm(10,mean=2,sd=1),2),
-                   i6=round(rnorm(10,mean=2,sd=1),2))
-rank_to_binary(mydata[,c("i1","i2","i3")],items=3)
-rank_to_binary(mydata[,c("i1","i2","i3")],items=3,reverse=FALSE)
-rank_to_binary(mydata,items=3)
+mydata <- data.frame(
+  i1 = round(rnorm(10, mean = 2, sd = 1), 2),
+  i2 = round(rnorm(10, mean = 2, sd = 1), 2),
+  i3 = round(rnorm(10, mean = 2, sd = 1), 2),
+  i4 = round(rnorm(10, mean = 2, sd = 1), 2),
+  i5 = round(rnorm(10, mean = 2, sd = 1), 2),
+  i6 = round(rnorm(10, mean = 2, sd = 1), 2)
+)
+rank_to_binary(mydata[, c("i1", "i2", "i3")], items = 3)
+rank_to_binary(mydata[, c("i1", "i2", "i3")], items = 3, reverse = FALSE)
+rank_to_binary(mydata, items = 3)
 }
 \keyword{irt}
 \keyword{tirt}

@@ -39,10 +39,10 @@ invisibly.
 ## Examples
 
 ``` r
-infert_formula<-formula(case~education+spontaneous+induced)
-boston_formula<-formula(medv~crim+zn+indus+chas+nox+rm+age+
-                         dis+rad+tax+ptratio+black+lstat)
-train_test_classification<-k_fold(df=infert,model_formula=infert_formula)
+infert_formula <- formula(case ~ education + spontaneous + induced)
+boston_formula <- formula(medv ~ crim + zn + indus + chas + nox + rm + age +
+  dis + rad + tax + ptratio + black + lstat)
+train_test_classification <- k_fold(df = infert, model_formula = infert_formula)
 #> Fold Cases: 1 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 #> Fold Cases: 2 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 #> Fold Cases: 3 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
@@ -53,7 +53,7 @@ train_test_classification<-k_fold(df=infert,model_formula=infert_formula)
 #> Fold Cases: 8 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 #> Fold Cases: 9 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
 #> Fold Cases: 10 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
-train_test_regression<-k_fold(df=MASS::Boston,model_formula=boston_formula)
+train_test_regression <- k_fold(df = MASS::Boston, model_formula = boston_formula)
 #> Fold Cases: 1 Train: 455 Test: 51 Total: 506 Unique Train: 455 Unique Test: 51 
 #> Fold Cases: 2 Train: 455 Test: 51 Total: 506 Unique Train: 455 Unique Test: 51 
 #> Fold Cases: 3 Train: 456 Test: 50 Total: 506 Unique Train: 456 Unique Test: 50 
@@ -64,13 +64,14 @@ train_test_regression<-k_fold(df=MASS::Boston,model_formula=boston_formula)
 #> Fold Cases: 8 Train: 455 Test: 51 Total: 506 Unique Train: 455 Unique Test: 51 
 #> Fold Cases: 9 Train: 456 Test: 50 Total: 506 Unique Train: 456 Unique Test: 50 
 #> Fold Cases: 10 Train: 455 Test: 51 Total: 506 Unique Train: 455 Unique Test: 51 
-xgb_classification<-xgboost::xgb.train(
-                    data=train_test_classification$xgb$f1$train,
-                    watchlist=train_test_classification$xgb$f1$watchlist,
-                    eta=.1,
-                    nthread=8,
-                    nround=20,
-                    objective="binary:logistic")
+xgb_classification <- xgboost::xgb.train(
+  data = train_test_classification$xgb$f1$train,
+  watchlist = train_test_classification$xgb$f1$watchlist,
+  eta = .1,
+  nthread = 8,
+  nround = 20,
+  objective = "binary:logistic"
+)
 #> Warning: Passed invalid function arguments: eta, nthread. These should be passed as a list to argument 'params'. Conversion from argument to 'params' entry will be done automatically, but this behavior will become an error in a future version.
 #> Warning: Parameter 'watchlist' has been renamed to 'evals'. This warning will become an error in a future version.
 #> Warning: Argument 'objective' is only for custom objectives. For built-in objectives, pass the objective under 'params'. This warning will become an error in a future version.
@@ -94,12 +95,13 @@ xgb_classification<-xgboost::xgb.train(
 #> [18] train-logloss:0.538688  test-logloss:0.518639 
 #> [19] train-logloss:0.537530  test-logloss:0.517579 
 #> [20] train-logloss:0.536511  test-logloss:0.516631 
-xgb_regression<-xgboost::xgb.train(
-                data=train_test_regression$xgb$f1$train,
-                watchlist=train_test_regression$xgb$f1$watchlist,
-                eta=.3,
-                nthread=8,
-                nround=20)
+xgb_regression <- xgboost::xgb.train(
+  data = train_test_regression$xgb$f1$train,
+  watchlist = train_test_regression$xgb$f1$watchlist,
+  eta = .3,
+  nthread = 8,
+  nround = 20
+)
 #> Warning: Passed invalid function arguments: eta, nthread. These should be passed as a list to argument 'params'. Conversion from argument to 'params' entry will be done automatically, but this behavior will become an error in a future version.
 #> Warning: Parameter 'watchlist' has been renamed to 'evals'. This warning will become an error in a future version.
 #> [1]  train-rmse:6.767778 test-rmse:7.630684 

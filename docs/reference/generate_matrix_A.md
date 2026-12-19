@@ -27,7 +27,7 @@ first item of the pair, -1 for the second and 0 otherwise
 ## Examples
 
 ``` r
-generate_matrix_A(blocks=3,items=3)
+generate_matrix_A(blocks = 3, items = 3)
 #>       [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9]
 #>  [1,]    1   -1    0    0    0    0    0    0    0
 #>  [2,]    1    0   -1    0    0    0    0    0    0

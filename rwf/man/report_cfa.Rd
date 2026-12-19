@@ -22,7 +22,7 @@ list with \code{r_squared}, \code{fit_indices}, \code{parameters}, \code{modific
 Reports a lavaan CFA model: fit indices, R squared, parameters, modification indices and factor scores, with the path diagrams, printed and written to text, PDF and Excel files when \code{file} is given.
 }
 \examples{
-file = file.path(tempdir(), "cfa")
+file <- file.path(tempdir(), "cfa")
 model <- "LATENT=~ITEM1+ITEM2+ITEM3+ITEM4+ITEM5"
 df <- lavaan::simulateData(
   model = model, model.type = "cfa",

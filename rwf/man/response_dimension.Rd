@@ -20,9 +20,9 @@ vector of the picked elements, group by group
 Picks the elements at the given positions from each consecutive group of \code{dimensions} elements of a vector.
 }
 \examples{
-response_dimension(c(1:18),3,c(1,2))
-response_dimension(c(1:18),3,c(1,3))
-response_dimension(c(1:18),3,c(2,3))
+response_dimension(c(1:18), 3, c(1, 2))
+response_dimension(c(1:18), 3, c(1, 3))
+response_dimension(c(1:18), 3, c(2, 3))
 }
 \keyword{irt}
 \keyword{tirt}

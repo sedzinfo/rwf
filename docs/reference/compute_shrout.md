@@ -94,8 +94,8 @@ S. Conner (Eds.), *Handbook of research methods for studying daily life*
 ``` r
 set.seed(1)
 design <- expand.grid(time = 1:3, item = 1:2, person = 1:10)
-person <- rnorm(10)               # stable differences between people
-person_time <- rnorm(30, 0, 0.7)  # people change differently over time
+person <- rnorm(10) # stable differences between people
+person_time <- rnorm(30, 0, 0.7) # people change differently over time
 response <- person[design$person] +
   person_time[(design$person - 1) * 3 + design$time] +
   rnorm(nrow(design), 0, 0.5)

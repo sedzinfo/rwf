@@ -55,8 +55,10 @@ The function stops with an error if A is singular (non-invertible).
 
 ``` r
 # Example 1: solve A x = b
-A <- matrix(c(2, 1,
-1, 3), nrow = 2, byrow = TRUE)
+A <- matrix(c(
+  2, 1,
+  1, 3
+), nrow = 2, byrow = TRUE)
 b <- c(1, 2)
 x <- compute_solve(A, b)
 x

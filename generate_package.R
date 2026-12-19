@@ -27,6 +27,7 @@ filestocopy <- setdiff(
 file.copy(from = filestocopy, to = file.path(working_directory, "rwf/R"), recursive = TRUE, copy.mode = TRUE)
 document()
 setwd("..")
+test(pkg = "rwf")
 remove.packages("rwf")
 install("rwf")
 library(rwf)

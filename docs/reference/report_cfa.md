@@ -38,7 +38,7 @@ scores) and `call`
 ## Examples
 
 ``` r
-file = file.path(tempdir(), "cfa")
+file <- file.path(tempdir(), "cfa")
 model <- "LATENT=~ITEM1+ITEM2+ITEM3+ITEM4+ITEM5"
 df <- lavaan::simulateData(
   model = model, model.type = "cfa",

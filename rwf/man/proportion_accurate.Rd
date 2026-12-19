@@ -36,6 +36,6 @@ The function performs the following steps:
 }
 \examples{
 # Example with numeric observed and predicted values
-proportion_accurate(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
+proportion_accurate(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
 }
 \keyword{functions}

@@ -40,13 +40,19 @@ for tetrachoric and polychoric, the result of \code{psych::tetrachoric} or \code
 Computes tetrachoric, polychoric, polyserial or biserial correlations, plots them, and writes them to PDF and Excel files when \code{file} is given.
 }
 \examples{
-report_choric_serial(generate_data(min=0,max=1,type="uniform"),
-              type="tetrachoric",file=file.path(tempdir(),"tetrachoric"))
-report_choric_serial(generate_data(nrows=100,min=1,max=5,type="uniform"),
-              type="polychoric")
-report_choric_serial(x=mtcars[,c("mpg","hp","wt")],y=mtcars[,c("cyl","gear","carb")],
-                     type="polyserial",file=file.path(tempdir(),"polyserial"))
-report_choric_serial(x=mtcars[,c("mpg","hp","wt")],y=mtcars[,c("am","vs")],
-                     type="biserial",file=file.path(tempdir(),"biserial"))
+report_choric_serial(generate_data(min = 0, max = 1, type = "uniform"),
+  type = "tetrachoric", file = file.path(tempdir(), "tetrachoric")
+)
+report_choric_serial(generate_data(nrows = 100, min = 1, max = 5, type = "uniform"),
+  type = "polychoric"
+)
+report_choric_serial(
+  x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("cyl", "gear", "carb")],
+  type = "polyserial", file = file.path(tempdir(), "polyserial")
+)
+report_choric_serial(
+  x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("am", "vs")],
+  type = "biserial", file = file.path(tempdir(), "biserial")
+)
 }
 \keyword{correlation}

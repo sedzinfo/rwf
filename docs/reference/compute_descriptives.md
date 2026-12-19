@@ -110,7 +110,7 @@ supplied) containing the following columns:
 ## Examples
 
 ``` r
-file = file.path(tempdir(), "descriptives_factor")
+file <- file.path(tempdir(), "descriptives_factor")
 compute_descriptives(df = mtcars, dv = 1:5)
 #>   variable  n       mean          sd  median    trimmed        mad   min    max  range       skew   kurtosis          se     IQR   Q0.1   Q0.25    Q0.5  Q0.75    Q0.9
 #> 1      mpg 32  20.090625   6.0269481  19.200  19.696154   5.411490 10.40  33.90  23.50  0.6106550 -0.3727660  1.06542396   7.375 14.340  15.425  19.200  22.80  30.090

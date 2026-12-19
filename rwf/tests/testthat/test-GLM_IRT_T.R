@@ -695,7 +695,8 @@ test_that("check_heywood reports no issues for a well behaved CFA", {
 test_that("check_heywood detects negative variances and standardized loadings above one", {
   # one factor, three indicators: lambda_1^2 = r12 r13 / r23 = 1.6, so the residual variance is -0.6
   S <- matrix(c(1, 0.8, 0.8, 0.8, 1, 0.4, 0.8, 0.4, 1), 3, dimnames = list(paste0("y", 1:3), paste0("y", 1:3)))
-  fit <- suppressWarnings(lavaan::cfa("f =~ y1 + y2 + y3", sample.cov = S, sample.nobs = 500, std.lv = TRUE))
+  # S has unit variances: correlation = FALSE keeps it a covariance matrix without lavaan's note
+  fit <- suppressWarnings(lavaan::cfa("f =~ y1 + y2 + y3", sample.cov = S, sample.nobs = 500, std.lv = TRUE, correlation = FALSE))
   expect_output(result <- check_heywood(fit, verbose = TRUE), "NEGATIVE VARIANCES")
   expect_true(result$has_issues)
   pe <- lavaan::parameterEstimates(fit)

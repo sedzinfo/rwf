@@ -162,7 +162,7 @@ str_trim_df <- function(df) {
 # ADJUST STRING AESTHETICS
 ##########################################################################################
 #' @title Clean and format string aesthetics
-#' @description Replaces a list of separator characters 
+#' @description Replaces a list of separator characters
 #' (e.g. \code{"."}, \code{"_"}, HTML tags) with spaces, trims leading and
 #' trailing whitespace, collapses internal whitespace, and optionally applies
 #' proper case.
@@ -371,8 +371,8 @@ str_replace <- function(string, pattern, replacement) {
 #' str_wrap(labels, width = 20)
 str_wrap <- function(string, width = 80) {
   vapply(string, function(x) paste(strwrap(x, width = width), collapse = "\n"),
-         character(1),
-         USE.NAMES = FALSE
+    character(1),
+    USE.NAMES = FALSE
   )
 }
 ##########################################################################################

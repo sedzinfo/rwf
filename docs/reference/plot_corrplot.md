@@ -34,7 +34,7 @@ ggplot object
 ## Examples
 
 ``` r
-plot_corrplot(stats::cor(mtcars),title="Correlation")
+plot_corrplot(stats::cor(mtcars), title = "Correlation")
 
-plot_corrplot(stats::cor(mtcars),base_size=20)
+plot_corrplot(stats::cor(mtcars), base_size = 20)
 ```

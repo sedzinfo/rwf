@@ -32,7 +32,7 @@ determined.
 ## Examples
 
 ``` r
-filename<-get_fwd()
+filename <- get_fwd()
 filename
 #> [1] ""
 ```

@@ -18,10 +18,10 @@ list with \code{prior_counts}, \code{means}, \code{coefficients}, \code{terms}, 
 Reports a linear discriminant analysis from \code{MASS::lda}: priors, group means, coefficients and the confusion matrix of its predictions, and writes them to an Excel file when \code{file} is given.
 }
 \examples{
-model<-MASS::lda(case~.,data=infert)
-result<-report_lda(model=model)
-result<-report_lda(model=model,file=file.path(tempdir(),"lda"))
-model<-MASS::lda(Species~.,data=iris)
-result<-report_lda(model=model,file=file.path(tempdir(),"lda"))
+model <- MASS::lda(case ~ ., data = infert)
+result <- report_lda(model = model)
+result <- report_lda(model = model, file = file.path(tempdir(), "lda"))
+model <- MASS::lda(Species ~ ., data = iris)
+result <- report_lda(model = model, file = file.path(tempdir(), "lda"))
 }
 \keyword{ML}

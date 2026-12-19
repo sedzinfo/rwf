@@ -18,7 +18,7 @@ data frame with the root mean squared residual and the number and proportion of 
 Computes the root mean squared residual and the number and proportion of absolute residuals greater than 0.05. It accepts either a psych EFA model or two correlation or covariance matrices to compare.
 }
 \examples{
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
 compute_residual_stats(model)
 }
 \keyword{EFA}

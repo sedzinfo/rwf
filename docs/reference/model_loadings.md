@@ -51,8 +51,8 @@ identical.
 ## Examples
 
 ``` r
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
-model_loadings(model=model,cut=NULL,matrix_type="pattern")
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+model_loadings(model = model, cut = NULL, matrix_type = "pattern")
 #>       Matrix variable   PA1  PA2
 #> qsec Pattern     qsec -0.92     
 #> hp   Pattern       hp  0.89     
@@ -65,7 +65,7 @@ model_loadings(model=model,cut=NULL,matrix_type="pattern")
 #> drat Pattern     drat       0.78
 #> wt   Pattern       wt           
 #> disp Pattern     disp           
-model_loadings(model=model,cut=0.4,matrix_type="structure")
+model_loadings(model = model, cut = 0.4, matrix_type = "structure")
 #>         Matrix variable   PA1   PA2
 #> hp   Structure       hp  0.93      
 #> cyl  Structure      cyl  0.85 -0.68
@@ -78,7 +78,7 @@ model_loadings(model=model,cut=0.4,matrix_type="structure")
 #> drat Structure     drat        0.83
 #> wt   Structure       wt  0.61 -0.81
 #> disp Structure     disp  0.75 -0.77
-model_loadings(model=model,cut=0.4,matrix_type="all",sort=FALSE)
+model_loadings(model = model, cut = 0.4, matrix_type = "all", sort = FALSE)
 #>       Matrix variable   PA1   PA2
 #> 1    Pattern      mpg -0.61  0.55
 #> 2    Pattern      cyl  0.71 -0.48

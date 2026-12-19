@@ -27,7 +27,7 @@ list with `index_vector`, the new order of the items, and
 ## Examples
 
 ``` r
-cfa_icc_index(nitems=18,nfactors=3)
+cfa_icc_index(nitems = 18, nfactors = 3)
 #> $index_vector
 #>  [1]  1  7 13  2  8 14  3  9 15  4 10 16  5 11 17  6 12 18
 #> 

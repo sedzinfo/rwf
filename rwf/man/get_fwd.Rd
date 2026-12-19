@@ -26,7 +26,7 @@ Returns the normalized absolute path of the R script that is
   }
 }
 \examples{
-filename<-get_fwd()
+filename <- get_fwd()
 filename
 }
 \keyword{functions}

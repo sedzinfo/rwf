@@ -14,45 +14,37 @@ cdff(
 )
 }
 \arguments{
-\item{df}{A \code{data.frame} to inspect. Accepts any column types: numeric,
-integer, character, factor, logical, \code{Date}, \code{POSIXct}.}
+\item{df}{dataframe to inspect, with columns of any type: numeric, integer, character, factor, logical, \code{Date} or \code{POSIXct}}
 
-\item{name_length}{Integer. Maximum number of characters shown for column
-names and for the MIN and MAX values in the printed output; longer strings
-are truncated. The default is one third of the console width,
-\code{getOption("width") / 3}.}
+\item{name_length}{maximum number of characters shown of the column names and of MIN and MAX, a third of the console width by default}
 
-\item{digits}{Integer. Number of decimal places used when rounding MEAN,
-MEDIAN, and SD for numeric columns. Defaults to \code{2}.}
+\item{digits}{number of decimal places of MEAN, MEDIAN and SD}
 
-\item{nuniques}{Integer. If \code{> 0}, appends a UNIQUES column to the
-output, plus a LEVELS column when at least one column is a factor. Columns
-with more distinct entries than \code{nuniques} are
-summarized as \code{"N Uniques"} / \code{"N Levels"}. Set to \code{0} to
-skip (faster). Defaults to \code{0}.}
+\item{nuniques}{if above 0, adds the columns UNIQUES and LEVELS (see Details); 0 leaves them out, which is faster}
 
-\item{parallel}{Logical. If \code{TRUE}, uses \code{future.apply} with a
-\code{multisession} plan across all available cores. Recommended for wide
-dataframes (> 100 columns) or very large \code{n}. Defaults to
-\code{FALSE}.}
+\item{parallel}{if \code{TRUE}, summarizes the columns in parallel on every available core, which pays off for wide dataframes (over 100 columns) or many rows}
 
-\item{file}{Character or \code{NULL}. If a string is provided, exports
-results to \code{<file>.xlsx} with two sheets: \code{variables} and
-\code{summary}. Any existing file with the same name is overwritten.
-Defaults to \code{NULL}.}
+\item{file}{output filename, without extension; an existing file of that name is replaced}
 }
 \value{
-Identical structure to \code{\link{cdf}}: a named \code{list} with
-  elements \code{$summary} and \code{$check}. See \code{\link{cdf}} for full
-  field descriptions.
+named list of the whole-dataframe counts (\code{summary}) and the table of the columns (\code{check}), with the fields that \code{\link{cdf}} describes
 }
 \description{
-A faster equivalent of \code{\link{cdf}}. Produces the same
-column-level diagnostic summary (except for the cases listed in Note) but
-computes every statistic, including UNIQUES and LEVELS, in a single pass
-over each column, builds the result without \code{rbind} calls, and removes
-the \code{gtools} and \code{plyr} dependencies. Recommended for large
-dataframes (> 100k rows or > 50 columns).
+Summarizes every column of a dataframe as \code{\link{cdf}} does, in one pass over each column, and writes the result to an Excel file when \code{file} is given.
+}
+\details{
+A faster equivalent of \code{\link{cdf}}. Produces the same column-level
+diagnostic summary (except for the cases listed in Note) but computes every
+statistic, including UNIQUES and LEVELS, in a single pass over each column,
+builds the result without \code{rbind} calls, and removes the \code{gtools}
+and \code{plyr} dependencies. Recommended for large dataframes (> 100k rows
+or > 50 columns).
+
+With \code{parallel = TRUE}, the columns are summarized with
+\code{future.apply::future_lapply()} on a \code{future::multisession} plan
+with \code{parallelly::availableCores()} workers, which respects
+\code{options(mc.cores)}, and the caller's plan is restored when the
+function returns; otherwise with \code{lapply()}.
 }
 \note{
 MIN and MAX are only reported where the values have a natural order:
@@ -71,15 +63,15 @@ MIN and MAX are only reported where the values have a natural order:
 }
 \examples{
 # cdff(df = mtcars, parallel = TRUE)
-cdff(df = change_data_type(mtcars, "factor"), nuniques = 3)
+cdff(df = change_data_type(df = mtcars, type = "factor"), nuniques = 3)
 cdff(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
 cdff(df = mtcars)
-cdff(df = generate_missing(mtcars))
+cdff(df = generate_missing(df = mtcars))
 cdff(df = infert, nuniques = 10)
 cdff(df = infert)
 df <- data.frame(infert,
-  date = seq(as.Date("2010-1-1"),
-    as.Date("2020-1-1"),
+  date = seq(
+    from = as.Date("2010-1-1"), to = as.Date("2020-1-1"),
     length.out = nrow(infert)
   )
 )

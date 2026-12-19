@@ -31,7 +31,7 @@
 #' @keywords assumptions
 #' @export
 #' @examples
-#' file = file.path(tempdir(), "rnorm")
+#' file <- file.path(tempdir(), "rnorm")
 #' vector <- generate_missing(rnorm(50), missing = 10)
 #' df <- generate_missing(mtcars[, 1:2], missing = 10)
 #' plot_normality_diagnostics(df = vector, file = file, breaks = 30)
@@ -54,8 +54,9 @@ plot_normality_diagnostics <- function(df, breaks = NULL, title = "", file = NUL
   if (is_vector && length(df) == 1) {
     names(df) <- data_name
   }
-  if (pb)
+  if (pb) {
     progress <- txtProgressBar(min = 0, max = length(names(df)), style = 3)
+  }
   counter <- 0
   for (i in names(df)) {
     counter <- counter + 1
@@ -146,10 +147,11 @@ plot_outlier <- function(df, method = "mean", title = "", base_size = 10, pb = F
   if (is_vector && length(df) == 1) {
     names(df) <- data_name
   }
-  if(pb)
+  if (pb) {
     progress <- txtProgressBar(min = 0, max = length(df), style = 3)
+  }
   for (i in 1:(length(df))) {
-    if(pb) setTxtProgressBar(progress, i)
+    if (pb) setTxtProgressBar(progress, i)
     vector <- df[, i]
     midp <- median_point <- stats::median(vector, na.rm = TRUE)
     mean_point <- mean(vector, na.rm = TRUE)
@@ -203,7 +205,7 @@ plot_outlier <- function(df, method = "mean", title = "", base_size = 10, pb = F
       coord_flip()
   }
   if (pb) close(progress)
-  invisible(lapply(plot,print))
+  invisible(lapply(plot, print))
   return(invisible(plot))
 }
 ##########################################################################################
@@ -240,7 +242,7 @@ plot_outlier <- function(df, method = "mean", title = "", base_size = 10, pb = F
 #' plot_histogram(df = vector)
 #' plot_histogram(df = df, xlims = c(0, 50))
 #' plot_histogram(df = df)
-#' plot_multiplot(plotlist = plot_histogram(df = mtcars[,1:2]), cols = 2)
+#' plot_multiplot(plotlist = plot_histogram(df = mtcars[, 1:2]), cols = 2)
 plot_histogram <- function(df, bins = 30, title = "", base_size = 10, xlims = NULL, fill = "gray25", color = "gray50", ylab = "Count", pb = FALSE) {
   data <- NULL
   plot <- list()
@@ -249,10 +251,11 @@ plot_histogram <- function(df, bins = 30, title = "", base_size = 10, xlims = NU
   if (length(names(df)) == 2) {
     names(df)[1] <- ""
   }
-  if(pb)
+  if (pb) {
     progress <- txtProgressBar(min = 0, max = length(df), style = 3)
+  }
   for (i in 1:(length(df) - 1)) {
-    if(pb) setTxtProgressBar(progress, i)
+    if (pb) setTxtProgressBar(progress, i)
     vector <- data.frame(data = df[, i])
     plot[[names(df)[i]]] <- ggplot(vector, aes(x = data)) +
       geom_histogram(bins = bins, fill = fill, color = color, na.rm = TRUE) +
@@ -273,8 +276,8 @@ plot_histogram <- function(df, bins = 30, title = "", base_size = 10, xlims = NU
         lims(x = xlims)
       }
   }
-  if(pb) close(progress)
-  invisible(lapply(plot,print))
+  if (pb) close(progress)
+  invisible(lapply(plot, print))
   return(invisible(plot))
 }
 ##########################################################################################
@@ -302,7 +305,7 @@ plot_histogram <- function(df, bins = 30, title = "", base_size = 10, xlims = NU
 #' df <- generate_missing(mtcars[, 1:2], missing = 10)
 #' plot_qq(df = vector)
 #' plot_qq(df = df)
-#' plot_multiplot(plotlist = plot_qq(df = mtcars[,1:2]), cols = 2)
+#' plot_multiplot(plotlist = plot_qq(df = mtcars[, 1:2]), cols = 2)
 plot_qq <- function(df, title = "", base_size = 10, pb = FALSE) {
   resids <- NULL
   data_name <- deparse(substitute(df))
@@ -313,11 +316,12 @@ plot_qq <- function(df, title = "", base_size = 10, pb = FALSE) {
     names(df) <- data_name
   }
   names_df <- names(df)
-  if(pb)
+  if (pb) {
     progress <- txtProgressBar(min = 0, max = length(df), style = 3)
+  }
   plot <- list()
   for (i in 1:length(df)) {
-    if(pb) setTxtProgressBar(progress, i)
+    if (pb) setTxtProgressBar(progress, i)
     if (is.numeric(df[, i])) {
       values <- df[, i][is.finite(df[, i])]
       y <- stats::quantile(values, c(0.25, 0.75))
@@ -341,8 +345,8 @@ plot_qq <- function(df, title = "", base_size = 10, pb = FALSE) {
         )
     }
   }
-  if(pb) close(progress)
-  invisible(lapply(plot,print))
+  if (pb) close(progress)
+  invisible(lapply(plot, print))
   return(invisible(plot))
 }
 ##########################################################################################
@@ -412,7 +416,7 @@ plot_boxplot <- function(df, title = "", base_size = 10) {
 #' @keywords assumptions
 #' @export
 #' @examples
-#' file = file.path(tempdir(), "normality_tests")
+#' file <- file.path(tempdir(), "normality_tests")
 #' vector <- generate_missing(rnorm(50), missing = 10)
 #' df <- generate_missing(mtcars[, 1:2], missing = 10)
 #' report_normality_tests(df = df)

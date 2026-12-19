@@ -18,7 +18,7 @@ matrix with one row per comparison and one column per item: 1 for the first item
 Generates the design matrix A of a forced-choice questionnaire, which codes every pairwise comparison of the items within each block.
 }
 \examples{
-generate_matrix_A(blocks=3,items=3)
+generate_matrix_A(blocks = 3, items = 3)
 }
 \keyword{irt}
 \keyword{tirt}

@@ -57,23 +57,28 @@ Tabulates how often each response category was chosen for one
   function returns \code{NULL}.
 }
 \examples{
-file = file.path(tempdir(), "descriptives")
-df_ocean_N<-df_ocean[,grep("N",names(df_ocean))]
+file <- file.path(tempdir(), "descriptives")
+df_ocean_N <- df_ocean[, grep("N", names(df_ocean))]
 response_frequency(df_ocean_N)
 response_frequency(df_ocean_N,
-                   uniqueitems = 1:5)
+  uniqueitems = 1:5
+)
 response_frequency(df_ocean_N,
-                   uniqueitems = 1:5,
-                   type = "proportion")
+  uniqueitems = 1:5,
+  type = "proportion"
+)
 response_frequency(df_ocean_N,
-                   uniqueitems = 1:5,
-                   type = "percent")
+  uniqueitems = 1:5,
+  type = "percent"
+)
 response_frequency(df_ocean_N,
-                   uniqueitems = 1:5,
-                   type = "all")
+  uniqueitems = 1:5,
+  type = "all"
+)
 response_frequency(df_ocean_N,
-                   uniqueitems = 1:5,
-                   type = "all",
-  file = file)
+  uniqueitems = 1:5,
+  type = "all",
+  file = file
+)
 }
 \keyword{descriptives}

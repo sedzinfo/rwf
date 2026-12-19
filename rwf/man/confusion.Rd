@@ -30,8 +30,8 @@ The output is a confusion matrix,where rows represent the predicted class labels
 }
 \examples{
 # Example with numeric observed and predicted values
-confusion(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
+confusion(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
 # Example with repeated observed and predicted values
-confusion(observed=c(1,2,2,2,2),predicted=c(1,1,2,2,2))
+confusion(observed = c(1, 2, 2, 2, 2), predicted = c(1, 1, 2, 2, 2))
 }
 \keyword{functions}

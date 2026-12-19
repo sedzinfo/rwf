@@ -28,6 +28,6 @@ Ananda Mahto
 ## Examples
 
 ``` r
-rwf:::dotnames(mtcars,iris)
+rwf:::dotnames(mtcars, iris)
 #> [1] "mtcars" "iris"  
 ```

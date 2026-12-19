@@ -34,5 +34,5 @@ ggplot object
 ## Examples
 
 ``` r
-plot_scree(df=mtcars,title="",base_size=15)
+plot_scree(df = mtcars, title = "", base_size = 15)
 ```

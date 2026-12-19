@@ -1,10 +1,7 @@
 # Check dataframe
 
-Produces a column-level diagnostic summary of a dataframe, reporting
-missing values, data types, range statistics, and optionally unique
-values and factor levels. Returns a named list with a per-column table
-and a whole-dataframe summary. Can optionally export results to an
-`.xlsx` file.
+Summarizes the missing values, types and ranges of every column of a
+dataframe, and writes them to an Excel file when `file` is given.
 
 ## Usage
 
@@ -23,142 +20,153 @@ cdf(
 
 - df:
 
-  A `data.frame` to inspect. Accepts any column types: numeric, integer,
-  character, factor, logical, `Date`, `POSIXct`.
+  dataframe to inspect, with columns of any type: numeric, integer,
+  character, factor, logical, `Date` or `POSIXct`
 
 - name_length:
 
-  Integer. Maximum number of characters shown for column names and for
-  the MIN and MAX values in the printed output; longer strings are
-  truncated. The default is one third of the console width,
-  `getOption("width") / 3`.
+  maximum number of characters shown of the column names and of MIN and
+  MAX, a third of the console width by default
 
 - digits:
 
-  Integer. Number of decimal places used when rounding MEAN, MEDIAN, and
-  SD for numeric columns. Defaults to `2`.
+  number of decimal places of MEAN, MEDIAN and SD
 
 - nuniques:
 
-  Integer. If `> 0`, appends a UNIQUES column to the output, plus a
-  LEVELS column when at least one column is a factor. Columns with more
-  distinct entries than `nuniques` are summarized as `"N Uniques"` /
-  `"N Levels"`. Set to `0` to skip (faster). Defaults to `0`.
+  if above 0, adds the columns UNIQUES and LEVELS (see Details); 0
+  leaves them out, which is faster
 
 - parallel:
 
-  Logical. If `TRUE`, uses `future.apply` with a `multisession` plan
-  across all available cores. Recommended for wide dataframes (\> 100
-  columns) or very large `n`. Defaults to `FALSE`.
+  if `TRUE`, summarizes the columns in parallel on every available core,
+  which pays off for wide dataframes (over 100 columns) or many rows
 
 - file:
 
-  Character or `NULL`. If a string is provided, exports results to
-  `<file>.xlsx` with two sheets: `variables` and `summary`. Any existing
-  file with the same name is overwritten. Defaults to `NULL`.
+  output filename, without extension; an existing file of that name is
+  replaced
 
 ## Value
 
-A named `list` with two elements:
+named list of the whole-dataframe counts (`summary`) and the table of
+the columns (`check`)
 
-- `$summary`:
+## Details
 
-  A single-row `data.frame` with whole-dataframe counts: COLUMNS, ROWS,
-  TOTAL, EMPTY, null, NAN, na, INF, FIN, FACTOR.
+`summary` has one row with the counts of the whole dataframe: COLUMNS,
+ROWS, TOTAL, EMPTY, null, NAN, na, INF, FIN and FACTOR.
 
-- `$check`:
+`check` has one row per column of `df`:
 
-  A per-column `data.frame` with the following fields:
+- NAMES:
 
-  NAMES
+  Column name (truncated to `name_length`).
 
-  : Column name (truncated to `name_length`).
+- EMPTY:
 
-  EMPTY
+  Count of `""` empty strings.
 
-  : Count of `""` empty strings.
+- null:
 
-  null
+  Count of `NULL` values (always 0 for dataframe columns).
 
-  : Count of `NULL` values (always 0 for dataframe columns).
+- na:
 
-  na
+  Count of `NA` values.
 
-  : Count of `NA` values.
+- NOT_NA:
 
-  NOT_NA
+  Count of non-`NA` values.
 
-  : Count of non-`NA` values.
+- NAN:
 
-  NAN
+  Count of `NaN` values.
 
-  : Count of `NaN` values.
+- INF:
 
-  INF
+  Count of `Inf` and `-Inf` values.
 
-  : Count of `Inf` and `-Inf` values.
+- FIN:
 
-  FIN
+  Count of finite values.
 
-  : Count of finite values.
+- RANGE:
 
-  RANGE
+  Number of distinct values.
 
-  : Number of distinct values.
+- MEAN:
 
-  MEAN
+  Arithmetic mean, rounded to `digits`. `NA` for non-numeric columns.
 
-  : Arithmetic mean, rounded to `digits`. `NA` for non-numeric columns.
+- MEDIAN:
 
-  MEDIAN
+  Median, rounded to `digits`. `NA` for non-numeric columns.
 
-  : Median, rounded to `digits`. `NA` for non-numeric columns.
+- SD:
 
-  SD
+  Standard deviation, rounded to `digits`. `NA` for non-numeric columns.
 
-  : Standard deviation, rounded to `digits`. `NA` for non-numeric
-    columns.
+- MIN:
 
-  MIN
+  Minimum value or first label in sorted order.
 
-  : Minimum value or first label in sorted order.
+- MAX:
 
-  MAX
+  Maximum value or last label in sorted order.
 
-  : Maximum value or last label in sorted order.
+- MODE:
 
-  MODE
+  Storage mode as returned by
+  [`mode()`](https://rdrr.io/r/base/mode.html).
 
-  : Storage mode as returned by
-    [`mode()`](https://rdrr.io/r/base/mode.html).
+- TYPE:
 
-  TYPE
+  Type as returned by [`typeof()`](https://rdrr.io/r/base/typeof.html).
 
-  : Type as returned by
-    [`typeof()`](https://rdrr.io/r/base/typeof.html).
+- CLASS:
 
-  CLASS
+  Class as returned by [`class()`](https://rdrr.io/r/base/class.html);
+  several classes are joined with `", "` (e.g. `"ordered, factor"`).
 
-  : Class as returned by [`class()`](https://rdrr.io/r/base/class.html);
-    several classes are joined with `", "` (e.g. `"ordered, factor"`).
+- FACTOR:
 
-  FACTOR
+  Logical; `TRUE` if the column is a factor.
 
-  : Logical; `TRUE` if the column is a factor.
+With `nuniques` above 0, UNIQUES lists the distinct values of each
+column and LEVELS the levels of each factor. A column with more than
+`nuniques` of them shows their number instead, as `"12 Uniques"` or
+`"5 Levels"`. LEVELS is left out when no column is a factor.
+
+MEAN, MEDIAN and SD use the observed values \\x_1, \ldots, x_n\\ of a
+numeric column, leaving out missing values: \$\$\bar{x} = \frac{1}{n}
+\sum\_{i = 1}^{n} x_i, \qquad s = \sqrt{\frac{1}{n - 1} \sum\_{i =
+1}^{n} (x_i - \bar{x})^2}\$\$
+
+The columns are summarized with
+[`future.apply::future_lapply()`](https://future.apply.futureverse.org/reference/future_lapply.html).
+With `parallel = TRUE` it runs on a
+[`future::multisession`](https://future.futureverse.org/reference/multisession.html)
+plan with
+[`parallelly::availableCores()`](https://parallelly.futureverse.org/reference/availableCores.html)
+workers, which respects `options(mc.cores)`; otherwise on a sequential
+plan. The caller's plan is restored when the function returns.
+
+The Excel file has two sheets: `variables` with `check` and `summary`
+with `summary`.
 
 ## Note
 
-MEAN, MEDIAN, and SD are `NA` for non-numeric columns. MIN and MAX for
-non-double columns are derived from
-[`sort()`](https://rdrr.io/r/base/sort.html) on character
-representations — natural sort ordering is not guaranteed for mixed
-alphanumeric strings.
+MEAN, MEDIAN and SD are `NA` for non-numeric columns. MIN and MAX of
+columns that are not double come from
+[`gtools::mixedsort()`](https://rdrr.io/pkg/gtools/man/mixedsort.html)
+of their values as text, so `"x2"` comes before `"x10"`.
 
 ## Examples
 
 ``` r
 # cdf(df = mtcars, parallel = TRUE)
-cdf(df = change_data_type(mtcars, "factor"), nuniques = 3)
+cdf(df = change_data_type(df = mtcars, type = "factor"), nuniques = 3)
 #> $summary
 #>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
 #> 1      11   32   352     0    0   0  0   0 352     11
@@ -236,7 +244,7 @@ cdf(df = mtcars)
 #> 10  gear     0    0  0     32   0   0  32     3   3.69   4.00   0.74     3     5 numeric double numeric  FALSE
 #> 11  carb     0    0  0     32   0   0  32     6   2.81   2.00   1.62     1     8 numeric double numeric  FALSE
 #> 
-cdf(df = generate_missing(mtcars))
+cdf(df = generate_missing(df = mtcars))
 #> $summary
 #>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
 #> 1      11   32   352     0    0   0 55   0 297      0
@@ -288,8 +296,8 @@ cdf(df = infert)
 #> 8 pooled.stratum     0    0  0    248   0   0 248    63 33.58     36 17.27      1      63 numeric  double numeric  FALSE
 #> 
 df <- data.frame(infert,
-  date = seq(as.Date("2010-1-1"),
-    as.Date("2020-1-1"),
+  date = seq(
+    from = as.Date("2010-1-1"), to = as.Date("2020-1-1"),
     length.out = nrow(infert)
   )
 )

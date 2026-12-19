@@ -18,7 +18,7 @@ matrix with one row per comparison of all blocks and one column per item of a bl
 Generates the comparison matrices of all blocks, stacked on top of each other.
 }
 \examples{
-generate_matrix_lambda_hat(blocks=3,items=4)
+generate_matrix_lambda_hat(blocks = 3, items = 4)
 }
 \keyword{irt}
 \keyword{tirt}

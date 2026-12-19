@@ -21,7 +21,7 @@ Removes a package from the R search path and unloads its
 }
 \examples{
 \dontrun{
-detach_package(package="ggplot2")
+detach_package(package = "ggplot2")
 }
 }
 \keyword{functions}

@@ -86,17 +86,17 @@
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">12345</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">cormatrix</span><span class="op">&lt;-</span><span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/sim.irt.html" class="external-link">sim.rasch</a></span><span class="op">(</span>nvar<span class="op">=</span><span class="fl">5</span>,n<span class="op">=</span><span class="fl">50000</span>,low<span class="op">=</span><span class="op">-</span><span class="fl">4</span>,high<span class="op">=</span><span class="fl">4</span>,d<span class="op">=</span><span class="cn">NULL</span>,a<span class="op">=</span><span class="fl">1</span>,mu<span class="op">=</span><span class="fl">0</span>,sd<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">$</span><span class="va">items</span></span></span>
-<span class="r-in"><span><span class="va">irt_onefactor</span><span class="op">&lt;-</span><span class="fu">mirt</span><span class="fu">::</span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></span><span class="op">(</span><span class="va">cormatrix</span>,<span class="fl">1</span>,empiricalhist<span class="op">=</span><span class="cn">TRUE</span>,calcNull<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Observed log-likelihood may still be increasing.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   Final log-likelihood values were: </span>
+<span class="r-in"><span><span class="va">cormatrix</span> <span class="op">&lt;-</span> <span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/sim.irt.html" class="external-link">sim.rasch</a></span><span class="op">(</span>nvar <span class="op">=</span> <span class="fl">5</span>, n <span class="op">=</span> <span class="fl">50000</span>, low <span class="op">=</span> <span class="op">-</span><span class="fl">4</span>, high <span class="op">=</span> <span class="fl">4</span>, d <span class="op">=</span> <span class="cn">NULL</span>, a <span class="op">=</span> <span class="fl">1</span>, mu <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">$</span><span class="va">items</span></span></span>
+<span class="r-in"><span><span class="va">irt_onefactor</span> <span class="op">&lt;-</span> <span class="fu">mirt</span><span class="fu">::</span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></span><span class="op">(</span><span class="va">cormatrix</span>, <span class="fl">1</span>, empiricalhist <span class="op">=</span> <span class="cn">TRUE</span>, calcNull <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Observed log-likelihood/log-posterior may still be increasing.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span>   Final values were: </span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span>   -89240.117, -89240.116, -89240.114</span>
-<span class="r-in"><span><span class="va">irt_twofactor</span><span class="op">&lt;-</span><span class="fu">mirt</span><span class="fu">::</span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></span><span class="op">(</span><span class="va">cormatrix</span>,<span class="fl">2</span>,empiricalhist<span class="op">=</span><span class="cn">TRUE</span>,calcNull<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">irt_threefactor</span><span class="op">&lt;-</span><span class="fu">mirt</span><span class="fu">::</span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></span><span class="op">(</span><span class="va">cormatrix</span>,<span class="fl">3</span>,empiricalhist<span class="op">=</span><span class="cn">TRUE</span>,calcNull<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Observed log-likelihood may still be increasing.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   Final log-likelihood values were: </span>
+<span class="r-in"><span><span class="va">irt_twofactor</span> <span class="op">&lt;-</span> <span class="fu">mirt</span><span class="fu">::</span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></span><span class="op">(</span><span class="va">cormatrix</span>, <span class="fl">2</span>, empiricalhist <span class="op">=</span> <span class="cn">TRUE</span>, calcNull <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">irt_threefactor</span> <span class="op">&lt;-</span> <span class="fu">mirt</span><span class="fu">::</span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></span><span class="op">(</span><span class="va">cormatrix</span>, <span class="fl">3</span>, empiricalhist <span class="op">=</span> <span class="cn">TRUE</span>, calcNull <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Observed log-likelihood/log-posterior may still be increasing.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span>   Final values were: </span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span>   -89235.596, -89235.595, -89235.592</span>
-<span class="r-in"><span><span class="fu">report_irt</span><span class="op">(</span>model<span class="op">=</span><span class="va">irt_onefactor</span>,file<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>,<span class="st">"one_factor"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">report_irt</span><span class="op">(</span>model <span class="op">=</span> <span class="va">irt_onefactor</span>, file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"one_factor"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Q3 summary statistics:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  -0.133  -0.055  -0.042  -0.052  -0.026  -0.003 </span>
@@ -151,6 +151,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> Etable                   TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> plausible.draws             0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> storeEtable              TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> QMC.type               Halton</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> TOL                    0.0001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> omp_threads                 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> PLCI                    FALSE</span>
@@ -172,6 +173,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> keep_vcov_PD             TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> theta_lim1                 -6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> theta_lim2                  6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> internal_seed           FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gain1                     0.1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gain2                    0.75</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL.MODEL              FALSE</span>
@@ -245,7 +247,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span>         M2 df     p RMSEA RMSEA_5 RMSEA_95 SRMSR   TLI   CFI</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> stats 9.61  5 0.087 0.004       0    0.008 0.003 0.997 0.998</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-in"><span><span class="fu">report_irt</span><span class="op">(</span>model<span class="op">=</span><span class="va">irt_twofactor</span>,file<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>,<span class="st">"two_factors"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">report_irt</span><span class="op">(</span>model <span class="op">=</span> <span class="va">irt_twofactor</span>, file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"two_factors"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Q3 summary statistics:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   0.049   0.099   0.125   0.163   0.211   0.335 </span>
@@ -302,6 +304,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> Etable                   TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> plausible.draws             0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> storeEtable              TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> QMC.type               Halton</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> TOL                    0.0001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> omp_threads                 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> PLCI                    FALSE</span>
@@ -323,6 +326,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> keep_vcov_PD             TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> theta_lim1                 -6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> theta_lim2                  6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> internal_seed           FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gain1                     0.1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gain2                    0.75</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL.MODEL              FALSE</span>
@@ -396,7 +400,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span>          M2 df    p RMSEA RMSEA_5 RMSEA_95 SRMSR   TLI CFI</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> stats 0.031  1 0.86     0       0    0.006 0.001 1.003   1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-in"><span><span class="fu">report_irt</span><span class="op">(</span>model<span class="op">=</span><span class="va">irt_threefactor</span>,file<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>,<span class="st">"three_factors"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">report_irt</span><span class="op">(</span>model <span class="op">=</span> <span class="va">irt_threefactor</span>, file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"three_factors"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Q3 summary statistics:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   0.050   0.106   0.126   0.164   0.214   0.339 </span>
@@ -455,6 +459,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> Etable                   TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> plausible.draws             0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> storeEtable              TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> QMC.type               Halton</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> TOL                    0.0001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> omp_threads                 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> PLCI                    FALSE</span>
@@ -476,6 +481,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> keep_vcov_PD             TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> theta_lim1                 -6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> theta_lim2                  6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> internal_seed           FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gain1                     0.1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gain2                    0.75</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL.MODEL              FALSE</span>

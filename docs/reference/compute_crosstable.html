@@ -124,8 +124,10 @@ cross-tabulate. This argument takes precedence over <code>factor_index</code>.</
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">combinations</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>index1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"vs"</span>, <span class="st">"am"</span>, <span class="st">"gear"</span><span class="op">)</span>, </span></span>
-<span class="r-in"><span>                           index2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyl"</span>, <span class="st">"cyl"</span>, <span class="st">"cyl"</span><span class="op">)</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">combinations</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  index1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"vs"</span>, <span class="st">"am"</span>, <span class="st">"gear"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  index2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyl"</span>, <span class="st">"cyl"</span>, <span class="st">"cyl"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">compute_crosstable</span><span class="op">(</span>df <span class="op">=</span> <span class="va">mtcars</span>, combinations <span class="op">=</span> <span class="va">combinations</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      f1  f2 l1 l2 Frequency Percent</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1    vs cyl  0  4         1   3.125</span>
@@ -149,8 +151,10 @@ cross-tabulate. This argument takes precedence over <code>factor_index</code>.</
 <span class="r-out co"><span class="r-pr">#&gt;</span> 19 gear cyl  3  8        12  37.500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 20 gear cyl  4  8         0   0.000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 21 gear cyl  5  8         2   6.250</span>
-<span class="r-in"><span><span class="va">combinations</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>index1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"vs"</span>, <span class="st">"am"</span><span class="op">)</span>, </span></span>
-<span class="r-in"><span>                           index2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyl"</span>, <span class="st">"cyl"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">combinations</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  index1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"vs"</span>, <span class="st">"am"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  index2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyl"</span>, <span class="st">"cyl"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">compute_crosstable</span><span class="op">(</span>df <span class="op">=</span> <span class="va">mtcars</span>, combinations <span class="op">=</span> <span class="va">combinations</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    f1  f2 l1 l2 Frequency Percent</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1  vs cyl  0  4         1   3.125</span>

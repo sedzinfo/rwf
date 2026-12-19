@@ -302,8 +302,10 @@ recode_scale_dummy(infert)
 #> 248        0        1       0 0.08696    0.0     0.0    0         0.5 1.00000        0.62903
 
 # Example with a custom dataframe
-df<-data.frame(numeric_var=c(1,2,3,4,5),
-               factor_var=factor(c('A','B','A','B','C')))
+df <- data.frame(
+  numeric_var = c(1, 2, 3, 4, 5),
+  factor_var = factor(c("A", "B", "A", "B", "C"))
+)
 recode_scale_dummy(df)
 #>   A B C
 #> 1 1 0 0

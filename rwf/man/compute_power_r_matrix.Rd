@@ -18,6 +18,6 @@ list with \code{plot}, the four power curves on one page (a list of recorded plo
 Computes power curves for the smallest, largest, mean and median absolute correlation of a correlation matrix.
 }
 \examples{
-compute_power_r_matrix(m=stats::cor(mtcars,use="pairwise.complete.obs"),n=100)
+compute_power_r_matrix(m = stats::cor(mtcars, use = "pairwise.complete.obs"), n = 100)
 }
 \keyword{correlation}

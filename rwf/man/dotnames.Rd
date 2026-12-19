@@ -18,7 +18,7 @@ Returns the unevaluated expressions passed in \code{...} as
   the columns of its output.
 }
 \examples{
-rwf:::dotnames(mtcars,iris)
+rwf:::dotnames(mtcars, iris)
 }
 \author{
 Ananda Mahto

@@ -58,7 +58,7 @@ total observations shown in the caption.
 ## Examples
 
 ``` r
-df_ocean_N<-df_ocean[,grep("N",names(df_ocean))]
+df_ocean_N <- df_ocean[, grep("N", names(df_ocean))]
 plot_response_frequencies(df = df_ocean_N)
 
 

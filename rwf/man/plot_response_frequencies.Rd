@@ -44,7 +44,7 @@ Creates one horizontal bar chart per variable showing the
   dropped from the output.
 }
 \examples{
-df_ocean_N<-df_ocean[,grep("N",names(df_ocean))]
+df_ocean_N <- df_ocean[, grep("N", names(df_ocean))]
 plot_response_frequencies(df = df_ocean_N)
 plot_response_frequencies(df = df_ocean_N, factor_index = 1)
 }

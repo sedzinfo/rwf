@@ -177,7 +177,7 @@
 - [`report_dataframe()`](https://sedzinfo.github.io/rwf/reference/report_dataframe.md)
   : Write matrix or dataframe to excel sheet
 - [`report_efa()`](https://sedzinfo.github.io/rwf/reference/report_efa.md)
-  : Output EFA model
+  : Report EFA model
 - [`report_factorial_anova()`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)
   : Factorial, Repeated Measures and Mixed ANOVA Report
 - [`report_hlr()`](https://sedzinfo.github.io/rwf/reference/report_hlr.md)

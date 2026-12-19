@@ -51,9 +51,11 @@ list of data frames: \code{r_lower}, \code{r_squared_lower}, \code{p_lower}, \co
 Computes correlations with p values, adjusted p values and confidence intervals, plots them, and writes them to PDF and Excel files when \code{file} is given.
 }
 \examples{
-report_correlation(x=generate_missing(mtcars[,1:3],10))
-report_correlation(x=generate_missing(mtcars[,1:3],10),
-                   file=file.path(tempdir(),"correlation"),scatterplot=TRUE)
-report_correlation(x=mtcars[,1:3],file=file.path(tempdir(),"correlation"))
+report_correlation(x = generate_missing(mtcars[, 1:3], 10))
+report_correlation(
+  x = generate_missing(mtcars[, 1:3], 10),
+  file = file.path(tempdir(), "correlation"), scatterplot = TRUE
+)
+report_correlation(x = mtcars[, 1:3], file = file.path(tempdir(), "correlation"))
 }
 \keyword{correlation}

@@ -64,8 +64,10 @@ Variable pairs with zero total observations are silently dropped.
 ## Examples
 
 ``` r
-combinations <- data.frame(index1 = c("vs", "am", "gear"), 
-                           index2 = c("cyl", "cyl", "cyl"))
+combinations <- data.frame(
+  index1 = c("vs", "am", "gear"),
+  index2 = c("cyl", "cyl", "cyl")
+)
 compute_crosstable(df = mtcars, combinations = combinations)
 #>      f1  f2 l1 l2 Frequency Percent
 #> 1    vs cyl  0  4         1   3.125
@@ -89,8 +91,10 @@ compute_crosstable(df = mtcars, combinations = combinations)
 #> 19 gear cyl  3  8        12  37.500
 #> 20 gear cyl  4  8         0   0.000
 #> 21 gear cyl  5  8         2   6.250
-combinations <- data.frame(index1 = c("vs", "am"), 
-                           index2 = c("cyl", "cyl"))
+combinations <- data.frame(
+  index1 = c("vs", "am"),
+  index2 = c("cyl", "cyl")
+)
 compute_crosstable(df = mtcars, combinations = combinations)
 #>    f1  f2 l1 l2 Frequency Percent
 #> 1  vs cyl  0  4         1   3.125

@@ -97,8 +97,10 @@ rcompanion::epsilonSquared(
   R = 1000,
   digits = 3
 )
-rstatix::kruskal_effsize(df_blood_pressure, form, ci = TRUE, conf.level = 0.95,
-                         ci.type = "perc", nboot = 100)
+rstatix::kruskal_effsize(df_blood_pressure, form,
+  ci = TRUE, conf.level = 0.95,
+  ci.type = "perc", nboot = 100
+)
 compute_kruskal_wallis_test(formula = form, df = df_blood_pressure)
 set.seed(1)
 compute_kruskal_wallis_test(formula = form, df = df_blood_pressure, ci = TRUE)

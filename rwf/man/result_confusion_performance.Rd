@@ -33,7 +33,7 @@ list with
 }
 }
 \description{
-This function generates a plot to visualize the performance of a confusion matrix at various cut-off points. 
+This function generates a plot to visualize the performance of a confusion matrix at various cut-off points.
 It evaluates the proportion of correct classifications and identifies the optimal cut-off point.
 }
 \details{
@@ -53,15 +53,17 @@ and the confusion matrix at the optimal cut-off.
 }
 \examples{
 # Example with numeric class labels
-df<-data.frame(matrix(.999,ncol=2,nrow=2))
-correlation_matrix<-as.matrix(df)
-diag(correlation_matrix)<-1
-df<-generate_correlation_matrix(correlation_matrix,nrows=1000)
-df$X1<-ifelse(abs(df$X1) < 1,0,1)
-df$X2<-abs(df$X2)
-df$X2<-(df$X2-min(df$X2))/(max(df$X2)-min(df$X2))
-result_confusion_performance(observed=round(abs(df$X1),0),
-                             predicted=abs(df$X2),
-                             step=0.01)
+df <- data.frame(matrix(.999, ncol = 2, nrow = 2))
+correlation_matrix <- as.matrix(df)
+diag(correlation_matrix) <- 1
+df <- generate_correlation_matrix(correlation_matrix, nrows = 1000)
+df$X1 <- ifelse(abs(df$X1) < 1, 0, 1)
+df$X2 <- abs(df$X2)
+df$X2 <- (df$X2 - min(df$X2)) / (max(df$X2) - min(df$X2))
+result_confusion_performance(
+  observed = round(abs(df$X1), 0),
+  predicted = abs(df$X2),
+  step = 0.01
+)
 }
 \keyword{functions}

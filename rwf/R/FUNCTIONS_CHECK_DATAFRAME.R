@@ -2,91 +2,92 @@
 # CHECK DATAFRAME
 ##########################################################################################
 #' @title Check dataframe
-#' @description Produces a column-level diagnostic summary of a dataframe, reporting missing
-#' values, data types, range statistics, and optionally unique values and factor
-#' levels. Returns a named list with a per-column table and a whole-dataframe
-#' summary. Can optionally export results to an \code{.xlsx} file.
-#' @param df A \code{data.frame} to inspect. Accepts any column types: numeric,
-#'   integer, character, factor, logical, \code{Date}, \code{POSIXct}.
-#' @param name_length Integer. Maximum number of characters shown for column
-#'   names and for the MIN and MAX values in the printed output; longer strings
-#'   are truncated. The default is one third of the console width,
-#'   \code{getOption("width") / 3}.
-#' @param digits Integer. Number of decimal places used when rounding MEAN,
-#'   MEDIAN, and SD for numeric columns. Defaults to \code{2}.
-#' @param nuniques Integer. If \code{> 0}, appends a UNIQUES column to the
-#'   output, plus a LEVELS column when at least one column is a factor. Columns
-#'   with more distinct entries than \code{nuniques} are
-#'   summarized as \code{"N Uniques"} / \code{"N Levels"}. Set to \code{0} to
-#'   skip (faster). Defaults to \code{0}.
-#' @param parallel Logical. If \code{TRUE}, uses \code{future.apply} with a
-#'   \code{multisession} plan across all available cores. Recommended for wide
-#'   dataframes (> 100 columns) or very large \code{n}. Defaults to
-#'   \code{FALSE}.
-#' @param file Character or \code{NULL}. If a string is provided, exports
-#'   results to \code{<file>.xlsx} with two sheets: \code{variables} and
-#'   \code{summary}. Any existing file with the same name is overwritten.
-#'   Defaults to \code{NULL}.
-#' @return A named \code{list} with two elements:
+#' @description Summarizes the missing values, types and ranges of every column of a dataframe, and writes them to an Excel file when \code{file} is given.
+#' @param df dataframe to inspect, with columns of any type: numeric, integer, character, factor, logical, \code{Date} or \code{POSIXct}
+#' @param name_length maximum number of characters shown of the column names and of MIN and MAX, a third of the console width by default
+#' @param digits number of decimal places of MEAN, MEDIAN and SD
+#' @param nuniques if above 0, adds the columns UNIQUES and LEVELS (see Details); 0 leaves them out, which is faster
+#' @param parallel if \code{TRUE}, summarizes the columns in parallel on every available core, which pays off for wide dataframes (over 100 columns) or many rows
+#' @param file output filename, without extension; an existing file of that name is replaced
+#' @return named list of the whole-dataframe counts (\code{summary}) and the table of the columns (\code{check})
+#' @details
+#' \code{summary} has one row with the counts of the whole dataframe: COLUMNS,
+#' ROWS, TOTAL, EMPTY, null, NAN, na, INF, FIN and FACTOR.
+#'
+#' \code{check} has one row per column of \code{df}:
 #' \describe{
-#'   \item{\code{$summary}}{A single-row \code{data.frame} with whole-dataframe
-#'     counts: COLUMNS, ROWS, TOTAL, EMPTY, null, NAN, na, INF, FIN, FACTOR.}
-#'   \item{\code{$check}}{A per-column \code{data.frame} with the following
-#'     fields:
-#'     \describe{
-#'       \item{NAMES}{Column name (truncated to \code{name_length}).}
-#'       \item{EMPTY}{Count of \code{""} empty strings.}
-#'       \item{null}{Count of \code{NULL} values (always 0 for dataframe columns).}
-#'       \item{na}{Count of \code{NA} values.}
-#'       \item{NOT_NA}{Count of non-\code{NA} values.}
-#'       \item{NAN}{Count of \code{NaN} values.}
-#'       \item{INF}{Count of \code{Inf} and \code{-Inf} values.}
-#'       \item{FIN}{Count of finite values.}
-#'       \item{RANGE}{Number of distinct values.}
-#'       \item{MEAN}{Arithmetic mean, rounded to \code{digits}. \code{NA} for non-numeric columns.}
-#'       \item{MEDIAN}{Median, rounded to \code{digits}. \code{NA} for non-numeric columns.}
-#'       \item{SD}{Standard deviation, rounded to \code{digits}. \code{NA} for non-numeric columns.}
-#'       \item{MIN}{Minimum value or first label in sorted order.}
-#'       \item{MAX}{Maximum value or last label in sorted order.}
-#'       \item{MODE}{Storage mode as returned by \code{mode()}.}
-#'       \item{TYPE}{Type as returned by \code{typeof()}.}
-#'       \item{CLASS}{Class as returned by \code{class()}; several classes are
-#'         joined with \code{", "} (e.g. \code{"ordered, factor"}).}
-#'       \item{FACTOR}{Logical; \code{TRUE} if the column is a factor.}
-#'     }
-#'   }
+#'   \item{NAMES}{Column name (truncated to \code{name_length}).}
+#'   \item{EMPTY}{Count of \code{""} empty strings.}
+#'   \item{null}{Count of \code{NULL} values (always 0 for dataframe columns).}
+#'   \item{na}{Count of \code{NA} values.}
+#'   \item{NOT_NA}{Count of non-\code{NA} values.}
+#'   \item{NAN}{Count of \code{NaN} values.}
+#'   \item{INF}{Count of \code{Inf} and \code{-Inf} values.}
+#'   \item{FIN}{Count of finite values.}
+#'   \item{RANGE}{Number of distinct values.}
+#'   \item{MEAN}{Arithmetic mean, rounded to \code{digits}. \code{NA} for non-numeric columns.}
+#'   \item{MEDIAN}{Median, rounded to \code{digits}. \code{NA} for non-numeric columns.}
+#'   \item{SD}{Standard deviation, rounded to \code{digits}. \code{NA} for non-numeric columns.}
+#'   \item{MIN}{Minimum value or first label in sorted order.}
+#'   \item{MAX}{Maximum value or last label in sorted order.}
+#'   \item{MODE}{Storage mode as returned by \code{mode()}.}
+#'   \item{TYPE}{Type as returned by \code{typeof()}.}
+#'   \item{CLASS}{Class as returned by \code{class()}; several classes are
+#'     joined with \code{", "} (e.g. \code{"ordered, factor"}).}
+#'   \item{FACTOR}{Logical; \code{TRUE} if the column is a factor.}
 #' }
-#' @note MEAN, MEDIAN, and SD are \code{NA} for non-numeric columns. MIN and
-#'   MAX for non-double columns are derived from \code{sort()} on character
-#'   representations — natural sort ordering is not guaranteed for mixed
-#'   alphanumeric strings.
-#' @import future.apply
-#' @importFrom future availableCores plan multisession sequential
+#' With \code{nuniques} above 0, UNIQUES lists the distinct values of each
+#' column and LEVELS the levels of each factor. A column with more than
+#' \code{nuniques} of them shows their number instead, as \code{"12 Uniques"}
+#' or \code{"5 Levels"}. LEVELS is left out when no column is a factor.
+#'
+#' MEAN, MEDIAN and SD use the observed values \eqn{x_1, \ldots, x_n} of a
+#' numeric column, leaving out missing values:
+#' \deqn{\bar{x} = \frac{1}{n} \sum_{i = 1}^{n} x_i, \qquad s = \sqrt{\frac{1}{n - 1} \sum_{i = 1}^{n} (x_i - \bar{x})^2}}
+#'
+#' The columns are summarized with \code{future.apply::future_lapply()}. With
+#' \code{parallel = TRUE} it runs on a \code{future::multisession} plan with
+#' \code{parallelly::availableCores()} workers, which respects
+#' \code{options(mc.cores)}; otherwise on a sequential plan. The caller's plan
+#' is restored when the function returns.
+#'
+#' The Excel file has two sheets: \code{variables} with \code{check} and
+#' \code{summary} with \code{summary}.
+#' @note MEAN, MEDIAN and SD are \code{NA} for non-numeric columns. MIN and
+#'   MAX of columns that are not double come from \code{gtools::mixedsort()}
+#'   of their values as text, so \code{"x2"} comes before \code{"x10"}.
+#' @importFrom future plan multisession sequential
+#' @importFrom future.apply future_lapply future_sapply
+#' @importFrom parallelly availableCores
+#' @importFrom gtools mixedsort
+#' @importFrom plyr rbind.fill
 #' @importFrom openxlsx createWorkbook saveWorkbook
-#' @importFrom stats median sd
+#' @importFrom stats median sd na.omit
 #' @keywords dataframe diagnostics summary missing-values
 #' @export
 #' @examples
 #' # cdf(df = mtcars, parallel = TRUE)
-#' cdf(df = change_data_type(mtcars, "factor"), nuniques = 3)
+#' cdf(df = change_data_type(df = mtcars, type = "factor"), nuniques = 3)
 #' cdf(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
 #' cdf(df = mtcars)
-#' cdf(df = generate_missing(mtcars))
+#' cdf(df = generate_missing(df = mtcars))
 #' cdf(df = infert, nuniques = 10)
 #' cdf(df = infert)
 #' df <- data.frame(infert,
-#'   date = seq(as.Date("2010-1-1"),
-#'     as.Date("2020-1-1"),
+#'   date = seq(
+#'     from = as.Date("2010-1-1"), to = as.Date("2020-1-1"),
 #'     length.out = nrow(infert)
 #'   )
 #' )
 #' cdf(df = df)
 cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques = 0, parallel = FALSE, file = NULL) {
+  # future_lapply below runs on the plan set here; restore the caller's plan afterwards
   if (parallel) {
-    future::plan(future::multisession, gc = TRUE, .cleanup = TRUE, workers = future::availableCores("mc.cores"))
+    old_plan <- future::plan(future::multisession, gc = TRUE, .cleanup = TRUE, workers = parallelly::availableCores())
   } else {
-    future::plan(future::sequential)
+    old_plan <- future::plan(future::sequential)
   }
+  on.exit(future::plan(old_plan), add = TRUE)
   check_df <- future.apply::future_lapply(df, function(y) {
     return(list(
       EMPTY = length(which(as.character(y) == "")),
@@ -100,16 +101,17 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
       MEAN = if (is.numeric(y)) round(mean(y, na.rm = TRUE), digits) else NA,
       MEDIAN = if (is.numeric(y)) round(stats::median(y, na.rm = TRUE), digits) else NA,
       SD = if (is.numeric(y)) round(stats::sd(y, na.rm = TRUE), digits) else NA,
-      MIN = if (is.double(y)) min(y, na.rm = TRUE) else gtools::mixedsort(as.character(na.omit(unique(y))))[1],
-      MAX = if (is.double(y)) max(y, na.rm = TRUE) else gtools::mixedsort(as.character(na.omit(unique(y))))[length(na.omit(unique(y)))],
+      MIN = if (is.double(y)) min(y, na.rm = TRUE) else gtools::mixedsort(as.character(stats::na.omit(unique(y))))[1],
+      MAX = if (is.double(y)) max(y, na.rm = TRUE) else gtools::mixedsort(as.character(stats::na.omit(unique(y))))[length(stats::na.omit(unique(y)))],
       MODE = mode(y),
       TYPE = typeof(y),
       CLASS = toString(class(y)),
       FACTOR = is.factor(y)
     ))
   })
-  check_df <- data.frame(NAMES = names(df), do.call(rbind, lapply(check_df, function(x) 
-    as.data.frame(x, stringsAsFactors = FALSE))), stringsAsFactors = FALSE, check.names = FALSE)
+  check_df <- data.frame(NAMES = names(df), do.call(rbind, lapply(check_df, function(x) {
+    return(as.data.frame(x, stringsAsFactors = FALSE))
+  })), stringsAsFactors = FALSE, check.names = FALSE)
   summary_dataframe <- data.frame(
     COLUMNS = length(df),
     ROWS = nrow(df),
@@ -129,7 +131,7 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
     uniques <- future.apply::future_lapply(df, unique)
     level <- future.apply::future_lapply(df, levels)
     uniques_df <- levels_df <- data.frame()
-    for (i in 1:length(uniques)) {
+    for (i in seq_along(uniques)) {
       if (length(uniques[[i]]) > nuniques) {
         uniques[[i]] <- paste(length(uniques[[i]]), "Uniques")
       }
@@ -150,7 +152,7 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
     if (file.exists(filename)) file.remove(filename)
     wb <- openxlsx::createWorkbook()
     excel_critical_value(df = check_df, workbook = wb, sheet = "variables", numFmt = "#0.00")
-    excel_critical_value(summary_dataframe, workbook = wb, sheet = "summary", numFmt = "#0.00")
+    excel_critical_value(df = summary_dataframe, workbook = wb, sheet = "summary", numFmt = "#0.00")
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
   }
   check_df$NAMES <- substr(check_df$NAMES, 1, name_length)
@@ -165,16 +167,22 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
 # CHECK DATAFRAME (OPTIMIZED)
 ##########################################################################################
 #' @title Check dataframe (optimized)
-#' @description A faster equivalent of \code{\link{cdf}}. Produces the same
-#' column-level diagnostic summary (except for the cases listed in Note) but
-#' computes every statistic, including UNIQUES and LEVELS, in a single pass
-#' over each column, builds the result without \code{rbind} calls, and removes
-#' the \code{gtools} and \code{plyr} dependencies. Recommended for large
-#' dataframes (> 100k rows or > 50 columns).
+#' @description Summarizes every column of a dataframe as \code{\link{cdf}} does, in one pass over each column, and writes the result to an Excel file when \code{file} is given.
 #' @inheritParams cdf
-#' @return Identical structure to \code{\link{cdf}}: a named \code{list} with
-#'   elements \code{$summary} and \code{$check}. See \code{\link{cdf}} for full
-#'   field descriptions.
+#' @return named list of the whole-dataframe counts (\code{summary}) and the table of the columns (\code{check}), with the fields that \code{\link{cdf}} describes
+#' @details
+#' A faster equivalent of \code{\link{cdf}}. Produces the same column-level
+#' diagnostic summary (except for the cases listed in Note) but computes every
+#' statistic, including UNIQUES and LEVELS, in a single pass over each column,
+#' builds the result without \code{rbind} calls, and removes the \code{gtools}
+#' and \code{plyr} dependencies. Recommended for large dataframes (> 100k rows
+#' or > 50 columns).
+#'
+#' With \code{parallel = TRUE}, the columns are summarized with
+#' \code{future.apply::future_lapply()} on a \code{future::multisession} plan
+#' with \code{parallelly::availableCores()} workers, which respects
+#' \code{options(mc.cores)}, and the caller's plan is restored when the
+#' function returns; otherwise with \code{lapply()}.
 #' @note MIN and MAX are only reported where the values have a natural order:
 #'   numeric columns (double or integer) give the smallest and largest value,
 #'   ordered factors the lowest and highest level that occurs, and dates or
@@ -189,23 +197,24 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
 #'   natural order (numbers by value, factor levels in level order, dates by
 #'   time), leaving out \code{NA} and \code{NaN}; RANGE still counts them.
 #'
-#' @import future.apply
-#' @importFrom future availableCores plan multisession sequential
+#' @importFrom future plan multisession
+#' @importFrom future.apply future_lapply
+#' @importFrom parallelly availableCores
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @importFrom stats median sd
 #' @keywords dataframe diagnostics summary missing-values
 #' @export
 #' @examples
 #' # cdff(df = mtcars, parallel = TRUE)
-#' cdff(df = change_data_type(mtcars, "factor"), nuniques = 3)
+#' cdff(df = change_data_type(df = mtcars, type = "factor"), nuniques = 3)
 #' cdff(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
 #' cdff(df = mtcars)
-#' cdff(df = generate_missing(mtcars))
+#' cdff(df = generate_missing(df = mtcars))
 #' cdff(df = infert, nuniques = 10)
 #' cdff(df = infert)
 #' df <- data.frame(infert,
-#'   date = seq(as.Date("2010-1-1"),
-#'     as.Date("2020-1-1"),
+#'   date = seq(
+#'     from = as.Date("2010-1-1"), to = as.Date("2020-1-1"),
 #'     length.out = nrow(infert)
 #'   )
 #' )
@@ -213,7 +222,7 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
 cdff <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques = 0, parallel = FALSE, file = NULL) {
   # plain lapply unless parallel is requested; restore the caller's future plan afterwards
   if (parallel) {
-    old_plan <- future::plan(future::multisession, gc = TRUE, .cleanup = TRUE, workers = future::availableCores("mc.cores"))
+    old_plan <- future::plan(future::multisession, gc = TRUE, .cleanup = TRUE, workers = parallelly::availableCores())
     on.exit(future::plan(old_plan), add = TRUE)
     apply_fun <- future.apply::future_lapply
   } else {
@@ -281,7 +290,7 @@ cdff <- function(df, name_length = (getOption("width") / 3), digits = 2, nunique
       result$UNIQUES <- if (length(u) > nuniques) paste(length(u), "Uniques") else toString(if (is.list(u)) sort(as.character(u)) else sort(u))
       result$LEVELS <- if (length(lv) > nuniques) paste(length(lv), "Levels") else toString(lv)
     }
-    result
+    return(result)
   })
 
   # build check_df column by column (much faster than rbind of one-row data frames on wide data)
@@ -317,7 +326,7 @@ cdff <- function(df, name_length = (getOption("width") / 3), digits = 2, nunique
     if (file.exists(filename)) file.remove(filename)
     wb <- openxlsx::createWorkbook()
     excel_critical_value(df = check_df, workbook = wb, sheet = "variables", numFmt = "#0.00")
-    excel_critical_value(summary_dataframe, workbook = wb, sheet = "summary", numFmt = "#0.00")
+    excel_critical_value(df = summary_dataframe, workbook = wb, sheet = "summary", numFmt = "#0.00")
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
   }
 
@@ -326,6 +335,6 @@ cdff <- function(df, name_length = (getOption("width") / 3), digits = 2, nunique
   check_df$MAX <- substr(check_df$MAX, 1, name_length)
 
   row.names(check_df) <- NULL
-  list(summary = summary_dataframe, check = check_df)
+  result <- list(summary = summary_dataframe, check = check_df)
+  return(result)
 }
-

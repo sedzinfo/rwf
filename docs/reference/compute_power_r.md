@@ -51,7 +51,7 @@ sample size
 ## Examples
 
 ``` r
-compute_power_r(n=100,r=.5,sig.level=.05,alternative=c("two.sided"))
+compute_power_r(n = 100, r = .5, sig.level = .05, alternative = c("two.sided"))
 #> $plot
 
 #> 

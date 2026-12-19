@@ -22,6 +22,6 @@ ggplot object
 Plots the eigenvalues of the correlation matrix, with lines at 1 (Kaiser criterion) and 0.7 (Jolliffe criterion).
 }
 \examples{
-plot_scree(df=mtcars,title="",base_size=15)
+plot_scree(df = mtcars, title = "", base_size = 15)
 }
 \keyword{EFA}

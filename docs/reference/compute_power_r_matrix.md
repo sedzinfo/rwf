@@ -28,7 +28,7 @@ correlations
 ## Examples
 
 ``` r
-compute_power_r_matrix(m=stats::cor(mtcars,use="pairwise.complete.obs"),n=100)
+compute_power_r_matrix(m = stats::cor(mtcars, use = "pairwise.complete.obs"), n = 100)
 
 #> $plot
 #> $plot[[1]]

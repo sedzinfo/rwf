@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_EFA.R
 \name{report_efa}
 \alias{report_efa}
-\title{Output EFA model}
+\title{Report EFA model}
 \usage{
 report_efa(
   model,
@@ -38,32 +38,45 @@ list of tables: \code{correlations}, \code{npobs}, \code{residual_stats}, \code{
 \description{
 Reports a psych EFA model with its plots, loadings, residuals, Bartlett's test, determinant and KMO, and writes them to PDF and Excel files when \code{file} is given.
 }
+\details{
+Every sheet of the Excel file has help comments: on the column headers, or on the first cell when the columns are items or factors.
+With \eqn{p} items, \eqn{N} cases, observed correlations \eqn{r_{ij}}, residual correlations \eqn{r^*_{ij}}, loadings \eqn{a_{ik}} and communalities \eqn{h^2_i}, the item statistics are
+\deqn{complexity_i = \frac{(\sum_k a_{ik}^2)^2}{\sum_k a_{ik}^4}, \quad u_i = 1 - h^2_i}
+Bartlett's test of sphericity and the Kaiser-Meyer-Olkin measure of sampling adequacy, with \eqn{R} the correlation matrix and \eqn{q_{ij}} the partial correlations, are
+\deqn{\chi^2 = -\left(N - 1 - \frac{2p + 5}{6}\right) \log |R|, \quad df = \frac{p(p - 1)}{2}, \quad MSA = \frac{\sum_{i \ne j} r_{ij}^2}{\sum_{i \ne j} r_{ij}^2 + \sum_{i \ne j} q_{ij}^2}}
+psych computes the fit indices from the model chi square \eqn{\chi^2} with \eqn{df} degrees of freedom, the chi square \eqn{\chi^2_0} of the null model with \eqn{df_0 = p(p - 1) / 2}, and the empirical chi square \eqn{\chi^2_e = N \sum_{i < j} r^{*2}_{ij}}:
+\deqn{RMSEA = \sqrt{\max\left(\frac{\chi^2}{df N} - \frac{1}{N - 1}, 0\right)}, \quad CFI = \frac{\max(\chi^2_0 - df_0, 0) - \max(\chi^2 - df, 0)}{\max(\chi^2_0 - df_0, 0)}}
+\deqn{RMS = \sqrt{\frac{2 \sum_{i < j} r^{*2}_{ij}}{p(p - 1)}}, \quad CRMS = \sqrt{\frac{\sum_{i < j} r^{*2}_{ij}}{df}}}
+\deqn{BIC = \chi^2 - df \log N, \quad SABIC = \chi^2 - df \log \frac{N + 2}{24}, \quad EBIC = \chi^2_e - df \log N, \quad ESABIC = \chi^2_e - df \log \frac{N + 2}{24}}
+\deqn{fit = 1 - \frac{\sum_{i, j} r^{*2}_{ij}}{\sum_{i, j} r^2_{ij}}, \quad fit.off = 1 - \frac{\sum_{i \ne j} r^{*2}_{ij}}{\sum_{i \ne j} r^2_{ij}}}
+With missing data, psych weights each squared correlation by its number of pairwise observations and uses their harmonic mean for \eqn{N}.
+}
 \note{
 Orthogonal=varimax, Oblique=oblimin \cr
 Correlations above .8 between items suggest multicollinearity.
 }
 \examples{
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="minres",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars,file=file.path(tempdir(),"efa"))
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="uls",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="ols",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="wls",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="gls",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="ml",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="minchi",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="minrank",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="old.min",oblique.scores=TRUE)
-report_efa(model=model,df=mtcars)
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="alpha",oblique.scores=TRUE)
-#report_efa(model=model,df=mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minres", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars, file = file.path(tempdir(), "efa"))
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "uls", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "ols", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "wls", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "gls", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "ml", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minchi", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minrank", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "old.min", oblique.scores = TRUE)
+report_efa(model = model, df = mtcars)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "alpha", oblique.scores = TRUE)
+# report_efa(model=model,df=mtcars)
 }
 \keyword{EFA}

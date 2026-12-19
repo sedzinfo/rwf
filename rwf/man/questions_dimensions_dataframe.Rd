@@ -45,8 +45,10 @@ key <- c(1, 2, 3, 4, 5, 1, 2, 3, 4, 5)
 dimensions <- paste0("Dimension", 1:5)
 elaborate_dimensions <- paste0("Elaborated_Dimension", 1:5)
 questions <- paste0("Question", 1:10)
-questions_dimensions_dataframe(key = key, dimensions = dimensions,
-                               elaborate_dimensions = elaborate_dimensions, questions = questions)
+questions_dimensions_dataframe(
+  key = key, dimensions = dimensions,
+  elaborate_dimensions = elaborate_dimensions, questions = questions
+)
 }
 \seealso{
 \code{\link{questions_by_keys}}

@@ -57,18 +57,18 @@ estimate)
 ## Examples
 
 ``` r
-gamma<-c(0.556,-1.253,-1.729,0.618,0.937,0.295,-0.672,-1.127,-0.446,0.632,1.147,0.498)
-psi<-c(2.172,1.883,2.055,1.869,2.231,2.100,1.762,1.803,1.565,1.892,1.794,1.686)
-lambda<-c(1.082,1.082,-1.297,-1.297,0.802,0.802,1.083,1.083)
-gamma<-gamma[response_dimension(c(1:12),3,c(1,2))]
-psi<-psi[response_dimension(c(1:12),3,c(1,2))]
-eta<-seq(-6,6,by=0.1)
-response1<-c(0,0,0,0,0,0,0,0)
-response2<-c(1,1,1,1,1,1,1,1)
-response3<-c(1,0,1,0,1,0,1,0)
-response4<-c(0,1,0,1,0,1,0,1)
-map<-compute_map(eta=eta,mean=0,sd=1)
-compute_ability(response1,eta,gamma,lambda,psi,map=map,plot=FALSE)
+gamma <- c(0.556, -1.253, -1.729, 0.618, 0.937, 0.295, -0.672, -1.127, -0.446, 0.632, 1.147, 0.498)
+psi <- c(2.172, 1.883, 2.055, 1.869, 2.231, 2.100, 1.762, 1.803, 1.565, 1.892, 1.794, 1.686)
+lambda <- c(1.082, 1.082, -1.297, -1.297, 0.802, 0.802, 1.083, 1.083)
+gamma <- gamma[response_dimension(c(1:12), 3, c(1, 2))]
+psi <- psi[response_dimension(c(1:12), 3, c(1, 2))]
+eta <- seq(-6, 6, by = 0.1)
+response1 <- c(0, 0, 0, 0, 0, 0, 0, 0)
+response2 <- c(1, 1, 1, 1, 1, 1, 1, 1)
+response3 <- c(1, 0, 1, 0, 1, 0, 1, 0)
+response4 <- c(0, 1, 0, 1, 0, 1, 0, 1)
+map <- compute_map(eta = eta, mean = 0, sd = 1)
+compute_ability(response1, eta, gamma, lambda, psi, map = map, plot = FALSE)
 #> $product
 #>   [1] 1.832717e-13 4.602079e-13 1.137132e-12 2.764794e-12 6.614622e-12 1.557155e-11 3.606914e-11 8.220685e-11 1.843475e-10 4.067343e-10 8.829029e-10 1.885497e-09 3.961219e-09 8.186498e-09 1.664205e-08
 #>  [16] 3.327549e-08 6.543601e-08 1.265453e-07 2.406409e-07 4.499257e-07 8.270062e-07 1.494231e-06 2.653425e-06 4.630315e-06 7.938864e-06 1.337133e-05 2.211969e-05 3.593233e-05 5.730644e-05 8.970926e-05
@@ -210,7 +210,7 @@ compute_ability(response1,eta,gamma,lambda,psi,map=map,plot=FALSE)
 #> $ability_map
 #> [1] -0.8
 #> 
-compute_ability(response2,eta,gamma,lambda,psi,map=map,plot=FALSE)
+compute_ability(response2, eta, gamma, lambda, psi, map = map, plot = FALSE)
 #> $product
 #>   [1] 9.996705e-32 7.055006e-31 4.831152e-30 3.210215e-29 2.069977e-28 1.295279e-27 7.865872e-27 4.635919e-26 2.651861e-25 1.472356e-24 7.934940e-24 4.151123e-23 2.108150e-22 1.039381e-21 4.975179e-21
 #>  [16] 2.312209e-20 1.043406e-19 4.572052e-19 1.945463e-18 8.039154e-18 3.226219e-17 1.257454e-16 4.760157e-16 1.750228e-15 6.250601e-15 2.168246e-14 7.305591e-14 2.390879e-13 7.599841e-13 2.346272e-12
@@ -352,7 +352,7 @@ compute_ability(response2,eta,gamma,lambda,psi,map=map,plot=FALSE)
 #> $ability_map
 #> [1] 0.4
 #> 
-compute_ability(response3,eta,gamma,lambda,psi,map=map,plot=FALSE)
+compute_ability(response3, eta, gamma, lambda, psi, map = map, plot = FALSE)
 #> $product
 #>   [1] 1.958515e-22 7.915105e-22 3.129318e-21 1.210346e-20 4.579722e-20 1.695276e-19 6.139246e-19 2.175019e-18 7.538479e-18 2.556084e-17 8.478791e-17 2.751408e-16 8.734372e-16 2.712410e-15 8.239770e-15
 #>  [16] 2.448487e-14 7.116847e-14 2.023327e-13 5.626148e-13 1.530024e-12 4.069098e-12 1.058227e-11 2.690934e-11 6.690061e-11 1.625974e-10 3.862805e-10 8.968939e-10 2.035010e-09 4.511402e-09 9.770159e-09
@@ -494,7 +494,7 @@ compute_ability(response3,eta,gamma,lambda,psi,map=map,plot=FALSE)
 #> $ability_map
 #> [1] -0.2
 #> 
-compute_ability(response4,eta,gamma,lambda,psi,map=map,plot=FALSE)
+compute_ability(response4, eta, gamma, lambda, psi, map = map, plot = FALSE)
 #> $product
 #>   [1] 9.354599e-23 4.101991e-22 1.755545e-21 7.333096e-21 2.989726e-20 1.189747e-19 4.621338e-19 1.752189e-18 6.484917e-18 2.342871e-17 8.262713e-17 2.844700e-16 9.560899e-16 3.137022e-15 1.004848e-14
 #>  [16] 3.142344e-14 9.593624e-14 2.859506e-13 8.321107e-13 2.364030e-12 6.556990e-12 1.775542e-11 4.693804e-11 1.211365e-10 3.051874e-10 7.505515e-10 1.801745e-09 4.221594e-09 9.653759e-09 2.154339e-08

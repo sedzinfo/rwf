@@ -27,7 +27,7 @@ A character vector of the same length as \code{vector} with
   separators replaced, whitespace normalized, and optional proper casing.
 }
 \description{
-Replaces a list of separator characters 
+Replaces a list of separator characters
 (e.g. \code{"."}, \code{"_"}, HTML tags) with spaces, trims leading and
 trailing whitespace, collapses internal whitespace, and optionally applies
 proper case.

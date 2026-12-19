@@ -30,17 +30,17 @@ list with `model_coefficients`, `model_coefficients_oblimin`,
 
 ``` r
 set.seed(12345)
-cormatrix<-psych::sim.rasch(nvar=5,n=50000,low=-4,high=4,d=NULL,a=1,mu=0,sd=1)$items
-irt_onefactor<-mirt::mirt(cormatrix,1,empiricalhist=TRUE,calcNull=TRUE)
-#> Warning: Observed log-likelihood may still be increasing.
-#>   Final log-likelihood values were: 
+cormatrix <- psych::sim.rasch(nvar = 5, n = 50000, low = -4, high = 4, d = NULL, a = 1, mu = 0, sd = 1)$items
+irt_onefactor <- mirt::mirt(cormatrix, 1, empiricalhist = TRUE, calcNull = TRUE)
+#> Warning: Observed log-likelihood/log-posterior may still be increasing.
+#>   Final values were: 
 #>   -89240.117, -89240.116, -89240.114
-irt_twofactor<-mirt::mirt(cormatrix,2,empiricalhist=TRUE,calcNull=TRUE)
-irt_threefactor<-mirt::mirt(cormatrix,3,empiricalhist=TRUE,calcNull=TRUE)
-#> Warning: Observed log-likelihood may still be increasing.
-#>   Final log-likelihood values were: 
+irt_twofactor <- mirt::mirt(cormatrix, 2, empiricalhist = TRUE, calcNull = TRUE)
+irt_threefactor <- mirt::mirt(cormatrix, 3, empiricalhist = TRUE, calcNull = TRUE)
+#> Warning: Observed log-likelihood/log-posterior may still be increasing.
+#>   Final values were: 
 #>   -89235.596, -89235.595, -89235.592
-report_irt(model=irt_onefactor,file=file.path(tempdir(),"one_factor"))
+report_irt(model = irt_onefactor, file = file.path(tempdir(), "one_factor"))
 #> Q3 summary statistics:
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 #>  -0.133  -0.055  -0.042  -0.052  -0.026  -0.003 
@@ -95,6 +95,7 @@ report_irt(model=irt_onefactor,file=file.path(tempdir(),"one_factor"))
 #> Etable                   TRUE
 #> plausible.draws             0
 #> storeEtable              TRUE
+#> QMC.type               Halton
 #> TOL                    0.0001
 #> omp_threads                 1
 #> PLCI                    FALSE
@@ -116,6 +117,7 @@ report_irt(model=irt_onefactor,file=file.path(tempdir(),"one_factor"))
 #> keep_vcov_PD             TRUE
 #> theta_lim1                 -6
 #> theta_lim2                  6
+#> internal_seed           FALSE
 #> gain1                     0.1
 #> gain2                    0.75
 #> NULL.MODEL              FALSE
@@ -189,7 +191,7 @@ report_irt(model=irt_onefactor,file=file.path(tempdir(),"one_factor"))
 #>         M2 df     p RMSEA RMSEA_5 RMSEA_95 SRMSR   TLI   CFI
 #> stats 9.61  5 0.087 0.004       0    0.008 0.003 0.997 0.998
 #> 
-report_irt(model=irt_twofactor,file=file.path(tempdir(),"two_factors"))
+report_irt(model = irt_twofactor, file = file.path(tempdir(), "two_factors"))
 #> Q3 summary statistics:
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 #>   0.049   0.099   0.125   0.163   0.211   0.335 
@@ -246,6 +248,7 @@ report_irt(model=irt_twofactor,file=file.path(tempdir(),"two_factors"))
 #> Etable                   TRUE
 #> plausible.draws             0
 #> storeEtable              TRUE
+#> QMC.type               Halton
 #> TOL                    0.0001
 #> omp_threads                 1
 #> PLCI                    FALSE
@@ -267,6 +270,7 @@ report_irt(model=irt_twofactor,file=file.path(tempdir(),"two_factors"))
 #> keep_vcov_PD             TRUE
 #> theta_lim1                 -6
 #> theta_lim2                  6
+#> internal_seed           FALSE
 #> gain1                     0.1
 #> gain2                    0.75
 #> NULL.MODEL              FALSE
@@ -340,7 +344,7 @@ report_irt(model=irt_twofactor,file=file.path(tempdir(),"two_factors"))
 #>          M2 df    p RMSEA RMSEA_5 RMSEA_95 SRMSR   TLI CFI
 #> stats 0.031  1 0.86     0       0    0.006 0.001 1.003   1
 #> 
-report_irt(model=irt_threefactor,file=file.path(tempdir(),"three_factors"))
+report_irt(model = irt_threefactor, file = file.path(tempdir(), "three_factors"))
 #> Q3 summary statistics:
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 #>   0.050   0.106   0.126   0.164   0.214   0.339 
@@ -399,6 +403,7 @@ report_irt(model=irt_threefactor,file=file.path(tempdir(),"three_factors"))
 #> Etable                   TRUE
 #> plausible.draws             0
 #> storeEtable              TRUE
+#> QMC.type               Halton
 #> TOL                    0.0001
 #> omp_threads                 1
 #> PLCI                    FALSE
@@ -420,6 +425,7 @@ report_irt(model=irt_threefactor,file=file.path(tempdir(),"three_factors"))
 #> keep_vcov_PD             TRUE
 #> theta_lim1                 -6
 #> theta_lim2                  6
+#> internal_seed           FALSE
 #> gain1                     0.1
 #> gain2                    0.75
 #> NULL.MODEL              FALSE

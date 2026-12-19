@@ -185,6 +185,21 @@ test_that("cdf gives the same result in parallel", {
   expect_equal(cdf(df = df, parallel = TRUE), cdf(df = df, parallel = FALSE))
 })
 
+test_that("cdf leaves the caller's future plan as it was", {
+  skip_on_cran()
+  skip_if_not_installed("rwf")
+  withr::local_options(mc.cores = 2)
+  # a sequential plan with gc = TRUE is not the plain sequential plan that cdf sets
+  old_plan <- future::plan(future::sequential, gc = TRUE)
+  withr::defer(future::plan(old_plan))
+  caller_plan <- future::plan()
+  df <- mtcars_missing()
+  cdf(df = df, parallel = FALSE)
+  expect_identical(future::plan(), caller_plan)
+  cdf(df = df, parallel = TRUE)
+  expect_identical(future::plan(), caller_plan)
+})
+
 ##########################################################################################
 # cdff
 ##########################################################################################
@@ -282,4 +297,16 @@ test_that("cdff writes the variables and summary sheets to an xlsx file", {
   # the file is overwritten on a second call
   cdff(df = mtcars, file = file)
   expect_equal(openxlsx::read.xlsx(xlsx, sheet = "summary")$ROWS, nrow(mtcars))
+})
+
+test_that("cdff gives the same result in parallel and leaves the caller's future plan as it was", {
+  skip_on_cran()
+  skip_if_not_installed("rwf")
+  withr::local_options(mc.cores = 2)
+  old_plan <- future::plan(future::sequential, gc = TRUE)
+  withr::defer(future::plan(old_plan))
+  caller_plan <- future::plan()
+  df <- mixed_check_frame()
+  expect_equal(cdff(df = df, nuniques = 3, parallel = TRUE), cdff(df = df, nuniques = 3, parallel = FALSE))
+  expect_identical(future::plan(), caller_plan)
 })

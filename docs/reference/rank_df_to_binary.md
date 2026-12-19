@@ -33,13 +33,15 @@ data frame with the binary comparisons of every block, as from
 
 ``` r
 set.seed(12345)
-mydata<-data.frame(i1=rnorm(10,mean=2,sd=.5),
-                   i2=rnorm(10,mean=2,sd=.5),
-                   i3=rnorm(10,mean=2,sd=.5),
-                   i4=rnorm(10,mean=2,sd=.5),
-                   i5=rnorm(10,mean=2,sd=.5),
-                   i6=rnorm(10,mean=2,sd=.5))
-rank_df_to_binary(mydata[,c("i1","i2","i3","i4")],4)
+mydata <- data.frame(
+  i1 = rnorm(10, mean = 2, sd = .5),
+  i2 = rnorm(10, mean = 2, sd = .5),
+  i3 = rnorm(10, mean = 2, sd = .5),
+  i4 = rnorm(10, mean = 2, sd = .5),
+  i5 = rnorm(10, mean = 2, sd = .5),
+  i6 = rnorm(10, mean = 2, sd = .5)
+)
+rank_df_to_binary(mydata[, c("i1", "i2", "i3", "i4")], 4)
 #>    i12 i13 i14 i23 i24 i34
 #> 1    1   0   0   0   0   0
 #> 2    0   0   0   1   0   0
@@ -51,7 +53,7 @@ rank_df_to_binary(mydata[,c("i1","i2","i3","i4")],4)
 #> 8    1   0   1   0   1   1
 #> 9    0   0   0   1   0   0
 #> 10   0   0   0   1   1   0
-rank_df_to_binary(mydata,3)
+rank_df_to_binary(mydata, 3)
 #>    i12 i13 i23 i12.1 i13.1 i23.1
 #> 1    1   0   0     0     1     1
 #> 2    0   0   1     1     1     0

@@ -135,8 +135,10 @@ report_oneway(
   plot_diagnostics = FALSE,
   plot_means = FALSE
 )
-report_oneway(df = mtcars, dv = 2:4, iv = 9:10,
-              file = file.path(tempdir(), "anova_oneway_two_factor"))
+report_oneway(
+  df = mtcars, dv = 2:4, iv = 9:10,
+  file = file.path(tempdir(), "anova_oneway_two_factor")
+)
 report_oneway(df = mtcars, dv = 2:4, iv = 9, file = file.path(tempdir(), "anova_oneway_one_factor"))
 report_oneway(
   df = mtcars, dv = 2:4, iv = 9, file = file.path(tempdir(), "anova_oneway_one_factor"),

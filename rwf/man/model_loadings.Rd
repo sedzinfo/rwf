@@ -34,9 +34,9 @@ Pattern matrix: the unique effect of each factor on the item, with the
   varimax) the factors are uncorrelated and the two matrices are identical.
 }
 \examples{
-model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
-model_loadings(model=model,cut=NULL,matrix_type="pattern")
-model_loadings(model=model,cut=0.4,matrix_type="structure")
-model_loadings(model=model,cut=0.4,matrix_type="all",sort=FALSE)
+model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+model_loadings(model = model, cut = NULL, matrix_type = "pattern")
+model_loadings(model = model, cut = 0.4, matrix_type = "structure")
+model_loadings(model = model, cut = 0.4, matrix_type = "all", sort = FALSE)
 }
 \keyword{EFA}

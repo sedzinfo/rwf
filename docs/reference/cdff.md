@@ -1,12 +1,9 @@
 # Check dataframe (optimized)
 
-A faster equivalent of
-[`cdf`](https://sedzinfo.github.io/rwf/reference/cdf.md). Produces the
-same column-level diagnostic summary (except for the cases listed in
-Note) but computes every statistic, including UNIQUES and LEVELS, in a
-single pass over each column, builds the result without `rbind` calls,
-and removes the `gtools` and `plyr` dependencies. Recommended for large
-dataframes (\> 100k rows or \> 50 columns).
+Summarizes every column of a dataframe as
+[`cdf`](https://sedzinfo.github.io/rwf/reference/cdf.md) does, in one
+pass over each column, and writes the result to an Excel file when
+`file` is given.
 
 ## Usage
 
@@ -25,47 +22,58 @@ cdff(
 
 - df:
 
-  A `data.frame` to inspect. Accepts any column types: numeric, integer,
-  character, factor, logical, `Date`, `POSIXct`.
+  dataframe to inspect, with columns of any type: numeric, integer,
+  character, factor, logical, `Date` or `POSIXct`
 
 - name_length:
 
-  Integer. Maximum number of characters shown for column names and for
-  the MIN and MAX values in the printed output; longer strings are
-  truncated. The default is one third of the console width,
-  `getOption("width") / 3`.
+  maximum number of characters shown of the column names and of MIN and
+  MAX, a third of the console width by default
 
 - digits:
 
-  Integer. Number of decimal places used when rounding MEAN, MEDIAN, and
-  SD for numeric columns. Defaults to `2`.
+  number of decimal places of MEAN, MEDIAN and SD
 
 - nuniques:
 
-  Integer. If `> 0`, appends a UNIQUES column to the output, plus a
-  LEVELS column when at least one column is a factor. Columns with more
-  distinct entries than `nuniques` are summarized as `"N Uniques"` /
-  `"N Levels"`. Set to `0` to skip (faster). Defaults to `0`.
+  if above 0, adds the columns UNIQUES and LEVELS (see Details); 0
+  leaves them out, which is faster
 
 - parallel:
 
-  Logical. If `TRUE`, uses `future.apply` with a `multisession` plan
-  across all available cores. Recommended for wide dataframes (\> 100
-  columns) or very large `n`. Defaults to `FALSE`.
+  if `TRUE`, summarizes the columns in parallel on every available core,
+  which pays off for wide dataframes (over 100 columns) or many rows
 
 - file:
 
-  Character or `NULL`. If a string is provided, exports results to
-  `<file>.xlsx` with two sheets: `variables` and `summary`. Any existing
-  file with the same name is overwritten. Defaults to `NULL`.
+  output filename, without extension; an existing file of that name is
+  replaced
 
 ## Value
 
-Identical structure to
-[`cdf`](https://sedzinfo.github.io/rwf/reference/cdf.md): a named `list`
-with elements `$summary` and `$check`. See
-[`cdf`](https://sedzinfo.github.io/rwf/reference/cdf.md) for full field
-descriptions.
+named list of the whole-dataframe counts (`summary`) and the table of
+the columns (`check`), with the fields that
+[`cdf`](https://sedzinfo.github.io/rwf/reference/cdf.md) describes
+
+## Details
+
+A faster equivalent of
+[`cdf`](https://sedzinfo.github.io/rwf/reference/cdf.md). Produces the
+same column-level diagnostic summary (except for the cases listed in
+Note) but computes every statistic, including UNIQUES and LEVELS, in a
+single pass over each column, builds the result without `rbind` calls,
+and removes the `gtools` and `plyr` dependencies. Recommended for large
+dataframes (\> 100k rows or \> 50 columns).
+
+With `parallel = TRUE`, the columns are summarized with
+[`future.apply::future_lapply()`](https://future.apply.futureverse.org/reference/future_lapply.html)
+on a
+[`future::multisession`](https://future.futureverse.org/reference/multisession.html)
+plan with
+[`parallelly::availableCores()`](https://parallelly.futureverse.org/reference/availableCores.html)
+workers, which respects `options(mc.cores)`, and the caller's plan is
+restored when the function returns; otherwise with
+[`lapply()`](https://rdrr.io/r/base/lapply.html).
 
 ## Note
 
@@ -88,7 +96,7 @@ leaving out `NA` and `NaN`; RANGE still counts them.
 
 ``` r
 # cdff(df = mtcars, parallel = TRUE)
-cdff(df = change_data_type(mtcars, "factor"), nuniques = 3)
+cdff(df = change_data_type(df = mtcars, type = "factor"), nuniques = 3)
 #> $summary
 #>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
 #> 1      11   32   352     0    0   0  0   0 352     11
@@ -166,7 +174,7 @@ cdff(df = mtcars)
 #> 10  gear     0    0  0     32   0   0  32     3   3.69   4.00   0.74     3     5 numeric double numeric  FALSE
 #> 11  carb     0    0  0     32   0   0  32     6   2.81   2.00   1.62     1     8 numeric double numeric  FALSE
 #> 
-cdff(df = generate_missing(mtcars))
+cdff(df = generate_missing(df = mtcars))
 #> $summary
 #>   COLUMNS ROWS TOTAL EMPTY null NAN na INF FIN FACTOR
 #> 1      11   32   352     0    0   0 55   0 297      0
@@ -218,8 +226,8 @@ cdff(df = infert)
 #> 8 pooled.stratum     0    0  0    248   0   0 248    63 33.58     36 17.27    1   63 numeric  double numeric  FALSE
 #> 
 df <- data.frame(infert,
-  date = seq(as.Date("2010-1-1"),
-    as.Date("2020-1-1"),
+  date = seq(
+    from = as.Date("2010-1-1"), to = as.Date("2020-1-1"),
     length.out = nrow(infert)
   )
 )

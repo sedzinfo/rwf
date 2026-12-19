@@ -53,7 +53,7 @@ variable, containing the following columns:
 ## Examples
 
 ``` r
-file = file.path(tempdir(), "descriptives")
+file <- file.path(tempdir(), "descriptives")
 set.seed(123)
 df <- generate_missing(generate_factor(nrows = 10, ncols = 10), missing = 5)
 compute_frequencies(df = df)

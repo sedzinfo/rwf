@@ -18,11 +18,11 @@ Helper used by \code{plot_duplicate_y_axis} to mirror a grob's
   side of a plot.
 }
 \examples{
-p<-ggplot(mtcars,aes(x=wt,y=mpg))+
+p <- ggplot(mtcars, aes(x = wt, y = mpg)) +
   geom_point()
-g<-ggplot2::ggplotGrob(p)
-ylab<-g$grobs[[which(g$layout$name=="ylab-l")]]
-rwf:::plot_hinvert_title_grob(grob=ylab)
+g <- ggplot2::ggplotGrob(p)
+ylab <- g$grobs[[which(g$layout$name == "ylab-l")]]
+rwf:::plot_hinvert_title_grob(grob = ylab)
 }
 \keyword{functions}
 \keyword{internal}

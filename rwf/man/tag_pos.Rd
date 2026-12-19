@@ -16,15 +16,15 @@ list with \code{POStagged}, the text with a tag after each word, and \code{POSta
 Tags the part of speech of every word with the openNLP maximum entropy tagger.
 }
 \examples{
-text1<-"word_one word_two word_three"
-text2<-"word_three word_four word_six"
-text3<-"All the Lorem Ipsum generators on the Internet tend to repeat predefined 
+text1 <- "word_one word_two word_three"
+text2 <- "word_three word_four word_six"
+text3 <- "All the Lorem Ipsum generators on the Internet tend to repeat predefined 
 chunks as necessary, making this the first true generator on the Internet."
-text4<-"It uses a dictionary of over 200 Latin words, combined with a handful of 
+text4 <- "It uses a dictionary of over 200 Latin words, combined with a handful of 
 model sentence structures, to generate Lorem Ipsum which looks reasonable."
-text5<-"The generated Lorem Ipsum is therefore always free from repetition, 
+text5 <- "The generated Lorem Ipsum is therefore always free from repetition, 
 injected humour, or non-characteristic words etc."
-text<-c(text1,text2,text3,text4,text5)
+text <- c(text1, text2, text3, text4, text5)
 tag_pos(text)
 }
 \keyword{NLP}

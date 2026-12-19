@@ -78,8 +78,8 @@ DMatrix objects.
 
 ``` r
 # Example with the 'infert' dataset
-infert_formula<-formula(case~education+spontaneous+induced)
-result<-k_sample(df=infert,k=10,model_formula=infert_formula)
+infert_formula <- formula(case ~ education + spontaneous + induced)
+result <- k_sample(df = infert, k = 10, model_formula = infert_formula)
 #> Fold Cases: 1 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
 #> Fold Cases: 2 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
 #> Fold Cases: 3 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
@@ -92,8 +92,8 @@ result<-k_sample(df=infert,k=10,model_formula=infert_formula)
 #> Fold Cases: 10 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
 
 # Example with the 'mtcars' dataset
-model_formula<-formula(mpg~cyl+disp+hp+drat+wt+qsec+vs+am+gear+carb)
-result<-k_sample(df=mtcars,k=10,model_formula=model_formula)
+model_formula <- formula(mpg ~ cyl + disp + hp + drat + wt + qsec + vs + am + gear + carb)
+result <- k_sample(df = mtcars, k = 10, model_formula = model_formula)
 #> Fold Cases: 1 Train: 2 Test: 1 Validation: 1 Total: 4 Unique Train: 2 Unique Test: 1 Unique Validation: 1 
 #> Fold Cases: 2 Train: 1 Test: 1 Validation: 1 Total: 3 Unique Train: 1 Unique Test: 1 Unique Validation: 1 
 #> Fold Cases: 3 Train: 1 Test: 1 Validation: 1 Total: 3 Unique Train: 1 Unique Test: 1 Unique Validation: 1 

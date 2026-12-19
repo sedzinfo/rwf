@@ -189,7 +189,6 @@ export(symmetric_matrix)
 export(tag_pos)
 export(ts_smoothing)
 export(write_txt)
-import(future.apply)
 import(ggfortify)
 import(ggplot2)
 import(grid)
@@ -208,7 +207,6 @@ importFrom(car,
 )
 importFrom(ez,ezANOVA)
 importFrom(future,
-  availableCores,
   multisession,
   plan,
   sequential
@@ -328,6 +326,7 @@ importFrom(pROC,
   roc
 )
 importFrom(parallel,detectCores)
+importFrom(parallelly,availableCores)
 importFrom(plyr,
   ddply,
   ldply,
@@ -335,7 +334,9 @@ importFrom(plyr,
   rbind.fill
 )
 importFrom(psych,
+  KMO,
   corr.test,
+  cortest.bartlett,
   describe,
   dummy.code,
   fa,

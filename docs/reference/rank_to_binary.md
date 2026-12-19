@@ -34,13 +34,15 @@ does not
 
 ``` r
 set.seed(12345)
-mydata<-data.frame(i1=round(rnorm(10,mean=2,sd=1),2),
-                   i2=round(rnorm(10,mean=2,sd=1),2),
-                   i3=round(rnorm(10,mean=2,sd=1),2),
-                   i4=round(rnorm(10,mean=2,sd=1),2),
-                   i5=round(rnorm(10,mean=2,sd=1),2),
-                   i6=round(rnorm(10,mean=2,sd=1),2))
-rank_to_binary(mydata[,c("i1","i2","i3")],items=3)
+mydata <- data.frame(
+  i1 = round(rnorm(10, mean = 2, sd = 1), 2),
+  i2 = round(rnorm(10, mean = 2, sd = 1), 2),
+  i3 = round(rnorm(10, mean = 2, sd = 1), 2),
+  i4 = round(rnorm(10, mean = 2, sd = 1), 2),
+  i5 = round(rnorm(10, mean = 2, sd = 1), 2),
+  i6 = round(rnorm(10, mean = 2, sd = 1), 2)
+)
+rank_to_binary(mydata[, c("i1", "i2", "i3")], items = 3)
 #>       i12 i13 i23
 #>  [1,]   1   0   0
 #>  [2,]   0   0   1
@@ -52,7 +54,7 @@ rank_to_binary(mydata[,c("i1","i2","i3")],items=3)
 #>  [8,]   1   0   0
 #>  [9,]   0   0   1
 #> [10,]   0   0   1
-rank_to_binary(mydata[,c("i1","i2","i3")],items=3,reverse=FALSE)
+rank_to_binary(mydata[, c("i1", "i2", "i3")], items = 3, reverse = FALSE)
 #>       i12 i13 i23
 #>  [1,]   0   1   1
 #>  [2,]   1   1   0
@@ -64,7 +66,7 @@ rank_to_binary(mydata[,c("i1","i2","i3")],items=3,reverse=FALSE)
 #>  [8,]   0   1   1
 #>  [9,]   1   1   0
 #> [10,]   1   1   0
-rank_to_binary(mydata,items=3)
+rank_to_binary(mydata, items = 3)
 #>       i12 i13 i23
 #>  [1,]   1   0   0
 #>  [2,]   0   0   1

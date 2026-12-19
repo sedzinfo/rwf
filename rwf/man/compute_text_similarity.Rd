@@ -18,24 +18,24 @@ one-row data frame: \code{tversky}, \code{intersect} (number of shared words), \
 Compares two vectors of words: their Tversky index, the words they share and the words found in only one of them.
 }
 \examples{
-text1<-"word_one word_two word_three"
-text2<-"word_three word_four word_six"
-text3<-"All the Lorem Ipsum generators on the Internet tend to repeat predefined 
+text1 <- "word_one word_two word_three"
+text2 <- "word_three word_four word_six"
+text3 <- "All the Lorem Ipsum generators on the Internet tend to repeat predefined 
 chunks as necessary, making this the first true generator on the Internet."
-text4<-"It uses a dictionary of over 200 Latin words, combined with a handful of 
+text4 <- "It uses a dictionary of over 200 Latin words, combined with a handful of 
 model sentence structures, to generate Lorem Ipsum which looks reasonable."
-text5<-"The generated Lorem Ipsum is therefore always free from repetition, 
+text5 <- "The generated Lorem Ipsum is therefore always free from repetition, 
 injected humour, or non-characteristic words etc."
-text<-c(text1,text2,text3,text4,text5)
-text<-unlist(strsplit(text,split=" "))
-text1<-unlist(strsplit(text1,split=" "))
-text2<-unlist(strsplit(text2,split=" "))
-text3<-unlist(strsplit(text3,split=" "))
-text4<-unlist(strsplit(text4,split=" "))
-text5<-unlist(strsplit(text5,split=" "))
-compute_text_similarity(text1,text1)
-compute_text_similarity(text1,text2)
-compute_text_similarity(text1,text3)
-compute_text_similarity(text1,text4)
+text <- c(text1, text2, text3, text4, text5)
+text <- unlist(strsplit(text, split = " "))
+text1 <- unlist(strsplit(text1, split = " "))
+text2 <- unlist(strsplit(text2, split = " "))
+text3 <- unlist(strsplit(text3, split = " "))
+text4 <- unlist(strsplit(text4, split = " "))
+text5 <- unlist(strsplit(text5, split = " "))
+compute_text_similarity(text1, text1)
+compute_text_similarity(text1, text2)
+compute_text_similarity(text1, text3)
+compute_text_similarity(text1, text4)
 }
 \keyword{NLP}

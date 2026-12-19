@@ -16,7 +16,7 @@ data frame with one row per text: \code{words}, the mean, standard deviation, ma
 Counts the words of each text and summarizes their length in characters and their spelling errors.
 }
 \examples{
-text<-"There are many variations of passages of Lorem Ipsum available,
+text <- "There are many variations of passages of Lorem Ipsum available,
 but the majority have suffered alteration in some form, by injected humour,
 or randomised words which don't look even slightly believable."
 stat_word_char(text)

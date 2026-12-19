@@ -22,7 +22,7 @@ vector of probabilities, one for each value of \code{eta}
 Computes the probability of a binary outcome at each ability level, from the threshold, loading and error variance of a Thurstonian item.
 }
 \examples{
-icc_cfa(seq(-6,6,.1),1,1,1)
+icc_cfa(seq(-6, 6, .1), 1, 1, 1)
 }
 \keyword{irt}
 \keyword{tirt}

@@ -80,8 +80,10 @@ recomputes \code{kendall_w} in each resample and takes the
 \examples{
 form <- formula(uptake ~ conc | Plant)
 friedman.test(formula = form, data = df_co2)
-rstatix::friedman_effsize(df_co2, form, ci = TRUE, conf.level = 0.95,
-                          ci.type = "perc", nboot = 100)
+rstatix::friedman_effsize(df_co2, form,
+  ci = TRUE, conf.level = 0.95,
+  ci.type = "perc", nboot = 100
+)
 effectsize::kendalls_w(form, data = df_co2)
 compute_friedman_test(formula = form, df = df_co2)
 set.seed(1)
