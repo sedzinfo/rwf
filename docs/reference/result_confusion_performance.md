@@ -90,16 +90,18 @@ at the optimal cut-off.
 
 ``` r
 # Example with numeric class labels
-df<-data.frame(matrix(.999,ncol=2,nrow=2))
-correlation_matrix<-as.matrix(df)
-diag(correlation_matrix)<-1
-df<-generate_correlation_matrix(correlation_matrix,nrows=1000)
-df$X1<-ifelse(abs(df$X1) < 1,0,1)
-df$X2<-abs(df$X2)
-df$X2<-(df$X2-min(df$X2))/(max(df$X2)-min(df$X2))
-result_confusion_performance(observed=round(abs(df$X1),0),
-                             predicted=abs(df$X2),
-                             step=0.01)
+df <- data.frame(matrix(.999, ncol = 2, nrow = 2))
+correlation_matrix <- as.matrix(df)
+diag(correlation_matrix) <- 1
+df <- generate_correlation_matrix(correlation_matrix, nrows = 1000)
+df$X1 <- ifelse(abs(df$X1) < 1, 0, 1)
+df$X2 <- abs(df$X2)
+df$X2 <- (df$X2 - min(df$X2)) / (max(df$X2) - min(df$X2))
+result_confusion_performance(
+  observed = round(abs(df$X1), 0),
+  predicted = abs(df$X2),
+  step = 0.01
+)
 #> $plot_performance
 
 #> 

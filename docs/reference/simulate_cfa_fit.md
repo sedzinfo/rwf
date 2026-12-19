@@ -88,13 +88,14 @@ A list of two elements:
 ## Examples
 
 ``` r
-file = file.path(tempdir(), "report")
+file <- file.path(tempdir(), "report")
 model_sim <- "LATENT =~ 1*X1 + 0.5*X2 + 1.5*X3 + 1.5*X4 + X5"
 model <- "LATENT =~ X1 + X2 + X3 + X4 + X5"
 # Coefficient-based: generate data from known population parameters
 result <- simulate_cfa_fit(
   model_sim = model_sim, model = model,
-  minnobs = 50, maxnobs = 1000, stepping = 100, file = file)
+  minnobs = 50, maxnobs = 1000, stepping = 100, file = file
+)
 
 
 
