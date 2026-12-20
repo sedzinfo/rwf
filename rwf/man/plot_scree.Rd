@@ -2,18 +2,26 @@
 % Please edit documentation in R/GLM_EFA.R
 \name{plot_scree}
 \alias{plot_scree}
-\title{Scree plot displaying the Kaiser and Jolliffe criteria for factor extraction}
+\title{Plot eigenvalues as a scree plot}
 \usage{
-plot_scree(df, base_size = 15, title = "", color = c("#5F2C91", "#5E912C"))
+plot_scree(
+  df,
+  base_size = 15,
+  title = "",
+  color = c("#5F2C91", "#5E912C"),
+  correlation = NULL
+)
 }
 \arguments{
-\item{df}{dataframe}
+\item{df}{dataframe; not needed when \code{correlation} is given}
 
 \item{base_size}{base font size}
 
-\item{title}{plot title}
+\item{title}{text added to the plot title}
 
-\item{color}{color of line and point outline}
+\item{color}{two colors: the eigenvalues and the Kaiser line, then the Jolliffe line}
+
+\item{correlation}{correlation matrix to use instead of the Pearson correlations of \code{df}, such as \code{model$r} of a psych model}
 }
 \value{
 ggplot object
@@ -21,7 +29,12 @@ ggplot object
 \description{
 Plots the eigenvalues of the correlation matrix, with lines at 1 (Kaiser criterion) and 0.7 (Jolliffe criterion).
 }
+\details{
+The number of factors each criterion suggests is the number of eigenvalues \eqn{\lambda_j} of the correlation matrix above its line:
+\deqn{k_{Kaiser} = \sum_j [\lambda_j > 1], \quad k_{Jolliffe} = \sum_j [\lambda_j > 0.7]}
+}
 \examples{
 plot_scree(df = mtcars, title = "", base_size = 15)
+plot_scree(correlation = stats::cor(mtcars, method = "spearman"), title = "(Spearman)")
 }
 \keyword{EFA}

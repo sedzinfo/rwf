@@ -2,26 +2,26 @@
 % Please edit documentation in R/GLM_EFA.R
 \name{model_loadings}
 \alias{model_loadings}
-\title{Pattern and structure matrix}
+\title{Tabulate pattern and structure loadings}
 \usage{
 model_loadings(model, cut = NULL, matrix_type = "pattern", sort = TRUE, ...)
 }
 \arguments{
 \item{model}{psych EFA model}
 
-\item{cut}{cut point for loadings}
+\item{cut}{cut point for loadings; when NULL, the critical loading for the sample size (see \code{\link{compute_critical_loading}})}
 
-\item{matrix_type}{"pattern" "structure" "all"}
+\item{matrix_type}{"pattern", "structure" or "all"}
 
-\item{sort}{if TRUE it will sort loadings}
+\item{sort}{when TRUE, sorts the items as \code{psych::fa.sort} does}
 
 \item{...}{arguments passed to psych::fa.sort}
 }
 \value{
-data frame with the matrix type, the variable and one column per factor; loadings below \code{cut} are empty strings
+data frame with the matrix type, the variable and one column per factor; loadings below \code{cut} are NA, so the table stays numeric
 }
 \description{
-Returns the pattern or structure loadings of a psych EFA model as a table, leaving loadings below the cut point blank.
+Tabulates the pattern or structure loadings of a psych EFA model, leaving loadings below the cut point empty.
 }
 \note{
 Pattern matrix: the unique effect of each factor on the item, with the

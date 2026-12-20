@@ -10,24 +10,27 @@ plot_loadings(
   title = "",
   base_size = 10,
   color = c("#5E912C", "white", "#5F2C91"),
-  sort = TRUE
+  sort = TRUE,
+  print_plot = TRUE
 )
 }
 \arguments{
 \item{model}{psych EFA model}
 
-\item{matrix_type}{"pattern" "structure"}
+\item{matrix_type}{"pattern" or "structure"}
 
-\item{title}{plot title}
+\item{title}{text added to the title of the bar charts}
 
 \item{base_size}{base font size}
 
-\item{color}{color ranges for heatmap}
+\item{color}{three colors: negative values, zero and positive values}
 
-\item{sort}{TRUE or FALSE sort loadings}
+\item{sort}{when TRUE, sorts the items as \code{psych::fa.sort} does}
+
+\item{print_plot}{when TRUE, prints the plots}
 }
 \value{
-list with \code{correlation_loadings}, the correlation heatmap beside the stacked loadings, and \code{plot_barplot}, the loadings of each factor; the plots are printed and the list is returned invisibly
+list with \code{correlation_loadings}, the correlation heatmap beside the stacked loadings, and \code{plot_barplot}, the loadings of each factor, returned invisibly
 }
 \description{
 Plots the loadings of a psych EFA model as bar charts, next to a heatmap of the correlation matrix.
@@ -47,7 +50,7 @@ cm <- matrix(
   ),
   ncol = 6, nrow = 6
 )
-df1 <- generate_correlation_matrix(cm, nrows = 10000)
+df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
 model1 <- psych::fa(df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
 plot_loadings(model = model1, matrix_type = "pattern", base_size = 30)
 cm <- matrix(
@@ -61,7 +64,7 @@ cm <- matrix(
   ),
   ncol = 6, nrow = 6
 )
-df1 <- generate_correlation_matrix(cm, nrows = 10000)
+df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
 model2 <- psych::fa(df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
 plot_loadings(model = model2, matrix_type = "pattern", base_size = 30)
 cm <- matrix(
@@ -75,7 +78,7 @@ cm <- matrix(
   ),
   ncol = 6, nrow = 6
 )
-df1 <- generate_correlation_matrix(cm, nrows = 10000)
+df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
 model3 <- psych::fa(df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
 plot_loadings(model = model3, matrix_type = "pattern", base_size = 10)
 }

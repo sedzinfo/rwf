@@ -26,30 +26,36 @@ report_efa(
 
 \item{h}{height of pdf file}
 
-\item{cut}{cut point for loadings}
+\item{cut}{cut point for loadings: smaller loadings are left blank in the loadings sheet and are not salient in the item checks; when 0, all loadings are shown, and when 0 or NULL the item checks use the critical loading for the sample size (Hair et al., 2010)}
 
 \item{base_size}{base font size}
 
 \item{scores}{if TRUE it will output factor scores in excel file}
 }
 \value{
-list of tables: \code{correlations}, \code{npobs}, \code{residual_stats}, \code{determinant_test}, \code{bartlett_test} and \code{kmo_test}; also \code{loadings}, \code{instruction_loading_critical_values} and \code{weights} when the model has eigenvalues, and \code{scores} when \code{scores=TRUE}
+list of tables: \code{correlations}, \code{npobs}, \code{residual_stats}, \code{residual_pairs}, \code{determinant_test}, \code{bartlett_test}, \code{kmo_test}, \code{fit_index}, \code{item_checks}, \code{communalities}, \code{eigenvalues}, \code{sample_size}, \code{reliability}, \code{score_adequacy} (NULL when the model has no factor score R square), \code{call} with the model settings, and \code{plots} (the plots of the PDF file, which are not printed); also \code{loadings}, \code{factor_correlations} (oblique rotations), \code{parallel_analysis}, \code{instruction_loading_critical_values} and \code{weights} when the model has eigenvalues, and \code{scores} when \code{scores=TRUE}
 }
 \description{
 Reports a psych EFA model with its plots, loadings, residuals, Bartlett's test, determinant and KMO, and writes them to PDF and Excel files when \code{file} is given.
 }
 \details{
 Every sheet of the Excel file has help comments: on the column headers, or on the first cell when the columns are items or factors.
-With \eqn{p} items, \eqn{N} cases, observed correlations \eqn{r_{ij}}, residual correlations \eqn{r^*_{ij}}, loadings \eqn{a_{ik}} and communalities \eqn{h^2_i}, the item statistics are
+With \eqn{p} items, \eqn{k} factors, \eqn{N} cases, observed correlations \eqn{r_{ij}}, residual correlations \eqn{r^*_{ij}}, loadings \eqn{a_{ik}} and communalities \eqn{h^2_i}, the item statistics are
 \deqn{complexity_i = \frac{(\sum_k a_{ik}^2)^2}{\sum_k a_{ik}^4}, \quad u_i = 1 - h^2_i}
-Bartlett's test of sphericity and the Kaiser-Meyer-Olkin measure of sampling adequacy, with \eqn{R} the correlation matrix and \eqn{q_{ij}} the partial correlations, are
+Bartlett's test of sphericity and the Kaiser-Meyer-Olkin measure of sampling adequacy, with \eqn{R} the correlation matrix the model analyzed (\code{model$r}, polychoric when the model is), \eqn{N} the number of cases (with missing data, the harmonic mean of the pairwise numbers of cases) and \eqn{q_{ij}} the partial correlations, are
 \deqn{\chi^2 = -\left(N - 1 - \frac{2p + 5}{6}\right) \log |R|, \quad df = \frac{p(p - 1)}{2}, \quad MSA = \frac{\sum_{i \ne j} r_{ij}^2}{\sum_{i \ne j} r_{ij}^2 + \sum_{i \ne j} q_{ij}^2}}
+The model chi square uses the maximum likelihood fitting function \eqn{F} for any extraction method, with \eqn{\hat{R}} the reproduced correlation matrix with ones in its diagonal:
+\deqn{\chi^2 = \left(N - 1 - \frac{2p + 5}{6} - \frac{2k}{3}\right) F, \quad F = \mathrm{tr}(\hat{R}^{-1} R) - \log |\hat{R}^{-1} R| - p, \quad df = \frac{p(p - 1)}{2} - pk + \frac{k(k - 1)}{2}}
 psych computes the fit indices from the model chi square \eqn{\chi^2} with \eqn{df} degrees of freedom, the chi square \eqn{\chi^2_0} of the null model with \eqn{df_0 = p(p - 1) / 2}, and the empirical chi square \eqn{\chi^2_e = N \sum_{i < j} r^{*2}_{ij}}:
 \deqn{RMSEA = \sqrt{\max\left(\frac{\chi^2}{df N} - \frac{1}{N - 1}, 0\right)}, \quad CFI = \frac{\max(\chi^2_0 - df_0, 0) - \max(\chi^2 - df, 0)}{\max(\chi^2_0 - df_0, 0)}}
 \deqn{RMS = \sqrt{\frac{2 \sum_{i < j} r^{*2}_{ij}}{p(p - 1)}}, \quad CRMS = \sqrt{\frac{\sum_{i < j} r^{*2}_{ij}}{df}}}
 \deqn{BIC = \chi^2 - df \log N, \quad SABIC = \chi^2 - df \log \frac{N + 2}{24}, \quad EBIC = \chi^2_e - df \log N, \quad ESABIC = \chi^2_e - df \log \frac{N + 2}{24}}
 \deqn{fit = 1 - \frac{\sum_{i, j} r^{*2}_{ij}}{\sum_{i, j} r^2_{ij}}, \quad fit.off = 1 - \frac{\sum_{i \ne j} r^{*2}_{ij}}{\sum_{i \ne j} r^2_{ij}}}
-With missing data, psych weights each squared correlation by its number of pairwise observations and uses their harmonic mean for \eqn{N}.
+With missing data, psych weights each squared residual by its number of pairwise observations in \eqn{\chi^2_e}, and uses the harmonic mean of the pairwise counts for \eqn{N} in RMS, CRMS, EBIC and ESABIC; the model chi square, RMSEA, TLI, CFI, BIC and SABIC use the number of rows.
+The factor score adequacy uses the multiple R square of the factor scores with each factor, \eqn{R^2}, giving their correlation \eqn{\rho = \sqrt{R^2}} and the minimum correlation between two equally valid sets of scores, \eqn{\rho_{min} = 2R^2 - 1} (Guttman, 1955).
+The sample size sheet gives \eqn{N / p}, the cases per item, and the mean communality, which says more about the sample a solution needs (MacCallum et al., 1999).
+When the sample size is unknown, as for a correlation matrix without \code{n.obs}, the item checks use .40 as the salient loading cut unless \code{cut} is given.
+The parallel analysis, the item checks and the reliability of each factor are explained on the help pages of \code{\link{compute_parallel_analysis}}, \code{\link{compute_item_checks}} and \code{\link{compute_factor_reliability}}.
 }
 \note{
 Orthogonal=varimax, Oblique=oblimin \cr
@@ -57,26 +63,10 @@ Correlations above .8 between items suggest multicollinearity.
 }
 \examples{
 model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minres", oblique.scores = TRUE)
-report_efa(model = model, df = mtcars, file = file.path(tempdir(), "efa"))
-model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "uls", oblique.scores = TRUE)
-report_efa(model = model, df = mtcars)
-model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "ols", oblique.scores = TRUE)
-report_efa(model = model, df = mtcars)
-model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "wls", oblique.scores = TRUE)
-report_efa(model = model, df = mtcars)
-model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "gls", oblique.scores = TRUE)
-report_efa(model = model, df = mtcars)
-model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
-report_efa(model = model, df = mtcars)
-model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "ml", oblique.scores = TRUE)
-report_efa(model = model, df = mtcars)
-model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minchi", oblique.scores = TRUE)
-report_efa(model = model, df = mtcars)
-model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minrank", oblique.scores = TRUE)
-report_efa(model = model, df = mtcars)
-model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "old.min", oblique.scores = TRUE)
-report_efa(model = model, df = mtcars)
-model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "alpha", oblique.scores = TRUE)
-# report_efa(model=model,df=mtcars)
+efa <- report_efa(model = model, df = mtcars, file = file.path(tempdir(), "efa"))
+efa$item_checks
+model <- psych::fa(mtcars, nfactors = 2, rotate = "varimax", fm = "ml")
+efa <- report_efa(model = model, df = mtcars)
+efa$plots$plot_loadings_pattern
 }
 \keyword{EFA}
