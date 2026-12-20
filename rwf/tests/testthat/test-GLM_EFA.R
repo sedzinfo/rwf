@@ -70,17 +70,27 @@ test_that("model_loadings sorts like psych::fa.sort and blanks loadings below th
   cut <- model_loadings(model, cut = 0.5, matrix_type = "pattern", sort = FALSE)
   numeric_loadings <- round(unclass(model$loadings), 2)
   factors <- colnames(numeric_loadings)
-  blanks <- as.matrix(cut[factors]) == ""
+  # loadings below the cut are NA, and the loadings stay numeric
+  blanks <- is.na(as.matrix(cut[factors]))
   expect_equal(unname(blanks), unname(abs(numeric_loadings) < 0.5))
+  expect_true(all(vapply(cut[factors], is.numeric, logical(1))))
 })
 
 test_that("model_loadings uses the sample-size table when cut is NULL", {
   model <- psych::fa(mtcars, nfactors = 2, rotate = "varimax", fm = "ml")
   rwf <- model_loadings(model, cut = NULL, matrix_type = "pattern", sort = FALSE)
-  # 32 observations is closest to the n = 50 entry, whose critical loading is .75
+  # 32 observations is below the n = 50 entry, whose critical loading is .75
   numeric_loadings <- round(unclass(model$loadings), 2)
-  blanks <- as.matrix(rwf[colnames(numeric_loadings)]) == ""
+  blanks <- is.na(as.matrix(rwf[colnames(numeric_loadings)]))
   expect_equal(unname(blanks), unname(abs(numeric_loadings) < 0.75))
+})
+
+test_that("compute_critical_loading takes the largest tabled sample size reached", {
+  expect_equal(
+    compute_critical_loading(n = c(32, 50, 55, 96, 100, 349, 350, 2800)),
+    c(.75, .75, .75, .60, .55, .35, .30, .30)
+  )
+  expect_true(is.na(compute_critical_loading(n = NA)))
 })
 
 test_that("model_loadings all stacks the pattern and structure matrices", {
@@ -134,7 +144,7 @@ test_that("plot_scree plots the eigenvalues of the correlation matrix and the Ka
   expect_s3_class(p, "ggplot")
   built <- expect_no_error(ggplot2::ggplot_build(p))
   eigenvalues <- eigen(stats::cor(mtcars))$values
-  expect_equal(p$data$eigenvalues, eigenvalues)
+  expect_equal(p$data$eigenvalue, eigenvalues)
   expect_equal(p$data$x, seq_along(eigenvalues))
   label <- p$layers[[5]]$aes_params$label
   if (is.null(label)) label <- p$layers[[5]]$data$label
@@ -147,7 +157,7 @@ test_that("plot_scree uses pairwise correlations when data are missing", {
   df$mpg[c(1, 4)] <- NA
   df$hp[7] <- NA
   p <- plot_scree(df = df)
-  expect_equal(p$data$eigenvalues, eigen(stats::cor(df, use = "pairwise.complete.obs"))$values)
+  expect_equal(p$data$eigenvalue, eigen(stats::cor(df, use = "pairwise.complete.obs"))$values)
   expect_no_error(ggplot2::ggplot_build(p))
 })
 
@@ -175,8 +185,8 @@ test_that("plot_loadings bar heights are the absolute loadings", {
   plots <- quietly(plot_loadings(model = model, matrix_type = "pattern", sort = FALSE))
   bars <- plots$plot_barplot$data
   reference <- round(unclass(model$loadings), 2)
-  expected <- reference[cbind(match(bars$variable, rownames(reference)), match(as.character(bars$Factor), colnames(reference)))]
-  expect_equal(as.numeric(bars$Loading), expected)
+  expected <- reference[cbind(match(bars$variable, rownames(reference)), match(as.character(bars$factor_name), colnames(reference)))]
+  expect_equal(as.numeric(bars$loading), expected)
 })
 
 test_that("plot_loadings requires a matrix type", {
@@ -192,8 +202,9 @@ test_that("report_efa adequacy tests match psych::cortest.bartlett, psych::KMO a
   model <- psych::fa(mtcars, nfactors = 2, rotate = "varimax", fm = "minres")
   rwf <- quietly(report_efa(model = model, df = mtcars))
   expect_named(rwf, c(
-    "correlations", "npobs", "residual_stats", "determinant_test", "bartlett_test",
-    "kmo_test", "loadings", "instruction_loading_critical_values", "weights"
+    "correlations", "npobs", "residual_stats", "residual_pairs", "determinant_test", "bartlett_test",
+    "kmo_test", "fit_index", "item_checks", "communalities", "eigenvalues", "sample_size", "reliability",
+    "score_adequacy", "call", "plots", "loadings", "parallel_analysis", "instruction_loading_critical_values", "weights"
   ))
 
   r <- stats::cor(mtcars)
@@ -247,8 +258,21 @@ test_that("report_efa returns factor scores on request and handles missing data"
   expect_equal(rwf$scores, model$scores)
   r <- stats::cor(df, use = "pairwise.complete.obs")
   expect_equal(rwf$determinant_test$determinant, det(r))
-  expect_equal(rwf$bartlett_test[["x_squared[bartlett]"]], psych::cortest.bartlett(r, n = nrow(df))$chisq)
+  # with missing data Bartlett's N is the harmonic mean of the pairwise numbers of cases
+  expect_equal(rwf$bartlett_test[["x_squared[bartlett]"]], psych::cortest.bartlett(r, n = model$nh)$chisq)
   expect_equal(unique(rwf$kmo_test$Overall_MSA), psych::KMO(df)$MSA)
+})
+
+test_that("report_efa adequacy tests and scree plot use the matrix the model analyzed", {
+  local_null_device_efa()
+  model <- psych::fa(mtcars, nfactors = 2, rotate = "varimax", fm = "minres", cor = "spearman")
+  rwf <- quietly(report_efa(model = model, df = mtcars))
+  r <- stats::cor(mtcars, method = "spearman")
+  expect_equal(rwf$determinant_test$determinant, det(r))
+  expect_equal(rwf$bartlett_test[["x_squared[bartlett]"]], psych::cortest.bartlett(r, n = nrow(mtcars))$chisq)
+  expect_equal(unique(rwf$kmo_test$Overall_MSA), psych::KMO(r)$MSA)
+  scree <- plot_scree(correlation = r)
+  expect_equal(scree$data$eigenvalue, eigen(r)$values)
 })
 
 test_that("report_efa writes pdf and xlsx output", {
@@ -261,8 +285,60 @@ test_that("report_efa writes pdf and xlsx output", {
   expect_true(file.exists(paste0(file, ".pdf")))
   expect_true(file.exists(paste0(file, ".xlsx")))
   expect_true(all(c(
-    "r", "n", "residual stats", "fit_index", "loadings", "weights", "determinant",
-    "bartlett test", "msa", "communalities", "scores", "call"
+    "r", "n", "sample size", "residual stats", "residual pairs", "fit_index", "parallel analysis", "loadings",
+    "item checks", "reliability", "score adequacy", "weights", "determinant", "bartlett test", "msa",
+    "communalities", "eigenvalues", "scores", "call"
   ) %in%
     openxlsx::getSheetNames(paste0(file, ".xlsx"))))
+})
+
+test_that("compute_factor_reliability matches psych::alpha on the reversed items", {
+  model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minres")
+  rwf <- compute_factor_reliability(model = model, cut = 0.4)
+  checks <- compute_item_checks(model = model, cut = 0.4)$items
+  expect_equal(rwf$factor, colnames(unclass(model$loadings)))
+  for (i in seq_len(nrow(rwf))) {
+    items <- rownames(checks)[checks$salient_loadings > 0 & checks$primary_factor == rwf$factor[i]]
+    expect_equal(rwf$items[i], length(items))
+    if (length(items) > 1) {
+      lambda <- unclass(model$loadings)[items, rwf$factor[i]]
+      r <- model$r[items, items] * outer(sign(lambda), sign(lambda))
+      expect_equal(rwf$alpha[i], suppressWarnings(psych::alpha(r)$total$std.alpha))
+      expect_equal(rwf$omega[i], sum(abs(lambda))^2 / sum(r))
+    }
+  }
+})
+
+test_that("report_efa returns score adequacy, sample size, model settings and plots", {
+  local_null_device_efa()
+  df <- mtcars
+  df$mpg[c(1, 5)] <- NA
+  df$wt[9] <- NA
+  model <- psych::fa(df, nfactors = 2, rotate = "varimax", fm = "minres")
+  rwf <- quietly(report_efa(model = model, df = df))
+  expect_equal(rwf$score_adequacy$r2, unname(model$R2))
+  expect_equal(rwf$score_adequacy$minimum_correlation, unname(2 * model$R2 - 1))
+  expect_equal(rwf$sample_size$complete_cases, 29)
+  expect_equal(rwf$sample_size$harmonic_n, model$nh)
+  expect_equal(rwf$sample_size$missing_percent, 100 * 3 / (32 * 11))
+  expect_equal(rwf$call$fm, "minres")
+  expect_equal(rwf$call$rotation, "varimax")
+  expect_equal(rwf$eigenvalues$e.values, model$e.values)
+  expect_named(rwf$plots, c(
+    "plot_scree", "plot_parallel_analysis", "plot_loadings_structure", "plot_barplot_structure",
+    "plot_loadings_pattern", "plot_barplot_pattern", "plot_residual_histogram"
+  ))
+})
+
+test_that("report_efa works for principal() models and correlation matrices without n.obs", {
+  local_null_device_efa()
+  pc <- psych::principal(mtcars, nfactors = 2, rotate = "varimax")
+  rwf <- quietly(report_efa(model = pc, df = mtcars))
+  expect_true(is.na(rwf$fit_index$RMSEA))
+  expect_equal(as.matrix(rwf$correlations[1:ncol(mtcars), -1]), pc$r - pc$residual, ignore_attr = TRUE)
+  expect_equal(rwf$call$fm, "principal components")
+  model <- psych::fa(stats::cor(mtcars), nfactors = 2, rotate = "varimax")
+  expect_warning(rwf <- report_efa(model = model, df = stats::cor(mtcars)), "sample size is unknown")
+  expect_true(is.na(rwf$sample_size$n))
+  expect_true(is.na(rwf$bartlett_test[["x_squared[bartlett]"]]))
 })
