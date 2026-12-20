@@ -2,10 +2,8 @@
 
 ## Package
 
-- **`rwf/rwf/R` is behind `working_functions`**: the restyle of 2026-12-12 (7c8a839) is only
-  in `working_functions`. Run `generate_package.R`, then rebuild the site. The `report_efa()`
-  work of 2026-12-20 in [GLM_EFA.R](working_functions/GLM_EFA.R) is there too, and
-  `tests/testthat/test-GLM_EFA.R` already tests it, so those tests fail until the copy.
+- **Site**: rebuild it. The five functions added to GLM_EFA.R on 2026-12-20, such as
+  `compute_critical_loading()`, have no help page there yet.
 - **pwf**: port the GLM_EFA.R work of 2026-12-20 to `pwf/src/pwf/glm_efa.py`: help comments on
   every sheet, Kaiser's (1974) MSA labels, adequacy tests on `model$r` with the harmonic N,
   `compute_parallel_analysis()`, `plot_parallel_analysis()`, `compute_item_checks()`,
