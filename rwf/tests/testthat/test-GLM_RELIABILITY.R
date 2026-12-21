@@ -74,6 +74,19 @@ test_that("compute_alpha_diagnostics item-total correlations agree with a direct
   }
 })
 
+test_that("compute_alpha_diagnostics matches psych::alpha with missing answers", {
+  items <- bfi_reversed()[, paste0("C", 1:5)]
+  set.seed(12345)
+  for (i in seq_along(items)) {
+    items[sample(nrow(items), 100), i] <- NA
+  }
+  rwf <- compute_alpha_diagnostics(df = items)
+  reference <- psych::alpha(items, check.keys = FALSE, warnings = FALSE)
+  expect_equal(rwf$alpha.if.item.removed, reference$alpha.drop$raw_alpha)
+  expect_equal(rwf$item.total.correlation, reference$item.stats$raw.r)
+  expect_equal(rwf$item.total.correlation.r.drop, reference$item.stats$r.drop)
+})
+
 test_that("compute_alpha_diagnostics returns one row per item", {
   items <- bfi_reversed()[, paste0("A", 1:5)]
   rwf <- compute_alpha_diagnostics(items)

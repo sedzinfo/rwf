@@ -170,26 +170,18 @@ compute_raw_alpha <- function(df) {
 ##########################################################################################
 # ALPHA DIAGNOSTICS
 ##########################################################################################
-#' @title Item-total correlations and alpha-if-item-removed diagnostics
-#' @description Computes item-level reliability diagnostics for a unidimensional
-#'   scale. For each item the function returns the corrected and uncorrected
-#'   item-total correlations and Cronbach's alpha recalculated with that item
-#'   excluded. Use this alongside \code{\link{compute_raw_alpha}} to identify items that
-#'   reduce scale reliability.
-#' @inheritParams compute_raw_alpha
-#' @return A data frame with one row per item and the following columns:
-#'   \describe{
-#'     \item{item}{Item name.}
-#'     \item{alpha.if.item.removed}{Cronbach's alpha computed on the remaining
-#'       items after excluding this item.}
-#'     \item{item.total.correlation}{Pearson correlation between this item and
-#'       the sum of all items (uncorrected).}
-#'     \item{item.total.correlation.r.drop}{Pearson correlation between this
-#'       item and the sum of all other items (corrected item-total correlation,
-#'       also known as r-drop). Values below 0.30 typically indicate a
-#'       problematic item.}
-#'   }
-#' @importFrom stats cor
+#' @title Compute item-total correlations and alpha if item removed
+#' @description Computes, for each item of a scale, Cronbach's alpha without the item and its correlations with the total score, as \code{psych::alpha()} does.
+#' @details Missing answers are handled as in \code{psych::alpha()}, so the results agree with it with and without missing data.
+#' The uncorrected item-total correlation of item \eqn{i} is the Pearson correlation, on pairwise complete cases, between the item and the mean of the answered items of each respondent:
+#' \deqn{r_{i} = \mathrm{cor}\left(x_{i}, \frac{1}{k_{p}} \sum_{j} x_{j}\right)}
+#' where \eqn{k_{p}} is the number of items respondent \eqn{p} answered. With no missing answers, it equals the correlation with the sum score.
+#' The corrected item-total correlation (r drop) comes from the covariance matrix \eqn{C} of the items, computed on pairwise complete cases:
+#' \deqn{r_{drop,i} = \frac{\sum_{j \neq i} C_{ij}}{\sqrt{C_{ii} \sum_{j \neq i} \sum_{l \neq i} C_{jl}}}}
+#' that is, the correlation of item \eqn{i} with the sum of the other items. Alpha if item removed is \code{\link{compute_raw_alpha}} on the other items.
+#' @param df data frame whose columns are the numeric items of one scale
+#' @return data frame with one row per item and the columns \code{item}, \code{alpha.if.item.removed}, \code{item.total.correlation} (uncorrected) and \code{item.total.correlation.r.drop} (corrected; values below .30 often point to a problem item)
+#' @importFrom stats cor cov
 #' @keywords reliability
 #' @export
 #' @examples
@@ -197,21 +189,25 @@ compute_raw_alpha <- function(df) {
 #' df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
 #' correlation_matrix <- as.matrix(df)
 #' diag(correlation_matrix) <- 1
-#' df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
+#' df <- round(generate_correlation_matrix(correlation_matrix = correlation_matrix, nrows = 1000), 0) + 5
 #' psych::alpha(df)
 #' compute_alpha_diagnostics(df = df)
 compute_alpha_diagnostics <- function(df) {
-  corlist0 <- corlist1 <- corlist2 <- c()
-  for (i in 1:length(df)) {
-    corlist0 <- c(corlist0, compute_raw_alpha(df[, -i]))
-    corlist1[i] <- stats::cor(rowSums(df, na.rm = TRUE), df[i], use = "pairwise.complete.obs")
-    corlist2[i] <- stats::cor(rowSums(df[-i], na.rm = TRUE), df[i], use = "pairwise.complete.obs")
+  covariance_matrix <- stats::cov(df, use = "pairwise.complete.obs")
+  total <- rowMeans(df, na.rm = TRUE)
+  alpha_if_removed <- item_total <- item_total_drop <- c()
+  for (i in seq_len(length(df))) {
+    alpha_if_removed[i] <- compute_raw_alpha(df = df[, -i])
+    item_total[i] <- stats::cor(total, df[[i]], use = "pairwise.complete.obs")
+    covariance_rest <- sum(covariance_matrix[, i]) - covariance_matrix[i, i]
+    variance_rest <- sum(covariance_matrix[-i, -i])
+    item_total_drop[i] <- covariance_rest / sqrt(covariance_matrix[i, i] * variance_rest)
   }
   result <- data.frame(
     item = names(df),
-    alpha.if.item.removed = corlist0,
-    item.total.correlation = corlist1,
-    item.total.correlation.r.drop = corlist2,
+    alpha.if.item.removed = alpha_if_removed,
+    item.total.correlation = item_total,
+    item.total.correlation.r.drop = item_total_drop,
     row.names = names(df)
   )
   return(result)

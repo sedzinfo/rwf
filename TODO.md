@@ -2,6 +2,12 @@
 
 ## Package
 
+- **report_normality_tests()**: the Kolmogorov-Smirnov row was dropped on 2026-12-21 (its
+  p value assumed a known mean and SD; Lilliefors is the valid version). Left: run
+  `generate_package.R`, then update the article
+  [EXPLORE_ASSUMPTIONS.rmd](rwf/vignettes/articles/EXPLORE_ASSUMPTIONS.rmd), which still says
+  "eight normality tests" (lines 3, 17, 106) and has a Kolmogorov-Smirnov paragraph (lines
+  140-144), and rebuild its page.
 - **Site**: rebuild it. The five functions added to GLM_EFA.R on 2026-12-20, such as
   `compute_critical_loading()`, and `compute_scaling()` (FUNCTIONS_STATISTICAL.R, 2026-12-21)
   have no help page there yet.
@@ -126,12 +132,6 @@ on small examples. Each one was reproduced in R.
   give ±3.86 in place of ±6. With very steep items (a = 300) the probabilities underflow, the
   step is NaN, and the loop stops at its start value 0, or at the lower limit 1 for an
   all-correct pattern with `lim_theta = c(1, 2)`. Found 2026-12-21.
-- `report_normality_tests()` ([EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R),
-  line 476): the Kolmogorov-Smirnov row compares the data with a normal distribution that has
-  the data's own mean and SD, while its note says "fully specified normal distribution". With
-  estimated parameters the p values are far too large: on normal data p < .05 in 0 of 2,000
-  samples (it should be about 5%), and exponential data (n = 40) give p = .39, against .052 for
-  Lilliefors. The Lilliefors row is the valid test here.
 - `report_ttests()` ([GLM_MEANS.R](working_functions/GLM_MEANS.R), line 265): the formula for
   `r` gives the point-biserial r only when `d` uses the n-weighted pooled SD, but `d` uses
   `sqrt((sd1^2 + sd2^2) / 2)` (lines 240-241). With unequal groups `r` is off: 10 and 40 cases
@@ -268,7 +268,7 @@ on small examples. Each one was reproduced in R.
 - **Checked on 2026-12-20 and right** in the cases tried, so skip them. Problems found in other
   cases of the same functions are under "## Review findings".
   - [EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R): `report_normality_tests()`
-    (all tests but Kolmogorov-Smirnov, n, notes, highlight), `outlier_summary()`,
+    (all tests, n, notes, highlight), `outlier_summary()`,
     `plot_outlier()`, `remove_outliers()`, `plot_qq()`, `plot_normality_diagnostics()`, the
     caption n of `plot_histogram()`.
   - [EXPLORE_DESCRIPTIVES.R](working_functions/EXPLORE_DESCRIPTIVES.R): `compute_descriptives()`
@@ -396,11 +396,10 @@ function again before changing it: the line numbers are those of 2026-12-20.
 
 ### GLM_RELIABILITY.R
 
-- **Calculation** `compute_alpha_diagnostics()`, lines 207-208: the item-total correlations use
-  `rowSums(df, na.rm = TRUE)`, so a missing answer adds 0 to the total. 5 items, r = .5, n = 300,
-  60 NAs per item: r.drop .36-.46 against `psych::alpha()` .52-.58, raw r .56-.65 against
-  .74-.77. Without NAs they agree exactly; alpha if item removed agrees in both cases. Fix: use
-  `rowMeans(na.rm = TRUE)` totals, or psych's pairwise covariance formulas.
+- **compute_alpha_diagnostics()**: the item-total correlations with missing answers were fixed
+  on 2026-12-21 in `working_functions` and pwf (they now match `psych::alpha()`). Left: run
+  `generate_package.R` and rebuild the site; the test "matches psych::alpha with missing answers"
+  in `tests/testthat` fails until the package is regenerated and installed.
 - **Calculation** `report_alpha()`, line 411: without `mini` and `maxi`, `psych::reverse.code()`
   reverses each item on its own observed range. A 1-5 item seen only up to 4 gets mean 2.18
   instead of 3.18; the scale mean is 2.873 instead of 3.039. `mini = 1` alone gives the same
@@ -426,7 +425,7 @@ function again before changing it: the line numbers are those of 2026-12-20.
   t.1, t.2, t.3 every trait becomes "t", and all 36 off-diagonal cells are "validity" instead of
   18/9/9/9. The plot is silently wrong. Fix: split at the last dot
   (`sub("\\.[^.]*$", "", x)` and `sub("^.*\\.", "", x)`).
-- **Failure** `compute_alpha_diagnostics()`, line 206: fails on a two-item scale ("supply both
+- **Failure** `compute_alpha_diagnostics()`, `compute_raw_alpha(df = df[, -i])`: fails on a two-item scale ("supply both
   'x' and 'y'"), because `df[, -i]` drops to a vector. Fix: `df[, -i, drop = FALSE]`, and NA
   alpha when one item is left.
 - **Description** `report_alpha()`, lines 388-392: the Excel comment on boot_ci_97_5% says "lower
@@ -706,7 +705,7 @@ function again before changing it: the line numbers are those of 2026-12-20.
 - **Description** `report_normality_tests()`, line 505: the xlsx shows p with 2 decimals. mtcars
   hp: Shapiro-Wilk .0488 shows "0.05" in red, Shapiro-Francia .0548 "0.05" uncolored. Fix: format
   p as `"0.000"`.
-- **Description** `report_normality_tests()`, line 425: a vector input is labeled "df" in all 8
+- **Description** `report_normality_tests()`, line 425: a vector input is labeled "df" in all 7
   rows. Fix: use the `data_name` / `is_vector` pattern of the plot functions.
 - **Description** `plot_histogram()`, lines 251-253: with one numeric column the name is set to
   "", so the x label and list name are empty (`mtcars[, "mpg", drop = FALSE]`, vectors). Fix:
@@ -723,9 +722,10 @@ function again before changing it: the line numbers are those of 2026-12-20.
 - **Description** `plot_normality_diagnostics()`, line 92: the PDF is named "file_title.pdf"
   ("pnd_.pdf" with the default title), and the title is not in the PDF metadata, while the help
   says "as the PDF title". Fix: say it is added to the file name, or skip it when empty.
-- **Description** `report_normality_tests()`, line 410: @return says invisible NULL; with `file`
-  it returns 1 (from `saveWorkbook()`), and never the results. Fix: return
-  `invisible(list(result = result_df))` and update @return.
+- **Description** `report_normality_tests()`, line 416: it now always returns invisible NULL
+  (with `file` it used to return 1), but never the results. Fix: return
+  `invisible(list(result = result_df))`, update @return, and in pwf's make_reference.R take
+  `result` from it in place of the body trick.
 - **Description** `plot_histogram()`, `plot_qq()`, lines 217 and 291: the help says "A progress
   bar is printed", but `pb = FALSE` by default. Fix: "when pb = TRUE", or delete the sentence.
 
