@@ -39,6 +39,16 @@ reference_auc <- function(observed, predicted, case) {
   mean(outer(cases, controls, ">") + 0.5 * outer(cases, controls, "=="))
 }
 
+# DeLong's 95% confidence interval of that AUC, from the variances of the placement values of
+# the cases (row means) and of the controls (column means), kept between 0 and 1
+reference_delong <- function(observed, predicted, case) {
+  cases <- predicted[observed == case]
+  controls <- predicted[observed != case]
+  psi <- outer(cases, controls, ">") + 0.5 * outer(cases, controls, "==")
+  se <- sqrt(stats::var(rowMeans(psi)) / length(cases) + stats::var(colMeans(psi)) / length(controls))
+  pmin(1, pmax(0, mean(psi) + c(-1, 1) * stats::qnorm(0.975) * se))
+}
+
 # confusion_matrix_percent() returns formatted text; turn it back into a numeric matrix
 as_numeric_matrix <- function(cmp) {
   m <- sapply(cmp, function(x) as.numeric(as.character(x)))
@@ -357,7 +367,8 @@ test_that("plot_roc returns one ggplot per level order with the Mann-Whitney AUC
     expect_s3_class(plot, "ggplot")
     caption <- paste(plot$labels$caption, collapse = "")
     expect_match(caption, paste0("Observations:", length(roc_observed)), fixed = TRUE)
-    # direction is chosen automatically, so both level orders report the same AUC
+    # the direction follows predicted, the probability of class 1, so both level orders report
+    # the same AUC
     expect_match(caption, paste0("AUC:", round(auc * 100, 2), "%"), fixed = TRUE)
   }
 })
@@ -382,12 +393,53 @@ test_that("plot_roc works with string labels", {
 })
 
 test_that("plot_roc caption is a single string naming the control level", {
-  skip("rwf bug: plot_roc() pastes both rco$levels into the caption, giving a caption vector of length 2")
   withr::local_pdf(file.path(withr::local_tempdir(), "roc.pdf"))
   rwf <- quietly(plot_roc(observed = roc_observed, predicted = roc_predicted))
   expect_length(rwf[["1, 0"]]$labels$caption, 1)
   expect_match(rwf[["1, 0"]]$labels$caption, "Control Level:1", fixed = TRUE)
   expect_match(rwf[["0, 1"]]$labels$caption, "Control Level:0", fixed = TRUE)
+})
+
+test_that("plot_roc keeps the direction of predicted, so backwards predictions give an AUC below 50%", {
+  withr::local_pdf(file.path(withr::local_tempdir(), "roc.pdf"))
+  backwards <- 1 - roc_predicted
+  rwf <- quietly(plot_roc(observed = roc_observed, predicted = backwards))
+  auc <- reference_auc(roc_observed, backwards, case = 1)
+  expect_lt(auc, 0.5)
+  for (plot in rwf) {
+    expect_match(plot$labels$caption, paste0("AUC:", round(auc * 100, 2), "%"), fixed = TRUE)
+  }
+  expect_match(rwf[["1, 0"]]$labels$caption, "Direction:>", fixed = TRUE)
+  expect_match(rwf[["0, 1"]]$labels$caption, "Direction:<", fixed = TRUE)
+})
+
+test_that("plot_roc shows DeLong's 95% confidence interval of the AUC", {
+  withr::local_pdf(file.path(withr::local_tempdir(), "roc.pdf"))
+  rwf <- quietly(plot_roc(observed = roc_observed, predicted = roc_predicted))
+  ci <- round(reference_delong(roc_observed, roc_predicted, case = 1) * 100, 2)
+  for (plot in rwf) {
+    expect_match(plot$labels$caption, paste0("95% CI:", ci[1], "% to ", ci[2], "%"), fixed = TRUE)
+  }
+})
+
+test_that("plot_roc leaves out and does not count rows with a missing class or prediction", {
+  withr::local_pdf(file.path(withr::local_tempdir(), "roc.pdf"))
+  observed <- roc_observed
+  predicted <- roc_predicted
+  observed[2] <- NA
+  predicted[c(7, 9)] <- NA
+  rwf <- quietly(plot_roc(observed = observed, predicted = predicted))
+  keep <- !is.na(observed) & !is.na(predicted)
+  auc <- reference_auc(observed[keep], predicted[keep], case = 1)
+  for (plot in rwf) {
+    expect_match(plot$labels$caption, paste0("Observations:", sum(keep), "\n"), fixed = TRUE)
+    expect_match(plot$labels$caption, paste0("AUC:", round(auc * 100, 2), "%"), fixed = TRUE)
+  }
+})
+
+test_that("plot_roc stops unless observed has two classes", {
+  expect_error(plot_roc(observed = c(0, 1, 2, 0, 1, 2), predicted = seq(0.1, 0.6, by = 0.1)), "two classes")
+  expect_error(plot_roc(observed = rep(1, 4), predicted = c(0.1, 0.2, 0.3, 0.4)), "two classes")
 })
 
 ##########################################################################################

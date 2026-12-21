@@ -240,10 +240,10 @@ test_that("get_script_directory returns the directory of the --file= script with
   writeLines("", script)
   result <- in_session(get_script_directory, args = c("R", paste0("--file=", script)))
   expect_identical(result, paste0(dirname(normalizePath(script)), "/"))
-  # a relative --file= path becomes an absolute directory
+  # a relative --file= path gives the same absolute directory
   withr::local_dir(dirname(script))
   relative <- in_session(get_script_directory, args = c("R", "--file=script.R"))
-  expect_identical(relative, paste0(normalizePath(dirname(script)), "/"))
+  expect_identical(relative, result)
 })
 
 test_that("get_script_directory falls back to the working directory without a --file= argument", {

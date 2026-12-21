@@ -234,8 +234,11 @@ test_that("plot_loadings applies title, base_size and color to the bar plot", {
 })
 
 test_that("plot_loadings draws the plots only when print_plot is TRUE", {
+  # the bytes, not readLines(): on Windows a text connection stops at the first Ctrl-Z (0x1A)
+  # byte, which the compressed stream of the first page can hold
   pages <- function(file) {
-    sum(grepl("/Type /Page /", readLines(file, warn = FALSE), fixed = TRUE, useBytes = TRUE))
+    bytes <- readBin(file, "raw", file.info(file)$size)
+    length(grepRaw("/Type /Page /", bytes, all = TRUE, fixed = TRUE))
   }
   model <- psych::fa(mtcars, nfactors = 2, rotate = "varimax", fm = "ml")
   dir <- withr::local_tempdir()

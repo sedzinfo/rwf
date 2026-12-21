@@ -1,6 +1,6 @@
 ---
 title: "Checking normality and outliers"
-description: "Check normality and find outliers with rwf: diagnostic plots, eight normality tests, three outlier detection rules, and the formulas behind them."
+description: "Check normality and find outliers with rwf: diagnostic plots, seven normality tests, three outlier detection rules, and the formulas behind them."
 ---
 
 ```{r options,echo=FALSE,warning=FALSE,message=FALSE}
@@ -14,7 +14,7 @@ library(grid)
 
 ## Description
 
-This shows the output of functions from the package rwf for checking the normality assumption and finding outliers. The functions draw normality diagnostic plots (histogram, density, boxplot, Q-Q plot), run a battery of eight normality tests, flag outliers with three detection rules, report the percentage of extreme z-scores, and replace outliers with missing values. Each section gives the formulas the function uses.
+This shows the output of functions from the package rwf for checking the normality assumption and finding outliers. The functions draw normality diagnostic plots (histogram, density, boxplot, Q-Q plot), run a battery of seven normality tests, flag outliers with three detection rules, report the percentage of extreme z-scores, and replace outliers with missing values. Each section gives the formulas the function uses.
 
 Installation instructions for rwf can be found [here](https://github.com/sedzinfo/rwf)
 
@@ -103,7 +103,7 @@ plot_boxplot(df = df, title = "Simulated data")
 
 ## report_normality_tests
 
-Runs eight normality tests on each variable. Each variable is first converted to z-scores, and variables with fewer than 8 or more than 4999 values are skipped. Small p values mean the data deviate from normality; with large samples even small, unimportant deviations give small p values.
+Runs seven normality tests on each variable. All of them test whether the data come from some normal distribution, with the mean and SD estimated from the data. Each variable is first converted to z-scores, and variables with fewer than 8 or more than 4999 values are skipped. Small p values mean the data deviate from normality; with large samples even small, unimportant deviations give small p values.
 
 ```{r report_normality_tests}
 report_normality_tests(df = df)
@@ -113,11 +113,11 @@ report_normality_tests(df = df)
 
 $$W=\frac{\left(\sum_{i=1}^{n}a_i\,x_{(i)}\right)^2}{\sum_{i=1}^{n}(x_i-\bar{x})^2}$$
 
-**Anderson-Darling** (Anderson & Darling, 1952), with $F$ the distribution function of the null hypothesis:
+**Anderson-Darling** (Anderson & Darling, 1952). A weighted distance between the empirical distribution and the normal distribution, which gives more weight to the tails:
 
-$$A^2=-n-\frac{1}{n}\sum_{i=1}^{n}(2i-1)\left[\ln F\left(x_{(i)}\right)+\ln\left(1-F\left(x_{(n+1-i)}\right)\right)\right]$$
+$$A^2=-n-\frac{1}{n}\sum_{i=1}^{n}(2i-1)\left[\ln\Phi\left(z_{(i)}\right)+\ln\left(1-\Phi\left(z_{(n+1-i)}\right)\right)\right]$$
 
-`report_normality_tests` calls `DescTools::AndersonDarlingTest` with its default null distribution, the uniform distribution on $[0,1]$, so $F(x)=x$ (see the `method` column). For a test of normality $F=\Phi$.
+The p value uses the modified statistic $A^2\left(1+\frac{0.75}{n}+\frac{2.25}{n^2}\right)$, which allows for the estimated mean and SD (Stephens, 1986).
 
 **Cramér-von Mises** (Stephens, 1974). The p value uses the modified statistic $W^2\left(1+\frac{0.5}{n}\right)$:
 
@@ -127,27 +127,23 @@ $$W^2=\frac{1}{12n}+\sum_{i=1}^{n}\left(\Phi\left(z_{(i)}\right)-\frac{2i-1}{2n}
 
 $$W'=\operatorname{cor}\left(x_{(i)},m_i\right)^2,\qquad m_i=\Phi^{-1}\left(\frac{i-3/8}{n+1/4}\right)$$
 
-**Jarque-Bera.** `DescTools::JarqueBeraTest` computes the robust version (Gel & Gastwirth, 2008), which replaces the standard deviation by a robust measure of spread $J$. With $m_k=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^k$:
+**Jarque-Bera.** The robust version (Gel & Gastwirth, 2008), which replaces the standard deviation by a robust measure of spread $J$; it gives the same result as `DescTools::JarqueBeraTest()`. With $m_k=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^k$:
 
 $$RJB=\frac{n}{6}\left(\frac{m_3}{J^3}\right)^2+\frac{n}{64}\left(\frac{m_4}{J^4}-3\right)^2,\qquad J=\sqrt{\frac{\pi}{2}}\,\frac{1}{n}\sum_{i=1}^{n}\left|x_i-M\right|$$
 
 The p value comes from the $\chi^2$ distribution with 2 degrees of freedom. The classic test (Jarque & Bera, 1987) uses $JB=\frac{n}{6}\left(b_1^2+\frac{(b_2-3)^2}{4}\right)$ with $b_1=m_3/m_2^{3/2}$ and $b_2=m_4/m_2^2$.
 
-**Lilliefors** (Lilliefors, 1967). The largest distance between the empirical distribution and the normal distribution with the mean and SD estimated from the data; the p value uses the Dallal & Wilkinson (1986) approximation, and Stephens' (1974) modified statistic when that approximation gives $p>0.1$:
+**Lilliefors** (Lilliefors, 1967). The Kolmogorov-Smirnov statistic (Kolmogorov, 1933; Smirnov, 1948): the largest distance between the empirical distribution and the normal distribution with the mean and SD estimated from the data:
 
-$$D=\max_{i}\left\{\frac{i}{n}-\Phi\left(z_{(i)}\right),\ \Phi\left(z_{(i)}\right)-\frac{i-1}{n}\right\}$$
+$$D=\sup_x\left|F_n(x)-\Phi\left(\frac{x-\bar{x}}{s}\right)\right|=\max_{i}\left\{\frac{i}{n}-\Phi\left(z_{(i)}\right),\ \Phi\left(z_{(i)}\right)-\frac{i-1}{n}\right\}$$
 
-**Kolmogorov-Smirnov** (Kolmogorov, 1933; Smirnov, 1948). The same distance as Lilliefors:
+The plain Kolmogorov-Smirnov test takes its p value from the Kolmogorov distribution, which assumes that the mean and SD are known in advance. When both are estimated from the same data, that p value is far too large: in 2,000 samples of 40 normal values it never fell below .05, where it should in about 5% of them. The function therefore reports only the Lilliefors p value, which allows for the estimated mean and SD. It uses the Dallal & Wilkinson (1986) approximation, and Stephens' (1974) modified statistic when that approximation gives $p>0.1$.
 
-$$D=\sup_x\left|F_n(x)-\Phi\left(\frac{x-\bar{x}}{s}\right)\right|$$
-
-Its p value comes from the Kolmogorov distribution, which assumes the mean and SD are known in advance. Here they are estimated from the same data, which makes the p value too large; the Lilliefors test corrects for this, which is why the two rows have the same statistic but different p values.
-
-**Pearson $\chi^2$** (Pearson, 1900). The range is split into $k$ classes that are equally likely under the fitted normal distribution, so each has expected count $E_j=N/k$, where $N$ is the number of non-missing values. With $O_j$ the observed count in class $j$:
+**Pearson $\chi^2$** (Pearson, 1900). The range is split into $k$ classes that are equally likely under the fitted normal distribution, so each has expected count $E_j=n/k$. With $O_j$ the observed count in class $j$:
 
 $$P=\sum_{j=1}^{k}\frac{(O_j-E_j)^2}{E_j},\qquad k=\left\lceil2\,n^{2/5}\right\rceil,\qquad df=k-3$$
 
-Here $n$ is the number of rows of `df`, including missing values (Moore, 1986). Two degrees of freedom are subtracted for the estimated mean and SD.
+$k$ is the number of classes that Moore (1986) recommends. Two degrees of freedom are subtracted for the estimated mean and SD; the exact p value lies between those for $k-3$ and $k-1$ degrees of freedom (Moore, 1986).
 
 With `file`, the results are also written to a `.log` file and an `.xlsx` file in which p values $\le .05$ are highlighted.
 
@@ -230,6 +226,8 @@ Silverman, B. W. (1986). *Density estimation for statistics and data analysis*. 
 Smirnov, N. (1948). Table for estimating the goodness of fit of empirical distributions. *The Annals of Mathematical Statistics, 19*(2), 279–281. https://doi.org/10.1214/aoms/1177730256
 
 Stephens, M. A. (1974). EDF statistics for goodness of fit and some comparisons. *Journal of the American Statistical Association, 69*(347), 730–737. https://doi.org/10.1080/01621459.1974.10480196
+
+Stephens, M. A. (1986). Tests based on EDF statistics. In R. B. D'Agostino & M. A. Stephens (Eds.), *Goodness-of-fit techniques* (pp. 97–193). Marcel Dekker.
 
 Sturges, H. A. (1926). The choice of a class interval. *Journal of the American Statistical Association, 21*(153), 65–66. https://doi.org/10.1080/01621459.1926.10502161
 
