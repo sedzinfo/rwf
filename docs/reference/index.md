@@ -16,6 +16,8 @@
   : Compute Cohen's d Effect Size
 - [`compute_confidence_interval()`](https://sedzinfo.github.io/rwf/reference/compute_confidence_interval.md)
   : Compute confidence interval
+- [`compute_critical_loading()`](https://sedzinfo.github.io/rwf/reference/compute_critical_loading.md)
+  : Compute the critical loading for a sample size
 - [`compute_crosstable()`](https://sedzinfo.github.io/rwf/reference/compute_crosstable.md)
   : Pairwise cross-tabulation of categorical variables
 - [`compute_descriptives()`](https://sedzinfo.github.io/rwf/reference/compute_descriptives.md)
@@ -26,6 +28,8 @@
   : Compute number of dummy comparisons
 - [`compute_efa_cfa()`](https://sedzinfo.github.io/rwf/reference/compute_efa_cfa.md)
   : Exploratory and confirmatory factor analysis for each dimension
+- [`compute_factor_reliability()`](https://sedzinfo.github.io/rwf/reference/compute_factor_reliability.md)
+  : Compute the reliability of each factor
 - [`compute_frequencies()`](https://sedzinfo.github.io/rwf/reference/compute_frequencies.md)
   : Frequency table for categorical variables
 - [`compute_friedman_test()`](https://sedzinfo.github.io/rwf/reference/compute_friedman_test.md)
@@ -38,6 +42,8 @@
   : Compute item information for 2PL model
 - [`compute_info_3pl()`](https://sedzinfo.github.io/rwf/reference/compute_info_3pl.md)
   : Compute item information for 3PL model
+- [`compute_item_checks()`](https://sedzinfo.github.io/rwf/reference/compute_item_checks.md)
+  : Compute item checks
 - [`compute_kruskal_wallis_test()`](https://sedzinfo.github.io/rwf/reference/compute_kruskal_wallis_test.md)
   : Kruskal-Wallis Test with Effect Sizes
 - [`compute_kurtosis()`](https://sedzinfo.github.io/rwf/reference/compute_kurtosis.md)
@@ -50,6 +56,8 @@
   : Centered moving average
 - [`compute_one_way_test()`](https://sedzinfo.github.io/rwf/reference/compute_one_way_test.md)
   : One-Way ANOVA with Effect Sizes and Power
+- [`compute_parallel_analysis()`](https://sedzinfo.github.io/rwf/reference/compute_parallel_analysis.md)
+  : Compute parallel analysis
 - [`compute_posthoc()`](https://sedzinfo.github.io/rwf/reference/compute_posthoc.md)
   : Tukey and Games-Howell Post Hoc Tests
 - [`compute_power_r()`](https://sedzinfo.github.io/rwf/reference/compute_power_r.md)
@@ -60,6 +68,8 @@
   : Cronbach's alpha (raw)
 - [`compute_residual_stats()`](https://sedzinfo.github.io/rwf/reference/compute_residual_stats.md)
   : Residuals for matrices
+- [`compute_scaling()`](https://sedzinfo.github.io/rwf/reference/compute_scaling.md)
+  : Compute rescaled values
 - [`compute_scores()`](https://sedzinfo.github.io/rwf/reference/compute_scores.md)
   : Compute ability scores for each respondent
 - [`compute_se_theta()`](https://sedzinfo.github.io/rwf/reference/compute_se_theta.md)
@@ -146,6 +156,8 @@
   : Diagnostic plots for one-way ANOVA models
 - [`plot_outlier()`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)
   : Dot plot of outliers by detection method
+- [`plot_parallel_analysis()`](https://sedzinfo.github.io/rwf/reference/plot_parallel_analysis.md)
+  : Plot parallel analysis
 - [`plot_qq()`](https://sedzinfo.github.io/rwf/reference/plot_qq.md) :
   Q-Q plots against the normal distribution
 - [`plot_response_frequencies()`](https://sedzinfo.github.io/rwf/reference/plot_response_frequencies.md)
@@ -155,8 +167,7 @@
 - [`plot_scatterplot()`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)
   : Scatter plots for all variable pairs in a data frame
 - [`plot_scree()`](https://sedzinfo.github.io/rwf/reference/plot_scree.md)
-  : Scree plot displaying the Kaiser and Jolliffe criteria for factor
-  extraction
+  : Plot eigenvalues as a scree plot
 - [`plot_separability()`](https://sedzinfo.github.io/rwf/reference/plot_separability.md)
   : Plot separability
 - [`plot_trees_xgboost()`](https://sedzinfo.github.io/rwf/reference/plot_trees_xgboost.md)
@@ -339,7 +350,7 @@
 - [`min_max_index()`](https://sedzinfo.github.io/rwf/reference/min_max_index.md)
   : Indices of the minimum and maximum values in a vector
 - [`model_loadings()`](https://sedzinfo.github.io/rwf/reference/model_loadings.md)
-  : Pattern and structure matrix
+  : Tabulate pattern and structure loadings
 - [`name_triplet_pairs()`](https://sedzinfo.github.io/rwf/reference/name_triplet_pairs.md)
   : Create Pair Labels from Consecutive Triplets of Items
 - [`off_diagonal_index()`](https://sedzinfo.github.io/rwf/reference/off_diagonal_index.md)

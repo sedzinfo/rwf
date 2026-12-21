@@ -71,7 +71,14 @@ deviance/Pearson residual scale rather than raw residuals.
 
 ## The Logistic Function
 
-`x`` ``<-`` ``-``10``:``10`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``x``, `[`compute_y_logistic`](https://sedzinfo.github.io/rwf/reference/compute_y_logistic.md)`(``intercept ``=`` ``0``, coefficient ``=`` ``1``, x ``=`` ``x``)``, type ``=`` ``"l"``,`` `` xlab ``=`` ``"x"``, ylab ``=`` ``"P(y=1)"``, main ``=`` ``"Logistic function (intercept=0, coefficient=1)"``)`` `[`grid`](https://rdrr.io/r/graphics/grid.html)`(``)`` `[`abline`](https://rdrr.io/r/graphics/abline.html)`(``h ``=`` ``.5``, lty ``=`` ``2``)`
+``` r
+
+x <- -10:10
+plot(x, compute_y_logistic(intercept = 0, coefficient = 1, x = x), type = "l",
+     xlab = "x", ylab = "P(y=1)", main = "Logistic function (intercept=0, coefficient=1)")
+grid()
+abline(h = .5, lty = 2)
+```
 
 ![](GLM_LOGISTIC_REGRESSION_files/figure-html/compute_y_logistic-1.png)
 
@@ -85,7 +92,18 @@ values make the transition steeper.
 predictor in a data frame against a single binary outcome, letting you
 compare how strongly each predictor separates the two outcome classes.
 
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``df`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` outcome ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``1``, ``10``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``0``, ``10``)``)``,`` `` pd1 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``1``, ``11``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``0``, ``9``)``)``,`` `` pd2 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``1``, ``9``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``0``, ``11``)``)``,`` `` pc1 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``10``, mean ``=`` ``5``)``, `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``10``, mean ``=`` ``10``)``)``,`` `` pc2 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``10``, mean ``=`` ``5``)``, `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``10``, mean ``=`` ``20``)``)`` ``)`` `[`plot_logistic_model`](https://sedzinfo.github.io/rwf/reference/plot_logistic_model.md)`(``df ``=`` ``df``, base_size ``=`` ``15``)`
+``` r
+
+set.seed(12345)
+df <- data.frame(
+  outcome = c(rep(1, 10), rep(0, 10)),
+  pd1 = c(rep(1, 11), rep(0, 9)),
+  pd2 = c(rep(1, 9), rep(0, 11)),
+  pc1 = c(rnorm(10, mean = 5), rnorm(10, mean = 10)),
+  pc2 = c(rnorm(10, mean = 5), rnorm(10, mean = 20))
+)
+plot_logistic_model(df = df, base_size = 15)
+```
 
 ![](GLM_LOGISTIC_REGRESSION_files/figure-html/plot_logistic_model-1.png)
 
@@ -99,7 +117,14 @@ predictor once modeled formally.
 `output_compare_model_logistic` runs the likelihood-ratio test described
 above between two fitted `glm` models.
 
-`modelcategoricalpredictor`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``modelcontinuouspredictor`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``age``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``modeltwopredictors`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education`` ``*`` ``age``, data ``=`` ``infert``, family ``=`` ``binomial``)`` `` `[`anova`](https://rdrr.io/r/stats/anova.html)`(``modelcategoricalpredictor``, ``modelcontinuouspredictor``)`
+``` r
+
+modelcategoricalpredictor <- glm(case ~ education, data = infert, family = binomial)
+modelcontinuouspredictor  <- glm(case ~ age, data = infert, family = binomial)
+modeltwopredictors        <- glm(case ~ education * age, data = infert, family = binomial)
+
+anova(modelcategoricalpredictor, modelcontinuouspredictor)
+```
 
     ## Analysis of Deviance Table
     ## 
@@ -109,17 +134,26 @@ above between two fitted `glm` models.
     ## 1       245     316.17                       
     ## 2       246     316.17 -1 0.00080113
 
-[`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``modelcategoricalpredictor``, model2 ``=`` ``modeltwopredictors``)`
+``` r
+
+output_compare_model_logistic(model1 = modelcategoricalpredictor, model2 = modeltwopredictors)
+```
 
     ##          X^2 df         p
     ## 1 0.01543896  3 0.9994922
 
-[`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``modelcontinuouspredictor``, model2 ``=`` ``modeltwopredictors``)`
+``` r
+
+output_compare_model_logistic(model1 = modelcontinuouspredictor, model2 = modeltwopredictors)
+```
 
     ##          X^2 df         p
     ## 1 0.01463783  4 0.9999733
 
-[`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``modelcontinuouspredictor``, model2 ``=`` ``modelcategoricalpredictor``)`
+``` r
+
+output_compare_model_logistic(model1 = modelcontinuouspredictor, model2 = modelcategoricalpredictor)
+```
 
     ##             X^2 df p
     ## 1 -0.0008011253  1 1
@@ -138,34 +172,54 @@ pipeline: pseudo-R^2, coefficient table, residual/influence diagnostics,
 VIF, and confusion-matrix-based classification performance (with an
 optimal cut-point search).
 
-`model_simple`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``model_two`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education`` ``+`` ``stratum``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``result_simple`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_simple``)`
+``` r
+
+model_simple <- glm(case ~ education, data = infert, family = binomial)
+model_two    <- glm(case ~ education + stratum, data = infert, family = binomial)
+result_simple <- report_logistic(model = model_simple)
+```
 
 ![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-1.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-2.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-3.png)
 
-`result_two`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_two``)`
+``` r
+
+result_two    <- report_logistic(model = model_two)
+```
 
 ![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-4.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-5.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-6.png)
 
-`result_simple``$``result_X2_logistic`
+``` r
+
+result_simple$result_X2_logistic
+```
 
     ##   Chi.Squared df         p           R2                                                                                  Note
     ## 1 0.002289413  2 0.9988559 7.241058e-06 Significance indicates that the model is better than chance at predicting the outcome
 
-`result_simple``$``result_R2_logistic`
+``` r
+
+result_simple$result_R2_logistic
+```
 
     ##                      Test    Statistic                                        Notes
     ## 1 Hosmer and Lemeshow R^2 7.241058e-06                                             
     ## 2       Cox and Snell R^2 9.231463e-06 Cox and Snell R^2 never reaches maximum of 1
     ## 3          Nagelkerke R^2 1.281193e-05
 
-`result_simple``$``coefficients`
+``` r
+
+result_simple$coefficients
+```
 
     ##                       Estimate Std. Error       z value  Pr(>|z|) Odds Ratio
     ## (Intercept)      -6.931472e-01  0.6123723 -1.131905e+00 0.2576745   0.500000
     ## education6-11yrs  1.420151e-15  0.6422615  2.211173e-15 1.0000000   1.000000
     ## education12+ yrs  1.290340e-02  0.6431391  2.006316e-02 0.9839930   1.012987
 
-`result_two``$``VIF`
+``` r
+
+result_two$VIF
+```
 
     ##           VIF.GVIF VIF.Df VIF.GVIF^(1/(2*Df))
     ## education 4.619274      2            1.466032
@@ -188,11 +242,17 @@ classification performance on data the model wasn’t fit to, rather than
 on its own training data (which otherwise gives an optimistic,
 resubstitution estimate of accuracy):
 
-`result_validated`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_simple``, validation_data ``=`` ``infert``)`
+``` r
+
+result_validated <- report_logistic(model = model_simple, validation_data = infert)
+```
 
 ![](GLM_LOGISTIC_REGRESSION_files/figure-html/validation-1.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/validation-2.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/validation-3.png)
 
-`result_validated``$``score_descriptives`
+``` r
+
+result_validated$score_descriptives
+```
 
     ##                   variable   n          mean           sd        median       trimmed          mad          min         max        range       skew   kurtosis           se          IQR          Q0.1
     ## 1            variable.case 248  3.346774e-01 0.4728318263  0.000000e+00  2.950000e-01 0.000000e+00  0.000000000  1.00000000 1.0000000000  0.6964673 -1.5210177 3.002485e-02 1.000000e+00  0.000000e+00
@@ -232,20 +292,34 @@ across GLM families beyond binomial — though pseudo-R^2 and the
 confusion-matrix performance metrics are only meaningful for binary
 outcomes:
 
-`model_gaussian`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education``, data ``=`` ``infert``, family ``=`` ``gaussian``)`` ``model_poisson`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education``, data ``=`` ``infert``, family ``=`` ``poisson``)`` ``result_gaussian`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_gaussian``)`
+``` r
+
+model_gaussian <- glm(case ~ education, data = infert, family = gaussian)
+model_poisson  <- glm(case ~ education, data = infert, family = poisson)
+result_gaussian <- report_logistic(model = model_gaussian)
+```
 
 ![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-1.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-2.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-3.png)
 
-`result_poisson`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_poisson``)`
+``` r
+
+result_poisson  <- report_logistic(model = model_poisson)
+```
 
 ![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-4.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-5.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-6.png)
 
-`result_gaussian``$``logistic_output`
+``` r
+
+result_gaussian$logistic_output
+```
 
     ##        AIC df.residual df.null deviance null.deviance epsilon   tol qr.rank rank maxit iteration  method converged boundary trace
     ## 1 339.2775         245     247 55.22126      55.22177   1e-08 1e-11       3    3    25         2 glm.fit      TRUE    FALSE FALSE
 
-`result_poisson``$``logistic_output`
+``` r
+
+result_poisson$logistic_output
+```
 
     ##        AIC df.residual df.null deviance null.deviance epsilon   tol qr.rank rank maxit iteration  method converged boundary trace
     ## 1 353.7001         245     247 181.7001      181.7016   1e-08 1e-11       3    3    25         5 glm.fit      TRUE    FALSE FALSE

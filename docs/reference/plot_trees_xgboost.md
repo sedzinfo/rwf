@@ -75,26 +75,26 @@ xgb_classification <- xgboost::xgb.train(
 #> Warning: Passed invalid function arguments: eta, nthread. These should be passed as a list to argument 'params'. Conversion from argument to 'params' entry will be done automatically, but this behavior will become an error in a future version.
 #> Warning: Parameter 'watchlist' has been renamed to 'evals'. This warning will become an error in a future version.
 #> Warning: Argument 'objective' is only for custom objectives. For built-in objectives, pass the objective under 'params'. This warning will become an error in a future version.
-#> [1]  train-logloss:0.623291  test-logloss:0.609430 
-#> [2]  train-logloss:0.610430  test-logloss:0.594147 
-#> [3]  train-logloss:0.599550  test-logloss:0.581131 
-#> [4]  train-logloss:0.590313  test-logloss:0.569995 
-#> [5]  train-logloss:0.582449  test-logloss:0.560434 
-#> [6]  train-logloss:0.575737  test-logloss:0.552200 
-#> [7]  train-logloss:0.569691  test-logloss:0.546798 
-#> [8]  train-logloss:0.564481  test-logloss:0.542105 
-#> [9]  train-logloss:0.559988  test-logloss:0.538070 
-#> [10] train-logloss:0.556108  test-logloss:0.534651 
-#> [11] train-logloss:0.552753  test-logloss:0.531704 
-#> [12] train-logloss:0.549850  test-logloss:0.529162 
-#> [13] train-logloss:0.547327  test-logloss:0.526742 
-#> [14] train-logloss:0.545126  test-logloss:0.524816 
-#> [15] train-logloss:0.543198  test-logloss:0.523113 
-#> [16] train-logloss:0.541496  test-logloss:0.521395 
-#> [17] train-logloss:0.540006  test-logloss:0.520055 
-#> [18] train-logloss:0.538688  test-logloss:0.518639 
-#> [19] train-logloss:0.537530  test-logloss:0.517579 
-#> [20] train-logloss:0.536511  test-logloss:0.516631 
+#> [1]  train-logloss:0.620232  test-logloss:0.626207 
+#> [2]  train-logloss:0.604934  test-logloss:0.626685 
+#> [3]  train-logloss:0.591994  test-logloss:0.628479 
+#> [4]  train-logloss:0.581074  test-logloss:0.630836 
+#> [5]  train-logloss:0.571815  test-logloss:0.632749 
+#> [6]  train-logloss:0.563941  test-logloss:0.635058 
+#> [7]  train-logloss:0.557232  test-logloss:0.637660 
+#> [8]  train-logloss:0.551323  test-logloss:0.640503 
+#> [9]  train-logloss:0.546237  test-logloss:0.643463 
+#> [10] train-logloss:0.541855  test-logloss:0.646489 
+#> [11] train-logloss:0.538077  test-logloss:0.650015 
+#> [12] train-logloss:0.534815  test-logloss:0.653015 
+#> [13] train-logloss:0.531998  test-logloss:0.655979 
+#> [14] train-logloss:0.529564  test-logloss:0.658885 
+#> [15] train-logloss:0.527460  test-logloss:0.661715 
+#> [16] train-logloss:0.525640  test-logloss:0.664456 
+#> [17] train-logloss:0.524048  test-logloss:0.667719 
+#> [18] train-logloss:0.522664  test-logloss:0.670171 
+#> [19] train-logloss:0.521478  test-logloss:0.672533 
+#> [20] train-logloss:0.520416  test-logloss:0.675279 
 xgb_regression <- xgboost::xgb.train(
   data = train_test_regression$xgb$f1$train,
   watchlist = train_test_regression$xgb$f1$watchlist,
@@ -104,26 +104,26 @@ xgb_regression <- xgboost::xgb.train(
 )
 #> Warning: Passed invalid function arguments: eta, nthread. These should be passed as a list to argument 'params'. Conversion from argument to 'params' entry will be done automatically, but this behavior will become an error in a future version.
 #> Warning: Parameter 'watchlist' has been renamed to 'evals'. This warning will become an error in a future version.
-#> [1]  train-rmse:6.767778 test-rmse:7.630684 
-#> [2]  train-rmse:5.114918 test-rmse:6.449245 
-#> [3]  train-rmse:3.928255 test-rmse:5.401588 
-#> [4]  train-rmse:3.083216 test-rmse:4.988108 
-#> [5]  train-rmse:2.470609 test-rmse:4.503503 
-#> [6]  train-rmse:2.049778 test-rmse:4.237325 
-#> [7]  train-rmse:1.744310 test-rmse:4.010582 
-#> [8]  train-rmse:1.514668 test-rmse:3.857252 
-#> [9]  train-rmse:1.344581 test-rmse:3.776074 
-#> [10] train-rmse:1.215704 test-rmse:3.664431 
-#> [11] train-rmse:1.111102 test-rmse:3.596719 
-#> [12] train-rmse:1.030294 test-rmse:3.556190 
-#> [13] train-rmse:0.975636 test-rmse:3.540136 
-#> [14] train-rmse:0.887905 test-rmse:3.511208 
-#> [15] train-rmse:0.806829 test-rmse:3.482421 
-#> [16] train-rmse:0.762177 test-rmse:3.430239 
-#> [17] train-rmse:0.732005 test-rmse:3.423874 
-#> [18] train-rmse:0.685723 test-rmse:3.425488 
-#> [19] train-rmse:0.636018 test-rmse:3.413766 
-#> [20] train-rmse:0.600641 test-rmse:3.422413 
+#> [1]  train-rmse:6.799453 test-rmse:7.192728 
+#> [2]  train-rmse:5.146473 test-rmse:5.577780 
+#> [3]  train-rmse:3.956004 test-rmse:4.478034 
+#> [4]  train-rmse:3.094232 test-rmse:3.949402 
+#> [5]  train-rmse:2.515570 test-rmse:3.635890 
+#> [6]  train-rmse:2.073310 test-rmse:3.516317 
+#> [7]  train-rmse:1.764972 test-rmse:3.346646 
+#> [8]  train-rmse:1.516872 test-rmse:3.145553 
+#> [9]  train-rmse:1.346731 test-rmse:3.077972 
+#> [10] train-rmse:1.196429 test-rmse:3.054576 
+#> [11] train-rmse:1.106009 test-rmse:3.030274 
+#> [12] train-rmse:1.019220 test-rmse:3.000457 
+#> [13] train-rmse:0.950982 test-rmse:2.975096 
+#> [14] train-rmse:0.907211 test-rmse:2.986047 
+#> [15] train-rmse:0.847805 test-rmse:3.019113 
+#> [16] train-rmse:0.774774 test-rmse:2.983501 
+#> [17] train-rmse:0.725854 test-rmse:2.948619 
+#> [18] train-rmse:0.690719 test-rmse:2.973858 
+#> [19] train-rmse:0.654495 test-rmse:2.954213 
+#> [20] train-rmse:0.629798 test-rmse:2.947597 
 # xgboost::xgb.plot.multi.trees(model=xgb_classification,features_keep=2)
 # plot_trees_xgboost(model=xgb_classification,
 #                    train=train_test_classification$xgb$f1,

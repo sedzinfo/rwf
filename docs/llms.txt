@@ -41,7 +41,13 @@ installs the packages rwf needs.
 
 #### From R-universe (recommended)
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"rwf"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
+``` r
+
+install.packages(
+  "rwf",
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
+```
 
 [R-universe](https://sedzinfo.r-universe.dev/rwf) builds rwf from this
 repository after every change, ready to install on Windows, macOS and
@@ -49,7 +55,11 @@ Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/rwf/rwf"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("sedzinfo/rwf/rwf")
+```
 
 #### From the release tarball
 
@@ -57,7 +67,11 @@ The [latest
 release](https://github.com/sedzinfo/rwf/releases/tag/latest) has the
 source tarball and the PDF manual, rebuilt from `main` on every change:
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/rwf/releases/download/latest/rwf_0.1.0.tar.gz"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("url::https://github.com/sedzinfo/rwf/releases/download/latest/rwf_0.1.0.tar.gz")
+```
 
 #### From a clone of the repository
 
@@ -75,13 +89,25 @@ git clone https://github.com/sedzinfo/rwf.git
 
 **3. Install the package from the clone:**
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/rwf/rwf"``)`
+``` r
+
+install.packages("pak")   # once
+pak::local_install("path/to/rwf/rwf")
+```
 
 To update it later, run `git pull` in the clone, and install again.
 
 ## Usage
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`rwf`](https://sedzinfo.github.io/rwf/)`)`` ``x`` ``<-`` ``df_insurance``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"bmi"``, ``"charges"``)``]`` ``correlations`` ``<-`` `[`report_correlation`](https://sedzinfo.github.io/rwf/reference/report_correlation.md)`(``x``, scatterplot ``=`` ``FALSE``)`` ``correlations``$``r_lower`` ``# also the p values, confidence intervals, sample sizes, ...`` `[`report_correlation`](https://sedzinfo.github.io/rwf/reference/report_correlation.md)`(``x``, scatterplot ``=`` ``FALSE``, file ``=`` ``"correlations"``)`` ``# saves the tables in correlations.xlsx and the plot in correlations_corrplot.pdf`
+``` r
+
+library(rwf)
+x <- df_insurance[, c("age", "bmi", "charges")]
+correlations <- report_correlation(x, scatterplot = FALSE)
+correlations$r_lower   # also the p values, confidence intervals, sample sizes, ...
+report_correlation(x, scatterplot = FALSE, file = "correlations")
+# saves the tables in correlations.xlsx and the plot in correlations_corrplot.pdf
+```
 
 Most `report_*` functions take a `file` argument in the same way. Every
 function has a [help page](https://sedzinfo.github.io/rwf/reference/)
@@ -116,6 +142,8 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
   : Compute Cohen's d Effect Size
 - [`compute_confidence_interval()`](https://sedzinfo.github.io/rwf/reference/compute_confidence_interval.md)
   : Compute confidence interval
+- [`compute_critical_loading()`](https://sedzinfo.github.io/rwf/reference/compute_critical_loading.md)
+  : Compute the critical loading for a sample size
 - [`compute_crosstable()`](https://sedzinfo.github.io/rwf/reference/compute_crosstable.md)
   : Pairwise cross-tabulation of categorical variables
 - [`compute_descriptives()`](https://sedzinfo.github.io/rwf/reference/compute_descriptives.md)
@@ -126,6 +154,8 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
   : Compute number of dummy comparisons
 - [`compute_efa_cfa()`](https://sedzinfo.github.io/rwf/reference/compute_efa_cfa.md)
   : Exploratory and confirmatory factor analysis for each dimension
+- [`compute_factor_reliability()`](https://sedzinfo.github.io/rwf/reference/compute_factor_reliability.md)
+  : Compute the reliability of each factor
 - [`compute_frequencies()`](https://sedzinfo.github.io/rwf/reference/compute_frequencies.md)
   : Frequency table for categorical variables
 - [`compute_friedman_test()`](https://sedzinfo.github.io/rwf/reference/compute_friedman_test.md)
@@ -138,6 +168,8 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
   : Compute item information for 2PL model
 - [`compute_info_3pl()`](https://sedzinfo.github.io/rwf/reference/compute_info_3pl.md)
   : Compute item information for 3PL model
+- [`compute_item_checks()`](https://sedzinfo.github.io/rwf/reference/compute_item_checks.md)
+  : Compute item checks
 - [`compute_kruskal_wallis_test()`](https://sedzinfo.github.io/rwf/reference/compute_kruskal_wallis_test.md)
   : Kruskal-Wallis Test with Effect Sizes
 - [`compute_kurtosis()`](https://sedzinfo.github.io/rwf/reference/compute_kurtosis.md)
@@ -150,6 +182,8 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
   : Centered moving average
 - [`compute_one_way_test()`](https://sedzinfo.github.io/rwf/reference/compute_one_way_test.md)
   : One-Way ANOVA with Effect Sizes and Power
+- [`compute_parallel_analysis()`](https://sedzinfo.github.io/rwf/reference/compute_parallel_analysis.md)
+  : Compute parallel analysis
 - [`compute_posthoc()`](https://sedzinfo.github.io/rwf/reference/compute_posthoc.md)
   : Tukey and Games-Howell Post Hoc Tests
 - [`compute_power_r()`](https://sedzinfo.github.io/rwf/reference/compute_power_r.md)
@@ -160,6 +194,8 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
   : Cronbach's alpha (raw)
 - [`compute_residual_stats()`](https://sedzinfo.github.io/rwf/reference/compute_residual_stats.md)
   : Residuals for matrices
+- [`compute_scaling()`](https://sedzinfo.github.io/rwf/reference/compute_scaling.md)
+  : Compute rescaled values
 - [`compute_scores()`](https://sedzinfo.github.io/rwf/reference/compute_scores.md)
   : Compute ability scores for each respondent
 - [`compute_se_theta()`](https://sedzinfo.github.io/rwf/reference/compute_se_theta.md)
@@ -246,6 +282,8 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
   : Diagnostic plots for one-way ANOVA models
 - [`plot_outlier()`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)
   : Dot plot of outliers by detection method
+- [`plot_parallel_analysis()`](https://sedzinfo.github.io/rwf/reference/plot_parallel_analysis.md)
+  : Plot parallel analysis
 - [`plot_qq()`](https://sedzinfo.github.io/rwf/reference/plot_qq.md) :
   Q-Q plots against the normal distribution
 - [`plot_response_frequencies()`](https://sedzinfo.github.io/rwf/reference/plot_response_frequencies.md)
@@ -255,8 +293,7 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
 - [`plot_scatterplot()`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)
   : Scatter plots for all variable pairs in a data frame
 - [`plot_scree()`](https://sedzinfo.github.io/rwf/reference/plot_scree.md)
-  : Scree plot displaying the Kaiser and Jolliffe criteria for factor
-  extraction
+  : Plot eigenvalues as a scree plot
 - [`plot_separability()`](https://sedzinfo.github.io/rwf/reference/plot_separability.md)
   : Plot separability
 - [`plot_trees_xgboost()`](https://sedzinfo.github.io/rwf/reference/plot_trees_xgboost.md)
@@ -439,7 +476,7 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
 - [`min_max_index()`](https://sedzinfo.github.io/rwf/reference/min_max_index.md)
   : Indices of the minimum and maximum values in a vector
 - [`model_loadings()`](https://sedzinfo.github.io/rwf/reference/model_loadings.md)
-  : Pattern and structure matrix
+  : Tabulate pattern and structure loadings
 - [`name_triplet_pairs()`](https://sedzinfo.github.io/rwf/reference/name_triplet_pairs.md)
   : Create Pair Labels from Consecutive Triplets of Items
 - [`off_diagonal_index()`](https://sedzinfo.github.io/rwf/reference/off_diagonal_index.md)
@@ -613,13 +650,6 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
   in blocks and see how much more variance each block explains, as the
   change in R².
 
-- [Item response theory
-  reports](https://sedzinfo.github.io/rwf/articles/GLM_IRT.md):
-
-  Item response theory reports with rwf: test information and expected
-  score curves, and a full report of a mirt model with its coefficients,
-  local independence and fit.
-
 - [Thurstonian item response
   theory](https://sedzinfo.github.io/rwf/articles/GLM_IRT_T.md):
 
@@ -633,6 +663,13 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build
   Unidimensional IRT from scratch in base R with rwf: the item response
   function, item and test information for the 1PL, 2PL and 3PL models,
   and Newton-Raphson ability estimates.
+
+- [Item response theory
+  reports](https://sedzinfo.github.io/rwf/articles/GLM_IRT.md):
+
+  Item response theory reports with rwf: test information and expected
+  score curves, and a full report of a mirt model with its coefficients,
+  local independence and fit.
 
 - [Kruskal–Wallis
   test](https://sedzinfo.github.io/rwf/articles/GLM_KRUSKAL_WALLIS.md):

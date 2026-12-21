@@ -12,7 +12,8 @@ plot_loadings(
   title = "",
   base_size = 10,
   color = c("#5E912C", "white", "#5F2C91"),
-  sort = TRUE
+  sort = TRUE,
+  print_plot = TRUE
 )
 ```
 
@@ -24,11 +25,11 @@ plot_loadings(
 
 - matrix_type:
 
-  "pattern" "structure"
+  "pattern" or "structure"
 
 - title:
 
-  plot title
+  text added to the title of the bar charts
 
 - base_size:
 
@@ -36,17 +37,22 @@ plot_loadings(
 
 - color:
 
-  color ranges for heatmap
+  three colors: negative values, zero and positive values
 
 - sort:
 
-  TRUE or FALSE sort loadings
+  when TRUE, sorts the items as
+  [`psych::fa.sort`](https://rdrr.io/pkg/psych/man/fa.sort.html) does
+
+- print_plot:
+
+  when TRUE, prints the plots
 
 ## Value
 
 list with `correlation_loadings`, the correlation heatmap beside the
-stacked loadings, and `plot_barplot`, the loadings of each factor; the
-plots are printed and the list is returned invisibly
+stacked loadings, and `plot_barplot`, the loadings of each factor,
+returned invisibly
 
 ## Examples
 
@@ -69,7 +75,7 @@ cm <- matrix(
   ),
   ncol = 6, nrow = 6
 )
-df1 <- generate_correlation_matrix(cm, nrows = 10000)
+df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
 model1 <- psych::fa(df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
 plot_loadings(model = model1, matrix_type = "pattern", base_size = 30)
 
@@ -85,7 +91,7 @@ cm <- matrix(
   ),
   ncol = 6, nrow = 6
 )
-df1 <- generate_correlation_matrix(cm, nrows = 10000)
+df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
 model2 <- psych::fa(df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
 plot_loadings(model = model2, matrix_type = "pattern", base_size = 30)
 
@@ -101,8 +107,9 @@ cm <- matrix(
   ),
   ncol = 6, nrow = 6
 )
-df1 <- generate_correlation_matrix(cm, nrows = 10000)
+df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
 model3 <- psych::fa(df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+#> maximum iteration exceeded
 plot_loadings(model = model3, matrix_type = "pattern", base_size = 10)
 
 ```
