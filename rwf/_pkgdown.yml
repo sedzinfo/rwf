@@ -57,28 +57,33 @@ reference:
       - compute_aov_es
       - compute_cohens_d
       - compute_confidence_interval
+      - compute_critical_loading
       - compute_crosstable
       - compute_descriptives
       - compute_disattenuation
       - compute_dummy_comparisons
       - compute_efa_cfa
+      - compute_factor_reliability
       - compute_frequencies
       - compute_friedman_test
       - compute_icc_thurstonian
       - compute_info_1pl
       - compute_info_2pl
       - compute_info_3pl
+      - compute_item_checks
       - compute_kruskal_wallis_test
       - compute_kurtosis
       - compute_map
       - compute_mean_sd_alpha
       - compute_moving_average
       - compute_one_way_test
+      - compute_parallel_analysis
       - compute_posthoc
       - compute_power_r
       - compute_power_r_matrix
       - compute_raw_alpha
       - compute_residual_stats
+      - compute_scaling
       - compute_scores
       - compute_se_theta
       - compute_shrout
@@ -124,6 +129,7 @@ reference:
       - plot_oneway
       - plot_oneway_diagnostics
       - plot_outlier
+      - plot_parallel_analysis
       - plot_qq
       - plot_response_frequencies
       - plot_roc

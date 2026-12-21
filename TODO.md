@@ -3,16 +3,18 @@
 ## Package
 
 - **Site**: rebuild it. The five functions added to GLM_EFA.R on 2026-12-20, such as
-  `compute_critical_loading()`, have no help page there yet.
-- **pwf**: port the GLM_EFA.R work of 2026-12-20 to `pwf/src/pwf/glm_efa.py`: help comments on
-  every sheet, Kaiser's (1974) MSA labels, adequacy tests on `model$r` with the harmonic N,
-  `compute_parallel_analysis()`, `plot_parallel_analysis()`, `compute_item_checks()`,
-  `compute_critical_loading()`, `compute_factor_reliability()`, NA instead of "" for blank
+  `compute_critical_loading()`, and `compute_scaling()` (FUNCTIONS_STATISTICAL.R, 2026-12-21)
+  have no help page there yet.
+- **pwf**: port the rest of the GLM_EFA.R work of 2026-12-20 to `pwf/src/pwf/glm_efa.py` (its
+  five new functions were ported on 2026-12-21): help comments on every sheet, Kaiser's (1974)
+  MSA labels, adequacy tests on `model$r` with the harmonic N, NA instead of "" for blank
   loadings, the eigenvalues, sample size, reliability and score adequacy sheets, the model
   settings in the call sheet, the green-white-purple color scales, the plots returned instead of
   printed, the `correlation` argument of `plot_scree()`, the `print_plot` argument of
   `plot_loadings()`, and support for `principal()` models and correlation matrices without
-  `n.obs`.
+  `n.obs`. Also the default cut of `model_loadings()`: pwf's `_efa.model_loadings` still takes
+  the nearest tabled sample size, while rwf uses the rule of `compute_critical_loading()`
+  (340 cases give .30 in pwf and .35 in rwf).
 - **GLM_EFA.R leftovers** (your decision; kept because they may be notes):
   - `plot_loadings()`: `ncolours`, `colfunc` and `palette_color_complementary` serve only a
     commented-out `scale_fill_manual()` line, `names_order` only a commented-out line, and
@@ -33,6 +35,11 @@
   AGENTS.md's "All function names and variables are lowercase" (2026-12-14). They are the
   default column names of `reshape2::melt()` on a matrix; `varnames = c("var1", "var2")` makes
   them lowercase.
+- **ENVIRONMENT.R**: line 27 of
+  [working_functions/ENVIRONMENT/ENVIRONMENT.R](working_functions/ENVIRONMENT/ENVIRONMENT.R)
+  sources `ENVIRONMENT_GENERATE_PACKAGE.R`, which was deleted on 2026-06-19 (d1c84b54), so
+  sourcing the whole file stops there with an error. `generate_package.R` at the root looks
+  like its successor.
 
 ## Bugs
 

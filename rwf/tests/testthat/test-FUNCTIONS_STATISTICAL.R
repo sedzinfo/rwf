@@ -114,6 +114,28 @@ test_that("compute_standard 'all' returns every score type sorted by z", {
 })
 
 ##########################################################################################
+# compute_scaling
+##########################################################################################
+test_that("compute_scaling maps the ends of the scale to the ends of the output", {
+  expect_equal(compute_scaling(x = c(1, 564), min_input = 1, max_input = 564, min_output = 1, max_output = 10), c(1, 10))
+  expect_equal(compute_scaling(x = 1:5, min_input = 1, max_input = 5, min_output = 1, max_output = 10), c(1, 3.25, 5.5, 7.75, 10))
+  expect_equal(compute_scaling(x = c(3, 7, 11), min_output = 0, max_output = 100), c(0, 50, 100))
+})
+
+test_that("compute_scaling uses the given scale, not the observed range", {
+  # answers 2 to 4 on a 1 to 5 scale do not reach the ends of the output
+  expect_equal(compute_scaling(x = 2:4, min_input = 1, max_input = 5, min_output = 1, max_output = 10), c(3.25, 5.5, 7.75))
+})
+
+test_that("compute_scaling keeps NA, allows a reversed output and stops on a bad scale", {
+  expect_equal(compute_scaling(x = c(1, NA, 5)), c(1, NA, 10))
+  expect_equal(compute_scaling(x = 1:3, min_output = 10, max_output = 1), c(10, 5.5, 1))
+  expect_error(compute_scaling(x = c(2, 2)), "larger")
+  expect_error(compute_scaling(x = 1:3, min_input = 5, max_input = 1), "larger")
+  expect_error(compute_scaling(x = letters), "numeric")
+})
+
+##########################################################################################
 # compute_disattenuation
 ##########################################################################################
 test_that("compute_disattenuation matches the correction for attenuation formula", {
