@@ -329,6 +329,19 @@ test_that("plot_crosstable accepts explicit combinations and shows a progress ba
   expect_equal(sum(plots$gear_cyl$data$Frequency), 32)
 })
 
+test_that("plot_crosstable applies shape, angle and base_size to the point layer and the theme", {
+  local_null_device()
+  plots <- quietly(plot_crosstable(df = mtcars, factor_index = 8:9, shape = 17, angle = 45, base_size = 14))
+  p <- plots[[1]]
+  expect_equal(p$layers[[1]]$aes_params$shape, 17)
+  expect_equal(p$theme$axis.text.x$angle, 45)
+  expect_equal(p$theme$text$size, 14)
+  default <- quietly(plot_crosstable(df = mtcars, factor_index = 8:9))[[1]]
+  expect_equal(default$layers[[1]]$aes_params$shape, 16)
+  expect_equal(default$theme$axis.text.x$angle, 0)
+  expect_equal(default$theme$text$size, 10)
+})
+
 ##########################################################################################
 # plot_mosaic
 ##########################################################################################
@@ -359,6 +372,18 @@ test_that("plot_mosaic uses complete cases and handles a single observed level",
   expect_equal(plots[["a b"]]$labels$caption, "Observations: 4")
   expect_true("Second Level is Not Available" %in% levels(plots[["a b"]]$data$v2))
   expect_no_error(ggplot2::ggplot_build(plots[["a b"]]))
+})
+
+test_that("plot_mosaic passes base_size and title to the plots and shows a progress bar", {
+  local_null_device()
+  expect_output(plots <- plot_mosaic(df = mtcars, factor_index = 8:10, base_size = 13, title = "cars", pb = TRUE), "100%")
+  expect_named(plots, c("vs am", "vs gear", "am vs", "am gear", "gear vs", "gear am"))
+  for (p in plots) {
+    expect_equal(p$theme$text$size, 13)
+    expect_true(startsWith(p$labels$title, "cars\n"))
+  }
+  default <- quietly(plot_mosaic(df = mtcars, factor_index = 8:9))[[1]]
+  expect_equal(default$theme$text$size, 10)
 })
 
 ##########################################################################################
@@ -395,4 +420,27 @@ test_that("plot_response_frequencies uses all columns when factor_index is omitt
   df <- data.frame(q1 = c(1, 2, 2), q2 = c(2, 2, 1), q3 = c(1, 1, 1))
   plots <- quietly(plot_response_frequencies(df = df))
   expect_named(plots, c("q1", "q2", "q3"))
+})
+
+test_that("plot_response_frequencies passes base_size to the theme and width to the title wrap", {
+  local_null_device()
+  df <- data.frame(`this is a long question about how well you sleep at night` = c(1, 2, 2), q2 = c(1, 1, 2), check.names = FALSE)
+  styled <- quietly(plot_response_frequencies(df = df, factor_index = 1:2, base_size = 16))
+  expect_equal(styled[[1]]$theme$text$size, 16)
+  expect_equal(quietly(plot_response_frequencies(df = df, factor_index = 1:2))[[1]]$theme$text$size, 10)
+  wide <- quietly(plot_response_frequencies(df = df, factor_index = 1:2, width = 100))[[1]]
+  narrow <- quietly(plot_response_frequencies(df = df, factor_index = 1:2, width = 20))[[1]]
+  expect_false(grepl("\n", trimws(wide$labels$title)))
+  lines <- strsplit(trimws(narrow$labels$title), "\n")[[1]]
+  expect_gt(length(lines), 1)
+  expect_true(all(nchar(trimws(lines)) <= 20))
+  expect_equal(paste(trimws(lines), collapse = " "), names(df)[1])
+})
+
+test_that("plot_response_frequencies returns a plot for a single factor_index column", {
+  skip("rwf bug: df[, factor_index] drops to a vector when factor_index has length 1, so names() is NULL and plot_response_frequencies(df, factor_index = 1) (the documented example) returns an empty list")
+  local_null_device()
+  df <- data.frame(q1 = c(1, 2, 2), q2 = c(1, 1, 2))
+  plots <- quietly(plot_response_frequencies(df = df, factor_index = 1))
+  expect_named(plots, "q1")
 })

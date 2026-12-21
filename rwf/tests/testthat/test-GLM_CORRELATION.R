@@ -36,6 +36,18 @@ test_that("plot_corrplot passes fill limits to the colour scale", {
   expect_no_error(ggplot2::ggplot_build(p))
 })
 
+test_that("plot_corrplot base_size sets the theme text size and the size of the printed values", {
+  r <- stats::cor(mtcars[, 1:3])
+  small <- plot_corrplot(r, base_size = 8)
+  large <- plot_corrplot(r, base_size = 20)
+  expect_equal(small$theme$text$size, 8)
+  expect_equal(large$theme$text$size, 20)
+  # the correlation labels are drawn with size base_size / 4 (mm)
+  expect_equal(small$layers[[2]]$aes_params$size, 8 / 4)
+  expect_equal(large$layers[[2]]$aes_params$size, 20 / 4)
+  expect_no_error(ggplot2::ggplot_build(large))
+})
+
 ##########################################################################################
 # compute_power_r
 ##########################################################################################
@@ -56,6 +68,15 @@ test_that("compute_power_r returns a buildable ggplot", {
   expect_s3_class(rwf$plot, "ggplot")
   expect_no_error(ggplot2::ggplot_build(rwf$plot))
   expect_equal(rwf$plot$labels$title, "Power")
+})
+
+test_that("compute_power_r base_size sets the theme text size of the power curve", {
+  small <- compute_power_r(n = 15, r = .4, base_size = 9)
+  large <- compute_power_r(n = 15, r = .4, base_size = 18)
+  expect_equal(small$plot$theme$text$size, 9)
+  expect_equal(large$plot$theme$text$size, 18)
+  # the size only changes the look: the table is the same
+  expect_equal(small$power_table, large$power_table)
 })
 
 ##########################################################################################
@@ -177,6 +198,144 @@ test_that("report_correlation writes pdf and xlsx output", {
   )
 })
 
+test_that("report_correlation alpha sets the confidence level of the Fisher z intervals", {
+  local_null_device_correlation()
+  x <- mtcars[, c("mpg", "hp", "wt")]
+  n <- nrow(x)
+  for (alpha in c(.01, .10)) {
+    rwf <- quietly(report_correlation(x = x, alpha = alpha, scatterplot = FALSE))
+    r <- stats::cor(x)
+    # unadjusted interval: tanh(atanh(r) +/- z(1 - alpha / 2) / sqrt(n - 3))
+    half_width <- stats::qnorm(1 - alpha / 2) / sqrt(n - 3)
+    k <- 0
+    for (pair in list(c("mpg", "hp"), c("mpg", "wt"), c("hp", "wt"))) {
+      k <- k + 1
+      rho <- r[pair[1], pair[2]]
+      expect_equal(rwf$ci$r[k], rho)
+      expect_equal(rwf$ci$lower[k], tanh(atanh(rho) - half_width))
+      expect_equal(rwf$ci$upper[k], tanh(atanh(rho) + half_width))
+    }
+    expect_equal(rwf$ci[, c("lower", "r", "upper", "p")], psych::corr.test(x, alpha = alpha)$ci[, c("lower", "r", "upper", "p")])
+    expect_equal(rwf$call$function_values[rwf$call$function_arguments == "Alpha"], as.character(alpha))
+  }
+  wide <- quietly(report_correlation(x = x, alpha = .01, scatterplot = FALSE))
+  narrow <- quietly(report_correlation(x = x, alpha = .10, scatterplot = FALSE))
+  expect_true(all(wide$ci$upper - wide$ci$lower > narrow$ci$upper - narrow$ci$lower))
+})
+
+test_that("report_correlation alpha widens the multiplicity-adjusted intervals as well", {
+  local_null_device_correlation()
+  x <- mtcars[, c("mpg", "hp", "wt")]
+  rwf <- quietly(report_correlation(x = x, alpha = .01, scatterplot = FALSE))
+  reference <- psych::corr.test(x, alpha = .01)$ci.adj
+  expect_equal(rwf$ci$lower.adj, reference$lower.adj)
+  expect_equal(rwf$ci$upper.adj, reference$upper.adj)
+  # the adjusted interval is never narrower than the unadjusted one
+  expect_true(all(rwf$ci$lower.adj <= rwf$ci$lower + 1e-12))
+  expect_true(all(rwf$ci$upper.adj >= rwf$ci$upper - 1e-12))
+})
+
+test_that("report_correlation ci = FALSE leaves out the confidence intervals but keeps r, t and p", {
+  local_null_device_correlation()
+  x <- mtcars[, c("mpg", "hp", "wt")]
+  rwf <- quietly(report_correlation(x = x, ci = FALSE, scatterplot = FALSE))
+  expect_equal(nrow(rwf$ci), 0)
+  expect_equal(ncol(rwf$ci), 0)
+  expect_equal(rwf$call$function_values[rwf$call$function_arguments == "Confidence Interval"], "FALSE")
+  with_ci <- quietly(report_correlation(x = x, ci = TRUE, scatterplot = FALSE))
+  expect_equal(rwf$r_lower, with_ci$r_lower)
+  expect_equal(rwf$p_lower, with_ci$p_lower)
+  expect_equal(rwf$t_lower["wt", "mpg"], unname(stats::cor.test(x$mpg, x$wt)$statistic))
+})
+
+test_that("report_correlation with y correlates the columns of x with the columns of y", {
+  local_null_device_correlation()
+  x <- mtcars[, c("mpg", "hp", "wt")]
+  y <- mtcars[, c("qsec", "drat", "disp")]
+  rwf <- quietly(report_correlation(x = x, y = y, scatterplot = FALSE))
+  # the interval table holds every x-y pair, x varying fastest
+  expect_equal(nrow(rwf$ci), 9)
+  expect_equal(
+    rownames(rwf$ci),
+    paste(rep(names(x), times = 3), rep(names(y), each = 3), sep = "-")
+  )
+  for (k in seq_len(9)) {
+    v1 <- rep(names(x), times = 3)[k]
+    v2 <- rep(names(y), each = 3)[k]
+    ct <- stats::cor.test(x[[v1]], y[[v2]])
+    expect_equal(rwf$ci$r[k], unname(ct$estimate))
+    expect_equal(rwf$ci$lower[k], ct$conf.int[1])
+    expect_equal(rwf$ci$upper[k], ct$conf.int[2])
+    expect_equal(rwf$ci$p[k], ct$p.value)
+  }
+  expect_equal(rwf$n_lower$n, nrow(x))
+})
+
+test_that("report_correlation with y keeps the full x-by-y matrices", {
+  skip("rwf bug: with y every *_lower table keeps only the lower triangle of the x-by-y matrix, so 3 of the 9 correlations show (TODO.md GLM_CORRELATION)")
+  local_null_device_correlation()
+  x <- mtcars[, c("mpg", "hp", "wt")]
+  y <- mtcars[, c("qsec", "drat", "disp")]
+  rwf <- quietly(report_correlation(x = x, y = y, scatterplot = FALSE))
+  expect_equal(unname(as.matrix(rwf$r_lower)), unname(stats::cor(x, y)))
+})
+
+test_that("report_correlation with y of a different number of columns than x works", {
+  skip("rwf bug: x and y with different numbers of columns fail in the dimnames assignment of the *_lower tables (TODO.md GLM_CORRELATION)")
+  local_null_device_correlation()
+  rwf <- quietly(report_correlation(x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("qsec", "drat")], scatterplot = FALSE))
+  expect_equal(nrow(rwf$ci), 6)
+})
+
+test_that("report_correlation w and h set the page size of both pdf files", {
+  skip_if_not_installed("pdftools")
+  local_null_device_correlation()
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "sized")
+  quietly(report_correlation(x = mtcars[, 1:2], file = file, w = 4, h = 6))
+  # pdf pages are measured in points, 72 per inch
+  for (title in c("corrplot", "scatterplot")) {
+    size <- pdftools::pdf_pagesize(paste0(file, "_", title, ".pdf"))
+    expect_true(all(size$width == 4 * 72))
+    expect_true(all(size$height == 6 * 72))
+  }
+})
+
+test_that("report_correlation passes base_size to the corrplot and the scatterplots", {
+  local_null_device_correlation()
+  seen <- new.env()
+  testthat::local_mocked_bindings(
+    plot_corrplot = function(mydata, title = "", base_size = 10, fill_limits = c(-1, 0, 1)) {
+      seen$corrplot <- base_size
+      ggplot2::ggplot()
+    },
+    plot_scatterplot = function(mydata, base_size = 10, ...) {
+      seen$scatterplot <- base_size
+      list(ggplot2::ggplot())
+    }
+  )
+  quietly(report_correlation(x = mtcars[, 1:3], base_size = 13, scatterplot = TRUE))
+  expect_equal(seen$corrplot, 13)
+  expect_equal(seen$scatterplot, 13)
+  quietly(report_correlation(x = mtcars[, 1:3]))
+  expect_equal(seen$corrplot, 20)
+  expect_equal(seen$scatterplot, 20)
+})
+
+test_that("report_correlation replaces an existing workbook instead of appending to it", {
+  local_null_device_correlation()
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "correlation")
+  stale <- openxlsx::createWorkbook()
+  openxlsx::addWorksheet(stale, "stale_sheet")
+  openxlsx::saveWorkbook(stale, paste0(file, ".xlsx"))
+  expect_equal(openxlsx::getSheetNames(paste0(file, ".xlsx")), "stale_sheet")
+  quietly(report_correlation(x = mtcars[, 1:3], file = file, scatterplot = FALSE))
+  sheets <- openxlsx::getSheetNames(paste0(file, ".xlsx"))
+  expect_false("stale_sheet" %in% sheets)
+  expect_equal(sheets, c("r", "r_squared", "p", "p_adjusted", "t", "N", "SE", "CI", "Call"))
+})
+
 ##########################################################################################
 # report_choric_serial
 ##########################################################################################
@@ -237,4 +396,39 @@ test_that("report_choric_serial writes pdf and xlsx output for polyserial", {
   quietly(report_choric_serial(x = mtcars[, c("mpg", "wt")], y = mtcars[, c("gear", "cyl")], type = "polyserial", file = poly))
   expect_true(file.exists(paste0(poly, "_polyserial.pdf")))
   expect_true(file.exists(paste0(poly, ".xlsx")))
+})
+
+test_that("report_choric_serial w and h set the page size of the pdf", {
+  skip_if_not_installed("pdftools")
+  local_null_device_correlation()
+  dir <- withr::local_tempdir()
+  tetra <- file.path(dir, "tetra")
+  quietly(report_choric_serial(x = psych::lsat6, type = "tetrachoric", file = tetra, w = 5, h = 7))
+  size <- pdftools::pdf_pagesize(paste0(tetra, "_tetrachoric.pdf"))
+  expect_equal(size$width, 5 * 72)
+  expect_equal(size$height, 7 * 72)
+  bis <- file.path(dir, "bis")
+  quietly(report_choric_serial(
+    x = mtcars[, c("mpg", "wt")], y = mtcars[, c("am", "vs")], type = "biserial",
+    file = bis, w = 6, h = 3
+  ))
+  size <- pdftools::pdf_pagesize(paste0(bis, "_biserial.pdf"))
+  expect_equal(size$width, 6 * 72)
+  expect_equal(size$height, 3 * 72)
+})
+
+test_that("report_choric_serial replaces an existing workbook and writes the matrices it returns", {
+  local_null_device_correlation()
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "tetra")
+  stale <- openxlsx::createWorkbook()
+  openxlsx::addWorksheet(stale, "stale_sheet")
+  openxlsx::saveWorkbook(stale, paste0(file, ".xlsx"))
+  rwf <- quietly(report_choric_serial(x = psych::lsat6, type = "tetrachoric", file = file))
+  sheets <- openxlsx::getSheetNames(paste0(file, ".xlsx"))
+  expect_equal(sheets, c("R", "R Squared", "Tau", "Observations", "Call"))
+  written <- openxlsx::read.xlsx(paste0(file, ".xlsx"), sheet = "R", rowNames = TRUE)
+  expect_equal(unname(as.matrix(written)), unname(rwf$rho), tolerance = 1e-6)
+  squared <- openxlsx::read.xlsx(paste0(file, ".xlsx"), sheet = "R Squared", rowNames = TRUE)
+  expect_equal(unname(as.matrix(squared)), unname(rwf$rho^2), tolerance = 1e-6)
 })

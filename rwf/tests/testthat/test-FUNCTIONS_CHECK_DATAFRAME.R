@@ -156,6 +156,26 @@ test_that("cdf with nuniques works when every column has the same number of uniq
   expect_identical(rwf$check$UNIQUES, c("1, 2, 3", "1, 2, 3"))
 })
 
+test_that("cdf with nuniques counts the factor levels when there are more than nuniques", {
+  df <- data.frame(f = factor(c("a", "b", "c", "a")), g = factor(c("p", "q", "p", "q")))
+  rwf <- cdf(df = df, nuniques = 2)
+  # by hand: f has 3 levels (> 2) and g has 2 (not > 2)
+  expect_identical(rwf$check$LEVELS, c("3 Levels", "p, q"))
+  expect_identical(rwf$check$UNIQUES, c("3 Uniques", "p, q"))
+})
+
+test_that("cdf replaces an existing xlsx file instead of appending to it", {
+  file <- file.path(withr::local_tempdir(), "check")
+  xlsx <- paste0(file, ".xlsx")
+  cdf(df = mtcars, file = file)
+  cdf(df = mtcars[1:5, 1:3], file = file)
+  expect_identical(openxlsx::getSheetNames(xlsx), c("variables", "summary"))
+  summary_sheet <- openxlsx::read.xlsx(xlsx, sheet = "summary")
+  expect_equal(summary_sheet$ROWS, 5)
+  expect_equal(summary_sheet$COLUMNS, 3)
+  expect_identical(nrow(openxlsx::read.xlsx(xlsx, sheet = "variables")), 3L)
+})
+
 test_that("cdf writes the variables and summary sheets to an xlsx file", {
   file <- file.path(withr::local_tempdir(), "check")
   rwf <- cdf(df = mtcars, file = file)
@@ -282,6 +302,32 @@ test_that("cdff with nuniques lists unique values and factor levels", {
   numeric_only <- cdff(df = df[, c("a", "b")], nuniques = 2)
   expect_identical(names(numeric_only$check), c(check_names, "UNIQUES"))
   expect_identical(numeric_only$check$UNIQUES, c("3 Uniques", "3 Uniques"))
+})
+
+test_that("cdff with nuniques counts the factor levels when there are more than nuniques", {
+  df <- data.frame(f = factor(c("a", "b", "c", "a")), g = factor(c("p", "q", "p", "q")))
+  rwf <- cdff(df = df, nuniques = 2)
+  # by hand: f has 3 levels (> 2) and g has 2 (not > 2)
+  expect_identical(rwf$check$LEVELS, c("3 Levels", "p, q"))
+  expect_identical(rwf$check$UNIQUES, c("3 Uniques", "p, q"))
+})
+
+test_that("cdff with nuniques sorts numbers as numbers and lists list columns as text", {
+  numbers <- cdff(df = data.frame(x = c(10, 2, 1, 2)), nuniques = 5)
+  expect_identical(numbers$check$UNIQUES, "1, 2, 10")
+  df <- data.frame(id = 1:3)
+  df$l <- list(1, "a", 1:2)
+  listed <- cdff(df = df, nuniques = 5)
+  expect_identical(listed$check$UNIQUES, c("1, 2, 3", toString(sort(c("1", "a", "1:2")))))
+})
+
+test_that("cdff handles a data frame without columns", {
+  rwf <- cdff(df = data.frame())
+  expect_identical(nrow(rwf$check), 0L)
+  expect_identical(names(rwf$check), c("NAMES", "MIN", "MAX"))
+  expect_equal(unlist(rwf$summary[1, ]), c(
+    COLUMNS = 0, ROWS = 0, TOTAL = 0, EMPTY = 0, null = 0, NAN = 0, na = 0, INF = 0, FIN = 0, FACTOR = 0
+  ))
 })
 
 test_that("cdff writes the variables and summary sheets to an xlsx file", {

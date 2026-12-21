@@ -135,6 +135,12 @@ test_that("compute_scaling keeps NA, allows a reversed output and stops on a bad
   expect_error(compute_scaling(x = letters), "numeric")
 })
 
+test_that("compute_scaling stops when the output scale is not finite", {
+  expect_error(compute_scaling(x = 1:3, min_output = -Inf), "finite")
+  expect_error(compute_scaling(x = 1:3, max_output = NA_real_), "finite")
+  expect_error(compute_scaling(x = 1:3, min_output = 1, max_output = Inf), "min_output and max_output")
+})
+
 ##########################################################################################
 # compute_disattenuation
 ##########################################################################################

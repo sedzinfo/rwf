@@ -144,6 +144,26 @@ test_that("excel_matrix writes the data and the colour scale over the data cells
   expect_equal(as.matrix(back), r, tolerance = 1e-12)
 })
 
+test_that("excel_matrix writes title as a comment on A1 and numFmt as the number format of the data cells", {
+  r <- stats::cor(mtcars[, 1:3])
+  wb <- openxlsx::createWorkbook()
+  excel_matrix(r, wb, sheet = "m", title = "correlations", numFmt = "#0.0000")
+  comments <- wb$comments[[1]]
+  expect_length(comments, 1)
+  expect_equal(comments[[1]]$ref, "A1")
+  expect_equal(comments[[1]]$comment, "correlations")
+  for (row in 2:4) {
+    for (col in 2:4) {
+      expect_equal(cell_numfmt(wb, "m", row, col), "#0.0000")
+    }
+  }
+  # the format does not change the stored values
+  file <- save_and_reload(wb)
+  expect_equal(as.matrix(openxlsx::read.xlsx(file, sheet = "m", rowNames = TRUE)), r, tolerance = 1e-12)
+  reloaded <- openxlsx::loadWorkbook(file)
+  expect_equal(vapply(reloaded$comments[[1]], `[[`, character(1), "comment"), "correlations")
+})
+
 test_that("excel_matrix without options adds no conditional formatting or diagonal", {
   wb <- openxlsx::createWorkbook()
   excel_matrix(mtcars, wb, sheet = "plain", comment = mtcars_comments)
@@ -217,6 +237,23 @@ test_that("excel_critical_value applies a red and a purple rule for two threshol
   dxfs <- paste(wb$styles$dxfs, collapse = "")
   expect_match(dxfs, "FFFF0000", fixed = TRUE)
   expect_match(dxfs, "FFA020F0", fixed = TRUE) # R's "purple"
+})
+
+test_that("excel_critical_value uses numFmt for decimal columns and keeps whole-number columns at #0", {
+  df <- data.frame(ratio = c(0.5, 1.25, 2.125, 3), whole = c(4, 5, 6, 7), row.names = c("a", "b", "c", "d"))
+  wb <- openxlsx::createWorkbook()
+  excel_critical_value(df, wb, sheet = "critical", numFmt = "#0.000", critical = list(ratio = ">1"))
+  for (row in 2:5) {
+    expect_equal(cell_numfmt(wb, "critical", row, 2), "#0.000")
+    expect_equal(cell_numfmt(wb, "critical", row, 3), "#0")
+  }
+  # a different format changes the decimal column only
+  other <- openxlsx::createWorkbook()
+  excel_critical_value(df, other, sheet = "critical", numFmt = "0.0%")
+  expect_equal(cell_numfmt(other, "critical", 3, 2), "0.0%")
+  expect_equal(cell_numfmt(other, "critical", 3, 3), "#0")
+  file <- save_and_reload(wb)
+  expect_equal(openxlsx::read.xlsx(file, sheet = "critical", rowNames = TRUE), df)
 })
 
 test_that("excel_critical_value without thresholds only formats the sheet", {

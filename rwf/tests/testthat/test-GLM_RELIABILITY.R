@@ -245,6 +245,33 @@ test_that("report_alpha writes an Excel workbook", {
   expect_equal(openxlsx::getSheetNames("alpha.xlsx"), c("total statistics", "item statistics", "if dropped", "call"))
 })
 
+test_that("report_alpha writes the bootstrap sheet when psych::alpha bootstraps", {
+  withr::local_options(mc.cores = 1)
+  withr::local_dir(withr::local_tempdir())
+  items <- bfi_reversed()
+  withr::local_seed(7)
+  result <- quietly(report_alpha(df = items, key = alpha_key["A"], check.keys = FALSE, n.iter = 6, file = "boot"))
+  expect_equal(
+    openxlsx::getSheetNames("boot.xlsx"),
+    c("total statistics", "bootstrap", "item statistics", "if dropped", "call")
+  )
+  written <- openxlsx::read.xlsx("boot.xlsx", sheet = "bootstrap", rowNames = TRUE)
+  expect_equal(nrow(written), 6)
+  expect_equal(written$raw_alpha, result$result_boot$raw_alpha, tolerance = 1e-6)
+  expect_equal(written$dimension, rep("A", 6))
+})
+
+test_that("report_alpha replaces an existing workbook instead of appending to it", {
+  withr::local_dir(withr::local_tempdir())
+  stale <- openxlsx::createWorkbook()
+  openxlsx::addWorksheet(stale, "stale_sheet")
+  openxlsx::saveWorkbook(stale, "alpha.xlsx")
+  result <- quietly(report_alpha(df = bfi_reversed(), key = alpha_key, check.keys = FALSE, file = "alpha"))
+  expect_equal(openxlsx::getSheetNames("alpha.xlsx"), c("total statistics", "item statistics", "if dropped", "call"))
+  total <- openxlsx::read.xlsx("alpha.xlsx", sheet = "total statistics", rowNames = TRUE)
+  expect_equal(total$raw_alpha, result$result_total$raw_alpha, tolerance = 1e-6)
+})
+
 ##########################################################################################
 # plot_mtmm
 ##########################################################################################

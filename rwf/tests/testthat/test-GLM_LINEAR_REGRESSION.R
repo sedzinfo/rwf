@@ -86,6 +86,64 @@ test_that("plot_scatterplot honours combinations, all_orders, coord_equal and cu
   expect_equal(scatterplot_caption(curved$hp_mpg), "Pairwise n = 32")
 })
 
+test_that("plot_scatterplot passes method to geom_smooth and fits the formula on the data", {
+  local_null_device_regression()
+  fits <- list()
+  recording_lm <- function(formula, data, ...) {
+    fit <- stats::lm(formula = formula, data = data)
+    fits[[length(fits) + 1]] <<- fit
+    fit
+  }
+  plots <- quietly(plot_scatterplot(df = mtcars[, c("wt", "mpg")], method = recording_lm, formula = y ~ poly(x, 2)))
+  expect_s3_class(plots$wt_mpg, "ggplot")
+  # the smooth is fitted when the plot is drawn
+  quietly(print(plots$wt_mpg))
+  expect_gt(length(fits), 0)
+  reference <- stats::lm(mpg ~ poly(wt, 2), data = mtcars)
+  expect_equal(unname(stats::fitted(fits[[1]])), unname(stats::fitted(reference)))
+  # a non-linear formula drops the Pearson/equation caption (only the pairwise n remains)
+  expect_equal(scatterplot_caption(plots$wt_mpg), "Pairwise n = 32")
+})
+
+test_that("plot_scatterplot sets the base text size and the title of the plot", {
+  local_null_device_regression()
+  df <- mtcars[, c("wt", "mpg")]
+  text_sizes <- function(p) {
+    sizes <- list()
+    walk <- function(g) {
+      if (inherits(g, "text")) sizes[[as.character(g$label)[1]]] <<- g$gp$fontsize
+      for (child in c(g$children, g$grobs)) walk(child)
+    }
+    walk(p$layers[[1]]$geom_params$grob)
+    sizes
+  }
+  small <- quietly(plot_scatterplot(df = df, base_size = 10, title = "Weight and mpg"))$wt_mpg
+  large <- quietly(plot_scatterplot(df = df, base_size = 20, title = "Weight and mpg"))$wt_mpg
+  expect_true("Weight and mpg" %in% grob_labels(small$layers[[1]]$geom_params$grob))
+  # axis titles are drawn at base_size, the plot title at 1.2 * base_size (ggplot2 theme_bw)
+  expect_equal(text_sizes(small)[["Wt"]], 10)
+  expect_equal(text_sizes(large)[["Wt"]], 20)
+  expect_equal(text_sizes(small)[["Weight and mpg"]], 12)
+  expect_equal(text_sizes(large)[["Weight and mpg"]], 24)
+  # no title by default
+  untitled <- quietly(plot_scatterplot(df = df))$wt_mpg
+  expect_false("Weight and mpg" %in% grob_labels(untitled$layers[[1]]$geom_params$grob))
+})
+
+test_that("plot_scatterplot str_aes turns variable names into axis titles, FALSE keeps them", {
+  local_null_device_regression()
+  df <- data.frame(my_var = mtcars$mpg, wt.x = mtcars$wt)
+  pretty <- quietly(plot_scatterplot(df = df, str_aes = TRUE))[[1]]
+  raw <- quietly(plot_scatterplot(df = df, str_aes = FALSE))[[1]]
+  pretty_labels <- grob_labels(pretty$layers[[1]]$geom_params$grob)
+  raw_labels <- grob_labels(raw$layers[[1]]$geom_params$grob)
+  expect_true(all(c("My var", "Wt x") %in% pretty_labels))
+  expect_true(all(c("my_var", "wt.x") %in% raw_labels))
+  expect_false(any(c("my_var", "wt.x") %in% pretty_labels))
+  # the statistics do not depend on the labels
+  expect_equal(scatterplot_caption(pretty), scatterplot_caption(raw))
+})
+
 ##########################################################################################
 # report_regression
 ##########################################################################################
@@ -220,4 +278,54 @@ test_that("report_regression standardizes interaction terms with their own stand
   expected <- stats::coef(model)[-1] * apply(x, 2, stats::sd) / stats::sd(mtcars$mpg)
   coefs <- rwf$coefficients[match(names(expected), rwf$coefficients$Row.names), ]
   expect_equal(coefs$standardized, unname(expected))
+})
+
+test_that("report_regression writes the pdf with the page size w x h given in inches", {
+  skip_on_cran()
+  skip_if_not_installed("pdftools")
+  local_null_device_regression()
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "size")
+  quietly(report_regression(model = stats::lm(mpg ~ wt, data = mtcars), file = file, title = "p", w = 7, h = 5))
+  size <- pdftools::pdf_pagesize(paste0(file, "_p.pdf"))
+  # 72 points per inch
+  expect_equal(unique(size$width), 7 * 72)
+  expect_equal(unique(size$height), 5 * 72)
+})
+
+test_that("report_regression hands w, h, base_size and title to the diagnostic plots", {
+  local_null_device_regression()
+  captured <- NULL
+  testthat::local_mocked_bindings(report_pdf = function(..., plotlist = NULL, file = NULL, title = NULL, w = 10, h = 10, print_plot = TRUE) {
+    captured <<- list(plot = list(...)[[1]], w = w, h = h, title = title)
+  })
+  model <- stats::lm(mpg ~ wt + hp, data = mtcars)
+  quietly(report_regression(model = model, base_size = 17, w = 7, h = 5, title = "cars"))
+  expect_equal(captured$w, 7)
+  expect_equal(captured$h, 5)
+  expect_equal(captured$title, "cars")
+  panels <- captured$plot@plots
+  expect_length(panels, 6)
+  for (panel in panels) {
+    expect_equal(panel$theme$text$size, 17)
+    expect_equal(panel$labels$title, "cars")
+    expect_match(panel$labels$caption, "observations=32", fixed = TRUE)
+  }
+})
+
+test_that("report_regression replaces an xlsx file that already exists", {
+  skip_on_cran()
+  local_null_device_regression()
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "again")
+  xlsx <- paste0(file, ".xlsx")
+  openxlsx::write.xlsx(data.frame(old = 1), file = xlsx, sheetName = "stale")
+  expect_true(file.exists(xlsx))
+  model <- stats::lm(mpg ~ wt + hp, data = mtcars)
+  quietly(report_regression(model = model, file = file, plot_diagnostics = FALSE))
+  sheets <- openxlsx::getSheetNames(xlsx)
+  expect_false("stale" %in% sheets)
+  expect_true("Coefficients" %in% sheets)
+  coefficients <- openxlsx::read.xlsx(xlsx, sheet = "Coefficients", sep.names = " ")
+  expect_equal(coefficients$Estimate, unname(stats::coef(model))[match(coefficients$Row.names, names(stats::coef(model)))], tolerance = 1e-6)
 })

@@ -677,6 +677,20 @@ test_that("score_tirt validates names and warns on positional alignment", {
   expect_equal(positional, score_tirt(sim$patterns, sim$lambda, sim$theta_diag, sim$tau, sim$Psi), ignore_attr = TRUE)
 })
 
+test_that("score_tirt with intercepts nu equals scoring with tau - nu and differs from nu = NULL", {
+  sim <- simulate_tirt(npersons = 4)
+  nu <- stats::setNames(seq(-0.5, 0.5, length.out = nrow(sim$lambda)), rownames(sim$lambda))
+  with_nu <- score_tirt(sim$patterns, sim$lambda, sim$theta_diag, sim$tau, sim$Psi, nu = nu)
+  # the model uses only tau - nu, so shifting tau by nu must give the same scores
+  expect_equal(with_nu, score_tirt(sim$patterns, sim$lambda, sim$theta_diag, sim$tau - nu, sim$Psi))
+  expect_false(isTRUE(all.equal(with_nu, score_tirt(sim$patterns, sim$lambda, sim$theta_diag, sim$tau, sim$Psi), tolerance = 1e-4)))
+  # nu = 0 is the default
+  expect_equal(
+    score_tirt(sim$patterns, sim$lambda, sim$theta_diag, sim$tau, sim$Psi, nu = rep(0, nrow(sim$lambda))),
+    score_tirt(sim$patterns, sim$lambda, sim$theta_diag, sim$tau, sim$Psi)
+  )
+})
+
 ##########################################################################################
 # check_heywood
 ##########################################################################################
@@ -717,4 +731,65 @@ test_that("check_heywood runs on a thurstonianIRT lavaan fit", {
   result <- quietly(check_heywood(fit, verbose = TRUE))
   expect_type(result$has_issues, "logical")
   expect_equal(result$converged, lavaan::lavInspect(fit, "converged"))
+})
+
+test_that("check_heywood reports negative residual variances, extreme correlations, extreme standard errors and non-convergence", {
+  # a minimal fake fit: the three lavaan accessors check_heywood reads are replaced by fixed tables
+  params <- data.frame(
+    lhs = c("f", "a", "b", "c"), op = c("=~", "~*~", "~*~", "~~"), rhs = c("a", "a", "b", "c"),
+    est = c(0.5, -0.2, 0, 1), se = c(0.1, 0.05, 0.05, 12), pvalue = 0.5
+  )
+  std <- data.frame(
+    lhs = c("f", "f", "h"), op = c("=~", "~~", "~~"), rhs = c("a", "g", "g"),
+    est.std = c(1, 1.2, -1.5), pvalue = 0.5
+  )
+  testthat::local_mocked_bindings(
+    parameterEstimates = function(...) params,
+    standardizedSolution = function(...) std,
+    lavInspect = function(...) FALSE,
+    .package = "lavaan"
+  )
+  expect_output(result <- check_heywood("fake", verbose = TRUE), "Convergence issue")
+  expect_true(result$has_issues)
+  expect_false(result$converged)
+  expect_named(result$issues, c("negative_residuals", "extreme_correlations", "extreme_se", "convergence"))
+  # only the ~*~ row with a negative estimate is reported
+  expect_equal(result$issues$negative_residuals$lhs, "a")
+  expect_equal(result$issues$negative_residuals$est, -0.2)
+  # both standardized covariances beyond +-1, the loading of exactly 1 and the zero ~*~ estimate are fine
+  expect_equal(result$issues$extreme_correlations$est.std, c(1.2, -1.5))
+  expect_null(result$issues$extreme_loadings)
+  # standard errors above 10
+  expect_equal(result$issues$extreme_se$se, 12)
+  expect_equal(result$issues$convergence, "Model did not converge")
+  # the printed report names every problem with its count
+  out <- paste(utils::capture.output(check_heywood("fake", verbose = TRUE)), collapse = "\n")
+  expect_match(out, "NEGATIVE RESIDUAL VARIANCES", fixed = TRUE)
+  expect_match(out, "CORRELATIONS OUTSIDE [-1,1]", fixed = TRUE)
+  expect_match(out, "EXTREME STANDARD ERRORS", fixed = TRUE)
+  expect_match(out, "CONVERGENCE ISSUE", fixed = TRUE)
+  expect_match(out, "1 negative residual variance(s)", fixed = TRUE)
+  expect_match(out, "2 extreme correlation(s)", fixed = TRUE)
+  expect_match(out, "1 extreme standard error(s)", fixed = TRUE)
+  expect_match(out, "Model did not converge properly", fixed = TRUE)
+  expect_silent(quiet <- check_heywood("fake", verbose = FALSE))
+  expect_equal(quiet, result)
+})
+
+test_that("check_heywood flags a standard error just above 10 but not exactly 10 and ignores missing standard errors", {
+  params <- data.frame(
+    lhs = c("a", "b", "c"), op = "~~", rhs = c("a", "b", "c"),
+    est = 1, se = c(10, 10.5, NA), pvalue = 0.5
+  )
+  std <- data.frame(lhs = "a", op = "=~", rhs = "b", est.std = 0.3, pvalue = 0.5)
+  testthat::local_mocked_bindings(
+    parameterEstimates = function(...) params,
+    standardizedSolution = function(...) std,
+    lavInspect = function(...) TRUE,
+    .package = "lavaan"
+  )
+  result <- check_heywood("fake", verbose = FALSE)
+  expect_equal(result$issues$extreme_se$lhs, "b")
+  expect_named(result$issues, "extreme_se")
+  expect_true(result$converged)
 })

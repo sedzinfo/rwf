@@ -18,6 +18,14 @@ reference_summary <- function(df, dv, groups) {
   out
 }
 
+# Reads the text and font size of one title-like grob of the ggplot inside the grob that
+# plot_oneway() and plot_interaction() wrap their plots in (as_ggplot of arrangeGrob)
+panel_text_anova_plot <- function(plot, name) {
+  gtable <- plot$layers[[1]]$geom_params$grob$children[[1]]$grobs[[1]]
+  text <- gtable$grobs[[which(gtable$layout$name == name)]]$children[[1]]
+  list(label = text$label, size = as.numeric(text$gp$fontsize))
+}
+
 ##########################################################################################
 # plot_oneway
 ##########################################################################################
@@ -67,6 +75,55 @@ test_that("plot_oneway drops missing values and skips IVs with a single level", 
   expect_equal(sum(rwf$plot_data_df$N), sum(!is.na(df$mpg)))
 })
 
+test_that("plot_oneway applies base_size, title, note and width to the panel text", {
+  local_null_device_anova_plot()
+  df <- mtcars
+  names(df)[9] <- "transmission_group_variable_label"
+  rwf <- quietly(plot_oneway(df = df, dv = 1, iv = 9, base_size = 14, type = "ci", title = "My title", note = "My note", width = 10))
+  plot <- rwf$plots[[1]]
+  # theme_bw(base_size): plot title 1.2 x, caption 0.8 x, axis titles 1 x base_size
+  expect_equal(panel_text_anova_plot(plot, "title"), list(label = "My title", size = 14 * 1.2))
+  expect_equal(panel_text_anova_plot(plot, "caption"), list(label = "Bars are confidence intervals My note", size = 14 * 0.8))
+  expect_equal(panel_text_anova_plot(plot, "ylab-l")$size, 14)
+  # the axis title of the IV is wrapped at width characters
+  expect_equal(panel_text_anova_plot(plot, "ylab-l")$label, "Transmission\ngroup\nvariable\nlabel")
+  wide <- quietly(plot_oneway(df = df, dv = 1, iv = 9, width = 60))
+  expect_equal(panel_text_anova_plot(wide$plots[[1]], "ylab-l")$label, "Transmission group variable label")
+  expect_equal(panel_text_anova_plot(wide$plots[[1]], "ylab-l")$size, 20)
+})
+
+test_that("plot_oneway caption names the error-bar type", {
+  local_null_device_anova_plot()
+  captions <- c(se = "Bars are standard errors n", ci = "Bars are confidence intervals n", sd = "Bars are standard deviations n")
+  for (type in names(captions)) {
+    rwf <- quietly(plot_oneway(df = mtcars, dv = 1, iv = 2, type = type, note = "n"))
+    expect_equal(panel_text_anova_plot(rwf$plots[[1]], "caption")$label, captions[[type]])
+  }
+  rwf <- quietly(plot_oneway(df = mtcars, dv = 1, iv = 2, type = "", note = "n"))
+  expect_equal(panel_text_anova_plot(rwf$plots[[1]], "caption")$label, "n")
+})
+
+test_that("plot_oneway parallel branch gives the same summaries as the sequential branch (slow: starts a worker)", {
+  local_null_device_anova_plot()
+  withr::defer(future::plan(future::sequential))
+  df <- mtcars[, c(2, 8, 9, 10, 11, 1, 3, 4)]
+  # one core: more than 4 IV-DV combinations switch to future.apply
+  testthat::local_mocked_bindings(detectCores = function(...) 1L, .package = "parallel")
+  messages <- character()
+  parallel_result <- quietly(withCallingHandlers(
+    plot_oneway(df = df, dv = 6:8, iv = 1:5),
+    message = function(m) messages <<- c(messages, conditionMessage(m))
+  ))
+  expect_true(any(grepl("Parallel processing with 1 workers for 15 plots", messages, fixed = TRUE)))
+  expect_true(inherits(future::plan(), "sequential"))
+  testthat::local_mocked_bindings(detectCores = function(...) 1000L, .package = "parallel")
+  sequential_result <- quietly(plot_oneway(df = df, dv = 6:8, iv = 1:5))
+  expect_equal(parallel_result$plot_data, sequential_result$plot_data)
+  expect_equal(parallel_result$plot_data_df, sequential_result$plot_data_df)
+  expect_named(parallel_result$plots, names(sequential_result$plots))
+  expect_equal(parallel_result$plot_data$cyl_mpg$mpg, unname(reference_summary(mtcars, "mpg", "cyl")$mean))
+})
+
 ##########################################################################################
 # plot_interaction
 ##########################################################################################
@@ -112,6 +169,41 @@ test_that("plot_interaction drops incomplete rows", {
   expect_equal(sum(rwf$plot_data$am_cyl_mpg$N), sum(stats::complete.cases(df[, c("mpg", "cyl", "am")])))
 })
 
+test_that("plot_interaction applies base_size, title and note to the panel text", {
+  local_null_device_anova_plot()
+  rwf <- quietly(plot_interaction(df = mtcars, dv = 1, iv = c(2, 9), base_size = 12, type = "sd", title = "My title", note = "My note"))
+  for (plot in rwf$plots) {
+    expect_equal(panel_text_anova_plot(plot, "title"), list(label = "My title", size = 12 * 1.2))
+    expect_equal(panel_text_anova_plot(plot, "caption"), list(label = "Bars are standard deviations My note", size = 12 * 0.8))
+    expect_equal(panel_text_anova_plot(plot, "ylab-l")$size, 12)
+  }
+  default <- quietly(plot_interaction(df = mtcars, dv = 1, iv = c(2, 9)))
+  expect_equal(panel_text_anova_plot(default$plots[[1]], "title"), list(label = "", size = 20 * 1.2))
+  expect_equal(panel_text_anova_plot(default$plots[[1]], "caption")$label, "Bars are standard errors ")
+})
+
+test_that("plot_interaction parallel branch gives the same summaries as the sequential branch (slow: starts a worker)", {
+  local_null_device_anova_plot()
+  withr::defer(future::plan(future::sequential))
+  testthat::local_mocked_bindings(detectCores = function(...) 1L, .package = "parallel")
+  messages <- character()
+  parallel_result <- quietly(withCallingHandlers(
+    plot_interaction(df = mtcars, dv = 1, iv = c(2, 8, 9, 10)),
+    message = function(m) messages <<- c(messages, conditionMessage(m))
+  ))
+  expect_true(any(grepl("Parallel processing with 1 workers for 12 plots", messages, fixed = TRUE)))
+  expect_true(inherits(future::plan(), "sequential"))
+  testthat::local_mocked_bindings(detectCores = function(...) 1000L, .package = "parallel")
+  sequential_result <- quietly(plot_interaction(df = mtcars, dv = 1, iv = c(2, 8, 9, 10)))
+  expect_length(parallel_result$plots, 12)
+  expect_equal(parallel_result$plot_data, sequential_result$plot_data)
+  expect_equal(parallel_result$plot_data_df, sequential_result$plot_data_df)
+  expect_named(parallel_result$plots, names(sequential_result$plots))
+  # N of a cell is a hand count
+  expect_equal(sum(parallel_result$plot_data$am_cyl_mpg$N), nrow(mtcars))
+  expect_equal(parallel_result$plot_data$am_cyl_mpg$N[parallel_result$plot_data$am_cyl_mpg$am == 1 & parallel_result$plot_data$am_cyl_mpg$cyl == 4], sum(mtcars$am == 1 & mtcars$cyl == 4))
+})
+
 ##########################################################################################
 # plot_oneway_diagnostics
 ##########################################################################################
@@ -143,4 +235,33 @@ test_that("plot_oneway_diagnostics drops singleton groups and missing values", {
   residual_data <- rwf$carb_mpg@plots[[1]]$data
   expect_equal(nrow(residual_data), nrow(kept))
   expect_equal(residual_data$.resid, unname(stats::residuals(model)))
+})
+
+test_that("plot_oneway_diagnostics applies base_size to every panel theme", {
+  local_null_device_anova_plot()
+  rwf <- quietly(plot_oneway_diagnostics(df = mtcars, dv = 1, iv = 9, base_size = 14))
+  for (p in rwf$am_mpg@plots) {
+    expect_equal(p$theme$text$size, 14)
+  }
+  default <- quietly(plot_oneway_diagnostics(df = mtcars, dv = 1, iv = 9))
+  expect_equal(default$am_mpg@plots[[1]]$theme$text$size, 10)
+})
+
+test_that("plot_oneway_diagnostics parallel branch gives the same models as the sequential branch (slow: starts a worker)", {
+  local_null_device_anova_plot()
+  withr::defer(future::plan(future::sequential))
+  df <- mtcars[, c(2, 8, 9, 10, 11, 1)]
+  testthat::local_mocked_bindings(detectCores = function(...) 1L, .package = "parallel")
+  messages <- character()
+  parallel_result <- quietly(withCallingHandlers(
+    plot_oneway_diagnostics(df = df, dv = 6, iv = 1:5),
+    message = function(m) messages <<- c(messages, conditionMessage(m))
+  ))
+  expect_true(any(grepl("Parallel processing with 1 workers for 5 plots", messages, fixed = TRUE)))
+  expect_true(inherits(future::plan(), "sequential"))
+  expect_named(parallel_result, c("cyl_mpg", "vs_mpg", "am_mpg", "gear_mpg", "carb_mpg"))
+  model <- stats::lm(mpg ~ factor(am), data = mtcars)
+  residual_data <- parallel_result$am_mpg@plots[[1]]$data
+  expect_equal(residual_data$.resid, unname(stats::residuals(model)))
+  expect_equal(residual_data$.fitted, unname(stats::fitted(model)))
 })

@@ -258,6 +258,14 @@ test_that("plot_confusion works with string labels", {
   expect_match(rwf$labels$caption, "Observations:22", fixed = TRUE)
 })
 
+test_that("plot_confusion base_size sets the theme text size and the cell label size", {
+  rwf <- plot_confusion(observed = observed_3, predicted = predicted_3, base_size = 14)
+  expect_equal(rwf$theme$text$size, 14)
+  # cell labels are drawn at base_size / 2
+  expect_equal(rwf$layers[[2]]$aes_params$size, 14 / 2)
+  expect_equal(plot_confusion(observed = observed_3, predicted = predicted_3)$theme$text$size, 10)
+})
+
 ##########################################################################################
 # plot_confusion_extended
 ##########################################################################################
@@ -321,6 +329,16 @@ test_that("plot_confusion_extended default positive class is the second level in
   expect_equal(rwf$data$n[rwf$data$kind == "main"], c(2, 2, 0, 1))
 })
 
+test_that("plot_confusion_extended title is appended to the plot title and base_size sets the text size", {
+  observed <- c(0, 0, 0, 0, 1, 1, 1, 1, 1, 1)
+  predicted <- c(0, 0, 0, 1, 1, 1, 1, 1, 0, 0)
+  rwf <- plot_confusion_extended(observed = observed, predicted = predicted, base_size = 16, title = "mine")
+  expect_equal(rwf$labels$title, "Confusion Matrix mine")
+  expect_equal(rwf$theme$text$size, 16)
+  # the cell text is drawn at base_size / 3
+  expect_true(any(vapply(rwf$layers, function(l) isTRUE(all.equal(l$aes_params$size, 16 / 3)), logical(1))))
+})
+
 ##########################################################################################
 # plot_roc
 ##########################################################################################
@@ -341,6 +359,16 @@ test_that("plot_roc returns one ggplot per level order with the Mann-Whitney AUC
     expect_match(caption, paste0("Observations:", length(roc_observed)), fixed = TRUE)
     # direction is chosen automatically, so both level orders report the same AUC
     expect_match(caption, paste0("AUC:", round(auc * 100, 2), "%"), fixed = TRUE)
+  }
+})
+
+test_that("plot_roc base_size sets the theme text size and title is appended to the plot title", {
+  withr::local_pdf(file.path(withr::local_tempdir(), "roc.pdf"))
+  rwf <- quietly(plot_roc(observed = roc_observed, predicted = roc_predicted, base_size = 15, title = "mine"))
+  expect_length(rwf, 2)
+  for (plot in rwf) {
+    expect_equal(plot$theme$text$size, 15)
+    expect_equal(plot$labels$title, "ROC mine")
   }
 })
 
@@ -381,6 +409,12 @@ test_that("plot_separability draws one stats::density curve per observed class",
     )
     expect_equal(built$y[built$group == g], reference$y, tolerance = 1e-6)
   }
+})
+
+test_that("plot_separability base_size sets the theme text size", {
+  rwf <- plot_separability(observed = roc_observed, predicted = roc_predicted, base_size = 13)
+  expect_equal(rwf$theme$text$size, 13)
+  expect_equal(plot_separability(observed = roc_observed, predicted = roc_predicted)$theme$text$size, 10)
 })
 
 ##########################################################################################
@@ -431,6 +465,14 @@ test_that("result_confusion_performance caption reports the number of observatio
   skip("rwf bug: result_confusion_performance() caption shows nrow(df_cut_performance), the number of cut points, as Observations")
   rwf <- suppressWarnings(result_confusion_performance(observed = roc_observed, predicted = roc_predicted, step = 0.1))
   expect_match(rwf$plot_performance$labels$caption, paste0("Observations:", length(roc_observed)), fixed = TRUE)
+})
+
+test_that("result_confusion_performance title is appended to the plot title and base_size sets the text size", {
+  rwf <- suppressWarnings(result_confusion_performance(
+    observed = roc_observed, predicted = roc_predicted, step = 0.1, base_size = 12, title = "mine"
+  ))
+  expect_equal(rwf$plot_performance$labels$title, "Confusion Matrix Performance mine")
+  expect_equal(rwf$plot_performance$theme$text$size, 12)
 })
 
 ##########################################################################################

@@ -68,6 +68,15 @@ test_that("plot_logistic_model maps the outcome named in the outcome argument", 
   expect_setequal(unique(as.numeric(built$data[[2]]$y)), c(0, 1))
 })
 
+test_that("plot_logistic_model sets the base text size of the theme", {
+  df <- logistic_data()
+  small <- plot_logistic_model(df = df, base_size = 10)
+  large <- plot_logistic_model(df = df, base_size = 17)
+  # theme_bw(base_size) stores the base size as the size of the root text element
+  expect_equal(small$theme$text$size, 10)
+  expect_equal(large$theme$text$size, 17)
+})
+
 ##########################################################################################
 # output_compare_model_logistic
 ##########################################################################################
@@ -191,4 +200,59 @@ test_that("report_logistic scores validation data on the probability scale", {
   training <- read_sheet(file.path(dir, "training.xlsx"), "confusion matrix performance")
   validation <- read_sheet(file.path(dir, "validation.xlsx"), "confusion matrix performance")
   expect_equal(validation, training)
+})
+
+test_that("report_logistic writes the pdf with the title in its name and the page size w x h", {
+  skip_on_cran()
+  skip_if_not_installed("pdftools")
+  local_null_device_logistic()
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "sized")
+  model <- stats::glm(case ~ spontaneous + induced, data = infert, family = stats::binomial)
+  quietly(report_logistic(model = model, file = file, title = "infert", w = 7, h = 5, fast = TRUE))
+  pdf_file <- paste0(file, "_infert.pdf")
+  expect_true(file.exists(pdf_file))
+  size <- pdftools::pdf_pagesize(pdf_file)
+  # 72 points per inch
+  expect_equal(unique(size$width), 7 * 72)
+  expect_equal(unique(size$height), 5 * 72)
+})
+
+test_that("report_logistic hands title, w, h and base_size to the plots it draws", {
+  local_null_device_logistic()
+  captured <- NULL
+  testthat::local_mocked_bindings(report_pdf = function(..., plotlist = NULL, file = NULL, title = NULL, w = 10, h = 10, print_plot = TRUE) {
+    captured <<- list(plotlist = plotlist, w = w, h = h, title = title)
+  })
+  model <- stats::glm(case ~ spontaneous + induced, data = infert, family = stats::binomial)
+  quietly(report_logistic(model = model, title = "infert", w = 7, h = 5, base_size = 17))
+  expect_equal(captured$w, 7)
+  expect_equal(captured$h, 5)
+  expect_equal(captured$title, "infert")
+  expect_length(captured$plotlist, 3)
+  # diagnostics (a multi-panel plot), confusion performance and separability
+  diagnostics <- captured$plotlist[[1]]@plots[[1]]
+  expect_equal(diagnostics$theme$text$size, 17)
+  expect_equal(diagnostics$labels$title, "infert")
+  expect_match(diagnostics$labels$caption, "observations=248", fixed = TRUE)
+  for (p in captured$plotlist[2:3]) {
+    expect_equal(p$theme$text$size, 17)
+    # these plots put their own heading in front of the title
+    expect_match(p$labels$title, " infert$")
+  }
+})
+
+test_that("report_logistic replaces an xlsx file that already exists", {
+  skip_on_cran()
+  local_null_device_logistic()
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "again")
+  xlsx <- paste0(file, ".xlsx")
+  openxlsx::write.xlsx(data.frame(old = 1), file = xlsx, sheetName = "stale")
+  expect_true(file.exists(xlsx))
+  model <- stats::glm(case ~ spontaneous + induced, data = infert, family = stats::binomial)
+  quietly(report_logistic(model = model, file = file, fast = TRUE))
+  expect_false("stale" %in% openxlsx::getSheetNames(xlsx))
+  coefficients <- read_sheet(xlsx, "coefficients")
+  expect_equal(coefficients$Estimate, unname(stats::coef(model)))
 })

@@ -72,3 +72,25 @@ test_that("report_lda writes an Excel workbook with one sheet per table", {
   )
   expect_equal(rwf, report_lda(model = model))
 })
+
+test_that("report_lda replaces an existing workbook instead of adding to it", {
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "lda")
+  filename <- paste0(file, ".xlsx")
+  # a stale workbook with a sheet that report_lda() never writes
+  # (saveWorkbook(overwrite = TRUE) also replaces it, so this pins the outcome, not the file.remove call)
+  stale <- openxlsx::createWorkbook()
+  openxlsx::addWorksheet(stale, "Stale")
+  openxlsx::saveWorkbook(stale, filename)
+  expect_true("Stale" %in% openxlsx::getSheetNames(filename))
+  model <- MASS::lda(Species ~ ., data = iris)
+  quietly(report_lda(model = model, file = file))
+  expect_false("Stale" %in% openxlsx::getSheetNames(filename))
+  expect_setequal(
+    openxlsx::getSheetNames(filename),
+    c("Coefficients", "Confusion Matrix", "Priors and Counts", "Means", "Descriptives", "Call")
+  )
+  # the coefficients written are the lda scaling matrix, rounded by the number format only
+  coefficients <- openxlsx::read.xlsx(filename, sheet = "Coefficients", rowNames = TRUE)
+  expect_equal(unname(as.matrix(coefficients[, c("LD1", "LD2")])), unname(model$scaling), tolerance = 1e-6)
+})

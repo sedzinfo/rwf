@@ -171,6 +171,109 @@ test_that("get_fwd returns an empty string when the path cannot be determined", 
   expect_identical(get_fwd(), "")
 })
 
+# in-process versions of the branches above: commandArgs() and sys.frames() are mocked, so
+# covr sees the lines and the tests do not depend on how R was started
+in_session <- function(fun, args = "R", frame = new.env()) {
+  # mocked only while fun() runs: testthat itself needs sys.frames() for its expectations
+  testthat::with_mocked_bindings(
+    fun(),
+    commandArgs = function(...) args,
+    sys.frames = function(...) list(frame),
+    .package = "base"
+  )
+}
+
+test_that("get_fwd takes the path from --file= and turns ~+~ back into spaces", {
+  directory <- withr::local_tempdir()
+  script <- file.path(directory, "my script.R")
+  writeLines("", script)
+  args <- c("R", "--no-echo", paste0("--file=", gsub(" ", "~+~", script, fixed = TRUE)))
+  expect_identical(in_session(get_fwd, args = args), normalizePath(script))
+})
+
+test_that("get_fwd takes the path from the fileName variable of the first frame", {
+  script <- withr::local_tempfile(fileext = ".R")
+  writeLines("", script)
+  frame <- new.env()
+  frame$fileName <- script
+  expect_identical(in_session(get_fwd, frame = frame), normalizePath(script))
+})
+
+test_that("get_fwd takes the path from the ofile variable of the first frame", {
+  script <- withr::local_tempfile(fileext = ".R")
+  writeLines("", script)
+  frame <- new.env()
+  frame$ofile <- script
+  expect_identical(in_session(get_fwd, frame = frame), normalizePath(script))
+})
+
+test_that("get_fwd uses the RStudio editor path and gives an empty string when it is NA or missing", {
+  active <- withr::local_tempfile(fileext = ".R")
+  writeLines("", active)
+  local_mocked_bindings(
+    getActiveDocumentContext = function(...) list(path = active),
+    getSourceEditorContext = function(...) list(path = NA_character_),
+    .package = "rstudioapi"
+  )
+  expect_identical(in_session(get_fwd), normalizePath(active))
+  # the source editor is the fallback when there is no active document
+  editor <- withr::local_tempfile(fileext = ".R")
+  writeLines("", editor)
+  local_mocked_bindings(
+    getActiveDocumentContext = function(...) list(path = NA_character_),
+    getSourceEditorContext = function(...) list(path = editor),
+    .package = "rstudioapi"
+  )
+  expect_identical(in_session(get_fwd), normalizePath(editor))
+  local_mocked_bindings(getSourceEditorContext = function(...) list(path = NA_character_), .package = "rstudioapi")
+  expect_identical(in_session(get_fwd), "")
+  local_mocked_bindings(getActiveDocumentContext = function(...) list(path = NULL), .package = "rstudioapi")
+  expect_identical(in_session(get_fwd), "")
+})
+
+##########################################################################################
+# get_script_directory
+##########################################################################################
+test_that("get_script_directory returns the directory of the --file= script with a trailing slash", {
+  skip_if(rstudioapi::isAvailable(), "inside RStudio get_script_directory uses the editor path")
+  script <- file.path(withr::local_tempdir(), "script.R")
+  writeLines("", script)
+  result <- in_session(get_script_directory, args = c("R", paste0("--file=", script)))
+  expect_identical(result, paste0(dirname(normalizePath(script)), "/"))
+  # a relative --file= path becomes an absolute directory
+  withr::local_dir(dirname(script))
+  relative <- in_session(get_script_directory, args = c("R", "--file=script.R"))
+  expect_identical(relative, paste0(normalizePath(dirname(script)), "/"))
+})
+
+test_that("get_script_directory falls back to the working directory without a --file= argument", {
+  skip_if(rstudioapi::isAvailable(), "inside RStudio get_script_directory uses the editor path")
+  directory <- withr::local_tempdir()
+  withr::local_dir(directory)
+  result <- in_session(get_script_directory)
+  expect_identical(result, paste0(getwd(), "/"))
+  expect_identical(normalizePath(result), normalizePath(directory))
+})
+
+test_that("get_script_directory uses the directory of the active RStudio document when RStudio is available", {
+  local_mocked_bindings(
+    isAvailable = function(...) TRUE,
+    getActiveDocumentContext = function(...) list(path = "/some/project/analysis.R"),
+    .package = "rstudioapi"
+  )
+  expect_identical(get_script_directory(), "/some/project/")
+})
+
+test_that("get_script_directory decodes ~+~ in the --file= path like get_fwd", {
+  skip("rwf bug: get_script_directory does not turn the ~+~ that Rscript uses for spaces back into spaces, so it returns a directory that does not exist")
+  directory <- file.path(withr::local_tempdir(), "my dir")
+  dir.create(directory)
+  script <- file.path(directory, "script.R")
+  writeLines("", script)
+  args <- c("R", paste0("--file=", gsub(" ", "~+~", script, fixed = TRUE)))
+  expect_identical(in_session(get_script_directory, args = args), paste0(normalizePath(directory), "/"))
+})
+
 ##########################################################################################
 # write_txt
 ##########################################################################################

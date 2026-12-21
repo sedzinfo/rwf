@@ -33,6 +33,12 @@ test_that("plot_ts can be extended with extra layers", {
   expect_no_error(ggplot2::ggplot_build(p))
 })
 
+test_that("plot_ts passes base_size to the theme text size", {
+  p <- plot_ts(uk_deaths(), base_size = 17)
+  expect_equal(p$theme$text$size, 17)
+  expect_equal(plot_ts(uk_deaths())$theme$text$size, 10)
+})
+
 ##########################################################################################
 # plot_acf
 ##########################################################################################
@@ -81,6 +87,12 @@ test_that("plot_acf excludes missing values", {
     p$data$value[p$data$type == "Correlation"],
     as.vector(stats::acf(stats::na.omit(x), lag.max = 5, plot = FALSE)$acf)
   )
+})
+
+test_that("plot_acf passes base_size to the theme text size", {
+  p <- plot_acf(df = uk_deaths(), lag.max = 12, base_size = 15)
+  expect_equal(p$theme$text$size, 15)
+  expect_equal(plot_acf(df = uk_deaths(), lag.max = 12)$theme$text$size, 10)
 })
 
 ##########################################################################################

@@ -68,6 +68,35 @@ test_that("compute_kruskal_wallis_test bootstrap intervals are reproducible and 
   expect_true(first$epsilonsq_lower <= first$epsilonsq && first$epsilonsq <= first$epsilonsq_upper)
 })
 
+test_that("compute_kruskal_wallis_test conf.level sets the percentile bootstrap interval", {
+  nboot <- 100
+  x <- df_blood_pressure$bp_before
+  g <- factor(df_blood_pressure$agegrp)
+  n <- length(x)
+  # bootstrap by hand, with H from stats::kruskal.test
+  withr::local_seed(11)
+  boot <- t(replicate(nboot, {
+    i <- sample.int(n, replace = TRUE)
+    g_boot <- droplevels(g[i])
+    k_boot <- nlevels(g_boot)
+    h <- unname(stats::kruskal.test(x[i], g_boot)$statistic)
+    c(etasq = (h - k_boot + 1) / (n - k_boot), epsilonsq = h / (n - 1))
+  }))
+  withr::local_seed(11)
+  narrow <- compute_kruskal_wallis_test(formula = bp_before ~ agegrp, df = df_blood_pressure, ci = TRUE, conf.level = 0.5, nboot = nboot)
+  withr::local_seed(11)
+  wide <- compute_kruskal_wallis_test(formula = bp_before ~ agegrp, df = df_blood_pressure, ci = TRUE, conf.level = 0.9, nboot = nboot)
+  expect_equal(c(wide$etasq_lower, wide$etasq_upper), unname(stats::quantile(boot[, "etasq"], c(0.05, 0.95))))
+  expect_equal(c(wide$epsilonsq_lower, wide$epsilonsq_upper), unname(stats::quantile(boot[, "epsilonsq"], c(0.05, 0.95))))
+  expect_equal(c(narrow$etasq_lower, narrow$etasq_upper), unname(stats::quantile(boot[, "etasq"], c(0.25, 0.75))))
+  expect_equal(c(narrow$epsilonsq_lower, narrow$epsilonsq_upper), unname(stats::quantile(boot[, "epsilonsq"], c(0.25, 0.75))))
+  expect_lt(wide$etasq_lower, narrow$etasq_lower)
+  expect_gt(wide$etasq_upper, narrow$etasq_upper)
+  # the point estimates do not depend on the level
+  expect_equal(wide$etasq, narrow$etasq)
+  expect_equal(wide$H, narrow$H)
+})
+
 ##########################################################################################
 # compute_friedman_test
 ##########################################################################################
@@ -150,6 +179,29 @@ test_that("compute_friedman_test bootstrap interval is reproducible and contains
   second <- compute_friedman_test(formula = uptake ~ conc | Plant, df = df_co2, ci = TRUE, nboot = 200)
   expect_identical(first, second)
   expect_true(first$kendall_w_lower <= first$kendall_w && first$kendall_w <= first$kendall_w_upper)
+})
+
+test_that("compute_friedman_test conf.level sets the percentile bootstrap interval", {
+  nboot <- 100
+  times <- rounding_times()
+  y <- matrix(times$time, nrow = 22)
+  n <- nrow(y)
+  k <- ncol(y)
+  # bootstrap of the blocks by hand, with Q from stats::friedman.test
+  withr::local_seed(12)
+  boot <- replicate(nboot, {
+    i <- sample.int(n, replace = TRUE)
+    unname(stats::friedman.test(y[i, ])$statistic) / (n * (k - 1))
+  })
+  withr::local_seed(12)
+  narrow <- compute_friedman_test(formula = time ~ method | player, df = times, ci = TRUE, conf.level = 0.5, nboot = nboot)
+  withr::local_seed(12)
+  wide <- compute_friedman_test(formula = time ~ method | player, df = times, ci = TRUE, conf.level = 0.9, nboot = nboot)
+  expect_equal(c(wide$kendall_w_lower, wide$kendall_w_upper), unname(stats::quantile(boot, c(0.05, 0.95))))
+  expect_equal(c(narrow$kendall_w_lower, narrow$kendall_w_upper), unname(stats::quantile(boot, c(0.25, 0.75))))
+  expect_lt(wide$kendall_w_lower, narrow$kendall_w_lower)
+  expect_gt(wide$kendall_w_upper, narrow$kendall_w_upper)
+  expect_equal(wide$kendall_w, narrow$kendall_w)
 })
 
 ##########################################################################################
@@ -529,6 +581,51 @@ test_that("report_oneway prints a progress bar with pb = TRUE without changing t
   expect_equal(with_bar, without_bar)
 })
 
+test_that("report_oneway sizes the PDF pages with w and h and passes the plot options on", {
+  skip_on_cran()
+  withr::local_dir(withr::local_tempdir())
+  withr::local_pdf("device.pdf")
+  plot_oneway_original <- plot_oneway
+  plot_oneway_diagnostics_original <- plot_oneway_diagnostics
+  captured <- list()
+  testthat::local_mocked_bindings(
+    plot_oneway = function(...) {
+      captured$means <<- list(...)
+      plot_oneway_original(...)
+    },
+    plot_oneway_diagnostics = function(...) {
+      captured$diagnostics <<- list(...)
+      plot_oneway_diagnostics_original(...)
+    }
+  )
+  quietly(report_oneway(
+    df = mtcars, dv = 1, iv = 9:10, file = "anova", w = 6, h = 4, base_size = 14,
+    note = "a note", title = "a title", type = "sd", plot_means = TRUE, plot_diagnostics = TRUE
+  ))
+  expect_equal(captured$means$base_size, 14)
+  expect_equal(captured$means$note, "a note")
+  expect_equal(captured$means$title, "a title")
+  expect_equal(captured$means$type, "sd")
+  expect_equal(captured$diagnostics$base_size, 14)
+  # cairo_pdf takes inches, the page size is in points (72 per inch)
+  skip_if_not_installed("pdftools")
+  for (pdf_file in c("anova_means.pdf", "anova_diagnostics.pdf")) {
+    size <- pdftools::pdf_pagesize(pdf_file)
+    expect_true(all(size$width == 6 * 72))
+    expect_true(all(size$height == 4 * 72))
+  }
+})
+
+test_that("report_oneway replaces an existing workbook of the same name", {
+  withr::local_dir(withr::local_tempdir())
+  quietly(report_oneway(df = df_blood_pressure, dv = 4, iv = 3, file = "anova"))
+  quietly(report_oneway(df = df_blood_pressure, dv = 5, iv = 2, file = "anova"))
+  fisher <- openxlsx::read.xlsx("anova.xlsx", sheet = "Fisher")
+  expect_equal(nrow(fisher), 1)
+  expect_equal(fisher$DV, "bp_after")
+  expect_equal(fisher$IV, "sex")
+})
+
 ##########################################################################################
 # report_factorial_anova: options not covered above
 ##########################################################################################
@@ -585,4 +682,137 @@ test_that("report_factorial_anova names the workbook sheet by design and can lea
   # the comparisons are still returned: 7 concentrations give 21 pairs
   expect_equal(nrow(result$post_hoc), 21)
   expect_true(all(c("W[M]", "p[M]", "GGe", "p[GG]", "HFe", "p[HF]") %in% names(result$omnibus)))
+})
+
+test_that("report_factorial_anova writes a sheet called ANOVA when the design has no between factor and no sphericity test", {
+  withr::local_dir(withr::local_tempdir())
+  result <- quietly(report_factorial_anova(
+    df = sleep, dv = "extra", wid = "ID", within = "group", within_full = "group",
+    file = "paired"
+  ))
+  expect_equal(
+    openxlsx::getSheetNames("paired.xlsx"),
+    c("ANOVA", "effect size", "post hoc", "descriptives", "call")
+  )
+  # two levels: no Mauchly test and no corrections
+  expect_false(any(c("p[M]", "p[GG]", "p[L]") %in% names(result$omnibus)))
+  # a repeated-measures ANOVA with two levels is the paired t test: F = t^2
+  paired <- stats::t.test(sleep$extra[sleep$group == 1], sleep$extra[sleep$group == 2], paired = TRUE)
+  written <- openxlsx::read.xlsx("paired.xlsx", sheet = "ANOVA")
+  expect_equal(as.numeric(written$F[written$Effect == "group"]), unname(paired$statistic^2), tolerance = 1e-6)
+  expect_equal(as.numeric(written$p[written$Effect == "group"]), paired$p.value, tolerance = 1e-6)
+  # the one post hoc pair has the paired t test p value
+  expect_equal(result$post_hoc$p.value, paired$p.value)
+})
+
+test_that("report_factorial_anova replaces an existing workbook of the same name", {
+  withr::local_dir(withr::local_tempdir())
+  tooth <- transform(ToothGrowth, id = factor(seq_len(nrow(ToothGrowth))), dose = factor(dose))
+  quietly(report_factorial_anova(df = tooth, dv = "len", wid = "id", between = "supp", file = "anova"))
+  quietly(report_factorial_anova(df = tooth, dv = "len", wid = "id", between = "dose", file = "anova"))
+  call_sheet <- openxlsx::read.xlsx("anova.xlsx", sheet = "call")
+  call_text <- paste(unlist(call_sheet), collapse = " ")
+  expect_match(call_text, "between=dose", fixed = TRUE)
+  expect_false(grepl("between=supp", call_text, fixed = TRUE))
+  expect_equal(sum(openxlsx::getSheetNames("anova.xlsx") == "ANOVA between"), 1)
+})
+
+test_that("report_factorial_anova detailed = FALSE drops the sums of squares and the intercept row", {
+  tooth <- transform(ToothGrowth, id = factor(seq_len(nrow(ToothGrowth))), dose = factor(dose))
+  full <- quietly(report_factorial_anova(df = tooth, dv = "len", wid = "id", between = c("supp", "dose"), white.adjust = FALSE))
+  brief <- quietly(report_factorial_anova(df = tooth, dv = "len", wid = "id", between = c("supp", "dose"), detailed = FALSE, white.adjust = FALSE))
+  ez_brief <- quietly(ez::ezANOVA(
+    data = tooth, dv = len, wid = id, between = .(supp, dose), type = 3,
+    white.adjust = FALSE, detailed = FALSE
+  ))
+  expect_true(all(c("SSn", "SSd") %in% names(full$omnibus)))
+  expect_false(any(c("SSn", "SSd") %in% names(brief$omnibus)))
+  expect_true("(Intercept)" %in% full$omnibus$Effect)
+  expect_false("(Intercept)" %in% brief$omnibus$Effect)
+  omnibus <- brief$omnibus[match(ez_brief$ANOVA$Effect, brief$omnibus$Effect), ]
+  expect_equal(omnibus$F, ez_brief$ANOVA$F)
+  expect_equal(omnibus$p, ez_brief$ANOVA$p)
+  # the test of the effects does not change
+  expect_equal(brief$omnibus$F, full$omnibus$F[match(brief$omnibus$Effect, full$omnibus$Effect)])
+})
+
+test_that("report_factorial_anova needs return_aov = TRUE for the effect sizes and post hoc tests", {
+  tooth <- transform(ToothGrowth, id = factor(seq_len(nrow(ToothGrowth))), dose = factor(dose))
+  expect_error(quietly(report_factorial_anova(df = tooth, dv = "len", wid = "id", between = "supp", return_aov = FALSE)))
+  with_aov <- quietly(report_factorial_anova(df = tooth, dv = "len", wid = "id", between = "supp", return_aov = TRUE))
+  expect_s3_class(with_aov$object$len$aov, "aov")
+})
+
+test_that("report_factorial_anova diff collapses a within factor into a difference score", {
+  skip("rwf bug: diff needs the collapsed factor in within_full, and then emmeans fails with 'No variable named W2 in the reference grid' (TODO.md: within_full with a factor not in within)")
+  set.seed(12345)
+  design <- expand.grid(W1 = c("A", "B", "C"), W2 = c("D", "E"), id = 1:12, stringsAsFactors = FALSE)
+  design$y <- stats::rnorm(nrow(design)) + match(design$W1, c("A", "B", "C")) + 0.5 * (design$W2 == "E")
+  # by hand: difference E - D within each participant and level of W1, then a one-way repeated measures aov
+  wide <- stats::reshape(design, idvar = c("id", "W1"), timevar = "W2", direction = "wide")
+  wide$d <- wide$y.E - wide$y.D
+  wide$id <- factor(wide$id)
+  wide$W1 <- factor(wide$W1)
+  by_hand <- summary(stats::aov(d ~ W1 + Error(id / W1), data = wide))[["Error: id:W1"]][[1]]
+  result <- quietly(report_factorial_anova(
+    df = design, dv = "y", wid = "id", within = "W1", within_full = c("W1", "W2"), diff = "W2"
+  ))
+  expect_equal(result$omnibus$F[result$omnibus$Effect == "W1"], by_hand$`F value`[1])
+  reversed <- quietly(report_factorial_anova(
+    df = design, dv = "y", wid = "id", within = "W1", within_full = c("W1", "W2"), diff = "W2", reverse_diff = TRUE
+  ))
+  # reversing the difference flips the sign of the mean difference, not the F tests
+  expect_equal(reversed$omnibus$F[reversed$omnibus$Effect == "W1"], by_hand$`F value`[1])
+  intercept <- function(x) x$object$y$aov[["(Intercept)"]]$coefficients[["(Intercept)"]]
+  expect_equal(intercept(reversed), -intercept(result))
+  expect_equal(intercept(result), mean(wide$d))
+})
+
+test_that("report_factorial_anova adjusts a between-subjects design for a between_covariates covariate", {
+  skip("rwf bug: between_covariates is made a factor and a grouping column, so every row is its own cell and the model has no residual (error 'residual sum of squares is 0'); TODO.md: within_covariates and between_covariates have no effect")
+  withr::local_seed(7)
+  design <- data.frame(id = 1:40, B1 = rep(c("a", "b"), each = 20))
+  design$x <- stats::rnorm(40)
+  design$y <- 0.8 * design$x + (design$B1 == "b") * 0.6 + stats::rnorm(40)
+  result <- quietly(report_factorial_anova(
+    df = design, dv = "y", wid = "id", between = "B1", between_covariates = "x", white.adjust = FALSE
+  ))
+  withr::local_options(contrasts = c("contr.sum", "contr.poly"))
+  by_hand <- car::Anova(stats::lm(y ~ B1 + x, data = design), type = 3)
+  expect_equal(result$omnibus$F[result$omnibus$Effect == "B1"], by_hand["B1", "F value"])
+  expect_equal(result$omnibus$DFd[result$omnibus$Effect == "B1"], by_hand["Residuals", "Df"])
+})
+
+test_that("report_factorial_anova adjusts a within-subjects design for a within_covariates covariate", {
+  skip("rwf bug: within_covariates is made a factor and a grouping column, so it has no effect (the W1 F is NaN here instead of the ez value); TODO.md: within_covariates and between_covariates have no effect")
+  withr::local_seed(8)
+  design <- expand.grid(W1 = c("A", "B", "C"), id = 1:15)
+  design$x <- stats::rnorm(nrow(design))
+  design$y <- stats::rnorm(nrow(design)) + 0.5 * design$x + as.integer(factor(design$W1)) * 0.3
+  result <- quietly(report_factorial_anova(
+    df = design, dv = "y", wid = "id", within = "W1", within_full = "W1", within_covariates = "x"
+  ))
+  design$id <- factor(design$id)
+  ez_cov <- quietly(ez::ezANOVA(
+    data = design, dv = y, wid = id, within = W1, within_covariates = x, type = 3, detailed = TRUE
+  ))
+  expect_equal(result$omnibus$F[result$omnibus$Effect == "W1"], ez_cov$ANOVA$F[ez_cov$ANOVA$Effect == "W1"])
+})
+
+##########################################################################################
+# report_manova: options not covered above
+##########################################################################################
+test_that("report_manova replaces an existing workbook of the same name", {
+  withr::local_options(contrasts = c("contr.helmert", "contr.poly"))
+  withr::local_dir(withr::local_tempdir())
+  first <- stats::manova(cbind(Sepal.Length, Petal.Length) ~ Species, data = iris)
+  second <- stats::manova(cbind(Sepal.Width, Petal.Width) ~ Species, data = iris)
+  quietly(report_manova(model = first, file = "manova"))
+  quietly(report_manova(model = second, file = "manova"))
+  written <- openxlsx::read.xlsx("manova.xlsx", sheet = "critical")
+  expected <- summary(second, intercept = TRUE, test = "Pillai")$stats
+  expect_equal(written$Statistic[written$type == "Pillai" & written$Group == "Species"], unname(expected["Species", 2]))
+  call_sheet <- openxlsx::read.xlsx("manova.xlsx", sheet = "call")
+  expect_match(paste(unlist(call_sheet), collapse = " "), "Sepal.Width", fixed = TRUE)
+  expect_equal(sum(openxlsx::getSheetNames("manova.xlsx") == "critical"), 1)
 })

@@ -25,6 +25,24 @@ pdf_page_count <- function(path) {
   pages
 }
 
+# Reads the page size in points (width, height) from the /MediaBox of a PDF written by cairo_pdf
+pdf_page_size <- function(path) {
+  bytes <- readBin(path, "raw", file.info(path)$size)
+  ends <- grepRaw("endstream", bytes, all = TRUE, fixed = TRUE)
+  starts <- setdiff(grepRaw("stream\n", bytes, all = TRUE, fixed = TRUE), ends + 3)
+  chunks <- list(bytes)
+  for (start in starts) {
+    first <- start + 7
+    last <- ends[ends > first][1] - 1
+    chunks[[length(chunks) + 1]] <- tryCatch(memDecompress(bytes[first:last], type = "gzip"), error = function(e) raw(0))
+  }
+  text <- vapply(chunks, function(x) rawToChar(x[x != as.raw(0)]), character(1))
+  text <- iconv(text, "latin1", "ASCII", sub = " ")
+  box <- regmatches(text, regexpr("/MediaBox *\\[[^]]*\\]", text))[1]
+  numbers <- as.numeric(strsplit(trimws(gsub("/MediaBox *\\[|\\]", "", box)), " +")[[1]])
+  c(width = numbers[3] - numbers[1], height = numbers[4] - numbers[2])
+}
+
 ##########################################################################################
 # plot_multiplot
 ##########################################################################################
@@ -93,8 +111,51 @@ test_that("plot_duplicate_y_axis works with a grouped, coloured plot", {
 })
 
 ##########################################################################################
+# plot_hinvert_title_grob
+##########################################################################################
+test_that("plot_hinvert_title_grob mirrors the widths, the viewport layout and the text alignment", {
+  widths <- grid::unit(c(1, 2, 3), "cm")
+  layout_vp <- grid::viewport(layout = grid::grid.layout(1, 3, widths = widths))
+  label <- grid::textGrob("Miles", x = grid::unit(0.2, "npc"), hjust = 0.3, vjust = 0.25)
+  grob <- grid::gTree(children = grid::gList(label), widths = widths, vp = grid::vpStack(layout_vp, grid::viewport()))
+  rwf <- plot_hinvert_title_grob(grob = grob)
+  # the first and the third width swap places, the middle one stays
+  expect_equal(as.numeric(grid::convertWidth(rwf$widths, "cm")), c(3, 2, 1))
+  expect_equal(as.numeric(grid::convertWidth(rwf$vp[[1]]$layout$widths, "cm")), c(3, 2, 1))
+  # alignment and position are reflected: 1 - value
+  expect_equal(rwf$children[[1]]$hjust, 0.7)
+  expect_equal(rwf$children[[1]]$vjust, 0.75)
+  expect_equal(as.numeric(rwf$children[[1]]$x), 0.8)
+  # the input is not changed
+  expect_equal(as.numeric(grid::convertWidth(grob$widths, "cm")), c(1, 2, 3))
+})
+
+test_that("plot_hinvert_title_grob is its own inverse and works on a ggplot y label without a viewport", {
+  p <- plot_fixture() + ggplot2::ylab("Miles per gallon")
+  g <- ggplot2::ggplotGrob(p)
+  ylab <- g$grobs[[which(g$layout$name == "ylab-l")]]
+  once <- plot_hinvert_title_grob(grob = ylab)
+  expect_equal(once$children[[1]]$hjust, 1 - ylab$children[[1]]$hjust)
+  expect_equal(as.numeric(grid::convertWidth(once$widths[1], "pt")), as.numeric(grid::convertWidth(ylab$widths[3], "pt")))
+  twice <- plot_hinvert_title_grob(grob = once)
+  expect_equal(twice$children[[1]]$hjust, ylab$children[[1]]$hjust)
+  expect_equal(as.numeric(twice$children[[1]]$x), as.numeric(ylab$children[[1]]$x))
+})
+
+##########################################################################################
 # report_pdf
 ##########################################################################################
+test_that("report_pdf writes pages of size w by h inches", {
+  dir <- withr::local_tempdir()
+  small <- file.path(dir, "small")
+  report_pdf(plot_fixture(), file = small, w = 6, h = 4, print_plot = FALSE)
+  # 72 points per inch
+  expect_equal(unname(pdf_page_size(paste0(small, ".pdf"))), c(432, 288), tolerance = 0.01)
+  default <- file.path(dir, "default")
+  report_pdf(plot_fixture(), file = default, print_plot = FALSE)
+  expect_equal(unname(pdf_page_size(paste0(default, ".pdf"))), c(720, 720), tolerance = 0.01)
+})
+
 test_that("report_pdf writes a multi-page pdf with one page per plot", {
   dir <- withr::local_tempdir()
   file <- file.path(dir, "report")

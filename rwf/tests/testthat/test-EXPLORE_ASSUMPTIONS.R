@@ -43,6 +43,40 @@ test_that("plot_normality_diagnostics writes a pdf when file is given", {
   expect_gt(file.size(pdf_file), 0)
 })
 
+test_that("plot_normality_diagnostics prints a finished progress bar only when pb is TRUE", {
+  local_null_device()
+  df <- mtcars[, 1:3]
+  expect_output(plots <- plot_normality_diagnostics(df = df, pb = TRUE), "100%")
+  expect_named(plots, c("mpg", "cyl", "disp"))
+  printed <- utils::capture.output(plot_normality_diagnostics(df = df, pb = FALSE))
+  expect_false(any(grepl("%", printed)))
+})
+
+test_that("plot_normality_diagnostics writes pdf pages of w by h inches", {
+  skip_if_not_installed("pdftools")
+  local_null_device()
+  dir <- withr::local_tempdir()
+  quietly(plot_normality_diagnostics(df = mtcars[, 1:3], title = "size", file = file.path(dir, "diag"), w = 6, h = 4))
+  size <- pdftools::pdf_pagesize(file.path(dir, "diag_size.pdf"))
+  expect_gte(nrow(size), 1)
+  # PDF points: 72 per inch
+  expect_equal(size$width, rep(6 * 72, nrow(size)))
+  expect_equal(size$height, rep(4 * 72, nrow(size)))
+})
+
+test_that("plot_normality_diagnostics pdf pages show the diagnostic plots", {
+  skip("rwf bug: recordPlot() records nothing on a device whose display list is off (pdf(), the Rscript default), so with file given report_pdf() replays empty plots: the PDF is blank with one page instead of three; dev.control('enable') before the call gives 3 pages with ink")
+  skip_if_not_installed("pdftools")
+  local_null_device()
+  dir <- withr::local_tempdir()
+  quietly(plot_normality_diagnostics(df = mtcars[, 1:3], title = "ink", file = file.path(dir, "diag")))
+  pdf_file <- file.path(dir, "diag_ink.pdf")
+  expect_equal(pdftools::pdf_info(pdf_file)$pages, 3)
+  # a page with a histogram, a density, a boxplot and a Q-Q plot has dark pixels
+  page <- pdftools::pdf_render_page(pdf_file, page = 1, dpi = 50)
+  expect_true(any(page[1:3, , ] < as.raw(128)))
+})
+
 ##########################################################################################
 # plot_outlier
 ##########################################################################################
@@ -93,6 +127,16 @@ test_that("plot_outlier handles a vector, drops non-numeric columns and prints a
   expect_named(plots, c("a", "b"))
 })
 
+test_that("plot_outlier sets the title and the theme font size", {
+  local_null_device()
+  plots <- quietly(plot_outlier(df = c(1:20, 100), title = "my outliers", base_size = 18))
+  expect_equal(plots[[1]]$labels$title, "my outliers")
+  expect_equal(plots[[1]]$theme$text$size, 18)
+  # the default size is the documented 10
+  default <- quietly(plot_outlier(df = c(1:20, 100)))
+  expect_equal(default[[1]]$theme$text$size, 10)
+})
+
 ##########################################################################################
 # plot_histogram
 ##########################################################################################
@@ -129,6 +173,30 @@ test_that("plot_histogram applies xlims and accepts a single vector", {
   expect_no_error(ggplot2::ggplot_build(single[[1]]))
 })
 
+test_that("plot_histogram applies title, ylab, base_size, fill and color to the plot", {
+  local_null_device()
+  plots <- quietly(plot_histogram(
+    df = mtcars[, 1:2], title = "my histogram", ylab = "Frequency", base_size = 18,
+    fill = "red", color = "blue"
+  ))
+  for (p in plots) {
+    expect_equal(p$labels$title, "my histogram")
+    expect_equal(p$labels$y, "Frequency")
+    expect_equal(p$theme$text$size, 18)
+    built <- ggplot2::ggplot_build(p)$data[[1]]
+    expect_true(all(built$fill == "red"))
+    expect_true(all(built$colour == "blue"))
+  }
+})
+
+test_that("plot_histogram prints a progress bar only when pb is TRUE", {
+  local_null_device()
+  expect_output(plots <- plot_histogram(df = mtcars[, 1:3], pb = TRUE), "%")
+  expect_named(plots, c("mpg", "cyl", "disp"))
+  printed <- utils::capture.output(plot_histogram(df = mtcars[, 1:3], pb = FALSE))
+  expect_false(any(grepl("%", printed)))
+})
+
 ##########################################################################################
 # plot_qq
 ##########################################################################################
@@ -161,6 +229,29 @@ test_that("plot_qq names a single vector after the argument", {
   expect_match(plots$vec$labels$caption, "Observations=6")
 })
 
+test_that("plot_histogram progress bar ends at 100%", {
+  skip("rwf bug: the progress bar maximum counts the internal id column, so with three variables the bar stops at 75%")
+  local_null_device()
+  expect_output(plot_histogram(df = mtcars[, 1:3], pb = TRUE), "100%")
+})
+
+test_that("plot_qq sets the title and the theme font size", {
+  local_null_device()
+  plots <- quietly(plot_qq(df = mtcars[, 1:2], title = "my qq", base_size = 18))
+  for (p in plots) {
+    expect_equal(p$labels$title, "my qq")
+    expect_equal(p$theme$text$size, 18)
+  }
+})
+
+test_that("plot_qq prints a finished progress bar only when pb is TRUE", {
+  local_null_device()
+  expect_output(plots <- plot_qq(df = mtcars[, 1:3], pb = TRUE), "100%")
+  expect_named(plots, c("mpg", "cyl", "disp"))
+  printed <- utils::capture.output(plot_qq(df = mtcars[, 1:3], pb = FALSE))
+  expect_false(any(grepl("%", printed)))
+})
+
 ##########################################################################################
 # plot_boxplot
 ##########################################################################################
@@ -188,6 +279,12 @@ test_that("plot_boxplot accepts a single vector", {
   expect_s3_class(p, "ggplot")
   expect_equal(levels(p$data$variable), "vec")
   expect_equal(ggplot2::ggplot_build(p)$data[[1]]$middle, stats::median(vec, na.rm = TRUE))
+})
+
+test_that("plot_boxplot sets the theme font size", {
+  p <- plot_boxplot(df = mtcars[, 1:2], base_size = 18)
+  expect_equal(p$theme$text$size, 18)
+  expect_equal(plot_boxplot(df = mtcars[, 1:2])$theme$text$size, 10)
 })
 
 ##########################################################################################
@@ -272,6 +369,32 @@ test_that("report_normality_tests skips a constant column instead of failing", {
   expect_output(report_normality_tests(df = df), "OUT OF BOUNDS SAMPLE SIZE FOR constant")
 })
 
+test_that("report_normality_tests flags ties in the Kolmogorov-Smirnov row and overwrites an existing xlsx", {
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "ties")
+  # integer data have ties, a continuous variable has none
+  tied <- rep(1:10, 2)
+  tied[21] <- 3L
+  untied <- c(2.1, 5.7, 1.3, 8.8, 3.4, 9.2, 4.6, 7.1, 6.5, 10.9, 12.2, 11.4, 15.3, 13.8, 14.1, 16.7, 18.5, 17.6, 20.4, 19.9, 22.8)
+  df <- data.frame(tied = tied, untied = untied)
+  # the ties warning of stats::ks.test is replaced by a note in the instruction column
+  expect_no_warning(quietly(report_normality_tests(df = df, file = file)))
+  result <- openxlsx::read.xlsx(paste0(file, ".xlsx"))
+  ks_tied <- result$instruction[result$variable == "tied" & grepl("^Kolmogorov", result$instruction)]
+  ks_untied <- result$instruction[result$variable == "untied" & grepl("^Kolmogorov", result$instruction)]
+  expect_match(ks_tied, "(ties present, p value is approximate)", fixed = TRUE)
+  expect_false(grepl("ties", ks_untied))
+  # the statistic is still the one of stats::ks.test on the z scores
+  z <- (tied - mean(tied)) / stats::sd(tied)
+  ks <- suppressWarnings(stats::ks.test(z, "pnorm", mean = mean(z), sd = stats::sd(z)))
+  expect_equal(result$statistic[result$variable == "tied"][7], unname(ks$statistic))
+  # a second run with the same file replaces the workbook instead of failing or appending
+  quietly(report_normality_tests(df = data.frame(only = untied), file = file))
+  again <- openxlsx::read.xlsx(paste0(file, ".xlsx"))
+  expect_equal(unique(again$variable), "only")
+  expect_equal(nrow(again), 8)
+})
+
 ##########################################################################################
 # outlier_summary
 ##########################################################################################
@@ -316,4 +439,29 @@ test_that("remove_outliers works on a data frame with sapply and leaves clean da
   expect_equal(dim(result), c(32, 2))
   expect_equal(which(is.na(result$hp)), which(mtcars$hp > 305.25))
   expect_equal(remove_outliers(1:10), 1:10)
+})
+
+test_that("remove_outliers uses the quantiles given by probs for the fences", {
+  x <- c(1:10, 17)
+  # quartiles 3.5 and 8.5 give the upper fence 8.5 + 1.5 * 5 = 16, so 17 is removed
+  expect_equal(remove_outliers(x), c(1:10, NA))
+  # the 10 % and 90 % quantiles are 2 and 10 (hand calculation, type 7): fence 10 + 1.5 * 8 = 22
+  expect_equal(remove_outliers(x, probs = c(.1, .9)), x)
+  # narrow quantiles 0.4 and 0.6 (5 and 7) give the fences 5 - 3 = 2 and 7 + 3 = 10
+  expect_equal(remove_outliers(x, probs = c(.4, .6)), c(NA, 2:10, NA))
+})
+
+test_that("remove_outliers keeps NA values with na.rm = TRUE and errors on them with na.rm = FALSE", {
+  x <- c(1:10, 17, NA)
+  expect_equal(remove_outliers(x, na.rm = TRUE), c(1:10, NA, NA))
+  expect_error(remove_outliers(x, na.rm = FALSE), "missing values")
+  # without missing values both settings agree
+  expect_equal(remove_outliers(c(1:10, 17), na.rm = FALSE), remove_outliers(c(1:10, 17), na.rm = TRUE))
+})
+
+test_that("remove_outliers passes extra arguments to stats::quantile", {
+  x <- c(1:10, 17)
+  # type 1 quartiles are 3 and 9 (smallest order statistic with cumulative proportion >= p),
+  # fence 9 + 1.5 * 6 = 18, so 17 stays
+  expect_equal(remove_outliers(x, type = 1), x)
 })

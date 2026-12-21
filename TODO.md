@@ -25,9 +25,6 @@
 - `plot_histogram()` ([EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R)) always
   prints its plots. `report_efa()` lets it draw on a null device; a `print_plot` argument, as in
   `plot_loadings()`, would be simpler.
-- **Test leftovers**: `rwf/rwf/tests/testthat/testthat-problems.rds` is tracked, and
-  `_snaps/` is an empty folder. testthat never reads them, and `.Rbuildignore` doesn't leave
-  them out of the tarball.
 - **CI** (`.github/workflows/r.yml`): Ubuntu only, and no `workflow_dispatch`.
 - The `Title` in DESCRIPTION is not in title case. No `NEWS.md`.
 - **Uppercase names**: `Var1` and `Var2` in [GLM_CORRELATION.R](working_functions/GLM_CORRELATION.R)
@@ -56,6 +53,18 @@
 - 52 tests are skipped with a reason that starts "rwf bug:" (grep `rwf bug` in
   `rwf/tests/testthat`). Each names a bug that is not fixed yet; the four above are among
   them.
+- `compute_item_checks()` ([GLM_EFA.R](working_functions/GLM_EFA.R), lines 432-436): fails for
+  every `psych::fa(fm = "ols")` model with "arguments imply differing number of rows: 0, 6",
+  because psych leaves the factor columns of ols loadings unnamed, so
+  `colnames(loadings)[primary]` is NULL. `report_efa()` stops on ols models for the same reason.
+  pwf names the columns X1, X2, ..., as rwf's tables show them. Found 2026-12-21.
+- `report_factorial_anova()` ([GLM_ANOVA.R](working_functions/GLM_ANOVA.R), line 1007): `diff`
+  and `reverse_diff` finish only when `diff` names a within covariate, and then the (Intercept)
+  row has sums of squares of zero (SSn 9.9e-32, SSd 5.9e-16). In the other cases tried it stops:
+  with ez's 'Variable supplied to "diff" ("W") does not appear to be a within variable' when
+  `diff` is in `within_full` but not in `within`, or in the emmeans loop over
+  `c(within, within_full, between)` with "No variable named W2 in the reference grid", because
+  ez has already collapsed that variable (also with `post_hoc_test = FALSE`). Found 2026-12-21.
 
 ## Calculation errors
 

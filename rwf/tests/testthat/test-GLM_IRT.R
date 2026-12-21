@@ -67,6 +67,16 @@ test_that("plot_irt_onefactor item information is computed for each item separat
   }
 })
 
+test_that("plot_irt_onefactor base_size sets the text size of the theme", {
+  model <- simulate_2pl_model()
+  theta <- seq(-3, 3, by = 1)
+  p_default <- plot_irt_onefactor(model = model, theta = theta)
+  p_large <- plot_irt_onefactor(model = model, theta = theta, base_size = 18)
+  expect_equal(p_default$theme$text$size, ggplot2::theme_bw(base_size = 10)$text$size)
+  expect_equal(p_large$theme$text$size, ggplot2::theme_bw(base_size = 18)$text$size)
+  expect_equal(p_large$theme$text$size, 18)
+})
+
 test_that("plot_irt_onefactor works with a graded response model", {
   withr::local_seed(2)
   a <- matrix(stats::rlnorm(4, 0.2, 0.2))
@@ -143,4 +153,21 @@ test_that("report_irt writes an Excel workbook when a file name is given", {
     "model_coefficients", "model_coefficients_oblimin", "model_options", "model_call",
     "q3_matrix", "exp_residuals", "item_fit", "g2_fit", "m2_fit"
   ))
+})
+
+test_that("report_irt replaces an existing Excel file with the new report", {
+  withr::local_options(fit.indices = getOption("fit.indices"))
+  model <- simulate_2pl_model()
+  file <- file.path(withr::local_tempdir(), "irt_report")
+  filename <- paste0(file, ".xlsx")
+  # a file that is not a workbook is removed and written again
+  writeLines("not a workbook", filename)
+  quietly(report_irt(model = model, file = file))
+  sheets <- openxlsx::getSheetNames(filename)
+  expect_true(all(c("Coefficients", "G2", "Q3") %in% sheets))
+  # a second report over the first one leaves the same sheets and the same coefficients
+  quietly(report_irt(model = model, file = file))
+  expect_equal(openxlsx::getSheetNames(filename), sheets)
+  written <- openxlsx::read.xlsx(filename, sheet = "Coefficients", rowNames = TRUE)
+  expect_equal(as.numeric(written[, "a1"]), as.numeric(mirt::coef(model, simplify = TRUE)$items[, "a1"]), tolerance = 0.006)
 })

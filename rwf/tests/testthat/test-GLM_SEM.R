@@ -99,6 +99,44 @@ test_that("plot_cfa_gg omits covariance arcs for a single factor and rejects unk
   expect_error(plot_cfa_gg(fit, layout = "unknown"), "should be one of")
 })
 
+test_that("plot_cfa_gg label_size and edge_label_size set the node and edge label sizes", {
+  fit <- hs_fit()
+  p <- quiet_plot_cfa_gg(fit, what = "std", label_size = 7, edge_label_size = 2)
+  texts <- Filter(function(l) inherits(l$geom, "GeomText"), p$layers)
+  expect_length(texts, 2)
+  expect_equal(unname(vapply(texts, function(l) l$aes_params$size, numeric(1))), c(7, 7))
+  # loading labels and factor covariance labels share the edge label size
+  labels <- Filter(function(l) inherits(l$geom, "GeomLabel"), p$layers)
+  expect_length(labels, 2)
+  expect_equal(unname(vapply(labels, function(l) l$aes_params$size, numeric(1))), c(2, 2))
+  default <- quiet_plot_cfa_gg(fit, what = "std")
+  default_texts <- Filter(function(l) inherits(l$geom, "GeomText"), default$layers)
+  expect_equal(default_texts[[1]]$aes_params$size, 3.2)
+})
+
+test_that("plot_cfa_gg color_latent and color_observed fill the matching node rectangles", {
+  fit <- hs_fit()
+  p <- quiet_plot_cfa_gg(fit, what = "std", color_latent = "#ff0000", color_observed = "#00ff00")
+  rects <- Filter(function(l) inherits(l$geom, "GeomRect"), p$layers)
+  expect_length(rects, 2)
+  fills <- vapply(rects, function(l) l$aes_params$fill, character(1))
+  expect_equal(unname(fills), c("#00ff00", "#ff0000"))
+  # the first rectangle layer holds only observed nodes, the second only latent nodes
+  expect_false(any(rects[[1]]$data$is_lat))
+  expect_true(all(rects[[2]]$data$is_lat))
+  expect_setequal(rects[[2]]$data$name, c("visual", "textual", "speed"))
+})
+
+test_that("plot_cfa_gg centres nodes at 5 when a layout has no spread on an axis", {
+  # one latent with one indicator: the tree layout puts both nodes in one column
+  fit <- lavaan::sem("f =~ x1", data = lavaan::HolzingerSwineford1939)
+  p <- quiet_plot_cfa_gg(fit, what = "est", layout = "tree")
+  nodes <- do.call(rbind, layer_data_by_geom(p, "GeomRect"))
+  expect_setequal(nodes$name, c("f", "x1"))
+  expect_equal(nodes$x, c(5, 5))
+  expect_equal(sort(nodes$y), c(0, 10))
+})
+
 ##########################################################################################
 # plot_cfa
 ##########################################################################################
@@ -206,6 +244,29 @@ test_that("report_cfa writes the workbook, the diagram and the log", {
   expect_true(any(grepl("Comparative Fit Index", readLines("cfa.log"))))
 })
 
+test_that("report_cfa replaces an existing workbook and sizes the diagram PDF with w and h", {
+  skip_if_not_installed("pdftools")
+  withr::local_dir(withr::local_tempdir())
+  # a stale workbook with one sheet that the report must overwrite
+  stale <- openxlsx::createWorkbook()
+  openxlsx::addWorksheet(stale, "Stale")
+  openxlsx::saveWorkbook(stale, file = "cfa.xlsx")
+  expect_equal(openxlsx::getSheetNames("cfa.xlsx"), "Stale")
+  report_cfa_quietly(hs_fit(), file = "cfa", w = 6, h = 4)
+  expect_equal(
+    openxlsx::getSheetNames("cfa.xlsx"),
+    c("R_Squared", "Fit_Indices", "Parameters", "Modification_Indices", "Groups", "Sample_Covariance", "Scores", "Call")
+  )
+  # PDF page size is in points: 72 per inch
+  size <- pdftools::pdf_pagesize("cfa_diagram.pdf")
+  expect_equal(unique(size$width), 6 * 72)
+  expect_equal(unique(size$height), 4 * 72)
+  default <- withr::local_tempdir()
+  report_cfa_quietly(hs_fit(), file = file.path(default, "cfa"))
+  default_size <- pdftools::pdf_pagesize(file.path(default, "cfa_diagram.pdf"))
+  expect_equal(c(unique(default_size$width), unique(default_size$height)), c(720, 720))
+})
+
 test_that("report_cfa leaves the global options unchanged", {
   skip("rwf bug: report_cfa sets options(fit = ...) and never restores it")
   withr::local_options(fit = NULL)
@@ -264,4 +325,25 @@ test_that("simulate_cfa_fit resamples from observed data and is reproducible", {
   reference <- lavaan::fitMeasures(lavaan::cfa(model, data = data), c("npar", "df"))
   expect_true(all(fits$df == reference[["df"]]))
   expect_true(all(fits$npar == reference[["npar"]]))
+})
+
+test_that("simulate_cfa_fit sizes the output PDF with w and h", {
+  skip_on_cran()
+  skip_if_not_installed("pdftools")
+  local_mocked_bindings(detectCores = function(...) 1L, .package = "parallel")
+  # two empty plots replace the slow scatter plots: only the PDF page size matters here
+  local_mocked_bindings(plot_scatterplot = function(df, combinations, ...) list(ggplot2::ggplot(), ggplot2::ggplot()))
+  withr::local_dir(withr::local_tempdir())
+  withr::local_pdf("plots.pdf")
+  withr::local_seed(7)
+  result <- quietly(simulate_cfa_fit(
+    model_sim = "F =~ 1*X1 + 0.8*X2 + 0.8*X3 + 0.8*X4",
+    model = "F =~ X1 + X2 + X3 + X4",
+    minnobs = 100, maxnobs = 200, stepping = 100, file = "simulation", w = 7, h = 5
+  ))
+  expect_equal(result[[1]]$observations, c(100, 200))
+  size <- pdftools::pdf_pagesize("simulation.pdf")
+  # PDF page size is in points: 72 per inch
+  expect_equal(unique(size$width), 7 * 72)
+  expect_equal(unique(size$height), 5 * 72)
 })
