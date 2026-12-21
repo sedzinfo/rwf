@@ -140,6 +140,40 @@ compute_standard <- function(vector, mean = 0, sd = 1, type = "z", input = "non_
   return(result)
 }
 ##########################################################################################
+# SCALING
+##########################################################################################
+#' @title Compute rescaled values
+#' @description Rescales a numeric vector linearly from its range to a new range, for example scores of 1 to 564 or 1 to 5 to 1 to 10.
+#' @param x numeric vector
+#' @param min_input minimum of the scale of x, by default the smallest value of x
+#' @param max_input maximum of the scale of x, by default the largest value of x
+#' @param min_output minimum of the output scale
+#' @param max_output maximum of the output scale
+#' @return numeric vector of the rescaled values, the same length as x
+#' @details Each value is mapped linearly, so that \code{min_input} becomes \code{min_output} and \code{max_input} becomes \code{max_output}:
+#' \deqn{y = y_{min} + \frac{(x - x_{min})(y_{max} - y_{min})}{x_{max} - x_{min}}}
+#' Give \code{min_input} and \code{max_input} when the possible range of the scale is known, such as 1 to 5 for a Likert item: the observed range of a sample can be narrower, and then the same answer gets a different result in each sample. Values outside \code{min_input} to \code{max_input} fall outside \code{min_output} to \code{max_output}. NA stays NA.
+#' @keywords functions statistical
+#' @export
+#' @examples
+#' compute_scaling(x = c(1, 100, 564), min_input = 1, max_input = 564, min_output = 1, max_output = 10)
+#' compute_scaling(x = 1:5, min_input = 1, max_input = 5, min_output = 1, max_output = 10)
+#' compute_scaling(x = c(3, 7, 12), min_output = 0, max_output = 100)
+compute_scaling <- function(x, min_input = min(x, na.rm = TRUE), max_input = max(x, na.rm = TRUE),
+                            min_output = 1, max_output = 10) {
+  if (!is.numeric(x)) {
+    stop("x must be numeric")
+  }
+  if (!is.finite(min_input) || !is.finite(max_input) || max_input <= min_input) {
+    stop("max_input must be larger than min_input, and both finite")
+  }
+  if (!is.finite(min_output) || !is.finite(max_output)) {
+    stop("min_output and max_output must be finite")
+  }
+  result <- min_output + (x - min_input) * (max_output - min_output) / (max_input - min_input)
+  return(result)
+}
+##########################################################################################
 # COMPUTE DISATTENUATION
 ##########################################################################################
 #' @title Compute the disattenuation correction for measurement error
