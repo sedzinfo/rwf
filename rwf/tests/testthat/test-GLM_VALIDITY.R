@@ -338,6 +338,57 @@ test_that("compute_efa_cfa writes the EFA1F_Residuals sheet with the Model 1 res
   expect_false(is.unsorted(rev(abs(as.numeric(sheet$Residual)))))
 })
 
+test_that("compute_efa_cfa keeps only the Model 1 residuals beyond 0.1, the largest first, over several item pairs", {
+  # Q1-Q2, Q3-Q4 and Q5-Q6 share extra variance, of decreasing size: three residuals beyond 0.1, the next one is under 0.1
+  df <- withr::with_seed(3, {
+    n <- 400
+    f <- rnorm(n)
+    z <- list(rnorm(n), rnorm(n), rnorm(n))
+    item <- function(loading, extra = 0, shared = 0) pmin(5, pmax(1, round(3 + loading * f + shared * extra + rnorm(n, sd = 0.8))))
+    data.frame(
+      Q1 = item(1, z[[1]], 0.9), Q2 = item(0.9, z[[1]], 0.9), Q3 = item(0.8, z[[2]], 0.6), Q4 = item(0.8, z[[2]], 0.6),
+      Q5 = item(0.7, z[[3]], 0.35), Q6 = item(0.7, z[[3]], 0.35), Q7 = item(0.8)
+    )
+  })
+  dimensions <- data.frame(dimension = "Q", subquestion_text = names(df), key = -1)
+  file <- file.path(withr::local_tempdir(), "efa_cfa.xlsx")
+  collect_efa_cfa(dimensions, df, file)
+  residuals <- psych::fa(df, nfactors = 1, rotate = "oblimin", fm = "ml", residuals = TRUE)$residual
+  values <- residuals[lower.tri(residuals)]
+  sheet <- openxlsx2::read_xlsx(file, sheet = "EFA1F_Residuals")
+
+  # the data have residuals on both sides of 0.1 (the closest one under it is the largest of the rest)
+  expect_identical(sum(abs(values) > 0.1), 3L)
+  expect_lt(max(abs(values)[abs(values) <= 0.1]), 0.1)
+  expect_identical(nrow(sheet), 3L)
+  expect_equal(abs(as.numeric(sheet$Residual)), sort(abs(values), decreasing = TRUE)[1:3], tolerance = 1e-5)
+  # each row is the pair of items that has that residual
+  pair_value <- mapply(function(a, b) residuals[a, b], sheet$Q1, sheet$Q2)
+  expect_equal(as.numeric(pair_value), as.numeric(sheet$Residual), tolerance = 1e-5)
+})
+
+test_that("compute_efa_cfa correlates the items and the mean scores over the available responses when some are missing", {
+  data <- simulated_dimension()
+  df <- data$df[, 1:3]
+  df$Q1[c(3, 50, 200)] <- NA
+  df$Q2[c(3, 10)] <- NA
+  df$Q3[c(7, 120)] <- NA
+  dimensions <- data$dimensions[1:3, ]
+  file <- file.path(withr::local_tempdir(), "efa_cfa.xlsx")
+  collect_efa_cfa(dimensions, df, file)
+
+  reversed <- df
+  reversed$Q3 <- 6 - reversed$Q3
+  # a respondent who left an item blank is scored on the other items (respondent 3 answered only Q3)
+  mean_score <- rowMeans(reversed, na.rm = TRUE)
+  expected <- cor(reversed, mean_score, use = "pairwise.complete.obs")
+  sheet <- openxlsx2::read_xlsx(file, sheet = "used_items", col_names = FALSE)
+
+  expect_false(anyNA(mean_score))
+  expect_equal(as.numeric(sheet[[2]][-1]), as.numeric(expected), tolerance = 1e-8)
+  expect_false(anyNA(as.numeric(sheet[[2]][-1])))
+})
+
 test_that("compute_efa_cfa writes the modification indices of 10 or more of the Model 4 of lavaan", {
   run <- shared_run("simulated")
   cfa <- lavaan::cfa("Q=~Q1 + Q2 + Q3 + Q4 + Q5", data = run$data$df, missing = "ML", meanstructure = TRUE)

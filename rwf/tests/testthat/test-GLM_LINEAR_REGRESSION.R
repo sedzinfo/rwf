@@ -321,6 +321,8 @@ test_that("report_regression replaces an xlsx file that already exists", {
   xlsx <- paste0(file, ".xlsx")
   openxlsx::write.xlsx(data.frame(old = 1), file = xlsx, sheetName = "stale")
   expect_true(file.exists(xlsx))
+  # saveWorkbook(overwrite = TRUE) would replace the file anyway, so this test runs the
+  # file.remove branch and checks the result; it cannot tell the branch from its absence
   model <- stats::lm(mpg ~ wt + hp, data = mtcars)
   quietly(report_regression(model = model, file = file, plot_diagnostics = FALSE))
   sheets <- openxlsx::getSheetNames(xlsx)

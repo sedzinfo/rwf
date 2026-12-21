@@ -250,6 +250,8 @@ test_that("report_logistic replaces an xlsx file that already exists", {
   xlsx <- paste0(file, ".xlsx")
   openxlsx::write.xlsx(data.frame(old = 1), file = xlsx, sheetName = "stale")
   expect_true(file.exists(xlsx))
+  # saveWorkbook(overwrite = TRUE) would replace the file anyway, so this test runs the
+  # file.remove branch and checks the result; it cannot tell the branch from its absence
   model <- stats::glm(case ~ spontaneous + induced, data = infert, family = stats::binomial)
   quietly(report_logistic(model = model, file = file, fast = TRUE))
   expect_false("stale" %in% openxlsx::getSheetNames(xlsx))

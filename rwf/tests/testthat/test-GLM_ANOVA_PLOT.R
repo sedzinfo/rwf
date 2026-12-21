@@ -121,6 +121,9 @@ test_that("plot_oneway parallel branch gives the same summaries as the sequentia
   expect_equal(parallel_result$plot_data, sequential_result$plot_data)
   expect_equal(parallel_result$plot_data_df, sequential_result$plot_data_df)
   expect_named(parallel_result$plots, names(sequential_result$plots))
+  # the plots built in the worker carry the same caption as the sequential ones
+  expect_equal(panel_text_anova_plot(parallel_result$plots[[1]], "caption")$label, "Bars are standard errors ")
+  expect_equal(panel_text_anova_plot(parallel_result$plots[[1]], "caption"), panel_text_anova_plot(sequential_result$plots[[1]], "caption"))
   expect_equal(parallel_result$plot_data$cyl_mpg$mpg, unname(reference_summary(mtcars, "mpg", "cyl")$mean))
 })
 
