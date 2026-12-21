@@ -169,7 +169,7 @@ test_that("compute_efa_cfa warns about an item without variance and fails only t
   expect_equal(ncol(run$result$cfa_scores), 0)
   expect_true(file.exists(file))
   # an item without variance has no correlation: the dimension still appears in the used_items sheet
-  expect_true("Q_Q1" %in% openxlsx2::read_xlsx(file, sheet = "used_items")[[1]])
+  expect_true("Q_Q1" %in% openxlsx::read.xlsx(file, sheet = "used_items")[[1]])
 })
 
 test_that("compute_efa_cfa warns about responses outside mini to maxi and the mini and maxi arguments move that range", {
@@ -192,7 +192,7 @@ test_that("compute_efa_cfa warns about responses outside mini to maxi and the mi
   expect_true(any(grepl("some responses are outside 2-4", narrow$warnings, fixed = TRUE)))
   # a constant shift of the responses changes no loading, fit index or correlation of the workbook
   expect_equal(run_shifted$result$efa_cfa_models[, c("F1", "S2F1", "standardized", "fit_CFA")], run_on_scale$result$efa_cfa_models[, c("F1", "S2F1", "standardized", "fit_CFA")], tolerance = 1e-4)
-  expect_equal(openxlsx2::read_xlsx(file_shifted, sheet = "used_items")[[2]], openxlsx2::read_xlsx(run_on_scale$file, sheet = "used_items")[[2]], tolerance = 1e-8)
+  expect_equal(openxlsx::read.xlsx(file_shifted, sheet = "used_items")[[2]], openxlsx::read.xlsx(run_on_scale$file, sheet = "used_items")[[2]], tolerance = 1e-8)
 })
 
 test_that("compute_efa_cfa creates a missing folder for the workbook and replaces an existing file", {
@@ -209,7 +209,7 @@ test_that("compute_efa_cfa creates a missing folder for the workbook and replace
   expect_equal(nrow(run$result$cfa_coefficients), 0)
   expect_true(all(is.na(run$result$efa_cfa_models[, c("unstandardized", "standardized", "fit_CFA")])))
   # the sheets of the CFA are not written
-  expect_false(any(c("CFA_Coefficients", "CFA_RI_Coefficients", "used_items_cfa_score") %in% openxlsx2::wb_get_sheet_names(openxlsx2::wb_load(file))))
+  expect_false(any(c("CFA_Coefficients", "CFA_RI_Coefficients", "used_items_cfa_score") %in% openxlsx::getSheetNames(file)))
   # EFA of the 3 items against psych
   efa <- psych::fa(data$df, nfactors = 1, rotate = "oblimin", fm = "ml")
   models <- run$result$efa_cfa_models
@@ -218,7 +218,7 @@ test_that("compute_efa_cfa creates a missing folder for the workbook and replace
   # a second run over the same path replaces the file
   writeLines("not a workbook", file)
   collect_efa_cfa(data$dimensions, data$df, file)
-  expect_true("critical" %in% openxlsx2::wb_get_sheet_names(openxlsx2::wb_load(file)))
+  expect_true("critical" %in% openxlsx::getSheetNames(file))
 })
 
 test_that("compute_efa_cfa gives the loadings and fit indices of the EFA models of psych", {
@@ -305,7 +305,7 @@ test_that("compute_efa_cfa gives the loadings and fit indices of the random inte
   fit_names <- c("rmsea", "rmsea.ci.lower", "rmsea.ci.upper", "srmr", "cfi", "tli")
   expect_equal(models$fit_CFA_RI[1:6], as.numeric(lavaan::fitMeasures(cfa, fit_names)), tolerance = 1e-5)
   # the sheet of the Model 5 coefficients is written, one row per item
-  coefficients <- openxlsx2::read_xlsx(run$file, sheet = "CFA_RI_Coefficients")
+  coefficients <- openxlsx::read.xlsx(run$file, sheet = "CFA_RI_Coefficients")
   expect_setequal(coefficients$q, names(df))
   expect_equal(coefficients$lambda[match(items$variable, coefficients$q)], items$unstandardized_RI, tolerance = 1e-4)
 })
@@ -327,7 +327,7 @@ test_that("compute_efa_cfa writes the EFA1F_Residuals sheet with the Model 1 res
   beyond <- which(lower.tri(residuals) & abs(residuals) > 0.1, arr.ind = TRUE)
   expected <- data.frame(Q1 = rownames(residuals)[beyond[, 1]], Q2 = colnames(residuals)[beyond[, 2]], Residual = residuals[beyond])
   expected <- expected[order(abs(expected$Residual), decreasing = TRUE), ]
-  sheet <- openxlsx2::read_xlsx(run$file, sheet = "EFA1F_Residuals")
+  sheet <- openxlsx::read.xlsx(run$file, sheet = "EFA1F_Residuals")
 
   # by item pair, largest residual first
   expect_gt(nrow(expected), 0)
@@ -355,7 +355,7 @@ test_that("compute_efa_cfa keeps only the Model 1 residuals beyond 0.1, the larg
   collect_efa_cfa(dimensions, df, file)
   residuals <- psych::fa(df, nfactors = 1, rotate = "oblimin", fm = "ml", residuals = TRUE)$residual
   values <- residuals[lower.tri(residuals)]
-  sheet <- openxlsx2::read_xlsx(file, sheet = "EFA1F_Residuals")
+  sheet <- openxlsx::read.xlsx(file, sheet = "EFA1F_Residuals")
 
   # the data have residuals on both sides of 0.1 (the closest one under it is the largest of the rest)
   expect_identical(sum(abs(values) > 0.1), 3L)
@@ -382,7 +382,7 @@ test_that("compute_efa_cfa correlates the items and the mean scores over the ava
   # a respondent who left an item blank is scored on the other items (respondent 3 answered only Q3)
   mean_score <- rowMeans(reversed, na.rm = TRUE)
   expected <- cor(reversed, mean_score, use = "pairwise.complete.obs")
-  sheet <- openxlsx2::read_xlsx(file, sheet = "used_items", col_names = FALSE)
+  sheet <- openxlsx::read.xlsx(file, sheet = "used_items", colNames = FALSE)
 
   expect_false(anyNA(mean_score))
   expect_equal(as.numeric(sheet[[2]][-1]), as.numeric(expected), tolerance = 1e-8)
@@ -393,7 +393,7 @@ test_that("compute_efa_cfa writes the modification indices of 10 or more of the 
   run <- shared_run("simulated")
   cfa <- lavaan::cfa("Q=~Q1 + Q2 + Q3 + Q4 + Q5", data = run$data$df, missing = "ML", meanstructure = TRUE)
   expected <- lavaan::modindices(cfa, minimum.value = 10, sort. = TRUE)
-  sheet <- openxlsx2::read_xlsx(run$file, sheet = "CFA_Modification_Indexes")
+  sheet <- openxlsx::read.xlsx(run$file, sheet = "CFA_Modification_Indexes")
 
   expect_gt(nrow(expected), 0)
   expect_identical(sheet$lhs, expected$lhs)
@@ -414,7 +414,7 @@ test_that("compute_efa_cfa writes a modification index sheet of NA when no index
   cfa <- lavaan::cfa("Q=~Q1 + Q2 + Q3 + Q4", data = data$df, missing = "ML", meanstructure = TRUE)
   expect_equal(nrow(lavaan::modindices(cfa, minimum.value = 10)), 0)
 
-  sheet <- openxlsx2::read_xlsx(file, sheet = "CFA_Modification_Indexes")
+  sheet <- openxlsx::read.xlsx(file, sheet = "CFA_Modification_Indexes")
   expect_identical(nrow(sheet), 1L)
   expect_identical(sheet$dimension, "Q")
   expect_true(is.na(sheet$mi))
@@ -427,13 +427,13 @@ test_that("compute_efa_cfa writes the correlations of the items with the mean sc
   reversed[c("Q3", "Q5")] <- 6 - reversed[c("Q3", "Q5")]
   mean_score <- rowMeans(reversed)
   expected <- cor(reversed, mean_score)
-  sheet <- openxlsx2::read_xlsx(run$file, sheet = "used_items", col_names = FALSE)
+  sheet <- openxlsx::read.xlsx(run$file, sheet = "used_items", col_names = FALSE)
 
   expect_identical(sheet[[1]][-1], paste0("Q_", names(reversed)))
   expect_equal(as.numeric(sheet[[2]][-1]), as.numeric(expected), tolerance = 1e-8)
 
   # the item pairs are sorted by the size of their correlation
-  pairs <- openxlsx2::read_xlsx(run$file, sheet = "used_items_item_correlation")
+  pairs <- openxlsx::read.xlsx(run$file, sheet = "used_items_item_correlation")
   item_correlation <- cor(reversed)
   expected_values <- sort(abs(item_correlation[lower.tri(item_correlation)]), decreasing = TRUE)
   expect_equal(abs(as.numeric(pairs$value)), expected_values, tolerance = 1e-8)
@@ -448,8 +448,8 @@ test_that("compute_efa_cfa writes the correlations between dimensions of mean sc
   reverse_items <- data$dimensions$subquestion_text[data$dimensions$key == 1]
   reversed[reverse_items] <- 6 - reversed[reverse_items]
   means <- data.frame(E = rowMeans(reversed[paste0("E", 1:4)], na.rm = TRUE), N = rowMeans(reversed[paste0("N", 1:4)], na.rm = TRUE))
-  mean_sheet <- openxlsx2::read_xlsx(run$file, sheet = "used_items_mean_score", col_names = FALSE)
-  score_sheet <- openxlsx2::read_xlsx(run$file, sheet = "used_items_cfa_score", col_names = FALSE)
+  mean_sheet <- openxlsx::read.xlsx(run$file, sheet = "used_items_mean_score", col_names = FALSE)
+  score_sheet <- openxlsx::read.xlsx(run$file, sheet = "used_items_cfa_score", col_names = FALSE)
 
   expect_identical(as.character(mean_sheet[1, -1]), c("E", "N"))
   expect_equal(as.numeric(mean_sheet[3, 2]), cor(means$E, means$N, use = "pairwise.complete.obs"), tolerance = 1e-8)
