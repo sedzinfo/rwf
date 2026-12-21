@@ -25,6 +25,21 @@
 - `plot_histogram()` ([EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R)) always
   prints its plots. `report_efa()` lets it draw on a null device; a `print_plot` argument, as in
   `plot_loadings()`, would be simpler.
+- **Dead code** (your decision; nothing was deleted). Apart from the `xlim` of `plot_loadings()`
+  above, these are the only lines the tests can't reach. Line 48 of `matrix_triangle()`
+  ([FUNCTIONS_MATRIX.R](working_functions/FUNCTIONS_MATRIX.R)) never runs, because
+  `as.matrix()` always gives `dim`. Line 286 of `name_triplet_pairs()`
+  ([GLM_IRT_T.R](working_functions/GLM_IRT_T.R)) never runs, because both kinds of input are cut
+  to a multiple of 3 first. Lines 85-87 of `plot_scatterplot()`
+  ([GLM_LINEAR_REGRESSION.R](working_functions/GLM_LINEAR_REGRESSION.R)) never run, because
+  `atan()` gives angles between -90 and 90 degrees.
+- **`file.remove()` before saving** (your decision): 17 functions remove an existing workbook
+  before `openxlsx::saveWorkbook(overwrite = TRUE)`, which replaces it anyway, so the tests can't
+  tell whether the line is there (for example GLM_LDA.R line 31, ML_XGBOOST.R line 377).
+  `report_efa()` needs its own (GLM_EFA.R line 899): its `saveWorkbook()` at line 948 has no
+  `overwrite = TRUE`, and without the removal it stops with "File already exists!".
+- **Tests**: the colors and `base_size` of the heatmap of `plot_loadings()` are not tested: the
+  heatmap comes inside a `ggpubr::ggarrange()` object, which ggplot2 4.0 can't take apart.
 - **CI** (`.github/workflows/r.yml`): Ubuntu only, and no `workflow_dispatch`.
 - The `Title` in DESCRIPTION is not in title case. No `NEWS.md`.
 - **Uppercase names**: `Var1` and `Var2` in [GLM_CORRELATION.R](working_functions/GLM_CORRELATION.R)
@@ -50,9 +65,9 @@
   meant.
 - `plot_cfa()`: the "eq" plots fail for models without labels (caught, with a "Skipping"
   message).
-- 52 tests are skipped with a reason that starts "rwf bug:" (grep `rwf bug` in
-  `rwf/tests/testthat`). Each names a bug that is not fixed yet; the four above are among
-  them.
+- 64 tests are skipped with a reason that starts "rwf bug:" (grep `rwf bug` in
+  `rwf/tests/testthat`). Each names a bug that is not fixed yet; the four above and the ones
+  below are among them, except `compute_item_checks()`.
 - `compute_item_checks()` ([GLM_EFA.R](working_functions/GLM_EFA.R), lines 432-436): fails for
   every `psych::fa(fm = "ols")` model with "arguments imply differing number of rows: 0, 6",
   because psych leaves the factor columns of ols loadings unnamed, so
@@ -65,6 +80,25 @@
   `diff` is in `within_full` but not in `within`, or in the emmeans loop over
   `c(within, within_full, between)` with "No variable named W2 in the reference grid", because
   ez has already collapsed that variable (also with `post_hoc_test = FALSE`). Found 2026-12-21.
+- `report_xgboost()` ([ML_XGBOOST.R](working_functions/ML_XGBOOST.R), lines 171-215): for a
+  model trained on a matrix without column names, `resolve_feature_names()` takes the names
+  0, 1, 2 of the tree dump before it can fall back to the columns of `validation_data`, so any
+  validation data stop with "validation_data is missing required features: 0, 1, 2".
+  Found 2026-12-21.
+- `plot_histogram()` ([EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R), lines
+  254-258): with `pb = TRUE`, the maximum of the progress bar counts the id column that the
+  function adds, but the loop stops before it, so with 3 variables the bar ends at 75%.
+  Found 2026-12-21.
+- `plot_normality_diagnostics()` ([EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R),
+  line 84) with `file`: the plots are kept with `recordPlot()`, which records nothing when the
+  display list of the current device is off, as with `pdf()` and the default device of Rscript.
+  `report_pdf()` ([FUNCTIONS_PLOT.R](working_functions/FUNCTIONS_PLOT.R), line 212) then writes
+  one blank page in place of a page for each variable. RStudio's device keeps a display list, so
+  it may work there; `dev.control("enable")` before the call gives the 3 pages. Found 2026-12-21.
+- `get_script_directory()` ([FUNCTIONS_ENVIRONMENT.R](working_functions/FUNCTIONS_ENVIRONMENT.R),
+  line 302): Rscript passes the spaces of the script's path as `~+~`. `get_fwd()` turns them
+  back into spaces (line 247), `get_script_directory()` doesn't, so it returns a folder that
+  doesn't exist, and `normalizePath()` warns. Found 2026-12-21.
 
 ## Calculation errors
 
@@ -86,6 +120,12 @@ on small examples. Each one was reproduced in R.
   `lim_theta`, which looks like a valid estimate. Of 191 simulated 3PL response patterns (15
   items), 29 were more than .01 away from the maximum of the likelihood, for example -6 where the
   maximum is at -2.01. With the 2PL it was 1 of 168 (6 instead of 1.28).
+- `compute_unidimensional_ability()` ([GLM_IRT_U.R](working_functions/GLM_IRT_U.R), lines
+  106-114): perfect and zero scores have no finite estimate and get the limits of `lim_theta`
+  with a = 1, but not always. Newton-Raphson stops after 10 iterations, so 3 items with a = 2
+  give ±3.86 in place of ±6. With very steep items (a = 300) the probabilities underflow, the
+  step is NaN, and the loop stops at its start value 0, or at the lower limit 1 for an
+  all-correct pattern with `lim_theta = c(1, 2)`. Found 2026-12-21.
 - `report_normality_tests()` ([EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R),
   line 476): the Kolmogorov-Smirnov row compares the data with a normal distribution that has
   the data's own mean and SD, while its note says "fully specified normal distribution". With
