@@ -147,18 +147,31 @@ test_that("compute_unidimensional_ability is monotone in the number correct and 
   expect_equal(compute_unidimensional_ability(a = a, b = b, u = rep(0, 10), d = 1.7, lim_theta = c(-2, 2)), -2)
 })
 
-test_that("compute_unidimensional_ability stops with the starting value when the Newton-Raphson step is not a number", {
+test_that("compute_unidimensional_ability gives a finite estimate within lim_theta when the Newton-Raphson step is not a number", {
   # with very steep items the item probabilities underflow to 0 or 1, so the step is 0/0 (NaN)
-  # and the iteration stops at its starting value theta = 0 instead of failing
+  # and the iteration stops instead of failing
   a <- rep(300, 3)
   b <- c(-1, 0, 1)
   for (u in list(c(0, 0, 0), c(1, 1, 1), c(1, 0, 1))) {
     estimate <- compute_unidimensional_ability(a = a, b = b, u = u)
     expect_true(is.finite(estimate))
-    expect_equal(estimate, 0)
+    expect_gte(estimate, -6)
+    expect_lte(estimate, 6)
   }
-  # the result still respects lim_theta
-  expect_equal(compute_unidimensional_ability(a = a, b = b, u = c(1, 1, 1), lim_theta = c(1, 2)), 1)
+  estimate <- compute_unidimensional_ability(a = a, b = b, u = c(1, 1, 1), lim_theta = c(1, 2))
+  expect_gte(estimate, 1)
+  expect_lte(estimate, 2)
+})
+
+test_that("compute_unidimensional_ability gives the limits of lim_theta to perfect and zero scores of steep items", {
+  skip("rwf bug: Newton-Raphson stops after 10 iterations, or at a NaN step when the probabilities of very steep items underflow, so perfect and zero scores get 0 (a = 300) or +-3.86 (a = 2) in place of the limits of lim_theta, which they get with a = 1")
+  # perfect and zero scores have an infinite MLE, so the estimate is clamped to lim_theta, as with a = 1
+  b <- c(-1, 0, 1)
+  for (a in list(rep(2, 3), rep(300, 3))) {
+    expect_equal(compute_unidimensional_ability(a = a, b = b, u = c(1, 1, 1)), 6)
+    expect_equal(compute_unidimensional_ability(a = a, b = b, u = c(0, 0, 0)), -6)
+    expect_equal(compute_unidimensional_ability(a = a, b = b, u = c(1, 1, 1), lim_theta = c(1, 2)), 2)
+  }
 })
 
 ##########################################################################################

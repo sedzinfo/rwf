@@ -20,6 +20,7 @@ Suggests:
     lsr,
     Matrix,
     openNLPdata,
+    pdftools,
     rcompanion,
     Rcsdp,
     rJava,

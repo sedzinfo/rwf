@@ -427,7 +427,7 @@ test_that("compute_efa_cfa writes the correlations of the items with the mean sc
   reversed[c("Q3", "Q5")] <- 6 - reversed[c("Q3", "Q5")]
   mean_score <- rowMeans(reversed)
   expected <- cor(reversed, mean_score)
-  sheet <- openxlsx::read.xlsx(run$file, sheet = "used_items", col_names = FALSE)
+  sheet <- openxlsx::read.xlsx(run$file, sheet = "used_items", colNames = FALSE)
 
   expect_identical(sheet[[1]][-1], paste0("Q_", names(reversed)))
   expect_equal(as.numeric(sheet[[2]][-1]), as.numeric(expected), tolerance = 1e-8)
@@ -448,8 +448,8 @@ test_that("compute_efa_cfa writes the correlations between dimensions of mean sc
   reverse_items <- data$dimensions$subquestion_text[data$dimensions$key == 1]
   reversed[reverse_items] <- 6 - reversed[reverse_items]
   means <- data.frame(E = rowMeans(reversed[paste0("E", 1:4)], na.rm = TRUE), N = rowMeans(reversed[paste0("N", 1:4)], na.rm = TRUE))
-  mean_sheet <- openxlsx::read.xlsx(run$file, sheet = "used_items_mean_score", col_names = FALSE)
-  score_sheet <- openxlsx::read.xlsx(run$file, sheet = "used_items_cfa_score", col_names = FALSE)
+  mean_sheet <- openxlsx::read.xlsx(run$file, sheet = "used_items_mean_score", colNames = FALSE)
+  score_sheet <- openxlsx::read.xlsx(run$file, sheet = "used_items_cfa_score", colNames = FALSE)
 
   expect_identical(as.character(mean_sheet[1, -1]), c("E", "N"))
   expect_equal(as.numeric(mean_sheet[3, 2]), cor(means$E, means$N, use = "pairwise.complete.obs"), tolerance = 1e-8)
@@ -464,12 +464,18 @@ test_that("compute_efa_cfa writes the correlations between dimensions of mean sc
 
 test_that("compute_efa_cfa writes the numbers of its sheets with two decimals", {
   run <- shared_run("simulated")
-  wb <- openxlsx2::wb_load(run$file)
+  wb <- openxlsx::loadWorkbook(run$file)
+  # the number format of a cell such as "E2", from the style objects of the workbook
   format_code <- function(sheet, dims) {
-    style <- as.integer(wb$get_cell_style(sheet = sheet, dims = dims))
-    id <- sub('.*numFmtId="([0-9]+)".*', "\\1", wb$styles_mgr$styles$cellXfs[style + 1])
-    codes <- wb$styles_mgr$styles$numFmts
-    sub('.*formatCode="([^"]*)".*', "\\1", codes[grepl(paste0('numFmtId="', id, '"'), codes, fixed = TRUE)])
+    col <- match(gsub("[0-9]", "", dims), LETTERS)
+    row <- as.integer(gsub("[A-Z]", "", dims))
+    codes <- character()
+    for (style in wb$styleObjects) {
+      if (style$sheet == sheet && any(style$rows == row & style$cols == col)) {
+        codes <- c(codes, style$style$numFmt$formatCode)
+      }
+    }
+    return(codes)
   }
 
   # column E of critical is F1 (row 2 is the first item), column D of CFA_Coefficients is lambda_std
