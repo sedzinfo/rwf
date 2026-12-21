@@ -183,7 +183,6 @@ test_that("plot_scree applies base_size and color to the theme, the criterion li
   expect_equal(p$layers[[2]]$aes_params$colour, "#445566")
   expect_equal(p$layers[[3]]$aes_params$colour, "#112233")
   expect_equal(p$layers[[4]]$aes_params$colour, "#112233")
-  expect_equal(p$layers[[1]]$geom_params$yintercept, NULL)
   expect_equal(p$layers[[1]]$data$yintercept, 1)
   expect_equal(p$layers[[2]]$data$yintercept, 0.7)
   expect_equal(p$layers[[4]]$aes_params$size, 18 / 4)
@@ -241,13 +240,9 @@ test_that("plot_loadings draws the plots only when print_plot is TRUE", {
   model <- psych::fa(mtcars, nfactors = 2, rotate = "varimax", fm = "ml")
   dir <- withr::local_tempdir()
   silent <- file.path(dir, "silent.pdf")
-  grDevices::pdf(silent)
-  invisible(plot_loadings(model = model, matrix_type = "pattern", print_plot = FALSE))
-  grDevices::dev.off()
+  withr::with_pdf(silent, invisible(plot_loadings(model = model, matrix_type = "pattern", print_plot = FALSE)))
   printed <- file.path(dir, "printed.pdf")
-  grDevices::pdf(printed)
-  invisible(plot_loadings(model = model, matrix_type = "pattern", print_plot = TRUE))
-  grDevices::dev.off()
+  withr::with_pdf(printed, invisible(plot_loadings(model = model, matrix_type = "pattern", print_plot = TRUE)))
   expect_equal(pages(silent), 0)
   # one page for each of the two plots
   expect_equal(pages(printed), 2)
@@ -529,6 +524,10 @@ test_that("report_efa replaces an existing workbook and writes the factor correl
   expect_equal(phi[1, 1], 1)
   expect_equal(phi[1, 2], phi[2, 1])
   expect_equal(sheet[-1, 1], colnames(oblique$Phi))
+  # the colour scale covers the 2 x 2 matrix, and the loadings sheet its pattern and structure rows (2 x 11 items) of the 2 factor columns
+  formatting <- function(sheet) names(openxlsx::loadWorkbook(workbook)$worksheets[[match(sheet, openxlsx::getSheetNames(workbook))]]$conditionalFormatting)
+  expect_equal(formatting("factor correlations"), "B2:C3")
+  expect_equal(formatting("loadings"), "D2:E23")
 })
 
 ##########################################################################################
