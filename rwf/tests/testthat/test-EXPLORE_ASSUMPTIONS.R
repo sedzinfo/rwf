@@ -299,8 +299,10 @@ test_that("report_normality_tests statistics match stats", {
   expect_true(file.exists(file.path(dir, "normality.log")))
   expect_true(any(grepl("NORMALITY TESTS", readLines(file.path(dir, "normality.log")))))
   result <- openxlsx::read.xlsx(file.path(dir, "normality.xlsx"))
-  expect_equal(nrow(result), 16)
+  expect_equal(nrow(result), 14)
   expect_true(all(c("variable", "n", "statistic", "df", "p", "method") %in% names(result)))
+  # the plain Kolmogorov-Smirnov test assumes a fully specified normal distribution: it is not reported
+  expect_false(any(grepl("one-sample Kolmogorov-Smirnov", result$method)))
   for (v in c("a", "b")) {
     x <- stats::na.omit(df[[v]])
     z <- (x - mean(x)) / stats::sd(x)
@@ -309,9 +311,9 @@ test_that("report_normality_tests statistics match stats", {
     sw <- stats::shapiro.test(x)
     expect_equal(r$statistic[1], unname(sw$statistic))
     expect_equal(r$p[1], sw$p.value)
+    # Lilliefors has the Kolmogorov-Smirnov statistic, with a p value for an estimated mean and sd
     ks <- stats::ks.test(z, "pnorm", mean = mean(z), sd = stats::sd(z))
-    expect_equal(r$statistic[7], unname(ks$statistic))
-    expect_equal(r$p[7], ks$p.value)
+    expect_equal(r$statistic[6], unname(ks$statistic))
   }
 })
 
@@ -355,8 +357,8 @@ test_that("report_normality_tests composite tests match nortest", {
   expect_equal(r$statistic[6], unname(lillie$statistic))
   expect_equal(r$p[6], lillie$p.value)
   pearson <- nortest::pearson.test(z, n.classes = ceiling(2 * (60^(2 / 5))), adjust = TRUE)
-  expect_equal(r$statistic[8], unname(pearson$statistic))
-  expect_equal(r$p[8], pearson$p.value)
+  expect_equal(r$statistic[7], unname(pearson$statistic))
+  expect_equal(r$p[7], pearson$p.value)
 })
 
 test_that("report_normality_tests skips columns with out of bounds sample size", {
@@ -369,7 +371,7 @@ test_that("report_normality_tests skips a constant column instead of failing", {
   expect_output(report_normality_tests(df = df), "OUT OF BOUNDS SAMPLE SIZE FOR constant")
 })
 
-test_that("report_normality_tests flags ties in the Kolmogorov-Smirnov row and overwrites an existing xlsx", {
+test_that("report_normality_tests handles ties without warning and overwrites an existing xlsx", {
   dir <- withr::local_tempdir()
   file <- file.path(dir, "ties")
   # integer data have ties, a continuous variable has none
@@ -377,22 +379,17 @@ test_that("report_normality_tests flags ties in the Kolmogorov-Smirnov row and o
   tied[21] <- 3L
   untied <- c(2.1, 5.7, 1.3, 8.8, 3.4, 9.2, 4.6, 7.1, 6.5, 10.9, 12.2, 11.4, 15.3, 13.8, 14.1, 16.7, 18.5, 17.6, 20.4, 19.9, 22.8)
   df <- data.frame(tied = tied, untied = untied)
-  # the ties warning of stats::ks.test is replaced by a note in the instruction column
   expect_no_warning(quietly(report_normality_tests(df = df, file = file)))
   result <- openxlsx::read.xlsx(paste0(file, ".xlsx"))
-  ks_tied <- result$instruction[result$variable == "tied" & grepl("^Kolmogorov", result$instruction)]
-  ks_untied <- result$instruction[result$variable == "untied" & grepl("^Kolmogorov", result$instruction)]
-  expect_match(ks_tied, "(ties present, p value is approximate)", fixed = TRUE)
-  expect_false(grepl("ties", ks_untied))
-  # the statistic is still the one of stats::ks.test on the z scores
+  # the Lilliefors statistic is the Kolmogorov-Smirnov statistic of the z scores, ties or not
   z <- (tied - mean(tied)) / stats::sd(tied)
   ks <- suppressWarnings(stats::ks.test(z, "pnorm", mean = mean(z), sd = stats::sd(z)))
-  expect_equal(result$statistic[result$variable == "tied"][7], unname(ks$statistic))
+  expect_equal(result$statistic[result$variable == "tied"][6], unname(ks$statistic))
   # a second run with the same file replaces the workbook instead of failing or appending
   quietly(report_normality_tests(df = data.frame(only = untied), file = file))
   again <- openxlsx::read.xlsx(paste0(file, ".xlsx"))
   expect_equal(unique(again$variable), "only")
-  expect_equal(nrow(again), 8)
+  expect_equal(nrow(again), 7)
 })
 
 ##########################################################################################
