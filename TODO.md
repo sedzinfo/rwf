@@ -18,6 +18,11 @@
 - **vignettes**: the four copies of `code_rwf.R` in the vignettes repository (cat_irt_eap,
   example, illustration, validation) still have `proportion_accurate()`, renamed
   `compute_proportion_accurate()` on 2026-12-22. They change when you ask.
+- **working_examples**: lines 56-61 of [XGBOOST_TITANIC.R](working_examples/XGBOOST_TITANIC.R)
+  say that with xgboost 3 `report_xgboost()` takes a regression model for a classification
+  model, so the example reports the regression by hand. That is no longer so: the objective
+  comes from `xgboost::xgb.config()`, and test-ML_XGBOOST.R checks it since 2026-12-22. Your
+  call: use `report_xgboost()` for the regression too, and delete the note.
 - **gtools**: only `cdf()` uses it now, for MIN and MAX of columns that are not double
   ([FUNCTIONS_CHECK_DATAFRAME.R](working_functions/FUNCTIONS_CHECK_DATAFRAME.R), lines 104-105).
   With `sort_labels()` there too, gtools leaves Imports, and dates such as 2026-01-05 and
