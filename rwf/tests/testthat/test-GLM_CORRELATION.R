@@ -29,6 +29,18 @@ test_that("plot_corrplot draws the rounded upper triangle of the matrix", {
   expect_equal(p$labels$title, "Correlation")
 })
 
+test_that("plot_corrplot keeps every cell of a table that is not symmetric", {
+  x <- mtcars[, c("mpg", "hp", "wt")]
+  square <- stats::cor(x, mtcars[, c("cyl", "gear", "carb")])
+  p <- plot_corrplot(mydata = square)
+  expect_equal(nrow(p$data), 9)
+  expect_setequal(round(p$data$value, 2), round(c(square), 2))
+  # report_choric_serial passes its biserial and polyserial tables as data frames
+  wide <- data.frame(t(stats::cor(x, mtcars[, c("am", "vs")])))
+  expect_equal(nrow(plot_corrplot(mydata = wide)$data), 6)
+  expect_no_error(ggplot2::ggplot_build(plot_corrplot(mydata = wide)))
+})
+
 test_that("plot_corrplot passes fill limits to the colour scale", {
   p <- plot_corrplot(stats::cor(mtcars[, 1:3]), fill_limits = c(0, 0.5, 1))
   fill_scale <- p$scales$get_scales("fill")

@@ -2,17 +2,6 @@
 
 ## Package
 
-- **Changes of 2026-12-22, only in `working_functions`** (pwf follows). Left: run
-  `generate_package.R` before the push.
-  - `report_factorial_anova()`: numeric covariates stay numbers, and ez adjusts the dependent
-    variable for each with a straight line (before, each value was a group of its own, so the
-    covariates did nothing or the model failed). `diff` works, and so does a `within_full` with
-    factors that are not in `within`: the diff factor is kept when the data are averaged, and
-    the post hoc tests use only the factors of `within` and `between`. Help page in the house
-    style, with the formulas. Tests: the three that were skipped in test-GLM_ANOVA.R (the
-    covariate test now expects ez's F, with 38 error degrees of freedom where a textbook ANCOVA
-    has 37), and new ones. Your commits f58aa69, 9b739f5 and abe5198 have all of it, but
-    `rwf/R` and `man` still have the old help page.
 - **vignettes**: the four copies of `code_rwf.R` in the vignettes repository (cat_irt_eap,
   example, illustration, validation) still have `proportion_accurate()`, renamed
   `compute_proportion_accurate()` on 2026-12-22. They change when you ask.
@@ -50,49 +39,12 @@
   ML_NLP.R: `stat_word_char()`.
   Four more copy base R or a common shorthand, so they may be fine: `c_bind()` and `rbind_all()`
   (FUNCTIONS.R), `deg2rad()` and `rad2deg()` (FUNCTIONS_MATHEMATICAL.R).
-- **Fixes of 2026-12-21, in `rwf/rwf/R` since 53661d2**: `report_normality_tests()` has
-  no Kolmogorov-Smirnov row (the article
-  [EXPLORE_ASSUMPTIONS.rmd](rwf/vignettes/articles/EXPLORE_ASSUMPTIONS.rmd) already describes the
-  seven tests), `compute_alpha_diagnostics()` works on a two-item scale, and `report_alpha()` has
-  the corrected bootstrap comments, a rewritten help page, the alpha classes of George and
-  Mallery (2003) and red fill below .70 (on "if dropped": where alpha rises without the item).
-  Left: rebuild the site (see **Site**). Line 112 of the article
-  [GLM_RELIABILITY.rmd](rwf/vignettes/articles/GLM_RELIABILITY.rmd) still gives the old classes,
-  "Unacceptable" (<0.60) through "Excellent" (>0.90): make it Unacceptable (below .50) through
-  Excellent (.90 or more), after George and Mallery (2003).
-- **`compute_shrout()` of 2026-12-21, in `rwf/rwf/R` since 53661d2** (pwf follows): it stops when
-  an argument is not one finite number (a component name that is not in the table of
-  `extract_components()` gave `numeric(0)`, and rc's value then filled all five rows, as the
-  built GLM_RELIABILITY article still shows; single brackets gave `NA`) or when m or k is below
-  1, warns about negative variance components, no longer gives `NA` when integer m and k
-  overflow, returns r1f, r1r, rkf, rkr and rc in that order, and has a rewritten help page with
-  the formulas and an example with all six effects, which equals
-  `psych::multilevel.reliability()`. The article
-  [GLM_RELIABILITY.rmd](rwf/vignettes/articles/GLM_RELIABILITY.rmd) has the formulas, a design
-  with all six effects and psych's values beside them, and no longer calls them Shrout-Fleiss
-  reliability. Left: rebuild the site (see **Site**).
-- **Site**: rebuild it. The five functions added to GLM_EFA.R on 2026-12-20, such as
-  `compute_critical_loading()`, and `compute_scaling()` (FUNCTIONS_STATISTICAL.R, 2026-12-21)
-  have no help page there yet. `plot_roc()` changed on 2026-12-21 (the direction of
-  `predicted`, the 95% CI in the caption): its help page and the ROC plots of the
-  FUNCTIONS_TRAIN_TEST article follow at the rebuild. So does r4 of the GLM_ANOVA article, whose
-  covariates have an effect since 2026-12-22 (`report_factorial_anova()`). Build it with
-  `r_pkgdown_all.ps1`, not `generate_package.R`: its `build_site(lazy = TRUE)` rebuilds only the
-  articles whose `.rmd` is newer than their page (FUNCTIONS_TRAIN_TEST is not), and knitr keeps a
-  cached chunk until the
-  chunk's own code changes. `r_pkgdown_all.ps1` deletes the stale caches first and builds the
-  whole site. After the rebuild, `docs/reference/proportion_accurate.html` has no function behind
-  it (renamed `compute_proportion_accurate()` on 2026-12-22): delete it (needs your OK).
-- **pwf**: port the rest of the GLM_EFA.R work of 2026-12-20 to `pwf/src/pwf/glm_efa.py` (its
-  five new functions were ported on 2026-12-21): help comments on every sheet, Kaiser's (1974)
-  MSA labels, adequacy tests on `model$r` with the harmonic N, NA instead of "" for blank
-  loadings, the eigenvalues, sample size, reliability and score adequacy sheets, the model
-  settings in the call sheet, the green-white-purple color scales, the plots returned instead of
-  printed, the `correlation` argument of `plot_scree()`, the `print_plot` argument of
-  `plot_loadings()`, and support for `principal()` models and correlation matrices without
-  `n.obs`. Also the default cut of `model_loadings()`: pwf's `_efa.model_loadings` still takes
-  the nearest tabled sample size, while rwf uses the rule of `compute_critical_loading()`
-  (340 cases give .30 in pwf and .35 in rwf).
+- **Site**: rebuild the GLM_ANOVA article (its page is from 2026-12-12): its r4 has covariates
+  with an effect since 2026-12-22 (`report_factorial_anova()`). Its `.rmd` did not change, so
+  `generate_package.R`'s `build_site(lazy = TRUE)` skips it, and knitr keeps a cached chunk
+  until the chunk's own code changes: build it with `r_pkgdown_all.ps1`, which deletes the stale
+  caches first. `docs/reference/proportion_accurate.html` has no function behind it (renamed
+  `compute_proportion_accurate()` on 2026-12-22): delete it (needs your OK).
 - **GLM_EFA.R leftovers** (your decision; kept because they may be notes):
   - `plot_loadings()`: `ncolours`, `colfunc` and `palette_color_complementary` serve only a
     commented-out `scale_fill_manual()` line, `names_order` only a commented-out line, and
@@ -125,7 +77,7 @@
 - **`Var1` and `Var2` in an Excel sheet**: the used_items_item_correlation sheet of
   `compute_efa_cfa()` ([GLM_VALIDITY.R](working_functions/GLM_VALIDITY.R), line 470) has the
   columns Var1 and Var2, the default names of `reshape2::melt()`. `varnames = c("var1", "var2")`
-  makes them lowercase, as `plot_corrplot()` and `plot_mtmm()` do since 2026-12-22. Users see
+  makes them lowercase, as `plot_corrplot()` and `plot_mtmm()` do. Users see
   these headers, so it is your call. pwf (`_lower_triangle_long()` in glm_validity.py) and line
   440 of test-GLM_VALIDITY.R follow.
 - **ENVIRONMENT.R**: line 27 of
@@ -311,160 +263,29 @@ on small examples. Each one was reproduced in R.
   - `working_functions/OTHER/`: `report_nn()`, `ML_BOOST.R` and `ML_TREE.R` (packages not
     installed); `hrv.filter()`'s window, `hrv.interpolate()`'s gaps, `signal()`'s frequency
     grid and IRRR in `HRV.R`; `ENVIRONMENT.R` and `PACKAGES_OPEN.R`.
-- **Leads from the stopped review**, with their verdicts:
-  - `report_correlation()` fails when `x` and `y` have different numbers of columns: confirmed
-    (see the file's section below).
-  - `compute_friedman_test()` fails on some inputs: confirmed for "cannot xtfrm data frames"
-    (see the file's section below); "dim(X) must have a positive length" not checked (not
-    reproduced). `report_ttests()` with a numeric `iv`: refuted: a numeric `iv` works; the
-    error comes from tibble input (see the file's section below).
-  - `report_normality_tests()` fails on a factor column: confirmed (see the file's section
-    below).
-  - `plot_scatterplot()` with a constant predictor and with `method = "loess"`: confirmed (see
-    the file's section below).
-  - `compute_efa_cfa()` shows NA for a loading: confirmed (see the file's section below).
-  - `padNA(first = FALSE)` fails on a factor column: refuted: no error in R 4.6.2, but factor
-    and Date columns lose their type (see the file's section below).
-- **Checked on 2026-12-20 and right** in the cases tried, so skip them. Problems found in other
-  cases of the same functions are under "## Review findings".
-  - [EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R): `report_normality_tests()`
-    (all tests, n, notes, highlight), `outlier_summary()`,
-    `plot_outlier()`, `remove_outliers()`, `plot_qq()`, `plot_normality_diagnostics()`, the
-    caption n of `plot_histogram()`.
-  - [EXPLORE_DESCRIPTIVES.R](working_functions/EXPLORE_DESCRIPTIVES.R): `compute_descriptives()`
-    (values, comments), `compute_aggregate()` (all rows but the trimmed mean),
-    `compute_frequencies()`, `response_frequency()`, `compute_crosstable()`,
-    `plot_crosstable()`, `plot_mosaic()` (complete cases, proportions),
-    `plot_response_frequencies()` (counts, caption, order).
-  - [EXPLORE_TIME_SERIES.R](working_functions/EXPLORE_TIME_SERIES.R): `plot_acf()` (bands, lags),
-    `compute_moving_average()` on a data frame, `ts_smoothing()` runs.
-  - [FUNCTIONS_STATISTICAL.R](working_functions/FUNCTIONS_STATISTICAL.R): `compute_skewness()`,
-    `compute_kurtosis()`, `compute_standard_error()`, `compute_adjustment()`,
-    `compute_standard()` (z, T, percentile, sten and stanine off the boundaries),
-    `compute_disattenuation()`'s formula, the n of `compute_confidence_interval()`.
-  - [FUNCTIONS_MATRIX.R](working_functions/FUNCTIONS_MATRIX.R): `matrix_triangle()`,
-    `display_upper_lower_triangle()`, `symmetric_matrix()` on square input,
-    `off_diagonal_index()`. [FUNCTIONS_MATHEMATICAL.R](working_functions/FUNCTIONS_MATHEMATICAL.R):
-    `rad2deg()`, `deg2rad()`.
-  - [FUNCTIONS_GENERATE_DATA.R](working_functions/FUNCTIONS_GENERATE_DATA.R):
-    `generate_correlation_matrix()` with a target, `simulate_correlation_from_sample()`,
-    `generate_missing()`, `generate_multiple_response_vector()`.
-    [FUNCTIONS_UNIX_TIME.R](working_functions/FUNCTIONS_UNIX_TIME.R):
-    `convert_excel_unix_timestamp()`'s offsets, `decompose_datetime()` with POSIXct input.
-  - [FUNCTIONS_CHECK_DATAFRAME.R](working_functions/FUNCTIONS_CHECK_DATAFRAME.R): `cdf()` and
-    `cdff()` counts, mean, median, SD, summary row, uniques and levels, MIN and MAX as their
-    notes say.
-  - [FUNCTIONS.R](working_functions/FUNCTIONS.R): `remove_nc()`, `round_dataframe()` values,
-    `rbind_all()`, `replace_na_with_previous()`, `comparison_combinations()`,
-    `change_data_type()`, `c_bind(first = TRUE)`.
-    [FUNCTIONS_RECODE.R](working_functions/FUNCTIONS_RECODE.R): `drop_levels()`, `flatten_list()`.
-    [FUNCTIONS_KEYS.R](working_functions/FUNCTIONS_KEYS.R):
-    `questions_dimensions_dataframe()`.
-  - [FUNCTIONS_EXCEL.R](working_functions/FUNCTIONS_EXCEL.R): comment placement of
-    `excel_generic_format()` in all writers, `excel_critical_value()` rules, `excel_matrix()`,
-    `excel_confusion_matrix()`, `report_dataframe()`, `data_frame_index()`.
-    [FUNCTIONS_PLOT.R](working_functions/FUNCTIONS_PLOT.R): `plot_duplicate_y_axis()`, the PDF
-    of `report_pdf()`. [FUNCTIONS_STRINGS.R](working_functions/FUNCTIONS_STRINGS.R): the stringr
-    look-alikes but `str_wrap()`.
-    [FUNCTIONS_ENVIRONMENT.R](working_functions/FUNCTIONS_ENVIRONMENT.R): `write_txt()`,
-    `environment_options()`, `get_fwd()`, `get_script_directory()`.
-  - [FUNCTIONS_TRAIN_TEST.R](working_functions/FUNCTIONS_TRAIN_TEST.R): `compute_proportion_accurate()`
-    (accuracy, off-diagonal, unweighted kappa, weighted kappas with positive codes below 10),
-    `confusion()`, `confusion_matrix_percent()`, `plot_confusion()`,
-    `plot_confusion_extended()`, the values of `result_confusion_performance()`, `k_fold()`,
-    `k_sample()`, `recode_scale_dummy()`, the AUC and chance line of `plot_roc()`, NA handling.
-  - [GLM_MEANS.R](working_functions/GLM_MEANS.R): `report_ttests()` (t, df, p, CI, levels, n,
-    NAs, numeric `iv`), `report_wtests()` (W, p, CI, r), Bartlett, Bonferroni,
-    `compute_cohens_d()`, the d cut-offs, the comments.
-  - [GLM_ANOVA.R](working_functions/GLM_ANOVA.R): `compute_kruskal_wallis_test()`,
-    `compute_friedman_test()` (Q, Kendall's W, CI, NAs), `compute_one_way_test()` (F, Welch's
-    df, effect sizes, power), `report_oneway()` (Levene, Bartlett, Tukey and Games-Howell,
-    Bonferroni, Excel), `compute_aov_es()` (SS types I-III), `compute_posthoc()` Tukey,
-    `report_factorial_anova()` (sphericity, between-only F, emmeans within post hoc, comments),
-    `report_manova()`.
-  - [GLM_ANOVA_PLOT.R](working_functions/GLM_ANOVA_PLOT.R): `plot_interaction()` and
-    `plot_oneway()` (summarySE values, N labels), `plot_oneway_diagnostics()`.
-  - [GLM_CORRELATION.R](working_functions/GLM_CORRELATION.R): `report_correlation()` with `x`
-    only (Pearson and Spearman, pairwise n, Holm, CI, `use = "complete"`), `compute_power_r()`,
-    `compute_power_r_matrix()`, `report_choric_serial()`.
-  - [GLM_LINEAR_REGRESSION.R](working_functions/GLM_LINEAR_REGRESSION.R): `report_regression()`
-    (standardized coefficients, CIs, R2, Durbin-Watson, comments, VIF, outlier test, Cook's and
-    covariance-ratio cut-offs, long formulas), the caption numbers and pairs of
-    `plot_scatterplot()`.
-  - [GLM_LOGISTIC_REGRESSION.R](working_functions/GLM_LOGISTIC_REGRESSION.R):
-    `report_logistic()` on 0/1 data (pseudo R2, model chi-square, odds ratios, classification
-    counts, residuals), `output_compare_model_logistic()` for nested models with the same n,
-    `compute_y_logistic()`, `plot_logistic_model()`.
-  - [GLM_RELIABILITY.R](working_functions/GLM_RELIABILITY.R): `compute_raw_alpha()`,
-    `compute_alpha_diagnostics()`, `compute_mean_sd_alpha()`, `report_alpha()` (reverse keying
-    with `mini` and `maxi`, bootstrap CI, comments), `key_to_cfa_model()`, `compute_shrout()`,
-    `extract_components()` (balanced), `plot_mtmm()` values.
-  - [GLM_LDA.R](working_functions/GLM_LDA.R): `report_lda()` coefficients and confusion counts.
-    [GLM_HLR.R](working_functions/GLM_HLR.R): `report_hlr()` model comparisons.
-  - [GLM_EFA.R](working_functions/GLM_EFA.R): `compute_parallel_analysis()`,
-    `plot_parallel_analysis()`, `compute_residual_stats()` on a model, `compute_critical_loading()`,
-    `compute_item_checks()`, `model_loadings()`, `plot_scree()`, `report_efa()` (fit indices,
-    Bartlett, KMO, determinant, eigenvalues, communalities, loadings, sample size, call,
-    comments).
-  - [GLM_VALIDITY.R](working_functions/GLM_VALIDITY.R): `compute_efa_cfa()` (EFA fit and
-    loadings, CFA fit, coefficients, scores, Model 5, reverse keying, comments).
-    [GLM_SEM.R](working_functions/GLM_SEM.R): `report_cfa()`, `plot_cfa_gg()` (tree layout),
-    `simulate_cfa_fit()` runs.
-  - [GLM_IRT_T.R](working_functions/GLM_IRT_T.R): the design functions up to
-    `rank_df_to_binary()`, `icc_cfa()`, `compute_icc_thurstonian()`, `compute_ability()`,
-    `compute_scores()` without NAs or ties, `rank3_to_triplets()` on transitive patterns,
-    `response_dimension()`, `cfa_icc_index()` with several factors, `name_triplet_pairs()`,
-    `plot_icc_thurstonian()`, `compute_map()`, `score_tirt()`, `score_tirt_pattern()`,
-    `extract_tirt_params()`, `compute_solve()`, `check_heywood()`.
-  - [GLM_IRT_U.R](working_functions/GLM_IRT_U.R): `compute_unidimensional_theta()`,
-    `compute_info_1pl()`, `compute_info_2pl()`, `compute_info_3pl()`, `compute_se_theta()`,
-    `compute_unidimensional_ability()` on the documented examples.
-    [GLM_IRT.R](working_functions/GLM_IRT.R): `plot_irt_onefactor()` on a graded model,
-    `report_irt()` (coefficients, item fit, M2, Q3 of one factor, comments).
-  - [ML_XGBOOST.R](working_functions/ML_XGBOOST.R): `report_xgboost()` (metrics, early
-    stopping, importance, trees, multiclass), `plot_trees_xgboost()`.
-    [ML_NLP.R](working_functions/ML_NLP.R): `compute_tversky_index()`, the counts of
-    `compute_text_similarity()`, `tag_pos()`.
-  - `DATA.R`: rows and columns of all 13 datasets, df_sexual_comp, df_ocean items and keys,
-    df_personality keys, df_responses names.
-  - `working_functions/IRR/`: Cohen's, Scott's, Fleiss', Conger's, Gwet's AC1 and AC2,
-    Brennan-Prediger and Krippendorff's alpha (nominal, interval, ratio), the weights, the
-    `.dist` functions against `.raw`, the CI.
-  - `working_functions/OTHER/`: `HRV.R` time-domain measures, `HR()`, `RR()`; the confusion
-    matrices of `report_svm()` and `report_random_forest()`, its importance labels;
-    `report_rtree()` tree size and pruning.
 - **How to check**: change no code. Load the functions from source (`sys.source()` every `.R`
   file of `working_functions` into one environment, then `attach()` it, after
   `library(ggplot2)`), run each function on small data, and compare with another package or
   the published formula. Write the R scripts to a scratch folder with the Write tool and run
   them with `"C:/Program Files/R/R-4.6.2/bin/Rscript.exe" script.R`; on Windows, `Rscript -e`
   runs only the first line. psych, lavaan, mirt, car, effectsize, rstatix, DescTools, pROC,
-  irr and thurstonianIRT are installed; semTools, irrCAC and WRS2 are not. On 2026-12-20, 16
-  reviewers in parallel used about 2 million output tokens in 10 minutes; later the same
-  day, 28 reviewers and 28 verifiers in two workflows took 15 minutes and about 6 million tokens.
+  irr and thurstonianIRT are installed; semTools, irrCAC and WRS2 are not.
 
 ## Review findings
 
-Found on 2026-12-20 (afternoon) by 28 reviewer agents, one per area of `working_functions`. Each
-ran the functions on small data, compared the results with other packages (psych, lavaan, mirt,
-effectsize, car, DescTools, irr) or the published formulas, and checked the Excel comments, sheet
-titles, notes and help text against the values they describe. A second agent then tried to refute
-each finding with its own R run: 1 of 326 was refuted and left out, and duplicates were merged.
-In each file: wrong numbers first, then failures, then descriptions. The R scripts were in a
-scratch folder; each entry gives the data and the numbers needed to reproduce it. Read the
-function again before changing it: the line numbers are those of 2026-12-20.
+Found on 2026-12-20 by running the functions on small data and comparing the results with other
+packages (psych, lavaan, mirt, effectsize, car, DescTools, irr) or the published formulas, and the
+Excel comments, sheet titles, notes and help text with the values they describe. Each entry was
+reproduced in R and gives the data and the numbers needed to reproduce it. In each file: wrong
+numbers first, then failures, then descriptions. Read the function again before changing it: the
+line numbers are those of 2026-12-20.
 
 ### GLM_RELIABILITY.R
 
-- **compute_alpha_diagnostics()**: the item-total correlations with missing answers were fixed
-  on 2026-12-21 in `working_functions` and pwf (they now match `psych::alpha()`). Left: run
-  `generate_package.R` and rebuild the site; the test "matches psych::alpha with missing answers"
-  in `tests/testthat` fails until the package is regenerated and installed.
-- **Calculation** `report_alpha()`, line 407: without `mini` and `maxi`, `psych::reverse.code()`
-  reverses each item on its own observed range. A 1-5 item seen only up to 4 gets mean 2.18
-  instead of 3.18; the scale mean is 2.873 instead of 3.039. `mini = 1` alone gives the same
-  error. The help page says so since 2026-12-21. Left (your decision): warn when `reverse` is
-  given without both.
+- **Calculation** `report_alpha()`, line 407 (your decision): warn when `reverse` is given
+  without both `mini` and `maxi`. Without them, `psych::reverse.code()` reverses each item on its
+  own observed range: a 1-5 item seen only up to 4 gets mean 2.18 instead of 3.18, and the scale
+  mean is 2.873 instead of 3.039. `mini = 1` alone gives the same error. The help page says so.
 - **Calculation** `compute_mean_sd_alpha()`, lines 247-248: with `divisor`, `rowSums(na.rm = TRUE)`
   counts missing answers as 0 and an all-NA row as a score of 0, and both stay in the mean. 6x3
   data, one all-NA row: Mean 8.5, SD 5.54 against 13 and 1.73 on complete cases. This branch also
@@ -486,18 +307,17 @@ function again before changing it: the line numbers are those of 2026-12-20.
   18/9/9/9. The plot is silently wrong. Fix: split at the last dot
   (`sub("\\.[^.]*$", "", x)` and `sub("^.*\\.", "", x)`).
 - **Description** `report_alpha()`: the bootstrap sheet holds one row per bootstrap sample (2
-  scales, n.iter = 20: 40 rows). The help page says so since 2026-12-21, but the sheet doesn't.
+  scales, n.iter = 20: 40 rows). The help page says so, but the sheet doesn't.
   Fix: give it a title (the `title` argument of `excel_critical_value()`).
 - **Description** `report_alpha()`, lines 373 and 496-501: one comment list goes to all sheets.
   On "if dropped", std_alpha, g6(smc), average_r, s/n and med_r are values without the item, but
-  their comments describe the whole scale (raw_alpha and scale_alpha have their own comments there
-  since 2026-12-21). The alpha_drop key matches no column, and var_r gets no comment. Fix: give
-  the rest of that sheet its own comments too.
+  their comments describe the whole scale. The alpha_drop key matches no column, and var_r gets no
+  comment. Fix: give these columns their own comments on that sheet, as raw_alpha and scale_alpha
+  have.
 - **Description** `extract_components()`, line 553: its example fits
   `r(time) * r(person) + r(item) * r(person)`, without the time by item effect that
-  `compute_shrout()` needs. The help of `compute_shrout()` has the model with all six effects since
-  2026-12-21 (`+ r(time) * r(item)`). Fix: the same model in this example, so that the two help
-  pages agree.
+  `compute_shrout()` needs. The help of `compute_shrout()` has the model with all six effects
+  (`+ r(time) * r(item)`). Fix: the same model in this example, so that the two help pages agree.
 - **Description** `report_alpha()`, line 358: in the bootstrap sheet the column `ase` holds psych's
   Q (.17-.43), not a standard error (.03 in total statistics; ase = sqrt(Q / n)), but its comment
   says "alpha standard error". Fix: rename it q with its own comment, or put sqrt(q / n) in it.
@@ -574,7 +394,7 @@ function again before changing it: the line numbers are those of 2026-12-20.
   any n < 2.
 - **Other** `report_factorial_anova()`, line 905: the default `white.adjust = TRUE` removes ges in
   within and mixed designs too (and SSn, SSd in between designs), so `observed` has no effect then.
-  The help says so since 2026-12-22. Your call: pass `white.adjust = TRUE` to ez only when every
+  The help page says so. Your call: pass `white.adjust = TRUE` to ez only when every
   factor is between-subjects, so that within and mixed designs keep ges.
 - **Description** `report_manova()`, line 1153: the four tests, the only table in Excel ("critical"
   sheet), use sequential Type I SSCP; the help says "for every term". mtcars unbalanced, cyl:
@@ -704,8 +524,9 @@ function again before changing it: the line numbers are those of 2026-12-20.
 - **Failure** `report_correlation()`, line 155: with `y`, every `*_lower` table keeps only the
   lower triangle of the x-by-y matrix. mtcars[, 1:3] vs [, 4:6]: `r_lower` shows 3 of the 9
   correlations of `cor(x, y)`; the ci table has all 9. The scatterplots show x-x pairs only. Fix:
-  with `y`, keep the full matrices, and draw x-y scatterplots or none. Also move the lead "fails
-  when x and y differ in columns" (line 158) to confirmed.
+  with `y`, keep the full matrices, and draw x-y scatterplots or none. When x and y have
+  different numbers of columns, these tables stop the report in their dimnames assignment
+  (line 158).
 - **Description** `report_correlation()`, lines 179-180: the p and p_adjusted sheets use
   `numFmt = "#0.00"`, so p = 1.13e-06 reads 0.00. With `y`, the CI sheet gets a duplicate `r.1`
   column from `result$ci.adj`. Fix: `"0.000"` or `"0.00E+00"`; take only `lower.adj` and
@@ -725,10 +546,10 @@ function again before changing it: the line numbers are those of 2026-12-20.
   (n-1)/sqrt(n). 3.29 can't be reached for n <= 12, 2.58 for n <= 8, 1.96 for n <= 5.
   `c(rep(0, 9), 100)` gives 0% beyond 3.29 (z = 2.85). Fix: say so in @details (Shiffler, 1988), or
   return NA for the unreachable columns.
-- **Failure** `report_normality_tests()`, line 425: add to the listed factor failure. A character
-  column is not dropped either: it warns "NAs introduced by coercion" and is reported as "OUT OF
-  BOUNDS SAMPLE SIZE" with n = 20. Fix: `df <- df[, sapply(df, is.numeric), drop = FALSE]`, as
-  `plot_boxplot()` does.
+- **Failure** `report_normality_tests()`, line 425: a factor column stops it with "Calling var(x)
+  on a factor x is defunct". A character column is not dropped either: it warns "NAs introduced
+  by coercion" and is reported as "OUT OF BOUNDS SAMPLE SIZE" with n = 20. Fix:
+  `df <- df[, sapply(df, is.numeric), drop = FALSE]`, as `plot_boxplot()` does.
 - **Failure** `report_normality_tests()`, line 505: when every column is skipped and `file` is
   given, it fails with "undefined columns selected" in `excel_critical_value()`. A constant column
   is reported as a sample-size problem, here and in `plot_normality_diagnostics()` (line 86). Fix:
@@ -752,7 +573,7 @@ function again before changing it: the line numbers are those of 2026-12-20.
   "exceeds". The calculation is right. Fix: reword the help.
 - **Description** `report_normality_tests()`, lines 494-497: the note "Significant values indicate
   deviation from normality" is defined but never used (`instruction = ""`); the statistic column
-  mixes eight statistics without a comment. Fix: pass `instruction = message`, add header comments.
+  mixes seven statistics without a comment. Fix: pass `instruction = message`, add header comments.
 - **Description** `plot_normality_diagnostics()`, line 92: the PDF is named "file_title.pdf"
   ("pnd_.pdf" with the default title), and the title is not in the PDF metadata, while the help
   says "as the PDF title". Fix: say it is added to the file name, or skip it when empty.
@@ -781,6 +602,12 @@ function again before changing it: the line numbers are those of 2026-12-20.
 - **Failure** `plot_scatterplot()`, line 114: the y = 0 line is drawn when x spans 0, not y, so
   with x in [-2, 2] and y near 10 the y axis runs from 0 and squashes the points. Fix: test
   `tempdata[, 2]` on line 114.
+- **Failure** `plot_scatterplot()`, lines 83-86: a constant predictor stops it with "missing
+  value where TRUE/FALSE needed": the slope is NA, so `degrees > 180` is NA
+  (`data.frame(x = rep(1, 10), y = 1:10)`). With `method = "loess"` it runs, but the caption still
+  gives the equation and angle of a straight line that the plot doesn't draw (lines 88-96 check
+  only `formula`). Fix: leave out the slope, equation and angle when the slope is NA or `method`
+  is not `lm`.
 - **Description** `report_regression()`, lines 250 and 321: the ANOVA sheet is `anova(model)`,
   sequential (type I) tests, but its comment and title describe the overall model against the
   baseline. `lm(mpg ~ qsec + hp + wt)`: qsec F = 29.71, p = 8.1e-06; in the order wt + hp + qsec,
@@ -1209,11 +1036,11 @@ function again before changing it: the line numbers are those of 2026-12-20.
   several cuts (seed 2: 6 cuts, a caption of 6 strings); in 5 none was the unrounded best. The
   final matrix uses `mean()` of the tied cuts (.6317 in seed 2), which is none of them. Fix:
   use unrounded proportions and one cut, `cut_points[which.max(mean_proportion)]`.
-- **Calculation** `compute_proportion_accurate()`, line 498: "one class away" uses only the
-  levels that occur. Observed `c(1, 2, 4, 4, 2, 1)`, predicted `c(2, 4, 4, 2, 2, 1)`: no 3, so 2
-  and 4 count as adjacent and `cm_off_diagonal` is 1.00 against .667 within one scale point. The
-  help page says so since 2026-12-22. Left (your call): a `levels` argument passed to
-  `confusion()` and the kappa weights.
+- **Calculation** `compute_proportion_accurate()`, line 498 (your call): "one class away" uses
+  only the levels that occur. Observed `c(1, 2, 4, 4, 2, 1)`, predicted `c(2, 4, 4, 2, 2, 1)`: no
+  3, so 2 and 4 count as adjacent and `cm_off_diagonal` is 1.00 against .667 within one scale
+  point. The help page says so. Fix: a `levels` argument passed to `confusion()` and the kappa
+  weights.
 - **Calculation** `confusion_matrix_percent()`, lines 612-618: the loop runs over the sum row too,
   so the p cells of the sum row and column always read 1.00. Line 618 turns NaN into 0: with
   observed `c(1, 2, 3, 3)`, predicted `c(1, 2, 2, 2)`, class 3 (never predicted) gets precision
@@ -1243,9 +1070,9 @@ function again before changing it: the line numbers are those of 2026-12-20.
 - **Description** `compute_proportion_accurate()`, line 516: the column name `cm_off_diagonal`
   and the caption "Accuracy with off diagonals" of `plot_confusion()` (line 681) say
   "off-diagonal", but the value is the share on or next to the diagonal (.737 =
-  `mean(abs(o - p) <= 1)`; the off-diagonal share is .677). The help pages say what it is since
-  2026-12-22. Fix: rename the column `cm_adjacent` and the caption "Adjacent accuracy" (needs your
-  OK; pwf follows).
+  `mean(abs(o - p) <= 1)`; the off-diagonal share is .677). The help pages say what it is. Fix:
+  rename the column `cm_adjacent` and the caption "Adjacent accuracy" (needs your OK; pwf
+  follows).
 - **Description** `result_confusion_performance()`, about line 198: the plot caption
   "Observations:" is `nrow(df_cut_performance)`, the number of cut points (71 for n = 248, part of
   the known test skip at line 517). The y axis says "Proportion Correct" for lines that are
@@ -1261,12 +1088,11 @@ function again before changing it: the line numbers are those of 2026-12-20.
   Fix: title "Confusion matrix with sums, precision and recall"; move the `@note` to
   `plot_confusion_extended()` (your call).
 - **Other** `plot_confusion()`, line 653: `cmatrixp` is computed and never used, and with one
-  class it is what makes the plot stop (see `confusion_matrix_percent()`, line 609). Since
-  2026-12-22 the help page no longer promises row and column percentages. Fix: delete the line
-  (needs your OK), or show the percentages in the tiles.
+  class it is what makes the plot stop (see `confusion_matrix_percent()`, line 609). Fix: delete
+  the line (needs your OK), or show the percentages in the tiles.
 - **Description** `plot_separability()`, line 123: "Observations" is `nrow(df)`, so it counts
   rows with an NA class or prediction, which the densities leave out. Fix:
-  `sum(stats::complete.cases(observed, predicted))`, as `plot_roc()` does since 2026-12-21.
+  `sum(stats::complete.cases(observed, predicted))`, as `plot_roc()` does.
 - **Description** `recode_scale_dummy()`, line 407: `@return` doesn't say that factors with
   `categories` or more levels and logical columns are dropped, and a constant numeric column
   becomes NaN (0/0 at line 451). Fix: document the dropped columns (or keep them) and set constant
@@ -1435,20 +1261,20 @@ function again before changing it: the line numbers are those of 2026-12-20.
 - **Failure** `report_xgboost()`, line 234: a model from `xgboost::xgboost()` (class "xgboost",
   "xgb.Booster") passes the check on line 164, then `predict()` fails on the DMatrix. Fix: reject
   that class in the check with a message pointing to `xgb.train()`.
-- **Description** `report_xgboost()`, line 247: "R squared" is cor(observed, predicted)^2, so
-  biased predictions keep it: Boston fold 1 .823 against 1 - SSE/SST .778; with predictions +10
-  still .823 against -.88. The help says so since 2026-12-22, and gives "Mean error" as
-  predicted - observed. Left (your call): compute 1 - SSE/SST, or rename the rows, such as
-  "Mean error (predicted - observed)".
+- **Description** `report_xgboost()`, line 247 (your call): "R squared" is
+  cor(observed, predicted)^2, so biased predictions keep it: Boston fold 1 .823 against
+  1 - SSE/SST .778; with predictions +10 still .823 against -.88. The help page says so, and that
+  "Mean error" is predicted - observed, but the sheet doesn't. Fix: compute 1 - SSE/SST, or
+  rename the rows, such as "Mean error (predicted - observed)".
 - **Description** `report_xgboost()`, line 392: the Confusion Matrix sheet uses a data-driven cut
   (.424 on infert fold 1, accuracy .64 against .60 at 0.5) that the workbook never states (the
-  help says so since 2026-12-22), and its title says "Rows: Expected" though rows are predicted
+  help page says so), and its title says "Rows: Expected" though rows are predicted
   classes. Fix: title with "Rows: Predicted (cut-off ...)", or build it at 0.5.
 - **Description** `plot_trees_xgboost()`, line 6: "keeping the 10 most important features" is
   wrong; `features_keep` keeps up to 10 features at each node position, ranked by Gain. Fix: say
   so.
 - **Other** `report_xgboost()`, line 384: `plots$performance` and `plots$regression` are lists
-  with tables as well as plots (the help says so since 2026-12-22), and `report_pdf()` prints
+  with tables as well as plots (the help page says so), and `report_pdf()` prints
   those tables to the console when `file` is given, twice: once for the PDF and once for
   `print_plot = TRUE`. Fix: store `perf_obj$plot_performance` and keep the tables in `result`.
 - **Other** `report_xgboost()`, lines 117-118: it imports `stringr::str_replace_all`,
@@ -1483,7 +1309,7 @@ function again before changing it: the line numbers are those of 2026-12-20.
   column by column: `vapply(df, function(x) length(unique(stats::na.omit(x))) > 1, logical(1))`.
 - **Failure** `padNA()`, `c_bind()`, line 278: with `first = FALSE`, `rbind()` takes column types
   from the all-NA padding, so a factor comes back as character and a Date as numbers (18262), with
-  no warning. `first = TRUE` keeps them. The existing TODO item says it "fails": correct it. Fix:
+  no warning. `first = TRUE` keeps them. Fix:
   build the padding from df: `pad <- df[rep(NA_integer_, rowsneeded - nrow(df)), , drop = FALSE]`.
 - **Failure** `change_data_type()`, line 87: `type = "numeric"` turns logical and Date columns into
   all NA, because `as.numeric("TRUE")` is NA. `report_correlation()` calls it on x
@@ -1833,11 +1659,10 @@ Problems found on 2026-12-13 in `rwf/vignettes/articles` and the built pages.
   - `post_hoc = TRUE` (lines 123, 132 and 150) works only by partial matching of
     `post_hoc_test`.
   - Line 26 prints all of `mtcars`.
-  - r4 (line 142) adjusts for the covariates DV3 and DV4 since 2026-12-22; before, it gave the
-    same results as r1. The page shows the new numbers after the full rebuild (see **Site**). Line
-    83 calls it ANCOVA, but ez subtracts the covariate effect from the data before the ANOVA, so
-    the covariates take no degrees of freedom; the help page of `report_factorial_anova()`
-    explains this.
+  - r4 (line 142), with the covariates DV3 and DV4: line 83 calls it ANCOVA, but ez subtracts
+    the covariate effect from the data before the ANOVA, so the covariates take no degrees of
+    freedom; the help page of `report_factorial_anova()` explains this. The built page still
+    shows r4 with the results of r1 (see **Site**).
 - **GLM_PLOT_ANOVA**: the hidden setup loads reshape (line 11), whose `melt()` ignores reshape2's
   `variable.name` and `value.name` (line 48). The long data has `variable` and `value`, not
   `treatment` and `blood_pressure` as the text says (line 44): the diagnostics read
@@ -1850,6 +1675,9 @@ Problems found on 2026-12-13 in `rwf/vignettes/articles` and the built pages.
   polyserial heatmap shows 6 of its 9 correlations and the biserial one 5 of 6. Line 135 says
   tetrachoric and polychoric correlations run higher than Pearson's, but the page shows no
   Pearson values, and its data are 10 rows of independent random numbers.
+- **GLM_RELIABILITY** line 112 gives the old alpha classes, "Unacceptable" (<0.60) through
+  "Excellent" (>0.90), while `report_alpha()` uses those of George and Mallery (2003): make it
+  Unacceptable (below .50) through Excellent (.90 or more).
 - **GLM_IRT** line 124 calls mirt's `d` the difficulty. It is the intercept: the difficulty is
   `-d / a1`.
 - **FUNCTIONS_TRAIN_TEST**: two sections are titled "Confusion Matrix Percent" (lines 118 and

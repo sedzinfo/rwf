@@ -231,6 +231,13 @@ test_that("report_regression returns an empty VIF table for one predictor", {
   expect_equal(nrow(rwf$coefficients), 2)
 })
 
+test_that("report_regression prints its tables without a NULL line", {
+  local_null_device_regression()
+  output <- utils::capture.output(report_regression(model = stats::lm(mpg ~ qsec, data = mtcars), plot_diagnostics = FALSE))
+  expect_true(any(grepl("Coefficients", output)))
+  expect_false("NULL" %in% trimws(output))
+})
+
 test_that("report_regression uses the rows lm kept when data are missing", {
   local_null_device_regression()
   df <- mtcars

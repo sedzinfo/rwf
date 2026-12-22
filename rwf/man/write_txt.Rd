@@ -7,24 +7,21 @@
 write_txt(input, file = NULL)
 }
 \arguments{
-\item{input}{Any R object to print.}
+\item{input}{object to print, or a block of code in braces that prints as it runs, as the report functions pass; a \code{NULL} value is not printed}
 
-\item{file}{Character string naming the output log file without extension.
-A \code{.log} extension is appended automatically. When \code{NULL}
-(default) output is printed to the console only and no file is written.}
+\item{file}{name of the log file without the \code{.log} extension; when NULL, nothing is written}
 }
 \value{
-Invisibly returns \code{NULL}. Called for its side effects of
-  printing and optionally writing to a log file.
+NULL, invisibly
 }
 \description{
-Prints \code{input} to the console. When \code{file} is
-  supplied, the printed output is also captured to a \code{.log} file using
-  \code{sink()}, and the file contents are echoed back to the console after
-  writing, so the output is visible in both places.
+Prints \code{input} to the console and, when \code{file} is given, appends the printed output to a \code{.log} file and echoes the whole file.
+}
+\details{
+The output and the messages go to the log file through \code{sink()}, appended, so each call adds to the file and the echo shows everything written to it so far.
 }
 \examples{
-write_txt(mtcars)
-write_txt(mtcars, file = file.path(tempdir(), "mtcars"))
+write_txt(input = mtcars)
+write_txt(input = mtcars, file = file.path(tempdir(), "mtcars"))
 }
 \keyword{functions}

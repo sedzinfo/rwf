@@ -2,8 +2,8 @@
 # CORRELATION MATRIX PLOT
 ##########################################################################################
 #' @title Plot a correlation matrix
-#' @description Plots the upper triangle of a correlation matrix as a heatmap, with the coefficients in the cells.
-#' @param mydata correlation matrix
+#' @description Plots a correlation matrix as a heatmap with the coefficients in the cells, showing the upper triangle of a symmetric matrix and every cell of any other, such as the x-by-y tables of \code{\link{report_choric_serial}}.
+#' @param mydata correlation matrix, or a table of the correlations between two sets of variables
 #' @param title plot title
 #' @param base_size base font size
 #' @param fill_limits lower limit, midpoint and upper limit of the fill scale
@@ -15,11 +15,15 @@
 #' @examples
 #' plot_corrplot(mydata = stats::cor(mtcars), title = "Correlation")
 #' plot_corrplot(mydata = stats::cor(mtcars), base_size = 20)
+#' plot_corrplot(mydata = stats::cor(mtcars[, c("mpg", "hp", "wt")], mtcars[, c("cyl", "gear")]), title = "x by y")
 plot_corrplot <- function(mydata, title = "", base_size = 10, fill_limits = c(-1, 0, 1)) {
   var1 <- var2 <- value <- NULL
-  mydata <- round(mydata, 2)
-  upper_tri <- matrix_triangle(m = mydata, type = "upper")
-  melted_cormat <- reshape2::melt(upper_tri, na.rm = TRUE, varnames = c("var1", "var2"))
+  cells <- round(as.matrix(mydata), 2)
+  # a symmetric matrix holds each correlation twice; a table of x by y variables holds each once
+  if (isSymmetric(cells)) {
+    cells <- matrix_triangle(m = cells, type = "upper")
+  }
+  melted_cormat <- reshape2::melt(cells, na.rm = TRUE, varnames = c("var1", "var2"))
   plot <- ggplot2::ggplot(melted_cormat, ggplot2::aes(var2, var1, fill = value)) +
     ggplot2::geom_tile(color = "white") +
     ggplot2::scale_fill_gradient2(midpoint = fill_limits[2], limit = fill_limits[c(1, 3)]) +

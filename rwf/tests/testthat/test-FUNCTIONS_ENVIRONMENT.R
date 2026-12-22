@@ -297,6 +297,25 @@ test_that("write_txt writes the printed output to a .log file and echoes it", {
   expect_identical(console, printed)
 })
 
+test_that("write_txt runs a block of code without printing its NULL value", {
+  file <- file.path(withr::local_tempdir(), "block")
+  printed <- c("first", "[1] 1 2 3")
+  # the report functions pass blocks of output_separator() calls, whose value is NULL
+  console <- utils::capture.output(write_txt(input = {
+    cat("first\n")
+    print(1:3)
+    NULL
+  }))
+  expect_identical(console, printed)
+  logged <- utils::capture.output(write_txt(input = {
+    cat("first\n")
+    print(1:3)
+    NULL
+  }, file = file))
+  expect_identical(readLines(paste0(file, ".log")), printed)
+  expect_identical(logged, printed)
+})
+
 ##########################################################################################
 # combine_files
 ##########################################################################################

@@ -366,6 +366,13 @@ test_that("report_normality_tests skips columns with out of bounds sample size",
   expect_null(result)
 })
 
+test_that("report_normality_tests prints its tables without a NULL line", {
+  set.seed(1)
+  output <- utils::capture.output(report_normality_tests(df = data.frame(x = stats::rnorm(50))))
+  expect_true(any(grepl("NORMALITY TESTS", output)))
+  expect_false("NULL" %in% trimws(output))
+})
+
 test_that("report_normality_tests skips a constant column instead of failing", {
   df <- data.frame(constant = rep(1, 20), x = c(2, 5, 1, 8, 3, 9, 4, 7, 6, 10, 12, 11, 15, 13, 14, 16, 18, 17, 20, 19))
   expect_output(report_normality_tests(df = df), "OUT OF BOUNDS SAMPLE SIZE FOR constant")

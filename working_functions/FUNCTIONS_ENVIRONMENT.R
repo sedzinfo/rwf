@@ -127,33 +127,33 @@ detach_package <- function(package) {
 # LOG FILE
 ##########################################################################################
 #' @title Print an object and optionally save output to a log file
-#' @description Prints \code{input} to the console. When \code{file} is
-#'   supplied, the printed output is also captured to a \code{.log} file using
-#'   \code{sink()}, and the file contents are echoed back to the console after
-#'   writing, so the output is visible in both places.
-#' @param input Any R object to print.
-#' @param file Character string naming the output log file without extension.
-#'   A \code{.log} extension is appended automatically. When \code{NULL}
-#'   (default) output is printed to the console only and no file is written.
-#' @return Invisibly returns \code{NULL}. Called for its side effects of
-#'   printing and optionally writing to a log file.
+#' @description Prints \code{input} to the console and, when \code{file} is given, appends the printed output to a \code{.log} file and echoes the whole file.
+#' @param input object to print, or a block of code in braces that prints as it runs, as the report functions pass; a \code{NULL} value is not printed
+#' @param file name of the log file without the \code{.log} extension; when NULL, nothing is written
+#' @return NULL, invisibly
+#' @details The output and the messages go to the log file through \code{sink()}, appended, so each call adds to the file and the echo shows everything written to it so far.
 #' @keywords functions
 #' @export
 #' @examples
-#' write_txt(mtcars)
-#' write_txt(mtcars, file = file.path(tempdir(), "mtcars"))
+#' write_txt(input = mtcars)
+#' write_txt(input = mtcars, file = file.path(tempdir(), "mtcars"))
 write_txt <- function(input, file = NULL) {
   if (!is.null(file)) {
     results <- file(invisible(paste0(file, ".log")))
     sink(results, append = TRUE)
     sink(results, append = TRUE, type = "message")
   }
-  print(input)
+  # a block of code prints as it runs and leaves NULL, which is not printed
+  value <- input
+  if (!is.null(value)) {
+    print(value)
+  }
   if (!is.null(file)) {
     sink()
     sink(type = "message")
     cat(readLines(invisible(paste0(file, ".log"))), sep = "\n")
   }
+  return(invisible(NULL))
 }
 ##########################################################################################
 # COMBINE FILES

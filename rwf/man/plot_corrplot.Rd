@@ -7,7 +7,7 @@
 plot_corrplot(mydata, title = "", base_size = 10, fill_limits = c(-1, 0, 1))
 }
 \arguments{
-\item{mydata}{correlation matrix}
+\item{mydata}{correlation matrix, or a table of the correlations between two sets of variables}
 
 \item{title}{plot title}
 
@@ -19,10 +19,11 @@ plot_corrplot(mydata, title = "", base_size = 10, fill_limits = c(-1, 0, 1))
 ggplot object
 }
 \description{
-Plots the upper triangle of a correlation matrix as a heatmap, with the coefficients in the cells.
+Plots a correlation matrix as a heatmap with the coefficients in the cells, showing the upper triangle of a symmetric matrix and every cell of any other, such as the x-by-y tables of \code{\link{report_choric_serial}}.
 }
 \examples{
 plot_corrplot(mydata = stats::cor(mtcars), title = "Correlation")
 plot_corrplot(mydata = stats::cor(mtcars), base_size = 20)
+plot_corrplot(mydata = stats::cor(mtcars[, c("mpg", "hp", "wt")], mtcars[, c("cyl", "gear")]), title = "x by y")
 }
 \keyword{correlation}
