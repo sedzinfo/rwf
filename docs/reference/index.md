@@ -127,7 +127,7 @@
 - [`plot_confusion_extended()`](https://sedzinfo.github.io/rwf/reference/plot_confusion_extended.md)
   : Plot a confusion matrix with the full set of derived measures
 - [`plot_corrplot()`](https://sedzinfo.github.io/rwf/reference/plot_corrplot.md)
-  : Correlation matrix plots
+  : Plot a correlation matrix
 - [`plot_crosstable()`](https://sedzinfo.github.io/rwf/reference/plot_crosstable.md)
   : Bubble plots for pairwise cross-tabulations
 - [`plot_duplicate_y_axis()`](https://sedzinfo.github.io/rwf/reference/plot_duplicate_y_axis.md)
@@ -147,7 +147,7 @@
 - [`plot_mosaic()`](https://sedzinfo.github.io/rwf/reference/plot_mosaic.md)
   : Mosaic plots for pairwise categorical variables
 - [`plot_mtmm()`](https://sedzinfo.github.io/rwf/reference/plot_mtmm.md)
-  : Multitrait-multimethod (MTMM) matrix plot
+  : Plot a multitrait-multimethod matrix
 - [`plot_multiplot()`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)
   : Arrange multiple ggplot objects in a grid layout
 - [`plot_normality_diagnostics()`](https://sedzinfo.github.io/rwf/reference/plot_normality_diagnostics.md)
@@ -192,7 +192,7 @@
 - [`report_efa()`](https://sedzinfo.github.io/rwf/reference/report_efa.md)
   : Report EFA model
 - [`report_factorial_anova()`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)
-  : Factorial, Repeated Measures and Mixed ANOVA Report
+  : Report a factorial, repeated measures or mixed ANOVA
 - [`report_hlr()`](https://sedzinfo.github.io/rwf/reference/report_hlr.md)
   : Report HLR
 - [`report_irt()`](https://sedzinfo.github.io/rwf/reference/report_irt.md)
