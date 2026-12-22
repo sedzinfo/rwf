@@ -1,12 +1,7 @@
-# Cronbach's alpha reliability report for multiple scales
+# Report Cronbach's alpha for one or more scales
 
-Computes Cronbach's alpha and a comprehensive set of item-level
-reliability statistics for one or more scales using
-[`psych::alpha()`](https://rdrr.io/pkg/psych/man/alpha.html). Supports
-item reversal, bootstrap confidence intervals, and optional Excel
-export. Scales are classified by their alpha value (Unacceptable \<
-0.60, Acceptable 0.60–0.70, Good and Acceptable 0.70–0.80, Good
-0.80–0.90, Excellent \> 0.90).
+Computes Cronbach's alpha and item statistics for one or more scales
+with [`psych::alpha()`](https://rdrr.io/pkg/psych/man/alpha.html).
 
 ## Usage
 
@@ -27,74 +22,83 @@ report_alpha(
 
 - df:
 
-  A data frame containing all item columns.
+  data frame with the item columns
 
 - key:
 
-  A named list where each name is a scale label and each element is a
-  character vector of item column names belonging to that scale, e.g.
-  `list(f1 = c("X1","X2","X3"))`. When `NULL` (default) all columns in
-  `df` are treated as a single scale named `"dimension"`.
+  named list of scales, each a character vector of item column names,
+  such as `list(f1 = c("X1", "X2", "X3"))`; `NULL` makes all columns one
+  scale named `"dimension"`
 
 - questions:
 
-  A named list (same structure as `key`) of question label strings to
-  append to item names in the output tables. When `NULL` (default) only
-  column names are used.
+  named list like `key` with the question text of each item, added to
+  the item names in the output; `NULL` uses the column names only
 
 - reverse:
 
-  A named list (same structure as `key`) of numeric sign vectors (`1` =
-  keep, `-1` = reverse) passed to
-  [`psych::reverse.code()`](https://rdrr.io/pkg/psych/man/reverse.code.html).
-  When `NULL` (default) no reversal is applied.
+  named list like `key` with 1 (keep) or -1 (reverse) for each item,
+  passed to
+  [`psych::reverse.code()`](https://rdrr.io/pkg/psych/man/reverse.code.html);
+  `NULL` reverses no item
 
 - mini:
 
-  Numeric scalar specifying the minimum possible scale rating used for
-  item reversal. When `NULL` (default) the empirical minimum is used.
+  lowest possible rating, used to reverse items; `NULL` uses the lowest
+  rating each item has in the data
 
 - maxi:
 
-  Numeric scalar specifying the maximum possible scale rating used for
-  item reversal. When `NULL` (default) the empirical maximum is used.
+  highest possible rating, used to reverse items; `NULL` uses the
+  highest rating each item has in the data
 
 - file:
 
-  Character string naming the output Excel file (without extension).
-  When `NULL` (default) no file is written. The workbook contains four
-  sheets: total statistics, bootstrap CIs (if requested), item
-  statistics, and alpha-if-item-removed.
+  output filename, without extension, of a workbook with the sheets
+  total statistics, bootstrap (with `n.iter > 1`), item statistics, if
+  dropped and call; `NULL` writes no file
 
 - ...:
 
-  Additional arguments passed to
+  arguments passed to
   [`psych::alpha()`](https://rdrr.io/pkg/psych/man/alpha.html), such as
-  `cumulative`, `n.iter` (bootstrap iterations), or `check.keys`.
+  `cumulative`, `n.iter` (the number of bootstrap samples) or
+  `check.keys`
 
 ## Value
 
-A named list with the following elements:
+list of `result_total` (the statistics, Kaiser criterion and alpha class
+of each scale, with the bootstrap percentiles when `n.iter > 1`),
+`result_boot` (the statistics of each bootstrap sample, one row per
+sample; empty without `n.iter > 1`), `result_item_statistics` (the
+statistics and answer frequencies of each item) and `result_dropped`
+(the scale statistics with each item left out)
 
-- result_total:
+## Details
 
-  Scale-level statistics including raw alpha, standardized alpha,
-  Guttman's Lambda 6, average inter-item correlation, signal-to-noise
-  ratio, mean, SD, Kaiser criterion, and alpha classification.
+Cronbach's alpha of \\k\\ items with covariance matrix \\C\\ is
+\$\$\alpha = \frac{k}{k - 1}\left(1 -
+\frac{\mathrm{tr}(C)}{\sum\_{j}\sum\_{l} C\_{jl}}\right)\$\$ Items can
+be reversed with
+[`psych::reverse.code()`](https://rdrr.io/pkg/psych/man/reverse.code.html)
+first. With `n.iter > 1` in `...`,
+[`psych::alpha()`](https://rdrr.io/pkg/psych/man/alpha.html) draws
+`n.iter` bootstrap samples, and the total statistics get the 2.5th, 50th
+and 97.5th percentiles of their alphas: a 95% percentile interval and
+its median. Scales with fewer than two items are skipped. The Kaiser
+criterion is the number of eigenvalues of the item correlation matrix
+above 1. Each scale is classified by its alpha after George and Mallery
+(2003): Excellent .90 or more, Good .80 to .90, Acceptable .70 to .80,
+Questionable .60 to .70, Poor .50 to .60 and Unacceptable below .50; an
+alpha on a boundary gets the higher class. In the workbook, red marks
+alphas below .70, the lowest Acceptable alpha, and, on the if dropped
+sheet, an alpha without the item that is higher than the alpha of the
+scale.
 
-- result_boot:
+## References
 
-  Bootstrap confidence intervals for alpha (only populated when
-  `n.iter > 1` is passed via `...`).
-
-- result_item_statistics:
-
-  Item-level statistics including corrected and uncorrected item-total
-  correlations, item mean and SD, and response frequencies.
-
-- result_dropped:
-
-  Alpha-if-item-removed statistics for each item within each scale.
+George, D., & Mallery, P. (2003). SPSS for Windows step by step: A
+simple guide and reference. 11.0 update (4th ed.). Allyn & Bacon.
 
 ## Examples
 
@@ -106,7 +110,7 @@ set.seed(12345)
 df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
 correlation_matrix <- as.matrix(df)
 diag(correlation_matrix) <- 1
-df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
+df <- round(generate_correlation_matrix(correlation_matrix = correlation_matrix, nrows = 1000), 0) + 5
 key <- list(
   f1 = c("X1", "X2", "X3"),
   f2 = c("X4", "X5", "X6")
@@ -118,9 +122,9 @@ reverse <- list(
 report_alpha(df = df, key = key, cumulative = TRUE, n.iter = 1)
 #>   |                                                                                                                                                                                                      |                                                                                                                                                                                              |   0%  |                                                                                                                                                                                                      |==============================================================================================================================================================================================| 100%
 #> $result_total
-#>   dimension items kaiser_criterion raw_alpha std_alpha g6(smc) average_r   s/n     ase  mean    sd median_r     alpha_criterion
-#> 1        f1     3                1    0.7248    0.7246  0.6381    0.4673 2.632 0.01506 15.07 2.520   0.4513 Good and Acceptable
-#> 2        f2     3                1    0.7094    0.7093  0.6203    0.4486 2.440 0.01592 14.97 2.439   0.4452 Good and Acceptable
+#>   dimension items kaiser_criterion raw_alpha std_alpha g6(smc) average_r   s/n     ase  mean    sd median_r alpha_criterion
+#> 1        f1     3                1    0.7248    0.7246  0.6381    0.4673 2.632 0.01506 15.07 2.520   0.4513      Acceptable
+#> 2        f2     3                1    0.7094    0.7093  0.6203    0.4486 2.440 0.01592 14.97 2.439   0.4452      Acceptable
 #> 
 #> $result_boot
 #> data frame with 0 columns and 0 rows
@@ -146,9 +150,9 @@ report_alpha(df = df, key = key, cumulative = TRUE, n.iter = 1)
 report_alpha(df = df, key = key, reverse = reverse, check.keys = FALSE, n.iter = 2)
 #>   |                                                                                                                                                                                                      |                                                                                                                                                                                              |   0%  |                                                                                                                                                                                                      |==============================================================================================================================================================================================| 100%
 #> $result_total
-#>   dimension items kaiser_criterion raw_alpha std_alpha g6(smc) average_r   s/n     ase  mean     sd median_r boot_ci_2_5% boot_ci_50% boot_ci_97_5%     alpha_criterion
-#> 1        f1     3                1    0.7248    0.7246  0.6381    0.4673 2.632 0.01506 5.025 0.8402   0.4513       0.7257      0.7378        0.7500 Good and Acceptable
-#> 2        f2     3                1    0.7094    0.7093  0.6203    0.4486 2.440 0.01592 4.989 0.8131   0.4452       0.7046      0.7144        0.7242 Good and Acceptable
+#>   dimension items kaiser_criterion raw_alpha std_alpha g6(smc) average_r   s/n     ase  mean     sd median_r boot_ci_2_5% boot_ci_50% boot_ci_97_5% alpha_criterion
+#> 1        f1     3                1    0.7248    0.7246  0.6381    0.4673 2.632 0.01506 5.025 0.8402   0.4513       0.7257      0.7378        0.7500      Acceptable
+#> 2        f2     3                1    0.7094    0.7093  0.6203    0.4486 2.440 0.01592 4.989 0.8131   0.4452       0.7046      0.7144        0.7242      Acceptable
 #> 
 #> $result_boot
 #>   dimension items kaiser_criterion raw_alpha std_alpha g6(smc) average_r   s/n    ase unidim goodfit    var_r median_r
@@ -181,9 +185,9 @@ report_alpha(
 )
 #>   |                                                                                                                                                                                                      |                                                                                                                                                                                              |   0%  |                                                                                                                                                                                                      |==============================================================================================================================================================================================| 100%
 #> $result_total
-#>   dimension items kaiser_criterion raw_alpha std_alpha g6(smc) average_r   s/n     ase  mean     sd median_r boot_ci_2_5% boot_ci_50% boot_ci_97_5%     alpha_criterion
-#> 1        f1     3                1    0.7248    0.7246  0.6381    0.4673 2.632 0.01506 5.025 0.8402   0.4513       0.7246      0.7363        0.7481 Good and Acceptable
-#> 2        f2     3                1    0.7094    0.7093  0.6203    0.4486 2.440 0.01592 4.989 0.8131   0.4452       0.6824      0.7062        0.7301 Good and Acceptable
+#>   dimension items kaiser_criterion raw_alpha std_alpha g6(smc) average_r   s/n     ase  mean     sd median_r boot_ci_2_5% boot_ci_50% boot_ci_97_5% alpha_criterion
+#> 1        f1     3                1    0.7248    0.7246  0.6381    0.4673 2.632 0.01506 5.025 0.8402   0.4513       0.7246      0.7363        0.7481      Acceptable
+#> 2        f2     3                1    0.7094    0.7093  0.6203    0.4486 2.440 0.01592 4.989 0.8131   0.4452       0.6824      0.7062        0.7301      Acceptable
 #> 
 #> $result_boot
 #>   dimension items kaiser_criterion raw_alpha std_alpha g6(smc) average_r   s/n    ase unidim goodfit     var_r median_r

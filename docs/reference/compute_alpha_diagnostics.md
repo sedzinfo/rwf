@@ -1,11 +1,8 @@
-# Item-total correlations and alpha-if-item-removed diagnostics
+# Compute item-total correlations and alpha if item removed
 
-Computes item-level reliability diagnostics for a unidimensional scale.
-For each item the function returns the corrected and uncorrected
-item-total correlations and Cronbach's alpha recalculated with that item
-excluded. Use this alongside
-[`compute_raw_alpha`](https://sedzinfo.github.io/rwf/reference/compute_raw_alpha.md)
-to identify items that reduce scale reliability.
+Computes, for each item of a scale, Cronbach's alpha without the item
+and its correlations with the total score, as
+[`psych::alpha()`](https://rdrr.io/pkg/psych/man/alpha.html) does.
 
 ## Usage
 
@@ -17,32 +14,37 @@ compute_alpha_diagnostics(df)
 
 - df:
 
-  A data frame whose columns are the items of a single scale. All
-  columns must be numeric.
+  data frame whose columns are the numeric items of one scale
 
 ## Value
 
-A data frame with one row per item and the following columns:
+data frame with one row per item and the columns `item`,
+`alpha.if.item.removed`, `item.total.correlation` (uncorrected) and
+`item.total.correlation.r.drop` (corrected; values below .30 often point
+to a problem item)
 
-- item:
+## Details
 
-  Item name.
-
-- alpha.if.item.removed:
-
-  Cronbach's alpha computed on the remaining items after excluding this
-  item.
-
-- item.total.correlation:
-
-  Pearson correlation between this item and the sum of all items
-  (uncorrected).
-
-- item.total.correlation.r.drop:
-
-  Pearson correlation between this item and the sum of all other items
-  (corrected item-total correlation, also known as r-drop). Values below
-  0.30 typically indicate a problematic item.
+Missing answers are handled as in
+[`psych::alpha()`](https://rdrr.io/pkg/psych/man/alpha.html), so the
+results agree with it with and without missing data. The uncorrected
+item-total correlation of item \\i\\ is the Pearson correlation, on
+pairwise complete cases, between the item and the mean of the answered
+items of each respondent: \$\$r\_{i} = \mathrm{cor}\left(x\_{i},
+\frac{1}{k\_{p}} \sum\_{j} x\_{j}\right)\$\$ where \\k\_{p}\\ is the
+number of items respondent \\p\\ answered. With no missing answers, it
+equals the correlation with the sum score. The corrected item-total
+correlation (r drop) comes from the covariance matrix \\C\\ of the
+items, computed on pairwise complete cases: \$\$r\_{drop,i} =
+\frac{\sum\_{j \neq i} C\_{ij}}{\sqrt{C\_{ii} \sum\_{j \neq i} \sum\_{l
+\neq i} C\_{jl}}}\$\$ that is, the correlation of item \\i\\ with the
+sum of the other items. Alpha if item removed is
+[`compute_raw_alpha`](https://sedzinfo.github.io/rwf/reference/compute_raw_alpha.md)
+on the other items. Alpha needs at least two items, so on a two-item
+scale alpha if item removed is `NA`;
+[`psych::alpha()`](https://rdrr.io/pkg/psych/man/alpha.html) reports the
+covariance of the two items divided by the variance of the remaining
+item there instead.
 
 ## Examples
 
@@ -51,7 +53,7 @@ set.seed(12345)
 df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
 correlation_matrix <- as.matrix(df)
 diag(correlation_matrix) <- 1
-df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
+df <- round(generate_correlation_matrix(correlation_matrix = correlation_matrix, nrows = 1000), 0) + 5
 psych::alpha(df)
 #> 
 #> Reliability analysis   

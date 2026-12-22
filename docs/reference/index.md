@@ -9,7 +9,7 @@
 - [`compute_aggregate()`](https://sedzinfo.github.io/rwf/reference/compute_aggregate.md)
   : Aggregate descriptive statistics by group
 - [`compute_alpha_diagnostics()`](https://sedzinfo.github.io/rwf/reference/compute_alpha_diagnostics.md)
-  : Item-total correlations and alpha-if-item-removed diagnostics
+  : Compute item-total correlations and alpha if item removed
 - [`compute_aov_es()`](https://sedzinfo.github.io/rwf/reference/compute_aov_es.md)
   : Effect Sizes for ANOVA Models
 - [`compute_cohens_d()`](https://sedzinfo.github.io/rwf/reference/compute_cohens_d.md)
@@ -75,7 +75,7 @@
 - [`compute_se_theta()`](https://sedzinfo.github.io/rwf/reference/compute_se_theta.md)
   : Compute the SE of theta
 - [`compute_shrout()`](https://sedzinfo.github.io/rwf/reference/compute_shrout.md)
-  : Multilevel reliability coefficients (Shrout and Lane)
+  : Compute multilevel reliability coefficients
 - [`compute_skewness()`](https://sedzinfo.github.io/rwf/reference/compute_skewness.md)
   : Compute skewness of a numeric vector
 - [`compute_solve()`](https://sedzinfo.github.io/rwf/reference/compute_solve.md)
@@ -163,7 +163,7 @@
 - [`plot_response_frequencies()`](https://sedzinfo.github.io/rwf/reference/plot_response_frequencies.md)
   : Horizontal bar charts of response frequencies
 - [`plot_roc()`](https://sedzinfo.github.io/rwf/reference/plot_roc.md) :
-  Plot Receiver Operating Characteristic (ROC) curve
+  Plot ROC curves
 - [`plot_scatterplot()`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)
   : Scatter plots for all variable pairs in a data frame
 - [`plot_scree()`](https://sedzinfo.github.io/rwf/reference/plot_scree.md)
@@ -178,7 +178,7 @@
 ## Report
 
 - [`report_alpha()`](https://sedzinfo.github.io/rwf/reference/report_alpha.md)
-  : Cronbach's alpha reliability report for multiple scales
+  : Report Cronbach's alpha for one or more scales
 - [`report_cfa()`](https://sedzinfo.github.io/rwf/reference/report_cfa.md)
   : Report
 - [`report_choric_serial()`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)
@@ -202,7 +202,7 @@
 - [`report_manova()`](https://sedzinfo.github.io/rwf/reference/report_manova.md)
   : MANOVA Report
 - [`report_normality_tests()`](https://sedzinfo.github.io/rwf/reference/report_normality_tests.md)
-  : Battery of normality tests
+  : Run a battery of normality tests
 - [`report_oneway()`](https://sedzinfo.github.io/rwf/reference/report_oneway.md)
   : One-Way ANOVA Report for Several Variables
 - [`report_pdf()`](https://sedzinfo.github.io/rwf/reference/report_pdf.md)

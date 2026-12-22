@@ -13,8 +13,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Reliability and validity">
-<meta name="description" content="Reliability and validity with rwf: Cronbach's alpha and its item diagnostics, the multitrait-multimethod (MTMM) matrix and Shrout-Fleiss reliability.">
-<meta property="og:description" content="Reliability and validity with rwf: Cronbach's alpha and its item diagnostics, the multitrait-multimethod (MTMM) matrix and Shrout-Fleiss reliability.">
+<meta name="description" content="Reliability and validity with rwf: Cronbach's alpha and its item diagnostics, the multitrait-multimethod (MTMM) matrix and the reliability of repeated measures from variance components.">
+<meta property="og:description" content="Reliability and validity with rwf: Cronbach's alpha and its item diagnostics, the multitrait-multimethod (MTMM) matrix and the reliability of repeated measures from variance components.">
 <meta property="og:image" content="https://sedzinfo.github.io/rwf/card.png">
 <meta property="og:image:alt" content="rwf: Statistical reporting and visualization for common methods, with the expected score and item information curves of a graded response model">
 </head>
@@ -96,8 +96,9 @@
 <p>This shows the output of reliability and validity functions from the
 package rwf. The functions include Cronbach’s alpha and its item-level
 diagnostics, a Multitrait-Multimethod (MTMM) matrix for convergent and
-discriminant validity, and variance-components-based reliability
-(Shrout-Fleiss) for person × item × time measurement designs.</p>
+discriminant validity, and reliability from variance components
+(Cranford et al., 2006; Shrout &amp; Lane, 2012) for designs in which
+people answer the same items at several time points.</p>
 <p>Installation instructions for rwf can be found <a href="https://github.com/sedzinfo/rwf" class="external-link">here</a></p>
 <p>The code can be found <a href="https://github.com/sedzinfo/rwf/blob/main/rwf/R/GLM_RELIABILITY.R" class="external-link">here</a></p>
 </div>
@@ -188,17 +189,39 @@ correlations (convergence) and low heterotrait correlations of both
 kinds (discrimination).</p>
 </div>
 <div class="section level3">
-<h3 id="generalizability-theory-and-shrout-fleiss-reliability">Generalizability theory and Shrout-Fleiss reliability<a class="anchor" aria-label="anchor" href="#generalizability-theory-and-shrout-fleiss-reliability"></a>
+<h3 id="generalizability-theory-and-the-reliability-of-repeated-measures">Generalizability theory and the reliability of repeated
+measures<a class="anchor" aria-label="anchor" href="#generalizability-theory-and-the-reliability-of-repeated-measures"></a>
 </h3>
-<p>When a measurement design has multiple facets of variation
-(e.g. multiple raters/items <em>and</em> multiple time points),
-classical reliability doesn’t distinguish between different
-<em>sources</em> of unreliability. Extracting <strong>variance
-components</strong> from a mixed model (person, item, time, and their
-interactions) lets you compute several distinct reliability coefficients
-(Shrout &amp; Fleiss, 1979) tailored to how scores will actually be used
-— a single measurement vs. an average of several, at fixed
-vs. randomly-sampled time points.</p>
+<p>When people answer the same items at several time points, as in diary
+studies, classical reliability doesn’t distinguish between different
+<em>sources</em> of unreliability. A mixed model with person, item, time
+and their two-way interactions gives a <strong>variance
+component</strong> for each source, and the components give several
+reliability coefficients (Cranford et al., 2006; Shrout &amp; Lane,
+2012), one for each way the scores are used: one time point or the
+average of several, at fixed or random time points, or change within a
+person. With <span class="math inline">m</span> items, <span class="math inline">k</span> time points and the variance components of
+person <span class="math inline">\sigma^2_P</span>, time <span class="math inline">\sigma^2_T</span>, person by item <span class="math inline">\sigma^2_{PI}</span>, person by time <span class="math inline">\sigma^2_{PT}</span> and error <span class="math inline">\sigma^2_E</span>:</p>
+<p><span class="math display">r_{1f} = \frac{\sigma^2_P +
+\sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_E/m}</span></p>
+<p><span class="math display">r_{1r} = \frac{\sigma^2_P +
+\sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_T +
+\sigma^2_{PT} + \sigma^2_E/m}</span></p>
+<p><span class="math display">r_{kf} = \frac{\sigma^2_P +
+\sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m +
+\sigma^2_E/(km)}</span></p>
+<p><span class="math display">r_{kr} = \frac{\sigma^2_P +
+\sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_T/k +
+\sigma^2_{PT}/k + \sigma^2_E/(km)}</span></p>
+<p><span class="math display">r_c = \frac{\sigma^2_{PT}}{\sigma^2_{PT} +
+\sigma^2_E/m}</span></p>
+<p>Fixed time points are the same for everyone, so the effects of time
+are not error. Random time points are a sample of possible ones, as when
+people are measured on different days, so the variance of time and of
+person by time is error. The items are fixed in all five, so the person
+by item variance is never error: r1f, r1r, rkf and rkr count it as true
+variance, and rc, which looks at change within persons, leaves it
+out.</p>
 <hr>
 </div>
 </div>
@@ -317,61 +340,98 @@ confirmatory model on the same trait structure:</p>
 <span><span class="co">##  t3 =~ x7+x8+x9</span></span></code></pre>
 </div>
 <div class="section level2">
-<h2 id="variance-components-and-shrout-fleiss-reliability">Variance Components and Shrout-Fleiss Reliability<a class="anchor" aria-label="anchor" href="#variance-components-and-shrout-fleiss-reliability"></a>
+<h2 id="variance-components-and-the-reliability-of-repeated-measures">Variance Components and the Reliability of Repeated Measures<a class="anchor" aria-label="anchor" href="#variance-components-and-the-reliability-of-repeated-measures"></a>
 </h2>
 <p><code>extract_components</code> pulls variance components out of a
-<code><a href="https://rdrr.io/pkg/mixlm/man/lm.html" class="external-link">mixlm::lm</a></code> mixed model (person, item, time, and their
-interactions specified with <code>r(...)</code>), reporting each
-component’s percentage of total variance.</p>
+<code><a href="https://rdrr.io/pkg/mixlm/man/lm.html" class="external-link">mixlm::lm</a></code> mixed model whose effects are random
+(<code>r(...)</code>), reporting each component’s percentage of total
+variance. Here 20 people answer 3 items at 4 time points. For
+<code>compute_shrout</code> the model needs all six effects: person,
+item, time and their three two-way interactions, written as every pair
+of the three crossed. Without one of them, such as time by item, that
+effect merges into the error, which changes all the components and so
+the coefficients.</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span>time <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, item <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, person <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span></span>
-<span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/change_data_type.html">change_data_type</a></span><span class="op">(</span><span class="va">design</span>, type <span class="op">=</span> <span class="st">"factor"</span><span class="op">)</span></span>
-<span><span class="va">design</span><span class="op">$</span><span class="va">response</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">rowSums</a></span><span class="op">(</span><span class="fu"><a href="../reference/change_data_type.html">change_data_type</a></span><span class="op">(</span><span class="va">design</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"numeric"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">90</span>, <span class="fl">0</span>, <span class="fl">0.1</span><span class="op">)</span></span>
-<span><span class="va">model_vc</span> <span class="op">&lt;-</span> <span class="fu">mixlm</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/mixlm/man/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">response</span> <span class="op">~</span> <span class="fu">r</span><span class="op">(</span><span class="va">time</span><span class="op">)</span> <span class="op">*</span> <span class="fu">r</span><span class="op">(</span><span class="va">person</span><span class="op">)</span> <span class="op">+</span> <span class="fu">r</span><span class="op">(</span><span class="va">item</span><span class="op">)</span> <span class="op">*</span> <span class="fu">r</span><span class="op">(</span><span class="va">person</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">design</span><span class="op">)</span></span>
-<span><span class="va">result_vc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/extract_components.html">extract_components</a></span><span class="op">(</span><span class="va">model_vc</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">12345</span><span class="op">)</span></span>
+<span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span>time <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, item <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, person <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">20</span><span class="op">)</span></span>
+<span><span class="co"># stable differences between people</span></span>
+<span><span class="va">person</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
+<span><span class="co"># people change differently over time</span></span>
+<span><span class="va">person_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">80</span>, sd <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
+<span><span class="co"># people answer the items differently</span></span>
+<span><span class="va">person_item</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">60</span>, sd <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
+<span><span class="co"># the items change differently over time</span></span>
+<span><span class="va">time_item</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">12</span>, sd <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">response</span> <span class="op">&lt;-</span> <span class="va">person</span><span class="op">[</span><span class="va">design</span><span class="op">$</span><span class="va">person</span><span class="op">]</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="va">design</span><span class="op">$</span><span class="va">time</span> <span class="op">+</span> <span class="fl">0.3</span> <span class="op">*</span> <span class="va">design</span><span class="op">$</span><span class="va">item</span> <span class="op">+</span></span>
+<span>  <span class="va">person_time</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">design</span><span class="op">$</span><span class="va">person</span>, <span class="va">design</span><span class="op">$</span><span class="va">time</span><span class="op">)</span><span class="op">]</span> <span class="op">+</span></span>
+<span>  <span class="va">person_item</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">design</span><span class="op">$</span><span class="va">person</span>, <span class="va">design</span><span class="op">$</span><span class="va">item</span><span class="op">)</span><span class="op">]</span> <span class="op">+</span></span>
+<span>  <span class="va">time_item</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">design</span><span class="op">$</span><span class="va">time</span>, <span class="va">design</span><span class="op">$</span><span class="va">item</span><span class="op">)</span><span class="op">]</span> <span class="op">+</span></span>
+<span>  <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">design</span><span class="op">)</span>, sd <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/change_data_type.html">change_data_type</a></span><span class="op">(</span>df <span class="op">=</span> <span class="va">design</span>, type <span class="op">=</span> <span class="st">"factor"</span><span class="op">)</span></span>
+<span><span class="va">design</span><span class="op">$</span><span class="va">response</span> <span class="op">&lt;-</span> <span class="va">response</span></span>
+<span><span class="va">model_vc</span> <span class="op">&lt;-</span> <span class="fu">mixlm</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/mixlm/man/lm.html" class="external-link">lm</a></span><span class="op">(</span></span>
+<span>  formula <span class="op">=</span> <span class="va">response</span> <span class="op">~</span> <span class="fu">r</span><span class="op">(</span><span class="va">time</span><span class="op">)</span> <span class="op">*</span> <span class="fu">r</span><span class="op">(</span><span class="va">person</span><span class="op">)</span> <span class="op">+</span> <span class="fu">r</span><span class="op">(</span><span class="va">item</span><span class="op">)</span> <span class="op">*</span> <span class="fu">r</span><span class="op">(</span><span class="va">person</span><span class="op">)</span> <span class="op">+</span> <span class="fu">r</span><span class="op">(</span><span class="va">time</span><span class="op">)</span> <span class="op">*</span> <span class="fu">r</span><span class="op">(</span><span class="va">item</span><span class="op">)</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">design</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">result_vc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/extract_components.html">extract_components</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">model_vc</span><span class="op">)</span></span>
 <span><span class="va">result_vc</span><span class="op">$</span><span class="va">components</span></span></code></pre></div>
-<pre><code><span><span class="co">##     component            VC   vc_percent</span></span>
-<span><span class="co">## 1        time  1.0724072562 50.784203370</span></span>
-<span><span class="co">## 2      person  0.0004681186  0.022167913</span></span>
-<span><span class="co">## 3        item  1.0302981750 48.790113785</span></span>
-<span><span class="co">## 4 time:person -0.0001423573  0.006741379</span></span>
-<span><span class="co">## 5 person:item -0.0003358241  0.015903061</span></span>
-<span><span class="co">## 6   Residuals  0.0080428214  0.380870492</span></span></code></pre>
+<pre><code><span><span class="co">##     component         VC vc_percent</span></span>
+<span><span class="co">## 1        time 0.39985325  16.345354</span></span>
+<span><span class="co">## 2      person 0.83148578  33.989794</span></span>
+<span><span class="co">## 3        item 0.12830484   5.244894</span></span>
+<span><span class="co">## 4 time:person 0.64607819  26.410632</span></span>
+<span><span class="co">## 5 person:item 0.15156499   6.195732</span></span>
+<span><span class="co">## 6   time:item 0.06070974   2.481716</span></span>
+<span><span class="co">## 7   Residuals 0.22828392   9.331878</span></span></code></pre>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_vc</span><span class="op">$</span><span class="va">plot</span></span></code></pre></div>
 <p><img src="GLM_RELIABILITY_files/figure-html/variance_components-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
 <p><code>compute_shrout</code> then converts these variance components
-into the five Shrout-Fleiss reliability coefficients:</p>
+into the five reliability coefficients of the formulas above, with <span class="math inline">m = 3</span> items and <span class="math inline">k =
+4</span> time points:</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">vc</span> <span class="op">&lt;-</span> <span class="va">result_vc</span><span class="op">$</span><span class="va">components</span></span>
+<code class="sourceCode R"><span><span class="va">vc</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span>object <span class="op">=</span> <span class="va">result_vc</span><span class="op">$</span><span class="va">components</span><span class="op">$</span><span class="va">VC</span>, nm <span class="op">=</span> <span class="va">result_vc</span><span class="op">$</span><span class="va">components</span><span class="op">$</span><span class="va">component</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/compute_shrout.html">compute_shrout</a></span><span class="op">(</span></span>
-<span>  sperson <span class="op">=</span> <span class="va">vc</span><span class="op">[</span><span class="va">vc</span><span class="op">$</span><span class="va">component</span> <span class="op">==</span> <span class="st">"person"</span>, <span class="st">"VC"</span><span class="op">]</span>,</span>
-<span>  spersonitem <span class="op">=</span> <span class="va">vc</span><span class="op">[</span><span class="va">vc</span><span class="op">$</span><span class="va">component</span> <span class="op">==</span> <span class="st">"item:person"</span>, <span class="st">"VC"</span><span class="op">]</span>,</span>
-<span>  stime <span class="op">=</span> <span class="va">vc</span><span class="op">[</span><span class="va">vc</span><span class="op">$</span><span class="va">component</span> <span class="op">==</span> <span class="st">"time"</span>, <span class="st">"VC"</span><span class="op">]</span>,</span>
-<span>  spersontime <span class="op">=</span> <span class="va">vc</span><span class="op">[</span><span class="va">vc</span><span class="op">$</span><span class="va">component</span> <span class="op">==</span> <span class="st">"time:person"</span>, <span class="st">"VC"</span><span class="op">]</span>,</span>
-<span>  serror <span class="op">=</span> <span class="va">vc</span><span class="op">[</span><span class="va">vc</span><span class="op">$</span><span class="va">component</span> <span class="op">==</span> <span class="st">"Residuals"</span>, <span class="st">"VC"</span><span class="op">]</span>,</span>
-<span>  m <span class="op">=</span> <span class="fl">3</span>, k <span class="op">=</span> <span class="fl">3</span></span>
+<span>  sperson <span class="op">=</span> <span class="va">vc</span><span class="op">[[</span><span class="st">"person"</span><span class="op">]</span><span class="op">]</span>, spersonitem <span class="op">=</span> <span class="va">vc</span><span class="op">[[</span><span class="st">"person:item"</span><span class="op">]</span><span class="op">]</span>, stime <span class="op">=</span> <span class="va">vc</span><span class="op">[[</span><span class="st">"time"</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>  spersontime <span class="op">=</span> <span class="va">vc</span><span class="op">[[</span><span class="st">"time:person"</span><span class="op">]</span><span class="op">]</span>, serror <span class="op">=</span> <span class="va">vc</span><span class="op">[[</span><span class="st">"Residuals"</span><span class="op">]</span><span class="op">]</span>, m <span class="op">=</span> <span class="fl">3</span>, k <span class="op">=</span> <span class="fl">4</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##   measure      result                                                                                  description</span></span>
-<span><span class="co">## 1     r1f -0.05607748                  Reliability (between persons) of the m-item average at one fixed time point</span></span>
-<span><span class="co">## 2     r1r -0.05607748                 Reliability (between persons) of the m-item average at one random time point</span></span>
-<span><span class="co">## 3      rc -0.05607748                                                       Reliability (within persons) of change</span></span>
-<span><span class="co">## 4     rkf -0.05607748 Reliability (between persons) of average measures taken over fixed m items and fixed k times</span></span>
-<span><span class="co">## 5     rkr -0.05607748           Reliability (between persons) of the average over m items and k random time points</span></span></code></pre>
+<pre><code><span><span class="co">##   measure    result                                                                        description</span></span>
+<span><span class="co">## 1     r1f 0.9205777        Reliability (between persons) of the m-item average at one fixed time point</span></span>
+<span><span class="co">## 2     r1r 0.4401161       Reliability (between persons) of the m-item average at one random time point</span></span>
+<span><span class="co">## 3     rkf 0.9788868  Reliability (between persons) of the average over m items and k fixed time points</span></span>
+<span><span class="co">## 4     rkr 0.7587070 Reliability (between persons) of the average over m items and k random time points</span></span>
+<span><span class="co">## 5      rc 0.8946310                                             Reliability (within persons) of change</span></span></code></pre>
+<p><code><a href="https://rdrr.io/pkg/psych/man/multilevel.reliability.html" class="external-link">psych::multilevel.reliability</a></code> gives the same rkf, r1r,
+rkr and rc from the same answers in wide form, one row per person and
+time point. It does not report r1f, which is rkf with <span class="math inline">k = 1</span>.</p>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">wide</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/reshape.html" class="external-link">reshape</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>    person <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">design</span><span class="op">$</span><span class="va">person</span><span class="op">)</span>, time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">design</span><span class="op">$</span><span class="va">time</span><span class="op">)</span>,</span>
+<span>    item <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">design</span><span class="op">$</span><span class="va">item</span><span class="op">)</span>, response <span class="op">=</span> <span class="va">design</span><span class="op">$</span><span class="va">response</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  idvar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"person"</span>, <span class="st">"time"</span><span class="op">)</span>, timevar <span class="op">=</span> <span class="st">"item"</span>, direction <span class="op">=</span> <span class="st">"wide"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">psych_vc</span> <span class="op">&lt;-</span> <span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/multilevel.reliability.html" class="external-link">multilevel.reliability</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">wide</span>, grp <span class="op">=</span> <span class="st">"person"</span>, Time <span class="op">=</span> <span class="st">"time"</span>, items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"response.1"</span>, <span class="st">"response.2"</span>, <span class="st">"response.3"</span><span class="op">)</span>,</span>
+<span>  lmer <span class="op">=</span> <span class="cn">FALSE</span>, lme <span class="op">=</span> <span class="cn">FALSE</span>, alpha <span class="op">=</span> <span class="cn">FALSE</span>, plot <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">psych_vc</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"RkF"</span>, <span class="st">"R1R"</span>, <span class="st">"RkR"</span>, <span class="st">"Rc"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##       RkF       R1R       RkR        Rc </span></span>
+<span><span class="co">## 0.9788868 0.4401161 0.7587070 0.8946310</span></span></code></pre>
 <ul>
 <li>
-<strong>r1f/r1r</strong>: reliability of a <em>single</em>
-measurement, at fixed vs. random time points.</li>
+<strong>r1f/r1r</strong>: reliability of the 3-item average at
+<em>one</em> time point, fixed or random.</li>
 <li>
-<strong>rkf/rkr</strong>: reliability of scores <em>averaged</em>
-over <code>m</code> items and <code>k</code> time points — always at
-least as high as the single-measurement coefficients, since averaging
+<strong>rkf/rkr</strong>: reliability of the average over 3 items
+and 4 time points: higher than at one time point, since averaging
 reduces error.</li>
 <li>
-<strong>rc</strong>: reliability of <em>change</em> across time — a
-different question from the others (how confidently can you say a
-person’s score has changed?), directly tied to the person×time
-interaction variance.</li>
+<strong>rc</strong>: reliability of <em>change</em> within a person
+over time, a different question from the others (can the scale detect
+that a person’s score changed?), tied to the person by time
+variance.</li>
 </ul>
 <hr>
 </div>
@@ -385,7 +445,7 @@ reliability into a full construct-validity design distinguishing
 convergent from discriminant validity; and
 <code>extract_components</code>/<code>compute_shrout</code> bring in
 generalizability theory for measurement designs with multiple facets of
-variation (raters, items, and time), producing reliability coefficients
+variation (items and time points), producing reliability coefficients
 tailored to exactly how the scores will be used.</p>
 <hr>
 <p><em>Rendered with R 4.6.2</em></p>

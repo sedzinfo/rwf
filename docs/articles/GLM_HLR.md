@@ -37,11 +37,7 @@ The ΔR² column in the output tells you whether each block of predictors
 significantly improved model fit — a key quantity when building
 theoretically motivated regression models step by step.
 
-``` r
-
-result<-report_hlr(df=infert,corlist=8,factorlist=1,predictor="case",random_effect="case")
-result
-```
+`result``<-`[`report_hlr`](https://sedzinfo.github.io/rwf/reference/report_hlr.md)`(``df``=``infert``,corlist``=``8``,factorlist``=``1``,predictor``=``"case"``,random_effect``=``"case"``)`` ``result`
 
     ##               dv                      model                 fixed       random                                                                                                call Model df      AIC
     ## 1 pooled.stratum                       base    pooled.stratum ~ 1         <NA>                                   nlme::gls(model = formula(fbaseline), data = temp, method = "ML")     1  2 2119.941

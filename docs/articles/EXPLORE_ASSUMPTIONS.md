@@ -5,7 +5,7 @@
 This shows the output of functions from the package rwf for checking the
 normality assumption and finding outliers. The functions draw normality
 diagnostic plots (histogram, density, boxplot, Q-Q plot), run a battery
-of eight normality tests, flag outliers with three detection rules,
+of seven normality tests, flag outliers with three detection rules,
 report the percentage of extreme z-scores, and replace outliers with
 missing values. Each section gives the formulas the function uses.
 
@@ -22,15 +22,7 @@ right-skewed (exponential) and one with heavy tails (t distribution with
 3 degrees of freedom). Five missing values are added to the normal
 variable.
 
-``` r
-
-set.seed(1)
-df <- data.frame(normal = rnorm(300, mean = 50, sd = 10),
-                 skewed = rexp(300, rate = 0.1),
-                 heavy_tails = 50 + 10 * rt(300, df = 3))
-df$normal[sample(300, 5)] <- NA
-head(df)
-```
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``1``)`` ``df`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``normal ``=`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``300``, mean ``=`` ``50``, sd ``=`` ``10``)``,`` `` skewed ``=`` `[`rexp`](https://rdrr.io/r/stats/Exponential.html)`(``300``, rate ``=`` ``0.1``)``,`` `` heavy_tails ``=`` ``50`` ``+`` ``10`` ``*`` `[`rt`](https://rdrr.io/r/stats/TDist.html)`(``300``, df ``=`` ``3``)``)`` ``df``$``normal``[`[`sample`](https://rdrr.io/r/base/sample.html)`(``300``, ``5``)``]`` ``<-`` ``NA`` `[`head`](https://rdrr.io/r/utils/head.html)`(``df``)`
 
     ##     normal     skewed heavy_tails
     ## 1       NA  6.2850350    33.31939
@@ -90,10 +82,7 @@ n\>10\end{cases}
 Points close to the line mean the data are close to normal; a curve
 means skew and an S shape means heavier or lighter tails than normal.
 
-``` r
-
-plot_normality_diagnostics(df = df, title = "Simulated data")
-```
+[`plot_normality_diagnostics`](https://sedzinfo.github.io/rwf/reference/plot_normality_diagnostics.md)`(``df ``=`` ``df``, title ``=`` ``"Simulated data"``)`
 
 ![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_normality_diagnostics-1.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_normality_diagnostics-2.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_normality_diagnostics-3.png)
 
@@ -106,19 +95,13 @@ bins on the minimum and maximum, so the bin width is:
 
 w=\frac{x\_{(n)}-x\_{(1)}}{\text{bins}-1}
 
-``` r
-
-invisible(plot_multiplot(plotlist = plot_histogram(df = df, bins = 30), cols = 3))
-```
+[`invisible`](https://rdrr.io/r/base/invisible.html)`(`[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` `[`plot_histogram`](https://sedzinfo.github.io/rwf/reference/plot_histogram.md)`(``df ``=`` ``df``, bins ``=`` ``30``)``, cols ``=`` ``3``)``)`
 
 ![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-1.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-2.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-3.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-4.png)
 
 `xlims` fixes the x-axis range, `fill` and `color` set the bar colors:
 
-``` r
-
-plot_histogram(df = df$skewed, bins = 20, xlims = c(0, 60), fill = "steelblue", color = "white")[[1]]
-```
+[`plot_histogram`](https://sedzinfo.github.io/rwf/reference/plot_histogram.md)`(``df ``=`` ``df``$``skewed``, bins ``=`` ``20``, xlims ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``60``)``, fill ``=`` ``"steelblue"``, color ``=`` ``"white"``)``[[``1``]``]`
 
 ![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-1.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-2.png)
 
@@ -128,10 +111,7 @@ One `ggplot2` Q-Q plot per numeric variable, with the same plotting
 positions p_i and quartile reference line as in
 [plot_normality_diagnostics](#plot_normality_diagnostics).
 
-``` r
-
-invisible(plot_multiplot(plotlist = plot_qq(df = df[, c("skewed", "heavy_tails")]), cols = 2))
-```
+[`invisible`](https://rdrr.io/r/base/invisible.html)`(`[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` `[`plot_qq`](https://sedzinfo.github.io/rwf/reference/plot_qq.md)`(``df ``=`` ``df``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"skewed"``, ``"heavy_tails"``)``]``)``, cols ``=`` ``2``)``)`
 
 ![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-1.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-2.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-3.png)
 
@@ -147,25 +127,20 @@ extreme values inside the fences and values outside are drawn as points:
 
 \left\[Q_1-1.5\\IQR,\\ \\ Q_3+1.5\\IQR\right\]
 
-``` r
-
-plot_boxplot(df = df, title = "Simulated data")
-```
+[`plot_boxplot`](https://sedzinfo.github.io/rwf/reference/plot_boxplot.md)`(``df ``=`` ``df``, title ``=`` ``"Simulated data"``)`
 
 ![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_boxplot-1.png)
 
 ## report_normality_tests
 
-Runs eight normality tests on each variable. Each variable is first
-converted to z-scores, and variables with fewer than 8 or more than 4999
-values are skipped. Small p values mean the data deviate from normality;
-with large samples even small, unimportant deviations give small p
-values.
+Runs seven normality tests on each variable. All of them test whether
+the data come from some normal distribution, with the mean and SD
+estimated from the data. Each variable is first converted to z-scores,
+and variables with fewer than 8 or more than 4999 values are skipped.
+Small p values mean the data deviate from normality; with large samples
+even small, unimportant deviations give small p values.
 
-``` r
-
-report_normality_tests(df = df)
-```
+[`report_normality_tests`](https://sedzinfo.github.io/rwf/reference/report_normality_tests.md)`(``df ``=`` ``df``)`
 
     ## [1] "##################################################"
     ## [1] "NORMALITY TESTS"
@@ -230,16 +205,15 @@ with Royston’s (1995) approximation:
 
 W=\frac{\left(\sum\_{i=1}^{n}a_i\\x\_{(i)}\right)^2}{\sum\_{i=1}^{n}(x_i-\bar{x})^2}
 
-**Anderson-Darling** (Anderson & Darling, 1952), with F the distribution
-function of the null hypothesis:
+**Anderson-Darling** (Anderson & Darling, 1952). A weighted distance
+between the empirical distribution and the normal distribution, which
+gives more weight to the tails:
 
-A^2=-n-\frac{1}{n}\sum\_{i=1}^{n}(2i-1)\left\[\ln
-F\left(x\_{(i)}\right)+\ln\left(1-F\left(x\_{(n+1-i)}\right)\right)\right\]
+A^2=-n-\frac{1}{n}\sum\_{i=1}^{n}(2i-1)\left\[\ln\Phi\left(z\_{(i)}\right)+\ln\left(1-\Phi\left(z\_{(n+1-i)}\right)\right)\right\]
 
-`report_normality_tests` calls
-[`DescTools::AndersonDarlingTest`](https://andrisignorell.github.io/DescTools/reference/AndersonDarlingTest.html)
-with its default null distribution, the uniform distribution on \[0,1\],
-so F(x)=x (see the `method` column). For a test of normality F=\Phi.
+The p value uses the modified statistic
+A^2\left(1+\frac{0.75}{n}+\frac{2.25}{n^2}\right), which allows for the
+estimated mean and SD (Stephens, 1986).
 
 **Cramér-von Mises** (Stephens, 1974). The p value uses the modified
 statistic W^2\left(1+\frac{0.5}{n}\right):
@@ -253,11 +227,11 @@ m_i; the p value uses Royston’s (1993) approximation:
 W'=\operatorname{cor}\left(x\_{(i)},m_i\right)^2,\qquad
 m_i=\Phi^{-1}\left(\frac{i-3/8}{n+1/4}\right)
 
-**Jarque-Bera.**
-[`DescTools::JarqueBeraTest`](https://andrisignorell.github.io/DescTools/reference/JarqueBeraTest.html)
-computes the robust version (Gel & Gastwirth, 2008), which replaces the
-standard deviation by a robust measure of spread J. With
-m_k=\frac{1}{n}\sum\_{i=1}^{n}(x_i-\bar{x})^k:
+**Jarque-Bera.** The robust version (Gel & Gastwirth, 2008), which
+replaces the standard deviation by a robust measure of spread J; it
+gives the same result as
+[`DescTools::JarqueBeraTest()`](https://andrisignorell.github.io/DescTools/reference/JarqueBeraTest.html).
+With m_k=\frac{1}{n}\sum\_{i=1}^{n}(x_i-\bar{x})^k:
 
 RJB=\frac{n}{6}\left(\frac{m_3}{J^3}\right)^2+\frac{n}{64}\left(\frac{m_4}{J^4}-3\right)^2,\qquad
 J=\sqrt{\frac{\pi}{2}}\\\frac{1}{n}\sum\_{i=1}^{n}\left\|x_i-M\right\|
@@ -267,37 +241,33 @@ freedom. The classic test (Jarque & Bera, 1987) uses
 JB=\frac{n}{6}\left(b_1^2+\frac{(b_2-3)^2}{4}\right) with
 b_1=m_3/m_2^{3/2} and b_2=m_4/m_2^2.
 
-**Lilliefors** (Lilliefors, 1967). The largest distance between the
+**Lilliefors** (Lilliefors, 1967). The Kolmogorov-Smirnov statistic
+(Kolmogorov, 1933; Smirnov, 1948): the largest distance between the
 empirical distribution and the normal distribution with the mean and SD
-estimated from the data; the p value uses the Dallal & Wilkinson (1986)
-approximation, and Stephens’ (1974) modified statistic when that
-approximation gives p\>0.1:
+estimated from the data:
 
-D=\max\_{i}\left\\\frac{i}{n}-\Phi\left(z\_{(i)}\right),\\
+D=\sup_x\left\|F_n(x)-\Phi\left(\frac{x-\bar{x}}{s}\right)\right\|=\max\_{i}\left\\\frac{i}{n}-\Phi\left(z\_{(i)}\right),\\
 \Phi\left(z\_{(i)}\right)-\frac{i-1}{n}\right\\
 
-**Kolmogorov-Smirnov** (Kolmogorov, 1933; Smirnov, 1948). The same
-distance as Lilliefors:
-
-D=\sup_x\left\|F_n(x)-\Phi\left(\frac{x-\bar{x}}{s}\right)\right\|
-
-Its p value comes from the Kolmogorov distribution, which assumes the
-mean and SD are known in advance. Here they are estimated from the same
-data, which makes the p value too large; the Lilliefors test corrects
-for this, which is why the two rows have the same statistic but
-different p values.
+The plain Kolmogorov-Smirnov test takes its p value from the Kolmogorov
+distribution, which assumes that the mean and SD are known in advance.
+When both are estimated from the same data, that p value is far too
+large: in 2,000 samples of 40 normal values it never fell below .05,
+where it should in about 5% of them. The function therefore reports only
+the Lilliefors p value, which allows for the estimated mean and SD. It
+uses the Dallal & Wilkinson (1986) approximation, and Stephens’ (1974)
+modified statistic when that approximation gives p\>0.1.
 
 **Pearson \chi^2** (Pearson, 1900). The range is split into k classes
 that are equally likely under the fitted normal distribution, so each
-has expected count E_j=N/k, where N is the number of non-missing values.
-With O_j the observed count in class j:
+has expected count E_j=n/k. With O_j the observed count in class j:
 
 P=\sum\_{j=1}^{k}\frac{(O_j-E_j)^2}{E_j},\qquad
 k=\left\lceil2\\n^{2/5}\right\rceil,\qquad df=k-3
 
-Here n is the number of rows of `df`, including missing values (Moore,
-1986). Two degrees of freedom are subtracted for the estimated mean and
-SD.
+k is the number of classes that Moore (1986) recommends. Two degrees of
+freedom are subtracted for the estimated mean and SD; the exact p value
+lies between those for k-3 and k-1 degrees of freedom (Moore, 1986).
 
 With `file`, the results are also written to a `.log` file and an
 `.xlsx` file in which p values \le .05 are highlighted.
@@ -320,14 +290,7 @@ mean and SD are pulled towards outliers themselves, so the median and
 boxplot rules are more robust. The plots below apply the three rules to
 the first 100 cases of the skewed variable.
 
-``` r
-
-skewed <- df$skewed[1:100]
-invisible(plot_multiplot(plotlist = c(plot_outlier(df = skewed, method = "mean", title = "mean"),
-                                      plot_outlier(df = skewed, method = "median", title = "median"),
-                                      plot_outlier(df = skewed, method = "boxplot", title = "boxplot")),
-                         cols = 3))
-```
+`skewed`` ``<-`` ``df``$``skewed``[``1``:``100``]`` `[`invisible`](https://rdrr.io/r/base/invisible.html)`(`[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`plot_outlier`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)`(``df ``=`` ``skewed``, method ``=`` ``"mean"``, title ``=`` ``"mean"``)``,`` `` `[`plot_outlier`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)`(``df ``=`` ``skewed``, method ``=`` ``"median"``, title ``=`` ``"median"``)``,`` `` `[`plot_outlier`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)`(``df ``=`` ``skewed``, method ``=`` ``"boxplot"``, title ``=`` ``"boxplot"``)``)``,`` `` cols ``=`` ``3``)``)`
 
 ![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-1.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-2.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-3.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-4.png)
 
@@ -343,10 +306,7 @@ For normal data about 100\cdot2\left(1-\Phi(c)\right) percent are
 expected: 5%, 1% and 0.1%. Clearly larger percentages point to heavy
 tails or outliers (Tabachnick & Fidell, 2013).
 
-``` r
-
-data.frame(t(sapply(df, outlier_summary)))
-```
+[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`t`](https://rdrr.io/r/base/t.html)`(`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``df``, ``outlier_summary``)``)``)`
 
     ##             abs_z_1.96 abs_z_2.58 abs_z_3.29
     ## normal          5.76 %     0.68 %        0 %
@@ -363,12 +323,7 @@ x_i\>Q\_{p_2}+1.5\\IQR\\ x_i & \text{otherwise}\end{cases}
 IQR is always Q\_{0.75}-Q\_{0.25}, whatever `probs` is; with the default
 `probs = c(0.25, 0.75)` these are the boxplot fences (Tukey, 1977).
 
-``` r
-
-cleaned <- data.frame(sapply(df, remove_outliers))
-data.frame(missing_before = colSums(is.na(df)),
-           missing_after = colSums(is.na(cleaned)))
-```
+`cleaned`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``df``, ``remove_outliers``)``)`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``missing_before ``=`` `[`colSums`](https://rdrr.io/r/base/colSums.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``df``)``)``,`` `` missing_after ``=`` `[`colSums`](https://rdrr.io/r/base/colSums.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``cleaned``)``)``)`
 
     ##             missing_before missing_after
     ## normal                   5             7
@@ -450,6 +405,10 @@ empirical distributions. *The Annals of Mathematical Statistics, 19*(2),
 Stephens, M. A. (1974). EDF statistics for goodness of fit and some
 comparisons. *Journal of the American Statistical Association, 69*(347),
 730–737. <https://doi.org/10.1080/01621459.1974.10480196>
+
+Stephens, M. A. (1986). Tests based on EDF statistics. In R. B.
+D’Agostino & M. A. Stephens (Eds.), *Goodness-of-fit techniques*
+(pp. 97–193). Marcel Dekker.
 
 Sturges, H. A. (1926). The choice of a class interval. *Journal of the
 American Statistical Association, 21*(153), 65–66.

@@ -5,7 +5,7 @@
 - [Checking normality and
   outliers](https://sedzinfo.github.io/rwf/articles/EXPLORE_ASSUMPTIONS.md):
 
-  Check normality and find outliers with rwf: diagnostic plots, eight
+  Check normality and find outliers with rwf: diagnostic plots, seven
   normality tests, three outlier detection rules, and the formulas
   behind them.
 
@@ -75,6 +75,13 @@
   in blocks and see how much more variance each block explains, as the
   change in R².
 
+- [Item response theory
+  reports](https://sedzinfo.github.io/rwf/articles/GLM_IRT.md):
+
+  Item response theory reports with rwf: test information and expected
+  score curves, and a full report of a mirt model with its coefficients,
+  local independence and fit.
+
 - [Thurstonian item response
   theory](https://sedzinfo.github.io/rwf/articles/GLM_IRT_T.md):
 
@@ -88,13 +95,6 @@
   Unidimensional IRT from scratch in base R with rwf: the item response
   function, item and test information for the 1PL, 2PL and 3PL models,
   and Newton-Raphson ability estimates.
-
-- [Item response theory
-  reports](https://sedzinfo.github.io/rwf/articles/GLM_IRT.md):
-
-  Item response theory reports with rwf: test information and expected
-  score curves, and a full report of a mirt model with its coefficients,
-  local independence and fit.
 
 - [Kruskal–Wallis
   test](https://sedzinfo.github.io/rwf/articles/GLM_KRUSKAL_WALLIS.md):
@@ -139,8 +139,8 @@
   validity](https://sedzinfo.github.io/rwf/articles/GLM_RELIABILITY.md):
 
   Reliability and validity with rwf: Cronbach’s alpha and its item
-  diagnostics, the multitrait-multimethod (MTMM) matrix and
-  Shrout-Fleiss reliability.
+  diagnostics, the multitrait-multimethod (MTMM) matrix and the
+  reliability of repeated measures from variance components.
 
 - [Structural equation modeling and
   CFA](https://sedzinfo.github.io/rwf/articles/GLM_SEM.md):

@@ -40,55 +40,27 @@ The examples show:
   generated and plotted — a stress test for strong negative linear
   relationships.
 
-``` r
-
-result<-plot_scatterplot(df=mtcars,title="",coord_equal=TRUE,base_size=10)
-plot_scatterplot(df=mtcars[,1:2],base_size=10,coord_equal=TRUE,all_orders=FALSE)
-```
+`result``<-`[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=``mtcars``,title``=``""``,coord_equal``=``TRUE``,base_size``=``10``)`` `[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=``mtcars``[``,``1``:``2``]``,base_size``=``10``,coord_equal``=``TRUE``,all_orders``=``FALSE``)`
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-1.png)
 
-``` r
-
-plot_scatterplot(df=mtcars[,1:2],base_size=10,coord_equal=FALSE,all_orders=FALSE)
-```
+[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=``mtcars``[``,``1``:``2``]``,base_size``=``10``,coord_equal``=``FALSE``,all_orders``=``FALSE``)`
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-2.png)
 
-``` r
-
-plot_scatterplot(df=mtcars,base_size=10,coord_equal=TRUE,all_orders=FALSE,
-                 combinations=data.frame(x=c("mpg","mpg","mpg"),
-                                         y=c("cyl","hp","mpg")))
-```
+[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=``mtcars``,base_size``=``10``,coord_equal``=``TRUE``,all_orders``=``FALSE``,`` `` combinations``=`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``x``=`[`c`](https://rdrr.io/r/base/c.html)`(``"mpg"``,``"mpg"``,``"mpg"``)``,`` `` y``=`[`c`](https://rdrr.io/r/base/c.html)`(``"cyl"``,``"hp"``,``"mpg"``)``)``)`
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-3.png)![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-4.png)
 
-``` r
-
-plot_scatterplot(df=mtcars,base_size=10,coord_equal=TRUE,all_orders=TRUE,
-                 combinations=data.frame(x=c("mpg"),y=c("cyl")))
-```
+[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=``mtcars``,base_size``=``10``,coord_equal``=``TRUE``,all_orders``=``TRUE``,`` `` combinations``=`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``x``=`[`c`](https://rdrr.io/r/base/c.html)`(``"mpg"``)``,y``=`[`c`](https://rdrr.io/r/base/c.html)`(``"cyl"``)``)``)`
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-5.png)
 
-``` r
-
-x<-rnorm(1000)
-y<-x+rnorm(x,sd=.1)
-plot_scatterplot(df=data.frame(x,y),title="Random Simulation",coord_equal=TRUE)
-```
+`x``<-`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``1000``)`` ``y``<-``x``+`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``x``,sd``=``.1``)`` `[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``x``,``y``)``,title``=``"Random Simulation"``,coord_equal``=``TRUE``)`
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-6.png)
 
-``` r
-
-df<-data.frame(matrix(-.999,ncol=2,nrow=2))
-correlation_matrix<-as.matrix(df)
-diag(correlation_matrix)<-1
-df<-generate_correlation_matrix(correlation_matrix,nrows=1000)
-plot_scatterplot(df,title="Simulation of -.999 Correlation",coord_equal=TRUE,base_size=10)
-```
+`df``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``-``.999``,ncol``=``2``,nrow``=``2``)``)`` ``correlation_matrix``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``df``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``correlation_matrix``)``<-``1`` ``df``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``correlation_matrix``,nrows``=``1000``)`` `[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``,title``=``"Simulation of -.999 Correlation"``,coord_equal``=``TRUE``,base_size``=``10``)`
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-7.png)
 
@@ -99,10 +71,7 @@ displays the first 12 pairwise scatterplots from the full `mtcars`
 matrix generated above, laid out in 4 columns. This is useful for
 quickly scanning all pairwise relationships in a dataset side by side.
 
-``` r
-
-plot_multiplot(plotlist=result[1:12],cols=4)
-```
+[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist``=``result``[``1``:``12``]``,cols``=``4``)`
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/plot_multiplot-1.png)
 
@@ -126,12 +95,7 @@ Two models are demonstrated:
   a highly parameterized model and whether collinearity among
   interaction terms is flagged in the VIF output.
 
-``` r
-
-regressionmodel<-lm(stats::formula(mpg~qsec),data=mtcars)
-multipleregressionmodel<-lm(mpg~qsec*hp*wt*drat,data=mtcars)
-res<-report_regression(model=regressionmodel,plot_diagnostics=TRUE)
-```
+`regressionmodel``<-`[`lm`](https://rdrr.io/r/stats/lm.html)`(``stats``::`[`formula`](https://rdrr.io/r/stats/formula.html)`(``mpg``~``qsec``)``,data``=``mtcars``)`` ``multipleregressionmodel``<-`[`lm`](https://rdrr.io/r/stats/lm.html)`(``mpg``~``qsec``*``hp``*``wt``*``drat``,data``=``mtcars``)`` ``res``<-`[`report_regression`](https://sedzinfo.github.io/rwf/reference/report_regression.md)`(``model``=``regressionmodel``,plot_diagnostics``=``TRUE``)`
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/report_regression-1.png)
 
@@ -210,10 +174,7 @@ res<-report_regression(model=regressionmodel,plot_diagnostics=TRUE)
     ## 1 lm(mpg ~ qsec,data=mtcars)
     ## NULL
 
-``` r
-
-res<-report_regression(model=multipleregressionmodel)
-```
+`res``<-`[`report_regression`](https://sedzinfo.github.io/rwf/reference/report_regression.md)`(``model``=``multipleregressionmodel``)`
 
 ![](GLM_LINEAR_REGRESSION_files/figure-html/report_regression-2.png)
 
@@ -332,10 +293,7 @@ res<-report_regression(model=multipleregressionmodel)
     ## 1 lm(mpg ~ qsec * hp * wt * drat,data=mtcars)
     ## NULL
 
-``` r
-
-res
-```
+`res`
 
     ## $r
     ##   r_squared adjusted_r_squared

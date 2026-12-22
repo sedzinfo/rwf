@@ -13,8 +13,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Checking normality and outliers">
-<meta name="description" content="Check normality and find outliers with rwf: diagnostic plots, eight normality tests, three outlier detection rules, and the formulas behind them.">
-<meta property="og:description" content="Check normality and find outliers with rwf: diagnostic plots, eight normality tests, three outlier detection rules, and the formulas behind them.">
+<meta name="description" content="Check normality and find outliers with rwf: diagnostic plots, seven normality tests, three outlier detection rules, and the formulas behind them.">
+<meta property="og:description" content="Check normality and find outliers with rwf: diagnostic plots, seven normality tests, three outlier detection rules, and the formulas behind them.">
 <meta property="og:image" content="https://sedzinfo.github.io/rwf/card.png">
 <meta property="og:image:alt" content="rwf: Statistical reporting and visualization for common methods, with the expected score and item information curves of a graded response model">
 </head>
@@ -96,7 +96,7 @@
 <p>This shows the output of functions from the package rwf for checking
 the normality assumption and finding outliers. The functions draw
 normality diagnostic plots (histogram, density, boxplot, Q-Q plot), run
-a battery of eight normality tests, flag outliers with three detection
+a battery of seven normality tests, flag outliers with three detection
 rules, report the percentage of extreme z-scores, and replace outliers
 with missing values. Each section gives the formulas the function
 uses.</p>
@@ -222,11 +222,12 @@ Q_3+1.5\,IQR\right]</span></p>
 <div class="section level2">
 <h2 id="report_normality_tests">report_normality_tests<a class="anchor" aria-label="anchor" href="#report_normality_tests"></a>
 </h2>
-<p>Runs eight normality tests on each variable. Each variable is first
-converted to z-scores, and variables with fewer than 8 or more than 4999
-values are skipped. Small p values mean the data deviate from normality;
-with large samples even small, unimportant deviations give small p
-values.</p>
+<p>Runs seven normality tests on each variable. All of them test whether
+the data come from some normal distribution, with the mean and SD
+estimated from the data. Each variable is first converted to z-scores,
+and variables with fewer than 8 or more than 4999 values are skipped.
+Small p values mean the data deviate from normality; with large samples
+even small, unimportant deviations give small p values.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/report_normality_tests.html">report_normality_tests</a></span><span class="op">(</span>df <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "##################################################"</span></span>
@@ -290,15 +291,12 @@ values.</p>
 normal order statistics; R computes <span class="math inline">W</span>
 and its p value with Royston’s (1995) approximation:</p>
 <p><span class="math display">W=\frac{\left(\sum_{i=1}^{n}a_i\,x_{(i)}\right)^2}{\sum_{i=1}^{n}(x_i-\bar{x})^2}</span></p>
-<p><strong>Anderson-Darling</strong> (Anderson &amp; Darling, 1952),
-with <span class="math inline">F</span> the distribution function of the
-null hypothesis:</p>
-<p><span class="math display">A^2=-n-\frac{1}{n}\sum_{i=1}^{n}(2i-1)\left[\ln
-F\left(x_{(i)}\right)+\ln\left(1-F\left(x_{(n+1-i)}\right)\right)\right]</span></p>
-<p><code>report_normality_tests</code> calls
-<code><a href="https://andrisignorell.github.io/DescTools/reference/AndersonDarlingTest.html" class="external-link">DescTools::AndersonDarlingTest</a></code> with its default null
-distribution, the uniform distribution on <span class="math inline">[0,1]</span>, so <span class="math inline">F(x)=x</span> (see the <code>method</code> column).
-For a test of normality <span class="math inline">F=\Phi</span>.</p>
+<p><strong>Anderson-Darling</strong> (Anderson &amp; Darling, 1952). A
+weighted distance between the empirical distribution and the normal
+distribution, which gives more weight to the tails:</p>
+<p><span class="math display">A^2=-n-\frac{1}{n}\sum_{i=1}^{n}(2i-1)\left[\ln\Phi\left(z_{(i)}\right)+\ln\left(1-\Phi\left(z_{(n+1-i)}\right)\right)\right]</span></p>
+<p>The p value uses the modified statistic <span class="math inline">A^2\left(1+\frac{0.75}{n}+\frac{2.25}{n^2}\right)</span>,
+which allows for the estimated mean and SD (Stephens, 1986).</p>
 <p><strong>Cramér-von Mises</strong> (Stephens, 1974). The p value uses
 the modified statistic <span class="math inline">W^2\left(1+\frac{0.5}{n}\right)</span>:</p>
 <p><span class="math display">W^2=\frac{1}{12n}+\sum_{i=1}^{n}\left(\Phi\left(z_{(i)}\right)-\frac{2i-1}{2n}\right)^2</span></p>
@@ -308,39 +306,39 @@ normal order statistics <span class="math inline">m_i</span>; the p
 value uses Royston’s (1993) approximation:</p>
 <p><span class="math display">W'=\operatorname{cor}\left(x_{(i)},m_i\right)^2,\qquad
 m_i=\Phi^{-1}\left(\frac{i-3/8}{n+1/4}\right)</span></p>
-<p><strong>Jarque-Bera.</strong> <code><a href="https://andrisignorell.github.io/DescTools/reference/JarqueBeraTest.html" class="external-link">DescTools::JarqueBeraTest</a></code>
-computes the robust version (Gel &amp; Gastwirth, 2008), which replaces
-the standard deviation by a robust measure of spread <span class="math inline">J</span>. With <span class="math inline">m_k=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^k</span>:</p>
+<p><strong>Jarque-Bera.</strong> The robust version (Gel &amp;
+Gastwirth, 2008), which replaces the standard deviation by a robust
+measure of spread <span class="math inline">J</span>; it gives the same
+result as <code><a href="https://andrisignorell.github.io/DescTools/reference/JarqueBeraTest.html" class="external-link">DescTools::JarqueBeraTest()</a></code>. With <span class="math inline">m_k=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^k</span>:</p>
 <p><span class="math display">RJB=\frac{n}{6}\left(\frac{m_3}{J^3}\right)^2+\frac{n}{64}\left(\frac{m_4}{J^4}-3\right)^2,\qquad
 J=\sqrt{\frac{\pi}{2}}\,\frac{1}{n}\sum_{i=1}^{n}\left|x_i-M\right|</span></p>
 <p>The p value comes from the <span class="math inline">\chi^2</span>
 distribution with 2 degrees of freedom. The classic test (Jarque &amp;
 Bera, 1987) uses <span class="math inline">JB=\frac{n}{6}\left(b_1^2+\frac{(b_2-3)^2}{4}\right)</span>
 with <span class="math inline">b_1=m_3/m_2^{3/2}</span> and <span class="math inline">b_2=m_4/m_2^2</span>.</p>
-<p><strong>Lilliefors</strong> (Lilliefors, 1967). The largest distance
-between the empirical distribution and the normal distribution with the
-mean and SD estimated from the data; the p value uses the Dallal &amp;
-Wilkinson (1986) approximation, and Stephens’ (1974) modified statistic
-when that approximation gives <span class="math inline">p&gt;0.1</span>:</p>
-<p><span class="math display">D=\max_{i}\left\{\frac{i}{n}-\Phi\left(z_{(i)}\right),\
+<p><strong>Lilliefors</strong> (Lilliefors, 1967). The
+Kolmogorov-Smirnov statistic (Kolmogorov, 1933; Smirnov, 1948): the
+largest distance between the empirical distribution and the normal
+distribution with the mean and SD estimated from the data:</p>
+<p><span class="math display">D=\sup_x\left|F_n(x)-\Phi\left(\frac{x-\bar{x}}{s}\right)\right|=\max_{i}\left\{\frac{i}{n}-\Phi\left(z_{(i)}\right),\
 \Phi\left(z_{(i)}\right)-\frac{i-1}{n}\right\}</span></p>
-<p><strong>Kolmogorov-Smirnov</strong> (Kolmogorov, 1933; Smirnov,
-1948). The same distance as Lilliefors:</p>
-<p><span class="math display">D=\sup_x\left|F_n(x)-\Phi\left(\frac{x-\bar{x}}{s}\right)\right|</span></p>
-<p>Its p value comes from the Kolmogorov distribution, which assumes the
-mean and SD are known in advance. Here they are estimated from the same
-data, which makes the p value too large; the Lilliefors test corrects
-for this, which is why the two rows have the same statistic but
-different p values.</p>
+<p>The plain Kolmogorov-Smirnov test takes its p value from the
+Kolmogorov distribution, which assumes that the mean and SD are known in
+advance. When both are estimated from the same data, that p value is far
+too large: in 2,000 samples of 40 normal values it never fell below .05,
+where it should in about 5% of them. The function therefore reports only
+the Lilliefors p value, which allows for the estimated mean and SD. It
+uses the Dallal &amp; Wilkinson (1986) approximation, and Stephens’
+(1974) modified statistic when that approximation gives <span class="math inline">p&gt;0.1</span>.</p>
 <p><strong>Pearson <span class="math inline">\chi^2</span></strong>
 (Pearson, 1900). The range is split into <span class="math inline">k</span> classes that are equally likely under the
-fitted normal distribution, so each has expected count <span class="math inline">E_j=N/k</span>, where <span class="math inline">N</span> is the number of non-missing values. With
-<span class="math inline">O_j</span> the observed count in class <span class="math inline">j</span>:</p>
+fitted normal distribution, so each has expected count <span class="math inline">E_j=n/k</span>. With <span class="math inline">O_j</span> the observed count in class <span class="math inline">j</span>:</p>
 <p><span class="math display">P=\sum_{j=1}^{k}\frac{(O_j-E_j)^2}{E_j},\qquad
 k=\left\lceil2\,n^{2/5}\right\rceil,\qquad df=k-3</span></p>
-<p>Here <span class="math inline">n</span> is the number of rows of
-<code>df</code>, including missing values (Moore, 1986). Two degrees of
-freedom are subtracted for the estimated mean and SD.</p>
+<p><span class="math inline">k</span> is the number of classes that
+Moore (1986) recommends. Two degrees of freedom are subtracted for the
+estimated mean and SD; the exact p value lies between those for <span class="math inline">k-3</span> and <span class="math inline">k-1</span>
+degrees of freedom (Moore, 1986).</p>
 <p>With <code>file</code>, the results are also written to a
 <code>.log</code> file and an <code>.xlsx</code> file in which p values
 <span class="math inline">\le .05</span> are highlighted.</p>
@@ -491,6 +489,9 @@ empirical distributions. <em>The Annals of Mathematical Statistics,
 <p>Stephens, M. A. (1974). EDF statistics for goodness of fit and some
 comparisons. <em>Journal of the American Statistical Association,
 69</em>(347), 730–737. <a href="https://doi.org/10.1080/01621459.1974.10480196" class="external-link uri">https://doi.org/10.1080/01621459.1974.10480196</a></p>
+<p>Stephens, M. A. (1986). Tests based on EDF statistics. In R. B.
+D’Agostino &amp; M. A. Stephens (Eds.), <em>Goodness-of-fit
+techniques</em> (pp. 97–193). Marcel Dekker.</p>
 <p>Sturges, H. A. (1926). The choice of a class interval. <em>Journal of
 the American Statistical Association, 21</em>(153), 65–66. <a href="https://doi.org/10.1080/01621459.1926.10502161" class="external-link uri">https://doi.org/10.1080/01621459.1926.10502161</a></p>
 <p>Tabachnick, B. G., &amp; Fidell, L. S. (2013). <em>Using multivariate

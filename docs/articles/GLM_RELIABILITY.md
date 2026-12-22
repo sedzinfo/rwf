@@ -5,8 +5,9 @@
 This shows the output of reliability and validity functions from the
 package rwf. The functions include Cronbach’s alpha and its item-level
 diagnostics, a Multitrait-Multimethod (MTMM) matrix for convergent and
-discriminant validity, and variance-components-based reliability
-(Shrout-Fleiss) for person × item × time measurement designs.
+discriminant validity, and reliability from variance components
+(Cranford et al., 2006; Shrout & Lane, 2012) for designs in which people
+answer the same items at several time points.
 
 Installation instructions for rwf can be found
 [here](https://github.com/sedzinfo/rwf)
@@ -60,40 +61,52 @@ Good construct validity shows high monotrait-heteromethod correlations
 (convergence) and low heterotrait correlations of both kinds
 (discrimination).
 
-### Generalizability theory and Shrout-Fleiss reliability
+### Generalizability theory and the reliability of repeated measures
 
-When a measurement design has multiple facets of variation
-(e.g. multiple raters/items *and* multiple time points), classical
-reliability doesn’t distinguish between different *sources* of
-unreliability. Extracting **variance components** from a mixed model
-(person, item, time, and their interactions) lets you compute several
-distinct reliability coefficients (Shrout & Fleiss, 1979) tailored to
-how scores will actually be used — a single measurement vs. an average
-of several, at fixed vs. randomly-sampled time points.
+When people answer the same items at several time points, as in diary
+studies, classical reliability doesn’t distinguish between different
+*sources* of unreliability. A mixed model with person, item, time and
+their two-way interactions gives a **variance component** for each
+source, and the components give several reliability coefficients
+(Cranford et al., 2006; Shrout & Lane, 2012), one for each way the
+scores are used: one time point or the average of several, at fixed or
+random time points, or change within a person. With m items, k time
+points and the variance components of person \sigma^2_P, time
+\sigma^2_T, person by item \sigma^2\_{PI}, person by time \sigma^2\_{PT}
+and error \sigma^2_E:
+
+r\_{1f} = \frac{\sigma^2_P + \sigma^2\_{PI}/m}{\sigma^2_P +
+\sigma^2\_{PI}/m + \sigma^2_E/m}
+
+r\_{1r} = \frac{\sigma^2_P + \sigma^2\_{PI}/m}{\sigma^2_P +
+\sigma^2\_{PI}/m + \sigma^2_T + \sigma^2\_{PT} + \sigma^2_E/m}
+
+r\_{kf} = \frac{\sigma^2_P + \sigma^2\_{PI}/m}{\sigma^2_P +
+\sigma^2\_{PI}/m + \sigma^2_E/(km)}
+
+r\_{kr} = \frac{\sigma^2_P + \sigma^2\_{PI}/m}{\sigma^2_P +
+\sigma^2\_{PI}/m + \sigma^2_T/k + \sigma^2\_{PT}/k + \sigma^2_E/(km)}
+
+r_c = \frac{\sigma^2\_{PT}}{\sigma^2\_{PT} + \sigma^2_E/m}
+
+Fixed time points are the same for everyone, so the effects of time are
+not error. Random time points are a sample of possible ones, as when
+people are measured on different days, so the variance of time and of
+person by time is error. The items are fixed in all five, so the person
+by item variance is never error: r1f, r1r, rkf and rkr count it as true
+variance, and rc, which looks at change within persons, leaves it out.
 
 ------------------------------------------------------------------------
 
 ## Cronbach’s Alpha
 
-``` r
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``cm`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``.5``, ncol ``=`` ``6``, nrow ``=`` ``6``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``cm``)`` ``<-`` ``1`` ``df_items`` ``<-`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``cm``, nrows ``=`` ``1000``)``, ``0``)`` ``+`` ``5`
 
-set.seed(12345)
-cm <- matrix(.5, ncol = 6, nrow = 6)
-diag(cm) <- 1
-df_items <- round(generate_correlation_matrix(cm, nrows = 1000), 0) + 5
-```
-
-``` r
-
-psych::alpha(df_items)$total$raw_alpha
-```
+`psych``::`[`alpha`](https://rdrr.io/pkg/psych/man/alpha.html)`(``df_items``)``$``total``$``raw_alpha`
 
     ## [1] 0.8375375
 
-``` r
-
-compute_raw_alpha(df = df_items)
-```
+[`compute_raw_alpha`](https://sedzinfo.github.io/rwf/reference/compute_raw_alpha.md)`(``df ``=`` ``df_items``)`
 
     ## [1] 0.8375375
 
@@ -104,10 +117,7 @@ rather than via `psych`’s more elaborate internals.
 
 ### Item diagnostics
 
-``` r
-
-compute_alpha_diagnostics(df = df_items)
-```
+[`compute_alpha_diagnostics`](https://sedzinfo.github.io/rwf/reference/compute_alpha_diagnostics.md)`(``df ``=`` ``df_items``)`
 
     ##    item alpha.if.item.removed item.total.correlation item.total.correlation.r.drop
     ## X1   X1             0.8172775              0.7188293                     0.5813271
@@ -125,18 +135,12 @@ candidate for removal.
 
 ### Scale score mean and SD
 
-``` r
-
-compute_mean_sd_alpha(df_items)
-```
+[`compute_mean_sd_alpha`](https://sedzinfo.github.io/rwf/reference/compute_mean_sd_alpha.md)`(``df_items``)`
 
     ##       MEAN        SD
     ## 1 5.006833 0.7683419
 
-``` r
-
-compute_mean_sd_alpha(df_items, divisor = 100)
-```
+[`compute_mean_sd_alpha`](https://sedzinfo.github.io/rwf/reference/compute_mean_sd_alpha.md)`(``df_items``, divisor ``=`` ``100``)`
 
     ##      Mean         SD
     ## 1 0.30041 0.04610051
@@ -154,25 +158,15 @@ more named scales at once (with optional item reversal and bootstrap
 CIs), returning scale-level, item-level, and alpha-if-dropped tables
 together.
 
-``` r
+`key`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``f1 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"X1"``, ``"X2"``, ``"X3"``)``, f2 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"X4"``, ``"X5"``, ``"X6"``)``)`` ``result`` ``<-`` `[`report_alpha`](https://sedzinfo.github.io/rwf/reference/report_alpha.md)`(``df ``=`` ``df_items``, key ``=`` ``key``, check.keys ``=`` ``FALSE``, n.iter ``=`` ``2``)`
 
-key <- list(f1 = c("X1", "X2", "X3"), f2 = c("X4", "X5", "X6"))
-result <- report_alpha(df = df_items, key = key, check.keys = FALSE, n.iter = 2)
-```
-
-``` r
-
-result$result_total[, c("dimension", "items", "raw_alpha", "alpha_criterion")]
-```
+`result``$``result_total``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"dimension"``, ``"items"``, ``"raw_alpha"``, ``"alpha_criterion"``)``]`
 
     ##   dimension items raw_alpha     alpha_criterion
     ## 1        f1     3 0.7247834 Good and Acceptable
     ## 2        f2     3 0.7093562 Good and Acceptable
 
-``` r
-
-result$result_item_statistics[, c("dimension", "question", "raw_alpha")]
-```
+`result``$``result_item_statistics``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"dimension"``, ``"question"``, ``"raw_alpha"``)``]`
 
     ##   dimension question raw_alpha
     ## 1        f1       X1 0.7247834
@@ -191,24 +185,9 @@ verdict alongside the numeric alpha.
 `plot_mtmm` requires long-format data (one row per subject per method)
 with the same trait items repeated under each method.
 
-``` r
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``population_model`` ``<-`` ``"t1=~x1+.9*x2+.9*x3`` `` t2=~x4+.9*x5+.9*x6`` `` t3=~x7+.9*x8+.9*x9"`` ``model_data`` ``<-`` ``lavaan``::`[`simulateData`](https://rdrr.io/pkg/lavaan/man/simulateData.html)`(``population_model``, sample.nobs ``=`` ``1000``)`` ``model_data`` ``<-`` ``model_data``[`[`sample`](https://rdrr.io/r/base/sample.html)`(``1``:``1000``, ``1000``, ``TRUE``)``, ``]`` ``model_data`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(``model_data``, ``model_data``, ``model_data``)`` ``model_data``$``method`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``"m1"``, ``1000``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``"m2"``, ``1000``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``"m3"``, ``1000``)``)`` ``model_data``$``id`` ``<-`` `[`rep`](https://rdrr.io/r/base/rep.html)`(``1``:``1000``, ``3``)`` ``key_mtmm`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``t1 ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"x"``, ``1``:``3``)``, t2 ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"x"``, ``4``:``6``)``, t3 ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"x"``, ``7``:``9``)``)`
 
-set.seed(12345)
-population_model <- "t1=~x1+.9*x2+.9*x3
-                     t2=~x4+.9*x5+.9*x6
-                     t3=~x7+.9*x8+.9*x9"
-model_data <- lavaan::simulateData(population_model, sample.nobs = 1000)
-model_data <- model_data[sample(1:1000, 1000, TRUE), ]
-model_data <- rbind(model_data, model_data, model_data)
-model_data$method <- c(rep("m1", 1000), rep("m2", 1000), rep("m3", 1000))
-model_data$id <- rep(1:1000, 3)
-key_mtmm <- list(t1 = paste0("x", 1:3), t2 = paste0("x", 4:6), t3 = paste0("x", 7:9))
-```
-
-``` r
-
-plot_mtmm(df = model_data, key = key_mtmm, method = "method", subject = "id")
-```
+[`plot_mtmm`](https://sedzinfo.github.io/rwf/reference/plot_mtmm.md)`(``df ``=`` ``model_data``, key ``=`` ``key_mtmm``, method ``=`` ``"method"``, subject ``=`` ``"id"``)`
 
 ![](GLM_RELIABILITY_files/figure-html/mtmm_plot-1.png)
 
@@ -223,78 +202,69 @@ variance in this simulation.
 syntax, for fitting a formal confirmatory model on the same trait
 structure:
 
-``` r
-
-cat(key_to_cfa_model(key_mtmm))
-```
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`key_to_cfa_model`](https://sedzinfo.github.io/rwf/reference/key_to_cfa_model.md)`(``key_mtmm``)``)`
 
     ## t1 =~ x1+x2+x3 
     ##  t2 =~ x4+x5+x6 
     ##  t3 =~ x7+x8+x9
 
-## Variance Components and Shrout-Fleiss Reliability
+## Variance Components and the Reliability of Repeated Measures
 
 `extract_components` pulls variance components out of a
-[`mixlm::lm`](https://rdrr.io/pkg/mixlm/man/lm.html) mixed model
-(person, item, time, and their interactions specified with `r(...)`),
-reporting each component’s percentage of total variance.
+[`mixlm::lm`](https://rdrr.io/pkg/mixlm/man/lm.html) mixed model whose
+effects are random (`r(...)`), reporting each component’s percentage of
+total variance. Here 20 people answer 3 items at 4 time points. For
+`compute_shrout` the model needs all six effects: person, item, time and
+their three two-way interactions, written as every pair of the three
+crossed. Without one of them, such as time by item, that effect merges
+into the error, which changes all the components and so the
+coefficients.
 
-``` r
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``design`` ``<-`` `[`expand.grid`](https://rdrr.io/r/base/expand.grid.html)`(``time ``=`` ``1``:``4``, item ``=`` ``1``:``3``, person ``=`` ``1``:``20``)`` ``# stable differences between people`` ``person`` ``<-`` ``stats``::`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n ``=`` ``20``)`` ``# people change differently over time`` ``person_time`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``stats``::`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n ``=`` ``80``, sd ``=`` ``0.7``)``, nrow ``=`` ``20``)`` ``# people answer the items differently`` ``person_item`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``stats``::`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n ``=`` ``60``, sd ``=`` ``0.4``)``, nrow ``=`` ``20``)`` ``# the items change differently over time`` ``time_item`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``stats``::`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n ``=`` ``12``, sd ``=`` ``0.3``)``, nrow ``=`` ``4``)`` ``response`` ``<-`` ``person``[``design``$``person``]`` ``+`` ``0.5`` ``*`` ``design``$``time`` ``+`` ``0.3`` ``*`` ``design``$``item`` ``+`` `` ``person_time``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``design``$``person``, ``design``$``time``)``]`` ``+`` `` ``person_item``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``design``$``person``, ``design``$``item``)``]`` ``+`` `` ``time_item``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``design``$``time``, ``design``$``item``)``]`` ``+`` `` ``stats``::`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n ``=`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``x ``=`` ``design``)``, sd ``=`` ``0.5``)`` ``design`` ``<-`` `[`change_data_type`](https://sedzinfo.github.io/rwf/reference/change_data_type.md)`(``df ``=`` ``design``, type ``=`` ``"factor"``)`` ``design``$``response`` ``<-`` ``response`` ``model_vc`` ``<-`` ``mixlm``::`[`lm`](https://rdrr.io/pkg/mixlm/man/lm.html)`(`` `` formula ``=`` ``response`` ``~`` ``r``(``time``)`` ``*`` ``r``(``person``)`` ``+`` ``r``(``item``)`` ``*`` ``r``(``person``)`` ``+`` ``r``(``time``)`` ``*`` ``r``(``item``)``,`` `` data ``=`` ``design`` ``)`` ``result_vc`` ``<-`` `[`extract_components`](https://sedzinfo.github.io/rwf/reference/extract_components.md)`(``model ``=`` ``model_vc``)`` ``result_vc``$``components`
 
-design <- expand.grid(time = 1:3, item = 1:3, person = 1:10)
-design <- change_data_type(design, type = "factor")
-design$response <- rowSums(change_data_type(design[, 1:2], type = "numeric")) + rnorm(90, 0, 0.1)
-model_vc <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person), data = design)
-result_vc <- extract_components(model_vc)
-result_vc$components
-```
+    ##     component         VC vc_percent
+    ## 1        time 0.39985325  16.345354
+    ## 2      person 0.83148578  33.989794
+    ## 3        item 0.12830484   5.244894
+    ## 4 time:person 0.64607819  26.410632
+    ## 5 person:item 0.15156499   6.195732
+    ## 6   time:item 0.06070974   2.481716
+    ## 7   Residuals 0.22828392   9.331878
 
-    ##     component            VC   vc_percent
-    ## 1        time  1.0724072562 50.784203370
-    ## 2      person  0.0004681186  0.022167913
-    ## 3        item  1.0302981750 48.790113785
-    ## 4 time:person -0.0001423573  0.006741379
-    ## 5 person:item -0.0003358241  0.015903061
-    ## 6   Residuals  0.0080428214  0.380870492
-
-``` r
-
-result_vc$plot
-```
+`result_vc``$``plot`
 
 ![](GLM_RELIABILITY_files/figure-html/variance_components-1.png)
 
 `compute_shrout` then converts these variance components into the five
-Shrout-Fleiss reliability coefficients:
+reliability coefficients of the formulas above, with m = 3 items and k =
+4 time points:
 
-``` r
+`vc`` ``<-`` ``stats``::`[`setNames`](https://rdrr.io/r/stats/setNames.html)`(``object ``=`` ``result_vc``$``components``$``VC``, nm ``=`` ``result_vc``$``components``$``component``)`` `[`compute_shrout`](https://sedzinfo.github.io/rwf/reference/compute_shrout.md)`(`` `` sperson ``=`` ``vc``[[``"person"``]``]``, spersonitem ``=`` ``vc``[[``"person:item"``]``]``, stime ``=`` ``vc``[[``"time"``]``]``,`` `` spersontime ``=`` ``vc``[[``"time:person"``]``]``, serror ``=`` ``vc``[[``"Residuals"``]``]``, m ``=`` ``3``, k ``=`` ``4`` ``)`
 
-vc <- result_vc$components
-compute_shrout(
-  sperson = vc[vc$component == "person", "VC"],
-  spersonitem = vc[vc$component == "item:person", "VC"],
-  stime = vc[vc$component == "time", "VC"],
-  spersontime = vc[vc$component == "time:person", "VC"],
-  serror = vc[vc$component == "Residuals", "VC"],
-  m = 3, k = 3
-)
-```
+    ##   measure    result                                                                        description
+    ## 1     r1f 0.9205777        Reliability (between persons) of the m-item average at one fixed time point
+    ## 2     r1r 0.4401161       Reliability (between persons) of the m-item average at one random time point
+    ## 3     rkf 0.9788868  Reliability (between persons) of the average over m items and k fixed time points
+    ## 4     rkr 0.7587070 Reliability (between persons) of the average over m items and k random time points
+    ## 5      rc 0.8946310                                             Reliability (within persons) of change
 
-    ##   measure      result                                                                                  description
-    ## 1     r1f -0.05607748                  Reliability (between persons) of the m-item average at one fixed time point
-    ## 2     r1r -0.05607748                 Reliability (between persons) of the m-item average at one random time point
-    ## 3      rc -0.05607748                                                       Reliability (within persons) of change
-    ## 4     rkf -0.05607748 Reliability (between persons) of average measures taken over fixed m items and fixed k times
-    ## 5     rkr -0.05607748           Reliability (between persons) of the average over m items and k random time points
+[`psych::multilevel.reliability`](https://rdrr.io/pkg/psych/man/multilevel.reliability.html)
+gives the same rkf, r1r, rkr and rc from the same answers in wide form,
+one row per person and time point. It does not report r1f, which is rkf
+with k = 1.
 
-- **r1f/r1r**: reliability of a *single* measurement, at fixed
-  vs. random time points.
-- **rkf/rkr**: reliability of scores *averaged* over `m` items and `k`
-  time points — always at least as high as the single-measurement
-  coefficients, since averaging reduces error.
-- **rc**: reliability of *change* across time — a different question
-  from the others (how confidently can you say a person’s score has
-  changed?), directly tied to the person×time interaction variance.
+`wide`` ``<-`` ``stats``::`[`reshape`](https://rdrr.io/r/stats/reshape.html)`(`` `` data ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` person ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``x ``=`` ``design``$``person``)``, time ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``x ``=`` ``design``$``time``)``,`` `` item ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``x ``=`` ``design``$``item``)``, response ``=`` ``design``$``response`` `` ``)``,`` `` idvar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"person"``, ``"time"``)``, timevar ``=`` ``"item"``, direction ``=`` ``"wide"`` ``)`` ``psych_vc`` ``<-`` ``psych``::`[`multilevel.reliability`](https://rdrr.io/pkg/psych/man/multilevel.reliability.html)`(`` `` x ``=`` ``wide``, grp ``=`` ``"person"``, Time ``=`` ``"time"``, items ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"response.1"``, ``"response.2"``, ``"response.3"``)``,`` `` lmer ``=`` ``FALSE``, lme ``=`` ``FALSE``, alpha ``=`` ``FALSE``, plot ``=`` ``FALSE`` ``)`` `[`unlist`](https://rdrr.io/r/base/unlist.html)`(``x ``=`` ``psych_vc``[`[`c`](https://rdrr.io/r/base/c.html)`(``"RkF"``, ``"R1R"``, ``"RkR"``, ``"Rc"``)``]``)`
+
+    ##       RkF       R1R       RkR        Rc 
+    ## 0.9788868 0.4401161 0.7587070 0.8946310
+
+- **r1f/r1r**: reliability of the 3-item average at *one* time point,
+  fixed or random.
+- **rkf/rkr**: reliability of the average over 3 items and 4 time
+  points: higher than at one time point, since averaging reduces error.
+- **rc**: reliability of *change* within a person over time, a different
+  question from the others (can the scale detect that a person’s score
+  changed?), tied to the person by time variance.
 
 ------------------------------------------------------------------------
 
@@ -306,7 +276,7 @@ level; `plot_mtmm`/`key_to_cfa_model` extend reliability into a full
 construct-validity design distinguishing convergent from discriminant
 validity; and `extract_components`/`compute_shrout` bring in
 generalizability theory for measurement designs with multiple facets of
-variation (raters, items, and time), producing reliability coefficients
+variation (items and time points), producing reliability coefficients
 tailored to exactly how the scores will be used.
 
 ------------------------------------------------------------------------

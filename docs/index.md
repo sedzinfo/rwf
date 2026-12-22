@@ -41,13 +41,7 @@ installs the packages rwf needs.
 
 #### From R-universe (recommended)
 
-``` r
-
-install.packages(
-  "rwf",
-  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
-)
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"rwf"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
 
 [R-universe](https://sedzinfo.r-universe.dev/rwf) builds rwf from this
 repository after every change, ready to install on Windows, macOS and
@@ -55,11 +49,7 @@ Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-``` r
-
-install.packages("pak")   # once
-pak::pak("sedzinfo/rwf/rwf")
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/rwf/rwf"``)`
 
 #### From the release tarball
 
@@ -67,11 +57,7 @@ The [latest
 release](https://github.com/sedzinfo/rwf/releases/tag/latest) has the
 source tarball and the PDF manual, rebuilt from `main` on every change:
 
-``` r
-
-install.packages("pak")   # once
-pak::pak("url::https://github.com/sedzinfo/rwf/releases/download/latest/rwf_0.1.0.tar.gz")
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/rwf/releases/download/latest/rwf_0.1.0.tar.gz"``)`
 
 #### From a clone of the repository
 
@@ -89,25 +75,13 @@ git clone https://github.com/sedzinfo/rwf.git
 
 **3. Install the package from the clone:**
 
-``` r
-
-install.packages("pak")   # once
-pak::local_install("path/to/rwf/rwf")
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/rwf/rwf"``)`
 
 To update it later, run `git pull` in the clone, and install again.
 
 ## Usage
 
-``` r
-
-library(rwf)
-x <- df_insurance[, c("age", "bmi", "charges")]
-correlations <- report_correlation(x, scatterplot = FALSE)
-correlations$r_lower   # also the p values, confidence intervals, sample sizes, ...
-report_correlation(x, scatterplot = FALSE, file = "correlations")
-# saves the tables in correlations.xlsx and the plot in correlations_corrplot.pdf
-```
+[`library`](https://rdrr.io/r/base/library.html)`(`[`rwf`](https://sedzinfo.github.io/rwf/)`)`` ``x`` ``<-`` ``df_insurance``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"bmi"``, ``"charges"``)``]`` ``correlations`` ``<-`` `[`report_correlation`](https://sedzinfo.github.io/rwf/reference/report_correlation.md)`(``x``, scatterplot ``=`` ``FALSE``)`` ``correlations``$``r_lower`` ``# also the p values, confidence intervals, sample sizes, ...`` `[`report_correlation`](https://sedzinfo.github.io/rwf/reference/report_correlation.md)`(``x``, scatterplot ``=`` ``FALSE``, file ``=`` ``"correlations"``)`` ``# saves the tables in correlations.xlsx and the plot in correlations_corrplot.pdf`
 
 Most `report_*` functions take a `file` argument in the same way. Every
 function has a [help page](https://sedzinfo.github.io/rwf/reference/)

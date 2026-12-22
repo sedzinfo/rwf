@@ -20,12 +20,13 @@ result_confusion_performance(
 
 - observed:
 
-  Vector of observed outcomes. These are the true class labels.
+  vector of observed outcomes with two classes
 
 - predicted:
 
-  Vector of predicted outcome probabilities. These are the predicted
-  probabilities for the positive class.
+  vector of predicted probabilities of the class that comes last when
+  the classes are sorted, such as 1 of 0 and 1, or the second level of a
+  factor
 
 - step:
 
@@ -34,13 +35,11 @@ result_confusion_performance(
 
 - base_size:
 
-  Integer value representing the base font size for the plot. Defaults
-  to 10.
+  base font size of the plots
 
 - title:
 
-  String representing the title of the plot. Defaults to an empty
-  string.
+  text added after "ROC" in the titles of the plots
 
 ## Value
 
