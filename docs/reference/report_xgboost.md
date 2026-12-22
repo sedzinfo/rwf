@@ -1,10 +1,10 @@
-# Report for xgboost::xgb.train
+# Report an xgboost model
 
 Reports a model from
-[`xgboost::xgb.train`](https://rdrr.io/pkg/xgboost/man/xgb.train.html):
+[`xgboost::xgb.train()`](https://rdrr.io/pkg/xgboost/man/xgb.train.html):
 feature importance, tree structure, the training log and, with
-validation data, prediction accuracy, and writes them to PDF and Excel
-files unless `file` is `NULL`.
+validation data, the predictions and their accuracy, and writes them to
+PDF and Excel files unless `file` is `NULL`.
 
 ## Usage
 
@@ -26,79 +26,109 @@ report_xgboost(
 
 - model:
 
-  object from xgboost::xgb.train
+  booster from
+  [`xgboost::xgb.train()`](https://rdrr.io/pkg/xgboost/man/xgb.train.html)
 
 - validation_data:
 
-  validation data
+  data frame with the outcome and the predictors to score the model on,
+  or `NULL`
 
 - label:
 
-  outcome variable name
+  name of the outcome column of `validation_data`
 
 - file:
 
-  output filename
+  output filename without extension, or `NULL` for no files
 
 - w:
 
-  width of pdf file
+  width of the pdf file in inches
 
 - h:
 
-  height of pdf file
+  height of the pdf file in inches
 
 - base_size:
 
-  base font size
+  base font size of the plots
 
 - title:
 
-  plot title
+  text added to the plot titles and to the name of the pdf file
 
 - fast:
 
-  if TRUE error values are not saved in output
+  if `TRUE`, the Excel file has no Evaluation Log sheet
 
 ## Value
 
-Invisibly, a list with
+list, returned invisibly, with
 
 - plots:
 
-  ggplot objects: `regression` (observed vs predicted on the validation
-  data), `performance` (cut-point diagnostics, not for regression
-  objectives), `depth`, `cover`, `weight` (tree structure), `error`
-  (training log) and `importance`.
+  `regression`, the list of
+  [`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)
+  with observed against predicted on the validation data; `performance`,
+  the list of
+  [`result_confusion_performance`](https://sedzinfo.github.io/rwf/reference/result_confusion_performance.md)
+  (not for regression objectives); and the ggplot objects `depth`,
+  `cover`, `weight` (tree structure), `error` (training log) and
+  `importance`
 
 - result:
 
   tables: `importance` (from
-  [`xgboost::xgb.importance`](https://rdrr.io/pkg/xgboost/man/xgb.importance.html)),
+  [`xgboost::xgb.importance()`](https://rdrr.io/pkg/xgboost/man/xgb.importance.html)),
   `parameters` (hyperparameters), `model_call`, `evaluation_log`,
-  `model_summary` (objective, boosting rounds, number of features, and
-  with early stopping the best iteration and score). With validation
-  data, there is also `validation_metrics` (regression: N, RMSE, MAE,
-  mean error, R squared; binary classification: N, AUC, log loss and
-  accuracy at a 0.5 cut-off).
+  `model_summary` (objective, boosting rounds, number of features and,
+  with early stopping, the best iteration and score) and, with
+  validation data, `validation_metrics` (regression: N, RMSE, MAE, mean
+  error, R squared; binary classification: N, AUC, log loss and accuracy
+  at a 0.5 cut-off)
 
 - observed, predicted:
 
-  validation outcome and predictions (`NULL` without `validation_data`).
+  validation outcome and predictions, `NULL` without `validation_data`
 
 - feature_names:
 
-  the model's features, in the model's order.
+  the model's features, in the model's order
 
 ## Details
 
-Works with xgboost 3, which stores the call, parameters and evaluation
-log as attributes of the model, and with older versions that store them
-as list elements. Validation predictions use the model's own feature
-order. When `file` is given, the plots are written to `<file>.pdf` and
-the tables to `<file>.xlsx` (sheets: confusion matrix for
-classification, Model Summary, Validation Metrics, Feature Importance,
-Hyperparameters and, unless `fast = TRUE`, Evaluation Log).
+Works with xgboost 3, which keeps the call, the parameters and the
+evaluation log as attributes of the model, and with older versions,
+which keep them as list elements. The predictors of `validation_data`
+are passed to the model in its own feature order. A model trained on a
+matrix without column names has no feature names: then the columns of
+`validation_data` other than `label` are its predictors, in their order,
+and there must be as many as the model has features. Without
+`validation_data`, such a model's features are named f0, f1, ..., as
+[`xgboost::xgb.importance()`](https://rdrr.io/pkg/xgboost/man/xgb.importance.html)
+names them.
+
+For a regression objective, with \\y_i\\ the observed and \\\hat{y}\_i\\
+the predicted value of the \\n\\ pairs without a missing value, the
+validation metrics are \$\$RMSE = \sqrt{\frac{1}{n} \sum\_{i=1}^{n}
+(\hat{y}\_i - y_i)^2}, \quad MAE = \frac{1}{n} \sum\_{i=1}^{n}
+\|\hat{y}\_i - y_i\|\$\$ the mean error \\\frac{1}{n} \sum\_{i=1}^{n}
+(\hat{y}\_i - y_i)\\, and as R squared the squared correlation of \\y\\
+and \\\hat{y}\\. For an outcome coded 0/1 and predicted as probabilities
+\\p_i\\, kept between \\10^{-15}\\ and \\1 - 10^{-15}\\, they are the
+AUC of [`pROC::auc()`](https://rdrr.io/pkg/pROC/man/auc.html), the log
+loss \$\$-\frac{1}{n} \sum\_{i=1}^{n} \left\[ y_i \log p_i + (1 - y_i)
+\log(1 - p_i) \right\]\$\$ and the accuracy at a cut-off of 0.5,
+\\\frac{1}{n} \sum\_{i=1}^{n} I(c_i = y_i)\\, where \\c_i\\ is 1 when
+\\p_i \ge 0.5\\ and 0 otherwise.
+
+When `file` is given, the plots are written to `<file>_<title>.pdf`
+(`<file>_.pdf` with the default title) and the tables to `<file>.xlsx`,
+with the sheets Confusion Matrix (classification, at the cut point that
+[`result_confusion_performance`](https://sedzinfo.github.io/rwf/reference/result_confusion_performance.md)
+chooses), Model Summary, Validation Metrics, Feature Importance,
+Hyperparameters and, unless `fast = TRUE`, Evaluation Log.
 
 ## Examples
 

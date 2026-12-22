@@ -79,6 +79,11 @@ git clone https://github.com/sedzinfo/rwf.git
 
 To update it later, run `git pull` in the clone, and install again.
 
+To run the tests, you also need the optional packages, such as pdftools
+and testthat. From the root of the clone, run `Rscript dependencies.R`:
+it installs every package that rwf and its tests use and reinstalls any
+that don’t load.
+
 ## Usage
 
 [`library`](https://rdrr.io/r/base/library.html)`(`[`rwf`](https://sedzinfo.github.io/rwf/)`)`` ``x`` ``<-`` ``df_insurance``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"bmi"``, ``"charges"``)``]`` ``correlations`` ``<-`` `[`report_correlation`](https://sedzinfo.github.io/rwf/reference/report_correlation.md)`(``x``, scatterplot ``=`` ``FALSE``)`` ``correlations``$``r_lower`` ``# also the p values, confidence intervals, sample sizes, ...`` `[`report_correlation`](https://sedzinfo.github.io/rwf/reference/report_correlation.md)`(``x``, scatterplot ``=`` ``FALSE``, file ``=`` ``"correlations"``)`` ``# saves the tables in correlations.xlsx and the plot in correlations_corrplot.pdf`

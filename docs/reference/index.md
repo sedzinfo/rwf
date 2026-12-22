@@ -64,6 +64,8 @@
   : Compute r power curve
 - [`compute_power_r_matrix()`](https://sedzinfo.github.io/rwf/reference/compute_power_r_matrix.md)
   : Compute power curves for a correlation matrix
+- [`compute_proportion_accurate()`](https://sedzinfo.github.io/rwf/reference/compute_proportion_accurate.md)
+  : Compute accuracy and Cohen's kappa
 - [`compute_raw_alpha()`](https://sedzinfo.github.io/rwf/reference/compute_raw_alpha.md)
   : Cronbach's alpha (raw)
 - [`compute_residual_stats()`](https://sedzinfo.github.io/rwf/reference/compute_residual_stats.md)
@@ -214,7 +216,7 @@
 - [`report_wtests()`](https://sedzinfo.github.io/rwf/reference/report_wtests.md)
   : Run Pairwise Wilcoxon Tests and Return a Reporting Table
 - [`report_xgboost()`](https://sedzinfo.github.io/rwf/reference/report_xgboost.md)
-  : Report for xgboost::xgb.train
+  : Report an xgboost model
 
 ## Strings
 
@@ -297,7 +299,7 @@
 - [`comparison_combinations()`](https://sedzinfo.github.io/rwf/reference/comparison_combinations.md)
   : All pairwise column name combinations
 - [`confusion()`](https://sedzinfo.github.io/rwf/reference/confusion.md)
-  : Create a confusion matrix from observed and predicted vectors
+  : Create a confusion matrix
 - [`confusion_matrix_percent()`](https://sedzinfo.github.io/rwf/reference/confusion_matrix_percent.md)
   : Confusion matrix with row and column percent
 - [`convert_excel_unix_timestamp()`](https://sedzinfo.github.io/rwf/reference/convert_excel_unix_timestamp.md)
@@ -361,8 +363,6 @@
   : Compare logistic regression models
 - [`output_separator()`](https://sedzinfo.github.io/rwf/reference/output_separator.md)
   : Print a formatted console output block with separators
-- [`proportion_accurate()`](https://sedzinfo.github.io/rwf/reference/proportion_accurate.md)
-  : Proportion overall accuracy of a confusion matrix
 - [`questions_by_keys()`](https://sedzinfo.github.io/rwf/reference/questions_by_keys.md)
   : Convert a key vector to a list of question indices by dimension
 - [`questions_dimensions_dataframe()`](https://sedzinfo.github.io/rwf/reference/questions_dimensions_dataframe.md)

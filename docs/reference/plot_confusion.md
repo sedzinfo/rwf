@@ -1,8 +1,7 @@
 # Plot confusion matrix
 
-This function creates a confusion matrix plot with observed and
-predicted outcomes,including row and column percentages,and various
-accuracy metrics.
+Plots the counts of a confusion matrix as tiles, with the accuracy and
+Cohen's kappa in the caption.
 
 ## Usage
 
@@ -14,23 +13,19 @@ plot_confusion(observed, predicted, base_size = 10, title = "")
 
 - observed:
 
-  Vector of observed outcomes. This can be numeric or factor values
-  representing the true class labels.
+  vector of observed classes, numbers, text or a factor
 
 - predicted:
 
-  Vector of predicted outcomes. This should have the same length as the
-  observed vector and represent the predicted class labels.
+  vector of predicted classes, as long as `observed`
 
 - base_size:
 
-  Integer value representing the base font size for the plot. Defaults
-  to 10.
+  base font size of the plot
 
 - title:
 
-  String representing the title of the plot. Defaults to an empty
-  string.
+  text added to the plot title
 
 ## Value
 
@@ -38,22 +33,16 @@ ggplot object
 
 ## Details
 
-This function generates a confusion matrix plot using ggplot2. It
-provides a visual representation of the confusion matrix with observed
-outcomes on the x-axis and predicted outcomes on the y-axis. The cells
-of the matrix are filled with the count of observations and annotated
-with the corresponding values.
-
-The plot also includes various accuracy metrics in the caption,such as:
-
-- Overall Accuracy: Proportion of correctly classified observations
-  (diagonal elements).
-
-- Off-diagonal Accuracy: Proportion of observations on the diagonal or
-  next to it, one class away.
-
-- Cohen's Kappa (Unweighted,Linear,and Squared): Measures the agreement
-  between observed and predicted outcomes.
+The tiles hold the counts of
+[`confusion`](https://sedzinfo.github.io/rwf/reference/confusion.md),
+with the observed classes along the top and the predicted classes along
+the side. The caption gives the number of pairs without a missing value
+and the five measures of
+[`compute_proportion_accurate`](https://sedzinfo.github.io/rwf/reference/compute_proportion_accurate.md),
+rounded to two decimals: the accuracy, the share of predictions at most
+one class away from the observed class ("Accuracy with off diagonals"),
+and Cohen's kappa unweighted, with linear weights and with squared
+weights.
 
 ## Examples
 

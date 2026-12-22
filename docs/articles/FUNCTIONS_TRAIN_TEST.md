@@ -17,7 +17,7 @@ The code can be found
 
 ## Plot Receiver Operating Characteristic ROC Curve
 
-`# Observed vector binary`` ``observed``<-`[`round`](https://rdrr.io/r/base/Round.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``100``,m``=``0``,sd``=``.5``)``)``)`` ``# Predicted vector continuous`` ``predicted``<-`[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``100``,m``=``0``,sd``=``.5``)``)`` `[`plot_roc`](https://sedzinfo.github.io/rwf/reference/plot_roc.md)`(``observed``=``observed``,predicted``=``predicted``)`
+`# Observed vector binary`` ``observed`` ``<-`` `[`rbinom`](https://rdrr.io/r/stats/Binomial.html)`(``n ``=`` ``100``, size ``=`` ``1``, prob ``=`` ``0.5``)`` ``# Predicted vector continuous`` ``predicted`` ``<-`` `[`runif`](https://rdrr.io/r/stats/Uniform.html)`(``n ``=`` ``100``)`` `[`plot_roc`](https://sedzinfo.github.io/rwf/reference/plot_roc.md)`(``observed``=``observed``,predicted``=``predicted``)`
 
 ![](FUNCTIONS_TRAIN_TEST_files/figure-html/plot_roc-1.png)![](FUNCTIONS_TRAIN_TEST_files/figure-html/plot_roc-2.png)
 
@@ -287,7 +287,7 @@ Scale all data between 0 and 1
 
 ## Proportion Accurate
 
-[`proportion_accurate`](https://sedzinfo.github.io/rwf/reference/proportion_accurate.md)`(``observed``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``4``,``5``,``10``)``,predicted``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``4``,``5``,``11``)``)`
+[`compute_proportion_accurate`](https://sedzinfo.github.io/rwf/reference/compute_proportion_accurate.md)`(``observed``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``4``,``5``,``10``)``,predicted``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``4``,``5``,``11``)``)`
 
     ##   cm_diagonal cm_off_diagonal kappa_unweighted kappa_linear kappa_squared
     ## 1   0.8333333               1        0.8064516    0.9285714     0.9801325

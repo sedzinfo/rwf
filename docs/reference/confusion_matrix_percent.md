@@ -13,11 +13,11 @@ confusion_matrix_percent(observed, predicted)
 
 - observed:
 
-  Vector of observed variables. These are the true class labels.
+  vector of observed classes, the true class labels
 
 - predicted:
 
-  Vector of predicted variables. These are the predicted class labels.
+  vector of predicted classes
 
 ## Value
 
