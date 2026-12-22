@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_RELIABILITY.R
 \name{report_alpha}
 \alias{report_alpha}
-\title{Cronbach's alpha reliability report for multiple scales}
+\title{Report Cronbach's alpha for one or more scales}
 \usage{
 report_alpha(
   df,
@@ -16,62 +16,51 @@ report_alpha(
 )
 }
 \arguments{
-\item{df}{A data frame containing all item columns.}
+\item{df}{data frame with the item columns}
 
-\item{key}{A named list where each name is a scale label and each element
-is a character vector of item column names belonging to that scale,
-e.g. \code{list(f1 = c("X1","X2","X3"))}. When \code{NULL} (default)
-all columns in \code{df} are treated as a single scale named
-\code{"dimension"}.}
+\item{key}{named list of scales, each a character vector of item column names, such as
+\code{list(f1 = c("X1", "X2", "X3"))}; \code{NULL} makes all columns one scale named \code{"dimension"}}
 
-\item{questions}{A named list (same structure as \code{key}) of question
-label strings to append to item names in the output tables. When
-\code{NULL} (default) only column names are used.}
+\item{questions}{named list like \code{key} with the question text of each item, added to the item
+names in the output; \code{NULL} uses the column names only}
 
-\item{reverse}{A named list (same structure as \code{key}) of numeric sign
-vectors (\code{1} = keep, \code{-1} = reverse) passed to
-\code{psych::reverse.code()}. When \code{NULL} (default) no reversal is
-applied.}
+\item{reverse}{named list like \code{key} with 1 (keep) or -1 (reverse) for each item, passed to
+\code{psych::reverse.code()}; \code{NULL} reverses no item}
 
-\item{mini}{Numeric scalar specifying the minimum possible scale rating
-used for item reversal. When \code{NULL} (default) the empirical minimum
-is used.}
+\item{mini}{lowest possible rating, used to reverse items; \code{NULL} uses the lowest rating each
+item has in the data}
 
-\item{maxi}{Numeric scalar specifying the maximum possible scale rating
-used for item reversal. When \code{NULL} (default) the empirical maximum
-is used.}
+\item{maxi}{highest possible rating, used to reverse items; \code{NULL} uses the highest rating each
+item has in the data}
 
-\item{file}{Character string naming the output Excel file (without
-extension). When \code{NULL} (default) no file is written. The workbook
-contains four sheets: total statistics, bootstrap CIs (if requested),
-item statistics, and alpha-if-item-removed.}
+\item{file}{output filename, without extension, of a workbook with the sheets total statistics,
+bootstrap (with \code{n.iter > 1}), item statistics, if dropped and call; \code{NULL} writes no file}
 
-\item{...}{Additional arguments passed to \code{psych::alpha()}, such as
-\code{cumulative}, \code{n.iter} (bootstrap iterations), or
-\code{check.keys}.}
+\item{...}{arguments passed to \code{psych::alpha()}, such as \code{cumulative}, \code{n.iter} (the
+number of bootstrap samples) or \code{check.keys}}
 }
 \value{
-A named list with the following elements:
-  \describe{
-    \item{result_total}{Scale-level statistics including raw alpha, standardized
-      alpha, Guttman's Lambda 6, average inter-item correlation, signal-to-noise
-      ratio, mean, SD, Kaiser criterion, and alpha classification.}
-    \item{result_boot}{Bootstrap confidence intervals for alpha (only populated
-      when \code{n.iter > 1} is passed via \code{...}).}
-    \item{result_item_statistics}{Item-level statistics including corrected and
-      uncorrected item-total correlations, item mean and SD, and response
-      frequencies.}
-    \item{result_dropped}{Alpha-if-item-removed statistics for each item within
-      each scale.}
-  }
+list of \code{result_total} (the statistics, Kaiser criterion and alpha class of each
+  scale, with the bootstrap percentiles when \code{n.iter > 1}), \code{result_boot} (the statistics
+  of each bootstrap sample, one row per sample; empty without \code{n.iter > 1}),
+  \code{result_item_statistics} (the statistics and answer frequencies of each item) and
+  \code{result_dropped} (the scale statistics with each item left out)
 }
 \description{
-Computes Cronbach's alpha and a comprehensive set of
-  item-level reliability statistics for one or more scales using
-  \code{psych::alpha()}. Supports item reversal, bootstrap confidence
-  intervals, and optional Excel export. Scales are classified by their
-  alpha value (Unacceptable < 0.60, Acceptable 0.60–0.70, Good and
-  Acceptable 0.70–0.80, Good 0.80–0.90, Excellent > 0.90).
+Computes Cronbach's alpha and item statistics for one or more scales with \code{psych::alpha()}.
+}
+\details{
+Cronbach's alpha of \eqn{k} items with covariance matrix \eqn{C} is
+  \deqn{\alpha = \frac{k}{k - 1}\left(1 - \frac{\mathrm{tr}(C)}{\sum_{j}\sum_{l} C_{jl}}\right)}
+  Items can be reversed with \code{psych::reverse.code()} first. With \code{n.iter > 1} in \code{...},
+  \code{psych::alpha()} draws \code{n.iter} bootstrap samples, and the total statistics get the 2.5th,
+  50th and 97.5th percentiles of their alphas: a 95\% percentile interval and its median.
+  Scales with fewer than two items are skipped. The Kaiser criterion is the number of eigenvalues
+  of the item correlation matrix above 1. Each scale is classified by its alpha after George and
+  Mallery (2003): Excellent .90 or more, Good .80 to .90, Acceptable .70 to .80, Questionable .60 to
+  .70, Poor .50 to .60 and Unacceptable below .50; an alpha on a boundary gets the higher class. In
+  the workbook, red marks alphas below .70, the lowest Acceptable alpha, and, on the if dropped
+  sheet, an alpha without the item that is higher than the alpha of the scale.
 }
 \examples{
 # psych::alpha bootstraps (n.iter) with parallel::mclapply, which set.seed() alone
@@ -81,7 +70,7 @@ set.seed(12345)
 df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
 correlation_matrix <- as.matrix(df)
 diag(correlation_matrix) <- 1
-df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
+df <- round(generate_correlation_matrix(correlation_matrix = correlation_matrix, nrows = 1000), 0) + 5
 key <- list(
   f1 = c("X1", "X2", "X3"),
   f2 = c("X4", "X5", "X6")
@@ -97,5 +86,8 @@ report_alpha(
   file = file.path(tempdir(), "alpha")
 )
 options(op)
+}
+\references{
+George, D., & Mallery, P. (2003). SPSS for Windows step by step: A simple guide and reference. 11.0 update (4th ed.). Allyn & Bacon.
 }
 \keyword{reliability}

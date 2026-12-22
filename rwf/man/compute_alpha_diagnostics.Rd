@@ -2,41 +2,35 @@
 % Please edit documentation in R/GLM_RELIABILITY.R
 \name{compute_alpha_diagnostics}
 \alias{compute_alpha_diagnostics}
-\title{Item-total correlations and alpha-if-item-removed diagnostics}
+\title{Compute item-total correlations and alpha if item removed}
 \usage{
 compute_alpha_diagnostics(df)
 }
 \arguments{
-\item{df}{A data frame whose columns are the items of a single scale. All
-columns must be numeric.}
+\item{df}{data frame whose columns are the numeric items of one scale}
 }
 \value{
-A data frame with one row per item and the following columns:
-  \describe{
-    \item{item}{Item name.}
-    \item{alpha.if.item.removed}{Cronbach's alpha computed on the remaining
-      items after excluding this item.}
-    \item{item.total.correlation}{Pearson correlation between this item and
-      the sum of all items (uncorrected).}
-    \item{item.total.correlation.r.drop}{Pearson correlation between this
-      item and the sum of all other items (corrected item-total correlation,
-      also known as r-drop). Values below 0.30 typically indicate a
-      problematic item.}
-  }
+data frame with one row per item and the columns \code{item}, \code{alpha.if.item.removed}, \code{item.total.correlation} (uncorrected) and \code{item.total.correlation.r.drop} (corrected; values below .30 often point to a problem item)
 }
 \description{
-Computes item-level reliability diagnostics for a unidimensional
-  scale. For each item the function returns the corrected and uncorrected
-  item-total correlations and Cronbach's alpha recalculated with that item
-  excluded. Use this alongside \code{\link{compute_raw_alpha}} to identify items that
-  reduce scale reliability.
+Computes, for each item of a scale, Cronbach's alpha without the item and its correlations with the total score, as \code{psych::alpha()} does.
+}
+\details{
+Missing answers are handled as in \code{psych::alpha()}, so the results agree with it with and without missing data.
+The uncorrected item-total correlation of item \eqn{i} is the Pearson correlation, on pairwise complete cases, between the item and the mean of the answered items of each respondent:
+\deqn{r_{i} = \mathrm{cor}\left(x_{i}, \frac{1}{k_{p}} \sum_{j} x_{j}\right)}
+where \eqn{k_{p}} is the number of items respondent \eqn{p} answered. With no missing answers, it equals the correlation with the sum score.
+The corrected item-total correlation (r drop) comes from the covariance matrix \eqn{C} of the items, computed on pairwise complete cases:
+\deqn{r_{drop,i} = \frac{\sum_{j \neq i} C_{ij}}{\sqrt{C_{ii} \sum_{j \neq i} \sum_{l \neq i} C_{jl}}}}
+that is, the correlation of item \eqn{i} with the sum of the other items. Alpha if item removed is \code{\link{compute_raw_alpha}} on the other items.
+Alpha needs at least two items, so on a two-item scale alpha if item removed is \code{NA}; \code{psych::alpha()} reports the covariance of the two items divided by the variance of the remaining item there instead.
 }
 \examples{
 set.seed(12345)
 df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
 correlation_matrix <- as.matrix(df)
 diag(correlation_matrix) <- 1
-df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
+df <- round(generate_correlation_matrix(correlation_matrix = correlation_matrix, nrows = 1000), 0) + 5
 psych::alpha(df)
 compute_alpha_diagnostics(df = df)
 }

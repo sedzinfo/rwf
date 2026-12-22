@@ -2,62 +2,73 @@
 % Please edit documentation in R/GLM_RELIABILITY.R
 \name{compute_shrout}
 \alias{compute_shrout}
-\title{Multilevel reliability coefficients (Shrout and Lane)}
+\title{Compute multilevel reliability coefficients}
 \usage{
 compute_shrout(sperson, spersonitem, stime, spersontime, serror, m, k)
 }
 \arguments{
-\item{sperson}{Variance component of the person main effect.}
+\item{sperson}{variance component of person}
 
-\item{spersonitem}{Variance component of the person × item interaction.}
+\item{spersonitem}{variance component of person by item}
 
-\item{stime}{Variance component of the time main effect.}
+\item{stime}{variance component of time}
 
-\item{spersontime}{Variance component of the person × time interaction.}
+\item{spersontime}{variance component of person by time}
 
-\item{serror}{Variance component of residual error.}
+\item{serror}{variance component of the error (the residual)}
 
-\item{m}{Number of items (reports) averaged over.}
+\item{m}{number of items averaged, at least 1}
 
-\item{k}{Number of time points averaged over.}
+\item{k}{number of time points averaged, at least 1}
 }
 \value{
-A data frame with one row per reliability coefficient containing
-  columns \code{measure}, \code{result}, and \code{description}:
-  \describe{
-    \item{r1f}{Between-person reliability of the \code{m}-item average at one fixed time point (\code{rkf} with \code{k = 1}).}
-    \item{r1r}{Between-person reliability of the \code{m}-item average at one random time point (different people measured on different days).}
-    \item{rkf}{Between-person reliability of scores averaged over \code{m} items and \code{k} fixed time points.}
-    \item{rkr}{Between-person reliability of scores averaged over \code{m} items and \code{k} random time points.}
-    \item{rc}{Within-person reliability of change across time points.}
-  }
+data frame with one row for each of r1f, r1r, rkf, rkr and rc, and the columns \code{measure}, \code{result} and \code{description}
 }
 \description{
-Computes five reliability (generalizability) coefficients for
-  designs in which each person answers the same items at several time
-  points, following Cranford et al. (2006) and Shrout and Lane (2012). They
-  use variance components extracted from a person × item × time mixed model
-  (see \code{\link{extract_components}}). The coefficients cover
-  between-person reliability for fixed and random time points and
-  within-person reliability of change, and suit longitudinal, diary or
-  repeated-measures studies. \code{rkf}, \code{r1r}, \code{rkr} and
-  \code{rc} equal \code{RkF}, \code{R1R}, \code{RkR} and \code{Rc} of
-  \code{psych::multilevel.reliability}; \code{r1f} is \code{rkf} with
-  \code{k = 1}.
+Computes the between-person and within-person reliability coefficients of Cranford et al. (2006) and Shrout and Lane (2012) from the variance components of a design in which each person answers the same items at several time points.
+}
+\details{
+With the variance components of person \eqn{\sigma^2_P}, time \eqn{\sigma^2_T}, person by item \eqn{\sigma^2_{PI}}, person by time \eqn{\sigma^2_{PT}} and error \eqn{\sigma^2_E}, \eqn{m} items and \eqn{k} time points, the coefficients are
+\deqn{r_{1f} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_E/m}}
+\deqn{r_{1r} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_T + \sigma^2_{PT} + \sigma^2_E/m}}
+\deqn{r_{kf} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_E/(km)}}
+\deqn{r_{kr} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_T/k + \sigma^2_{PT}/k + \sigma^2_E/(km)}}
+\deqn{r_c = \frac{\sigma^2_{PT}}{\sigma^2_{PT} + \sigma^2_E/m}}
+\describe{
+  \item{r1f}{between-person reliability of the m-item average at one fixed time point}
+  \item{r1r}{between-person reliability of the m-item average at one random time point}
+  \item{rkf}{between-person reliability of the average over m items and k fixed time points}
+  \item{rkr}{between-person reliability of the average over m items and k random time points}
+  \item{rc}{within-person reliability of change over time}
+}
+Fixed time points are the same for everyone, so the effects of time are not error. Random time points are a sample of possible ones, as when people are measured on different days, so the variance of time and of person by time is error. The items are fixed in all five, so the person by item variance is never error: r1f, r1r, rkf and rkr count it as true variance, and rc, which looks at change within persons, leaves it out.
+
+Take the components from \code{\link{extract_components}} on a \code{mixlm::lm()} model with all six effects: person, item, time and their three two-way interactions, as in the example. The three-way interaction is the error. When each person answers every item at every time point, rkf, r1r, rkr and rc then equal RkF, R1R, RkR and Rc of \code{psych::multilevel.reliability()}, and r1f, which psych does not report, is rkf with \code{k = 1}. A model without one of the effects, such as time by item, merges that effect into the error, which changes the estimates of all the components, and so the coefficients.
+
+Each argument must be one finite number, so a component name that is not in the table stops the function instead of giving wrong or missing results. ANOVA estimates of variance components can be negative, mostly in small samples. They are used as they are, as in psych, with a warning: a coefficient that uses a negative component can be below 0 or above 1.
 }
 \examples{
 set.seed(1)
 design <- expand.grid(time = 1:3, item = 1:2, person = 1:10)
-person <- rnorm(10) # stable differences between people
-person_time <- rnorm(30, 0, 0.7) # people change differently over time
-response <- person[design$person] +
-  person_time[(design$person - 1) * 3 + design$time] +
-  rnorm(nrow(design), 0, 0.5)
-design <- change_data_type(design, type = "factor")
+# stable differences between people
+person <- stats::rnorm(n = 10)
+# people change differently over time
+person_time <- matrix(data = stats::rnorm(n = 30, sd = 0.7), nrow = 10)
+# people answer the items differently
+person_item <- matrix(data = stats::rnorm(n = 20, sd = 0.4), nrow = 10)
+response <- person[design$person] + 0.5 * design$time +
+  person_time[cbind(design$person, design$time)] +
+  person_item[cbind(design$person, design$item)] +
+  stats::rnorm(n = nrow(x = design), sd = 0.5)
+design <- change_data_type(df = design, type = "factor")
 design$response <- response
-model <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person), data = design)
-vc <- extract_components(model)$components
-v <- stats::setNames(vc$VC, vc$component)
+# all six effects: every pair of time, person and item crossed
+model <- mixlm::lm(
+  formula = response ~ r(time) * r(person) + r(item) * r(person) + r(time) * r(item),
+  data = design
+)
+vc <- extract_components(model = model)$components
+v <- stats::setNames(object = vc$VC, nm = vc$component)
 compute_shrout(
   sperson = v[["person"]], spersonitem = v[["person:item"]], stime = v[["time"]],
   spersontime = v[["time:person"]], serror = v[["Residuals"]], m = 2, k = 3

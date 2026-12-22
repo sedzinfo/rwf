@@ -393,32 +393,38 @@ plot_boxplot <- function(df, title = "", base_size = 10) {
 ##########################################################################################
 # NORMALITY TESTS
 ##########################################################################################
-#' @title Battery of normality tests
-#' @description Runs eight normality tests on each numeric column of \code{df}.
-#'   The tests are Shapiro-Wilk, Anderson-Darling, \enc{Cramér}{Cramer}-von Mises, Shapiro-Francia,
-#'   Jarque-Bera (the robust version of Gel and Gastwirth, 2008), Kolmogorov-Smirnov,
-#'   Lilliefors, and Pearson chi-squared.
+#' @title Run a battery of normality tests
+#' @description Runs seven normality tests on each numeric column of \code{df}.
+#' @details The tests are Shapiro-Wilk, Anderson-Darling, \enc{Cramér}{Cramer}-von Mises, Shapiro-Francia,
+#'   Jarque-Bera (the robust version of Gel and Gastwirth, 2008), Lilliefors, and Pearson chi-squared.
+#'   All of them test the composite null hypothesis that the data come from some normal
+#'   distribution, with the mean and SD estimated from the data.
+#'   Lilliefors is the Kolmogorov-Smirnov test for this case: its statistic is the
+#'   Kolmogorov-Smirnov statistic
+#'   \deqn{D = \sup_x |F_n(x) - \Phi((x - \bar{x}) / s)|}
+#'   but its p value allows for \eqn{\bar{x}} and \eqn{s} being estimated. The plain
+#'   Kolmogorov-Smirnov p value assumes a fully specified normal distribution and is far too
+#'   large when the mean and SD come from the same data, so it is not reported.
 #'   Each column is z-standardized before testing. Columns with fewer than 8 or
 #'   more than 4999 non-missing observations are skipped with a console message.
 #'   Results are printed to the console; when \code{file} is supplied they are
 #'   also written to a \code{.log} file and a color-coded \code{.xlsx} file
 #'   with significant p-values (\eqn{p \le 0.05}) highlighted.
-#' @param df Data frame or numeric vector.
-#' @param file Character string naming the output files (without extension).
-#'   When supplied, a \code{.log} and an \code{.xlsx} file are written.
-#'   When \code{NULL} (default) no files are written.
-#' @return Invisibly returns \code{NULL}. Called for its side effects of
-#'   printing results and optionally writing output files.
+#' @param df data frame or numeric vector
+#' @param file output filename, without extension, of a \code{.log} and an \code{.xlsx} file;
+#'   \code{NULL} writes no file
+#' @return invisible \code{NULL}; the results are printed, and written to the files when \code{file}
+#'   is given
 #' @importFrom plyr rbind.fill
 #' @importFrom nortest ad.test cvm.test lillie.test pearson.test sf.test
-#' @importFrom stats ks.test na.omit shapiro.test
+#' @importFrom stats median na.omit pchisq shapiro.test var
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords assumptions
 #' @export
 #' @examples
 #' file <- file.path(tempdir(), "normality_tests")
-#' vector <- generate_missing(rnorm(50), missing = 10)
-#' df <- generate_missing(mtcars[, 1:2], missing = 10)
+#' vector <- generate_missing(df = rnorm(50), missing = 10)
+#' df <- generate_missing(df = mtcars[, 1:2], missing = 10)
 #' report_normality_tests(df = df)
 #' report_normality_tests(df = vector, file = file)
 report_normality_tests <- function(df, file = NULL) {
@@ -428,15 +434,14 @@ report_normality_tests <- function(df, file = NULL) {
   instruction_crammer <- "Cramer-von-Mises Composite null hypothesis: any normal distribution"
   instruction_shapiro_francia <- "Shapiro-Francia Composite null hypothesis: any normal distribution"
   instruction_jarque <- "Jarque-Bera Composite null hypothesis: any normal distribution"
-  instruction_lilliefors <- "Lilliefors Composite null hypothesis: any normal distribution"
-  instruction_kolmogorov <- "Kolmogorov-Smirnov Exact null hypothesis: fully specified normal distribution"
+  instruction_lilliefors <- "Lilliefors (Kolmogorov-Smirnov with estimated mean and SD) Composite null hypothesis: any normal distribution"
   instruction_pearson <- "Pearson X2 Tests weaker null hypothesis: any distribution with the same probabilities for the given class intervals"
   result_df <- data.frame()
-  test_row <- function(test, variable, N, instruction) {
+  test_row <- function(test, variable, n, instruction) {
     df_test <- if (!is.null(test$parameter)) test$parameter else test$df
     data.frame(
       variable = variable,
-      n = N,
+      n = n,
       statistic = unname(test$statistic),
       df = if (is.null(df_test)) NA else unname(df_test)[1],
       p = test$p.value,
@@ -463,28 +468,20 @@ report_normality_tests <- function(df, file = NULL) {
   for (i in names(df)) {
     # check the variance on the raw values: a constant column z-standardizes to NaN
     vector <- stats::na.omit(df[, i])
-    N <- length(vector)
-    if (N < 5000 & N > 7 && isTRUE(stats::var(vector) != 0)) {
-      vector <- compute_standard(vector, type = "z")
-      # ties make the Kolmogorov-Smirnov p value approximate, so say so in the output instead of warning
-      if (anyDuplicated(vector)) {
-        instruction_kolmogorov_i <- paste(instruction_kolmogorov, "(ties present, p value is approximate)")
-      } else {
-        instruction_kolmogorov_i <- instruction_kolmogorov
-      }
-      result_kolmogorov <- withCallingHandlers(
-        stats::ks.test(vector, "pnorm", mean = mean(vector), sd = stats::sd(vector), alternative = "two.sided"),
-        warning = function(w) if (grepl("ties", conditionMessage(w))) invokeRestart("muffleWarning")
-      )
+    n <- length(vector)
+    if (n < 5000 & n > 7 && isTRUE(stats::var(vector) != 0)) {
+      vector <- compute_standard(vector = vector, type = "z")
       result <- rbind(
-        test_row(shapiro.test(vector), i, N, instruction_shapiro),
-        test_row(nortest::ad.test(vector), i, N, instruction_anderson),
-        test_row(nortest::cvm.test(vector), i, N, instruction_crammer),
-        test_row(nortest::sf.test(vector), i, N, instruction_shapiro_francia),
-        test_row(jarque_bera_test(vector), i, N, instruction_jarque),
-        test_row(nortest::lillie.test(vector), i, N, instruction_lilliefors),
-        test_row(result_kolmogorov, i, N, instruction_kolmogorov_i),
-        test_row(nortest::pearson.test(vector, n.classes = ceiling(2 * (N^(2 / 5))), adjust = TRUE), i, N, instruction_pearson)
+        test_row(test = stats::shapiro.test(vector), variable = i, n = n, instruction = instruction_shapiro),
+        test_row(test = nortest::ad.test(vector), variable = i, n = n, instruction = instruction_anderson),
+        test_row(test = nortest::cvm.test(vector), variable = i, n = n, instruction = instruction_crammer),
+        test_row(test = nortest::sf.test(vector), variable = i, n = n, instruction = instruction_shapiro_francia),
+        test_row(test = jarque_bera_test(x = vector), variable = i, n = n, instruction = instruction_jarque),
+        test_row(test = nortest::lillie.test(vector), variable = i, n = n, instruction = instruction_lilliefors),
+        test_row(
+          test = nortest::pearson.test(vector, n.classes = ceiling(2 * (n^(2 / 5))), adjust = TRUE),
+          variable = i, n = n, instruction = instruction_pearson
+        )
       )
       result_df <- rbind(result_df, result)
     } else {
@@ -493,8 +490,8 @@ report_normality_tests <- function(df, file = NULL) {
   }
   message <- "Significant values indicate deviation from normality,p values depend on sample size"
   write_txt(
-    {
-      output_separator("NORMALITY TESTS", output = result_df, instruction = "")
+    input = {
+      output_separator(string = "NORMALITY TESTS", output = result_df, instruction = "")
     },
     file = file
   )
@@ -502,9 +499,10 @@ report_normality_tests <- function(df, file = NULL) {
     filename <- paste0(file, ".xlsx")
     if (file.exists(filename)) file.remove(filename)
     wb <- openxlsx::createWorkbook()
-    excel_critical_value(result_df, workbook = wb, sheet = "Normality Tests", critical = list(p = "<=0.05"), numFmt = "#0.00")
+    excel_critical_value(df = result_df, workbook = wb, sheet = "Normality Tests", critical = list(p = "<=0.05"), numFmt = "#0.00")
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
   }
+  return(invisible(NULL))
 }
 ##########################################################################################
 # OUTLIERS

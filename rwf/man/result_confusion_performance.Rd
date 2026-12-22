@@ -13,15 +13,15 @@ result_confusion_performance(
 )
 }
 \arguments{
-\item{observed}{Vector of observed outcomes. These are the true class labels.}
+\item{observed}{vector of observed outcomes with two classes}
 
-\item{predicted}{Vector of predicted outcome probabilities. These are the predicted probabilities for the positive class.}
+\item{predicted}{vector of predicted probabilities of the class that comes last when the classes are sorted, such as 1 of 0 and 1, or the second level of a factor}
 
 \item{step}{Numeric value representing the stepping for tested cut values. Defaults to 0.1.}
 
-\item{base_size}{Integer value representing the base font size for the plot. Defaults to 10.}
+\item{base_size}{base font size of the plots}
 
-\item{title}{String representing the title of the plot. Defaults to an empty string.}
+\item{title}{text added after "ROC" in the titles of the plots}
 }
 \value{
 list with
