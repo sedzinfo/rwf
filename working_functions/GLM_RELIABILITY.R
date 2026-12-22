@@ -179,6 +179,7 @@ compute_raw_alpha <- function(df) {
 #' The corrected item-total correlation (r drop) comes from the covariance matrix \eqn{C} of the items, computed on pairwise complete cases:
 #' \deqn{r_{drop,i} = \frac{\sum_{j \neq i} C_{ij}}{\sqrt{C_{ii} \sum_{j \neq i} \sum_{l \neq i} C_{jl}}}}
 #' that is, the correlation of item \eqn{i} with the sum of the other items. Alpha if item removed is \code{\link{compute_raw_alpha}} on the other items.
+#' Alpha needs at least two items, so on a two-item scale alpha if item removed is \code{NA}; \code{psych::alpha()} reports the covariance of the two items divided by the variance of the remaining item there instead.
 #' @param df data frame whose columns are the numeric items of one scale
 #' @return data frame with one row per item and the columns \code{item}, \code{alpha.if.item.removed}, \code{item.total.correlation} (uncorrected) and \code{item.total.correlation.r.drop} (corrected; values below .30 often point to a problem item)
 #' @importFrom stats cor cov
@@ -197,7 +198,8 @@ compute_alpha_diagnostics <- function(df) {
   total <- rowMeans(df, na.rm = TRUE)
   alpha_if_removed <- item_total <- item_total_drop <- c()
   for (i in seq_len(length(df))) {
-    alpha_if_removed[i] <- compute_raw_alpha(df = df[, -i])
+    # one item left has no alpha; drop = FALSE keeps the other items a data frame
+    alpha_if_removed[i] <- if (length(df) > 2) compute_raw_alpha(df = df[, -i, drop = FALSE]) else NA_real_
     item_total[i] <- stats::cor(total, df[[i]], use = "pairwise.complete.obs")
     covariance_rest <- sum(covariance_matrix[, i]) - covariance_matrix[i, i]
     variance_rest <- sum(covariance_matrix[-i, -i])
@@ -255,52 +257,46 @@ compute_mean_sd_alpha <- function(df, divisor = NULL) {
 ##########################################################################################
 # ALPHA OUTPUT
 ##########################################################################################
-#' @title Cronbach's alpha reliability report for multiple scales
-#' @description Computes Cronbach's alpha and a comprehensive set of
-#'   item-level reliability statistics for one or more scales using
-#'   \code{psych::alpha()}. Supports item reversal, bootstrap confidence
-#'   intervals, and optional Excel export. Scales are classified by their
-#'   alpha value (Unacceptable < 0.60, Acceptable 0.60–0.70, Good and
-#'   Acceptable 0.70–0.80, Good 0.80–0.90, Excellent > 0.90).
-#' @param df A data frame containing all item columns.
-#' @param key A named list where each name is a scale label and each element
-#'   is a character vector of item column names belonging to that scale,
-#'   e.g. \code{list(f1 = c("X1","X2","X3"))}. When \code{NULL} (default)
-#'   all columns in \code{df} are treated as a single scale named
-#'   \code{"dimension"}.
-#' @param questions A named list (same structure as \code{key}) of question
-#'   label strings to append to item names in the output tables. When
-#'   \code{NULL} (default) only column names are used.
-#' @param reverse A named list (same structure as \code{key}) of numeric sign
-#'   vectors (\code{1} = keep, \code{-1} = reverse) passed to
-#'   \code{psych::reverse.code()}. When \code{NULL} (default) no reversal is
-#'   applied.
-#' @param mini Numeric scalar specifying the minimum possible scale rating
-#'   used for item reversal. When \code{NULL} (default) the empirical minimum
-#'   is used.
-#' @param maxi Numeric scalar specifying the maximum possible scale rating
-#'   used for item reversal. When \code{NULL} (default) the empirical maximum
-#'   is used.
-#' @param file Character string naming the output Excel file (without
-#'   extension). When \code{NULL} (default) no file is written. The workbook
-#'   contains four sheets: total statistics, bootstrap CIs (if requested),
-#'   item statistics, and alpha-if-item-removed.
-#' @param ... Additional arguments passed to \code{psych::alpha()}, such as
-#'   \code{cumulative}, \code{n.iter} (bootstrap iterations), or
-#'   \code{check.keys}.
-#' @return A named list with the following elements:
-#'   \describe{
-#'     \item{result_total}{Scale-level statistics including raw alpha, standardized
-#'       alpha, Guttman's Lambda 6, average inter-item correlation, signal-to-noise
-#'       ratio, mean, SD, Kaiser criterion, and alpha classification.}
-#'     \item{result_boot}{Bootstrap confidence intervals for alpha (only populated
-#'       when \code{n.iter > 1} is passed via \code{...}).}
-#'     \item{result_item_statistics}{Item-level statistics including corrected and
-#'       uncorrected item-total correlations, item mean and SD, and response
-#'       frequencies.}
-#'     \item{result_dropped}{Alpha-if-item-removed statistics for each item within
-#'       each scale.}
-#'   }
+#' @title Report Cronbach's alpha for one or more scales
+#' @description Computes Cronbach's alpha and item statistics for one or more scales with \code{psych::alpha()}.
+#' @details Cronbach's alpha of \eqn{k} items with covariance matrix \eqn{C} is
+#'   \deqn{\alpha = \frac{k}{k - 1}\left(1 - \frac{\mathrm{tr}(C)}{\sum_{j}\sum_{l} C_{jl}}\right)}
+#'   Items can be reversed with \code{psych::reverse.code()} first. With \code{n.iter > 1} in \code{...},
+#'   \code{psych::alpha()} draws \code{n.iter} bootstrap samples, and the total statistics get the 2.5th,
+#'   50th and 97.5th percentiles of their alphas: a 95\% percentile interval and its median.
+#'   Scales with fewer than two items are skipped. The Kaiser criterion is the number of eigenvalues
+#'   of the item correlation matrix above 1. Each scale is classified by its alpha after George and
+#'   Mallery (2003): Excellent .90 or more, Good .80 to .90, Acceptable .70 to .80, Questionable .60 to
+#'   .70, Poor .50 to .60 and Unacceptable below .50; an alpha on a boundary gets the higher class. In
+#'   the workbook, red marks alphas below .70, the lowest Acceptable alpha, and, on the if dropped
+#'   sheet, an alpha without the item that is higher than the alpha of the scale.
+#' @param df data frame with the item columns
+#' @param key named list of scales, each a character vector of item column names, such as
+#'   \code{list(f1 = c("X1", "X2", "X3"))}; \code{NULL} makes all columns one scale named \code{"dimension"}
+#' @param questions named list like \code{key} with the question text of each item, added to the item
+#'   names in the output; \code{NULL} uses the column names only
+#' @param reverse named list like \code{key} with 1 (keep) or -1 (reverse) for each item, passed to
+#'   \code{psych::reverse.code()}; \code{NULL} reverses no item
+#' @param mini lowest possible rating, used to reverse items; \code{NULL} uses the lowest rating each
+#'   item has in the data
+#' @param maxi highest possible rating, used to reverse items; \code{NULL} uses the highest rating each
+#'   item has in the data
+#' @param file output filename, without extension, of a workbook with the sheets total statistics,
+#'   bootstrap (with \code{n.iter > 1}), item statistics, if dropped and call; \code{NULL} writes no file
+#' @param ... arguments passed to \code{psych::alpha()}, such as \code{cumulative}, \code{n.iter} (the
+#'   number of bootstrap samples) or \code{check.keys}
+#' @return list of \code{result_total} (the statistics, Kaiser criterion and alpha class of each
+#'   scale, with the bootstrap percentiles when \code{n.iter > 1}), \code{result_boot} (the statistics
+#'   of each bootstrap sample, one row per sample; empty without \code{n.iter > 1}),
+#'   \code{result_item_statistics} (the statistics and answer frequencies of each item) and
+#'   \code{result_dropped} (the scale statistics with each item left out)
+#' @importFrom psych reverse.code
+#' @importFrom plyr rbind.fill
+#' @importFrom stats cor
+#' @importFrom utils txtProgressBar setTxtProgressBar
+#' @importFrom openxlsx createWorkbook saveWorkbook conditionalFormatting createStyle int2col
+#' @references
+#' George, D., & Mallery, P. (2003). SPSS for Windows step by step: A simple guide and reference. 11.0 update (4th ed.). Allyn & Bacon.
 #' @keywords reliability
 #' @export
 #' @examples
@@ -311,7 +307,7 @@ compute_mean_sd_alpha <- function(df, divisor = NULL) {
 #' df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
 #' correlation_matrix <- as.matrix(df)
 #' diag(correlation_matrix) <- 1
-#' df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
+#' df <- round(generate_correlation_matrix(correlation_matrix = correlation_matrix, nrows = 1000), 0) + 5
 #' key <- list(
 #'   f1 = c("X1", "X2", "X3"),
 #'   f2 = c("X4", "X5", "X6")
@@ -328,17 +324,23 @@ compute_mean_sd_alpha <- function(df, divisor = NULL) {
 #' )
 #' options(op)
 report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini = NULL, maxi = NULL, file = NULL, ...) {
+  # the classes of George and Mallery (2003), the bounds of alpha_criterion below
+  alpha_bands <- c(
+    "\n\n.90 or more: Excellent (however check for multicollinearity problems)",
+    "\n\n.80 to .90: Good",
+    "\n\n.70 to .80: Acceptable",
+    "\n\n.60 to .70: Questionable",
+    "\n\n.50 to .60: Poor",
+    "\n\nbelow .50: Unacceptable",
+    "\n\nan alpha on a boundary gets the higher class (George & Mallery, 2003)"
+  )
   comment <- list(
     raw_alpha = toString(c(
       "Cronbach's alpha",
       "\n\nalpha based on covariances",
       "\n\nLambda 3=(n)/(n-1)(1-tr(Vx)/(Vx) = (n)/(n-1)(Vx-tr(Vx)/Vx=alpha",
-      "\n\n0.91-1.00 Excellent (however check for multicollinearity problems)",
-      "\n\n0.81-0.90 Good",
-      "\n\n0.71-0.80 Good and Acceptable",
-      "\n\n0.61-0.70 Acceptable",
-      "\n\n0.56-0.60 Marginally Acceptable",
-      "\n\n0.01-0.55 Unacceptable"
+      "\n\nred when below .70, the lowest Acceptable alpha",
+      alpha_bands
     )),
     std_alpha = "standardized alpha based on correlations",
     "g6(smc)" = toString(c(
@@ -381,26 +383,28 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
       "scores are by default the average response for all items that a participant took",
       "\nIf cumulative=TRUE, then these are sum scores."
     )),
-    "boot_ci_2_5%" = "bootstrap confidence interval lower bound 2.5%",
-    "boot_ci_50%" = "bootstrap confidence interval 50%",
-    "boot_ci_97_5%" = "bootstrap confidence interval lower bound 97.5%",
+    "boot_ci_2_5%" = "lower bound of the 95% bootstrap interval of alpha: the 2.5th percentile of the bootstrap alphas",
+    "boot_ci_50%" = "median of the bootstrap alphas (the 50th percentile, not an interval bound)",
+    "boot_ci_97_5%" = "upper bound of the 95% bootstrap interval of alpha: the 97.5th percentile of the bootstrap alphas",
     miss = "proportion of non answered items",
+    # psych names this column of alpha.drop "alpha se", and ase in the total statistics
     "alpha se" = "alpha standard error",
     med_r = "median interitem correlation",
     unidim = "index of unidimensionality",
-    kaiser_criterion = "number of eigenvalues > 1"
+    kaiser_criterion = "number of eigenvalues > 1",
+    alpha_criterion = toString(c("class of raw_alpha", alpha_bands))
   )
   if (is.null(key)) {
     key <- list(dimension = names(df))
   }
   call_arguments <- match.call()
   call_string <- data.frame(call = gsub(" ", "", gsub("\"", " ", gsub(", ,", ",", toString(unlist(deparse(call_arguments)))))))
-  pb <- txtProgressBar(min = 0, max = length(key), style = 3)
+  pb <- utils::txtProgressBar(min = 0, max = length(key), style = 3)
   result_total <- result_boot <- result_item_statistics <- result_dropped <- data.frame()
   counter <- 1
   for (sc in names(key)) {
     counter <- counter + 1
-    setTxtProgressBar(pb, counter)
+    utils::setTxtProgressBar(pb, counter)
     if (length(key[[sc]]) < 2) next
     temp <- df[, key[[sc]]]
     if (!is.null(reverse)) {
@@ -409,17 +413,17 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
     result <- psych::alpha(temp, ...)
     eigenvalues <- NA
     try({
-      eigenvalues <- eigen(cor(temp, use = "pairwise.complete.obs"))$values
+      eigenvalues <- eigen(stats::cor(temp, use = "pairwise.complete.obs"))$values
     })
     kaiser_criterion <- length(eigenvalues[eigenvalues > 1])
     if (!is.null(result$boot.ci)) {
-      boot_CI <- data.frame(t(result$boot.ci), check.names = FALSE)
+      boot_ci <- data.frame(t(result$boot.ci), check.names = FALSE)
       result_total_df <- data.frame(
         dimension = sc,
         items = result$nvar,
         kaiser_criterion = kaiser_criterion,
         result$total,
-        boot_CI = boot_CI,
+        boot_ci = boot_ci,
         stringsAsFactors = FALSE,
         check.names = FALSE
       )
@@ -481,25 +485,38 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
   }
   names(result_item_statistics) <- gsub(".", "_", tolower(names(result_item_statistics)), fixed = TRUE)
   names(result_dropped) <- gsub(".", "_", tolower(names(result_dropped)), fixed = TRUE)
-  result_total$alpha_criterion <- NA
-  result_total[result_total$raw_alpha < .6, "alpha_criterion"] <- "Unacceptable"
-  result_total[result_total$raw_alpha < .7 & result_total$raw_alpha > .6, "alpha_criterion"] <- "Acceptable"
-  result_total[result_total$raw_alpha < .8 & result_total$raw_alpha > .7, "alpha_criterion"] <- "Good and Acceptable"
-  result_total[result_total$raw_alpha < .9 & result_total$raw_alpha > .8, "alpha_criterion"] <- "Good"
-  result_total[result_total$raw_alpha > .9, "alpha_criterion"] <- "Excellent"
+  # George and Mallery (2003); an alpha on a boundary gets the higher class
+  result_total$alpha_criterion <- as.character(cut(result_total$raw_alpha,
+    breaks = c(-Inf, .5, .6, .7, .8, .9, Inf),
+    labels = c("Unacceptable", "Poor", "Questionable", "Acceptable", "Good", "Excellent"),
+    right = FALSE
+  ))
 
-  raw_alpha_critical_value <- ">0.60"
+  # red: below Acceptable
+  raw_alpha_critical_value <- "<0.70"
   if (!is.null(file)) {
     filename <- paste0(file, ".xlsx")
     if (file.exists(filename)) file.remove(filename)
     wb <- openxlsx::createWorkbook()
-    excel_critical_value(result_total, wb, "total statistics", critical = list(raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment)
+    excel_critical_value(df = result_total, workbook = wb, sheet = "total statistics", critical = list(raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment)
     if (!is.null(result$boot.ci)) {
-      excel_critical_value(result_boot, wb, "bootstrap", critical = list(raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment)
+      excel_critical_value(df = result_boot, workbook = wb, sheet = "bootstrap", critical = list(raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment)
     }
-    excel_critical_value(result_item_statistics, wb, "item statistics", critical = list(raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment)
-    excel_critical_value(result_dropped, wb, "if dropped", critical = list(scale_alpha = raw_alpha_critical_value, raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment)
-    excel_critical_value(call_string, wb, "call", numFmt = "#0.00")
+    excel_critical_value(df = result_item_statistics, workbook = wb, sheet = "item statistics", critical = list(raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment)
+    # on the if dropped sheet raw_alpha is the alpha without the item: red when it is higher than the scale's alpha
+    comment_dropped <- comment
+    comment_dropped$raw_alpha <- "alpha of the scale without this item; red when it is higher than scale_alpha, so removing the item would raise alpha"
+    comment_dropped$scale_alpha <- "alpha of the whole scale; red when below .70"
+    excel_critical_value(df = result_dropped, workbook = wb, sheet = "if dropped", critical = list(scale_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment_dropped)
+    # + 1: the first column holds the row names and the first row the header
+    raw_alpha_column <- which(names(result_dropped) == "raw_alpha") + 1
+    scale_alpha_column <- which(names(result_dropped) == "scale_alpha") + 1
+    alpha_rise_style <- openxlsx::createStyle(bgFill = "red", numFmt = "#0.00")
+    for (r in which(!is.na(result_dropped$raw_alpha) & !is.na(result_dropped$scale_alpha)) + 1) {
+      rule <- paste0(openxlsx::int2col(raw_alpha_column), r, ">", openxlsx::int2col(scale_alpha_column), r)
+      openxlsx::conditionalFormatting(wb, sheet = "if dropped", cols = raw_alpha_column, rows = r, type = "expression", rule = rule, style = alpha_rise_style)
+    }
+    excel_critical_value(df = call_string, workbook = wb, sheet = "call", numFmt = "#0.00")
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
   }
   result <- list(result_total = result_total, result_boot = result_boot, result_item_statistics = result_item_statistics, result_dropped = result_dropped)
@@ -565,34 +582,34 @@ extract_components <- function(model, title = "") {
 ##########################################################################################
 # SHROUT RELIABILITY
 ##########################################################################################
-#' @title Multilevel reliability coefficients (Shrout and Lane)
-#' @description Computes five reliability (generalizability) coefficients for
-#'   designs in which each person answers the same items at several time
-#'   points, following Cranford et al. (2006) and Shrout and Lane (2012). They
-#'   use variance components extracted from a person × item × time mixed model
-#'   (see \code{\link{extract_components}}). The coefficients cover
-#'   between-person reliability for fixed and random time points and
-#'   within-person reliability of change, and suit longitudinal, diary or
-#'   repeated-measures studies. \code{rkf}, \code{r1r}, \code{rkr} and
-#'   \code{rc} equal \code{RkF}, \code{R1R}, \code{RkR} and \code{Rc} of
-#'   \code{psych::multilevel.reliability}; \code{r1f} is \code{rkf} with
-#'   \code{k = 1}.
-#' @param sperson Variance component of the person main effect.
-#' @param spersonitem Variance component of the person × item interaction.
-#' @param stime Variance component of the time main effect.
-#' @param spersontime Variance component of the person × time interaction.
-#' @param serror Variance component of residual error.
-#' @param m Number of items (reports) averaged over.
-#' @param k Number of time points averaged over.
-#' @return A data frame with one row per reliability coefficient containing
-#'   columns \code{measure}, \code{result}, and \code{description}:
-#'   \describe{
-#'     \item{r1f}{Between-person reliability of the \code{m}-item average at one fixed time point (\code{rkf} with \code{k = 1}).}
-#'     \item{r1r}{Between-person reliability of the \code{m}-item average at one random time point (different people measured on different days).}
-#'     \item{rkf}{Between-person reliability of scores averaged over \code{m} items and \code{k} fixed time points.}
-#'     \item{rkr}{Between-person reliability of scores averaged over \code{m} items and \code{k} random time points.}
-#'     \item{rc}{Within-person reliability of change across time points.}
-#'   }
+#' @title Compute multilevel reliability coefficients
+#' @description Computes the between-person and within-person reliability coefficients of Cranford et al. (2006) and Shrout and Lane (2012) from the variance components of a design in which each person answers the same items at several time points.
+#' @param sperson variance component of person
+#' @param spersonitem variance component of person by item
+#' @param stime variance component of time
+#' @param spersontime variance component of person by time
+#' @param serror variance component of the error (the residual)
+#' @param m number of items averaged, at least 1
+#' @param k number of time points averaged, at least 1
+#' @return data frame with one row for each of r1f, r1r, rkf, rkr and rc, and the columns \code{measure}, \code{result} and \code{description}
+#' @details With the variance components of person \eqn{\sigma^2_P}, time \eqn{\sigma^2_T}, person by item \eqn{\sigma^2_{PI}}, person by time \eqn{\sigma^2_{PT}} and error \eqn{\sigma^2_E}, \eqn{m} items and \eqn{k} time points, the coefficients are
+#' \deqn{r_{1f} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_E/m}}
+#' \deqn{r_{1r} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_T + \sigma^2_{PT} + \sigma^2_E/m}}
+#' \deqn{r_{kf} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_E/(km)}}
+#' \deqn{r_{kr} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_T/k + \sigma^2_{PT}/k + \sigma^2_E/(km)}}
+#' \deqn{r_c = \frac{\sigma^2_{PT}}{\sigma^2_{PT} + \sigma^2_E/m}}
+#' \describe{
+#'   \item{r1f}{between-person reliability of the m-item average at one fixed time point}
+#'   \item{r1r}{between-person reliability of the m-item average at one random time point}
+#'   \item{rkf}{between-person reliability of the average over m items and k fixed time points}
+#'   \item{rkr}{between-person reliability of the average over m items and k random time points}
+#'   \item{rc}{within-person reliability of change over time}
+#' }
+#' Fixed time points are the same for everyone, so the effects of time are not error. Random time points are a sample of possible ones, as when people are measured on different days, so the variance of time and of person by time is error. The items are fixed in all five, so the person by item variance is never error: r1f, r1r, rkf and rkr count it as true variance, and rc, which looks at change within persons, leaves it out.
+#'
+#' Take the components from \code{\link{extract_components}} on a \code{mixlm::lm()} model with all six effects: person, item, time and their three two-way interactions, as in the example. The three-way interaction is the error. When each person answers every item at every time point, rkf, r1r, rkr and rc then equal RkF, R1R, RkR and Rc of \code{psych::multilevel.reliability()}, and r1f, which psych does not report, is rkf with \code{k = 1}. A model without one of the effects, such as time by item, merges that effect into the error, which changes the estimates of all the components, and so the coefficients.
+#'
+#' Each argument must be one finite number, so a component name that is not in the table stops the function instead of giving wrong or missing results. ANOVA estimates of variance components can be negative, mostly in small samples. They are used as they are, as in psych, with a warning: a coefficient that uses a negative component can be below 0 or above 1.
 #' @references Cranford, J. A., Shrout, P. E., Iida, M., Rafaeli, E., Yip, T., &
 #'   Bolger, N. (2006). A procedure for evaluating sensitivity to within-person
 #'   change: Can mood measures in diary studies detect change reliably?
@@ -606,42 +623,61 @@ extract_components <- function(model, title = "") {
 #' @examples
 #' set.seed(1)
 #' design <- expand.grid(time = 1:3, item = 1:2, person = 1:10)
-#' person <- rnorm(10) # stable differences between people
-#' person_time <- rnorm(30, 0, 0.7) # people change differently over time
-#' response <- person[design$person] +
-#'   person_time[(design$person - 1) * 3 + design$time] +
-#'   rnorm(nrow(design), 0, 0.5)
-#' design <- change_data_type(design, type = "factor")
+#' # stable differences between people
+#' person <- stats::rnorm(n = 10)
+#' # people change differently over time
+#' person_time <- matrix(data = stats::rnorm(n = 30, sd = 0.7), nrow = 10)
+#' # people answer the items differently
+#' person_item <- matrix(data = stats::rnorm(n = 20, sd = 0.4), nrow = 10)
+#' response <- person[design$person] + 0.5 * design$time +
+#'   person_time[cbind(design$person, design$time)] +
+#'   person_item[cbind(design$person, design$item)] +
+#'   stats::rnorm(n = nrow(x = design), sd = 0.5)
+#' design <- change_data_type(df = design, type = "factor")
 #' design$response <- response
-#' model <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person), data = design)
-#' vc <- extract_components(model)$components
-#' v <- stats::setNames(vc$VC, vc$component)
+#' # all six effects: every pair of time, person and item crossed
+#' model <- mixlm::lm(
+#'   formula = response ~ r(time) * r(person) + r(item) * r(person) + r(time) * r(item),
+#'   data = design
+#' )
+#' vc <- extract_components(model = model)$components
+#' v <- stats::setNames(object = vc$VC, nm = vc$component)
 #' compute_shrout(
 #'   sperson = v[["person"]], spersonitem = v[["person:item"]], stime = v[["time"]],
 #'   spersontime = v[["time:person"]], serror = v[["Residuals"]], m = 2, k = 3
 #' )
 compute_shrout <- function(sperson, spersonitem, stime, spersontime, serror, m, k) {
-  instruction <- data.frame(
+  components <- list(sperson = sperson, spersonitem = spersonitem, stime = stime, spersontime = spersontime, serror = serror)
+  arguments <- c(components, list(m = m, k = k))
+  not_number <- !vapply(arguments, function(x) is.numeric(x) && length(x) == 1 && is.finite(x), logical(1))
+  if (any(not_number)) {
+    stop("these arguments are not one finite number: ", paste(names(arguments)[not_number], collapse = ", "))
+  }
+  if (m < 1 || k < 1) {
+    stop("m and k must be at least 1")
+  }
+  negative <- names(components)[vapply(components, function(x) isTRUE(x < 0), logical(1))]
+  if (length(negative) > 0) {
+    warning("negative variance components: ", paste(negative, collapse = ", "), "; the coefficients that use them can be below 0 or above 1", call. = FALSE)
+  }
+  between <- sperson + spersonitem / m
+  km <- as.numeric(k) * m
+  r1f <- between / (between + serror / m)
+  r1r <- between / (between + stime + spersontime + serror / m)
+  rkf <- between / (between + serror / km)
+  rkr <- between / (between + stime / k + spersontime / k + serror / km)
+  rc <- spersontime / (spersontime + serror / m)
+  result <- data.frame(
     measure = c("r1f", "r1r", "rkf", "rkr", "rc"),
+    result = c(r1f, r1r, rkf, rkr, rc),
     description = c(
       "Reliability (between persons) of the m-item average at one fixed time point",
       "Reliability (between persons) of the m-item average at one random time point",
-      "Reliability (between persons) of average measures taken over fixed m items and fixed k times",
+      "Reliability (between persons) of the average over m items and k fixed time points",
       "Reliability (between persons) of the average over m items and k random time points",
       "Reliability (within persons) of change"
     )
   )
-  km <- m * k
-  r1f <- (sperson + spersonitem / m) / (sperson + spersonitem / m + serror / m)
-  r1r <- (sperson + spersonitem / m) / (sperson + spersonitem / m + stime + spersontime + serror / m) # Different people different days
-  rkf <- (sperson + spersonitem / m) / (sperson + spersonitem / m + serror / km)
-  rkr <- (sperson + spersonitem / m) / (sperson + spersonitem / m + stime / k + spersontime / k + serror / km)
-  rc <- (spersontime) / (spersontime + (serror / m))
-  result <- data.frame(
-    measure = c("r1f", "rkf", "rkr", "r1r", "rc"),
-    result = c(r1f, rkf, rkr, r1r, rc = rc)
-  )
-  result <- merge(result, instruction, all = TRUE)
   return(result)
 }
 ##########################################################################################

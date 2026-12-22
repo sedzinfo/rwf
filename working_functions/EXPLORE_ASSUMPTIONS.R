@@ -410,22 +410,21 @@ plot_boxplot <- function(df, title = "", base_size = 10) {
 #'   Results are printed to the console; when \code{file} is supplied they are
 #'   also written to a \code{.log} file and a color-coded \code{.xlsx} file
 #'   with significant p-values (\eqn{p \le 0.05}) highlighted.
-#' @param df Data frame or numeric vector.
-#' @param file Character string naming the output files (without extension).
-#'   When supplied, a \code{.log} and an \code{.xlsx} file are written.
-#'   When \code{NULL} (default) no files are written.
-#' @return Invisibly returns \code{NULL}. Called for its side effects of
-#'   printing results and optionally writing output files.
+#' @param df data frame or numeric vector
+#' @param file output filename, without extension, of a \code{.log} and an \code{.xlsx} file;
+#'   \code{NULL} writes no file
+#' @return invisible \code{NULL}; the results are printed, and written to the files when \code{file}
+#'   is given
 #' @importFrom plyr rbind.fill
 #' @importFrom nortest ad.test cvm.test lillie.test pearson.test sf.test
-#' @importFrom stats na.omit shapiro.test
+#' @importFrom stats median na.omit pchisq shapiro.test var
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords assumptions
 #' @export
 #' @examples
 #' file <- file.path(tempdir(), "normality_tests")
-#' vector <- generate_missing(rnorm(50), missing = 10)
-#' df <- generate_missing(mtcars[, 1:2], missing = 10)
+#' vector <- generate_missing(df = rnorm(50), missing = 10)
+#' df <- generate_missing(df = mtcars[, 1:2], missing = 10)
 #' report_normality_tests(df = df)
 #' report_normality_tests(df = vector, file = file)
 report_normality_tests <- function(df, file = NULL) {
@@ -471,15 +470,18 @@ report_normality_tests <- function(df, file = NULL) {
     vector <- stats::na.omit(df[, i])
     n <- length(vector)
     if (n < 5000 & n > 7 && isTRUE(stats::var(vector) != 0)) {
-      vector <- compute_standard(vector, type = "z")
+      vector <- compute_standard(vector = vector, type = "z")
       result <- rbind(
-        test_row(shapiro.test(vector), i, n, instruction_shapiro),
-        test_row(nortest::ad.test(vector), i, n, instruction_anderson),
-        test_row(nortest::cvm.test(vector), i, n, instruction_crammer),
-        test_row(nortest::sf.test(vector), i, n, instruction_shapiro_francia),
-        test_row(jarque_bera_test(vector), i, n, instruction_jarque),
-        test_row(nortest::lillie.test(vector), i, n, instruction_lilliefors),
-        test_row(nortest::pearson.test(vector, n.classes = ceiling(2 * (n^(2 / 5))), adjust = TRUE), i, n, instruction_pearson)
+        test_row(test = stats::shapiro.test(vector), variable = i, n = n, instruction = instruction_shapiro),
+        test_row(test = nortest::ad.test(vector), variable = i, n = n, instruction = instruction_anderson),
+        test_row(test = nortest::cvm.test(vector), variable = i, n = n, instruction = instruction_crammer),
+        test_row(test = nortest::sf.test(vector), variable = i, n = n, instruction = instruction_shapiro_francia),
+        test_row(test = jarque_bera_test(x = vector), variable = i, n = n, instruction = instruction_jarque),
+        test_row(test = nortest::lillie.test(vector), variable = i, n = n, instruction = instruction_lilliefors),
+        test_row(
+          test = nortest::pearson.test(vector, n.classes = ceiling(2 * (n^(2 / 5))), adjust = TRUE),
+          variable = i, n = n, instruction = instruction_pearson
+        )
       )
       result_df <- rbind(result_df, result)
     } else {
@@ -488,8 +490,8 @@ report_normality_tests <- function(df, file = NULL) {
   }
   message <- "Significant values indicate deviation from normality,p values depend on sample size"
   write_txt(
-    {
-      output_separator("NORMALITY TESTS", output = result_df, instruction = "")
+    input = {
+      output_separator(string = "NORMALITY TESTS", output = result_df, instruction = "")
     },
     file = file
   )
@@ -497,7 +499,7 @@ report_normality_tests <- function(df, file = NULL) {
     filename <- paste0(file, ".xlsx")
     if (file.exists(filename)) file.remove(filename)
     wb <- openxlsx::createWorkbook()
-    excel_critical_value(result_df, workbook = wb, sheet = "Normality Tests", critical = list(p = "<=0.05"), numFmt = "#0.00")
+    excel_critical_value(df = result_df, workbook = wb, sheet = "Normality Tests", critical = list(p = "<=0.05"), numFmt = "#0.00")
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
   }
   return(invisible(NULL))

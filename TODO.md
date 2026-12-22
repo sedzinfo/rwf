@@ -2,15 +2,41 @@
 
 ## Package
 
-- **report_normality_tests()**: the Kolmogorov-Smirnov row was dropped on 2026-12-21 (its
-  p value assumed a known mean and SD; Lilliefors is the valid version). Left: run
-  `generate_package.R`, then update the article
-  [EXPLORE_ASSUMPTIONS.rmd](rwf/vignettes/articles/EXPLORE_ASSUMPTIONS.rmd), which still says
-  "eight normality tests" (lines 3, 17, 106) and has a Kolmogorov-Smirnov paragraph (lines
-  140-144), and rebuild its page.
+- **R-universe fails on every platform** until `generate_package.R` runs and its result is
+  pushed: 9 pushed tests of `report_normality_tests()`, `compute_alpha_diagnostics()` and
+  `plot_roc()` check the new code in `working_functions`, but `rwf/rwf/R` still has the old code
+  of EXPLORE_ASSUMPTIONS.R, GLM_RELIABILITY.R and FUNCTIONS_TRAIN_TEST.R. With those three files
+  of `working_functions` installed, their tests pass (checked 2026-12-21).
+- **Fixes of 2026-12-21 that are only in `working_functions`**: `report_normality_tests()` has
+  no Kolmogorov-Smirnov row (the article
+  [EXPLORE_ASSUMPTIONS.rmd](rwf/vignettes/articles/EXPLORE_ASSUMPTIONS.rmd) already describes the
+  seven tests), `compute_alpha_diagnostics()` works on a two-item scale, and `report_alpha()` has
+  the corrected bootstrap comments, a rewritten help page, the alpha classes of George and
+  Mallery (2003) and red fill below .70 (on "if dropped": where alpha rises without the item).
+  Left: run `generate_package.R`, then rebuild the site; `r_pkgdown_all.ps1` clears the stale
+  cache of the article itself. Until then the two `report_alpha()` tests of the classes and the
+  red fill fail against `rwf/rwf/R`. Line 112 of the article
+  [GLM_RELIABILITY.rmd](rwf/vignettes/articles/GLM_RELIABILITY.rmd) still gives the old classes,
+  "Unacceptable" (<0.60) through "Excellent" (>0.90): make it Unacceptable (below .50) through
+  Excellent (.90 or more), after George and Mallery (2003).
+- **`compute_shrout()` of 2026-12-21, only in `working_functions`** (pwf follows): it stops when
+  an argument is not one finite number (a component name that is not in the table of
+  `extract_components()` gave `numeric(0)`, and rc's value then filled all five rows, as the
+  built GLM_RELIABILITY article still shows; single brackets gave `NA`) or when m or k is below
+  1, warns about negative variance components, no longer gives `NA` when integer m and k
+  overflow, returns r1f, r1r, rkf, rkr and rc in that order, and has a rewritten help page with
+  the formulas and an example with all six effects, which equals
+  `psych::multilevel.reliability()`. The article
+  [GLM_RELIABILITY.rmd](rwf/vignettes/articles/GLM_RELIABILITY.rmd) has the formulas, a design
+  with all six effects and psych's values beside them, and no longer calls them Shrout-Fleiss
+  reliability. Left: run `generate_package.R`, then rebuild the site. Until then five
+  `compute_shrout()` tests (the descriptions and row order, the argument checks, m and k below 1,
+  integer overflow, the warning) fail against `rwf/rwf/R`.
 - **Site**: rebuild it. The five functions added to GLM_EFA.R on 2026-12-20, such as
   `compute_critical_loading()`, and `compute_scaling()` (FUNCTIONS_STATISTICAL.R, 2026-12-21)
-  have no help page there yet.
+  have no help page there yet. `plot_roc()` changed on 2026-12-21 (the direction of
+  `predicted`, the 95% CI in the caption): its help page and the ROC plots of the
+  FUNCTIONS_TRAIN_TEST article follow at the rebuild.
 - **pwf**: port the rest of the GLM_EFA.R work of 2026-12-20 to `pwf/src/pwf/glm_efa.py` (its
   five new functions were ported on 2026-12-21): help comments on every sheet, Kaiser's (1974)
   MSA labels, adequacy tests on `model$r` with the harmonic N, NA instead of "" for blank
@@ -46,7 +72,9 @@
   `overwrite = TRUE`, and without the removal it stops with "File already exists!".
 - **Tests**: the colors and `base_size` of the heatmap of `plot_loadings()` are not tested: the
   heatmap comes inside a `ggpubr::ggarrange()` object, which ggplot2 4.0 can't take apart.
-- **CI** (`.github/workflows/r.yml`): Ubuntu only, and no `workflow_dispatch`.
+- **CI** (`.github/workflows/r.yml`): Ubuntu only, and no `workflow_dispatch`. Windows is checked
+  only by R-universe, after a push: on 2026-12-21 its three Windows checks caught two tests that
+  failed on every Windows machine.
 - The `Title` in DESCRIPTION is not in title case. No `NEWS.md`.
 - **Uppercase names**: `Var1` and `Var2` in [GLM_CORRELATION.R](working_functions/GLM_CORRELATION.R)
   (3 times) and [GLM_RELIABILITY.R](working_functions/GLM_RELIABILITY.R) (7), against
@@ -111,10 +139,6 @@
 Found on 2026-12-20 by comparing results with other packages and with the published formulas
 on small examples. Each one was reproduced in R.
 
-- `plot_roc()` ([FUNCTIONS_TRAIN_TEST.R](working_functions/FUNCTIONS_TRAIN_TEST.R), lines
-  43-44): `pROC::roc()` picks the direction that gives the larger AUC (`direction = "auto"`), so
-  the AUC is never below 50%. Predictions that rank the cases below the controls (true AUC 2.5%)
-  get AUC 97.5% in both plots; only "Direction: >" in the caption hints at it.
 - `report_correlation(method = "kendall")`
   ([GLM_CORRELATION.R](working_functions/GLM_CORRELATION.R), line 147): `psych::corr.test()`
   computes the p values of Kendall's tau with the t formula of Pearson's r (its default
@@ -169,8 +193,7 @@ on small examples. Each one was reproduced in R.
     on multigroup fits.
   - [GLM_RELIABILITY.R](working_functions/GLM_RELIABILITY.R): `report_alpha()` with
     `questions`, with `check.keys = TRUE` together with `reverse`, when every scale has fewer
-    than 2 items, with tibble or factor items, and its `alpha_criterion` at exactly .6, .7, .8
-    and .9; `extract_components()` on unbalanced data.
+    than 2 items, and with tibble or factor items; `extract_components()` on unbalanced data.
   - [GLM_LINEAR_REGRESSION.R](working_functions/GLM_LINEAR_REGRESSION.R): the dfbeta columns of
     `report_regression()`, its diagnostic plots and text log, and models without an intercept
     (uncentered R2); `plot_scatterplot()`'s parallel branch, `coord_equal` cutting the ribbon,
@@ -403,14 +426,14 @@ function again before changing it: the line numbers are those of 2026-12-20.
 - **Calculation** `report_alpha()`, line 411: without `mini` and `maxi`, `psych::reverse.code()`
   reverses each item on its own observed range. A 1-5 item seen only up to 4 gets mean 2.18
   instead of 3.18; the scale mean is 2.873 instead of 3.039. `mini = 1` alone gives the same
-  error. Fix: say in `@param` (lines 282-287) that NULL is per item, or warn when `reverse` is
+  error. The help page says so since 2026-12-21. Left (your decision): warn when `reverse` is
   given without both.
 - **Calculation** `compute_mean_sd_alpha()`, lines 253-254: with `divisor`, `rowSums(na.rm = TRUE)`
   counts missing answers as 0 and an all-NA row as a score of 0, and both stay in the mean. 6x3
   data, one all-NA row: Mean 8.5, SD 5.54 against 13 and 1.73 on complete cases. This branch also
   names the column "Mean", while `@return` says MEAN. Fix: `rowMeans(df, na.rm = TRUE) *
   ncol(df) / divisor`, and name the column MEAN.
-- **Calculation** `extract_components()`, line 553: `vc_percent` uses `abs(VC)`, so negative
+- **Calculation** `extract_components()`, line 566: `vc_percent` uses `abs(VC)`, so negative
   variance estimates count as positive "Explained variance (%)". 8x3x3 design, seed 11:
   person:item -0.048 shows as 2.36%, and person as 70.7% (73.5% with negatives set to 0). Fix:
   `pmax(VC, 0) / sum(pmax(VC, 0), na.rm = TRUE) * 100`; keep VC signed in the table and say so.
@@ -425,34 +448,19 @@ function again before changing it: the line numbers are those of 2026-12-20.
   t.1, t.2, t.3 every trait becomes "t", and all 36 off-diagonal cells are "validity" instead of
   18/9/9/9. The plot is silently wrong. Fix: split at the last dot
   (`sub("\\.[^.]*$", "", x)` and `sub("^.*\\.", "", x)`).
-- **Failure** `compute_alpha_diagnostics()`, `compute_raw_alpha(df = df[, -i])`: fails on a two-item scale ("supply both
-  'x' and 'y'"), because `df[, -i]` drops to a vector. Fix: `df[, -i, drop = FALSE]`, and NA
-  alpha when one item is left.
-- **Description** `report_alpha()`, lines 388-392: the Excel comment on boot_ci_97_5% says "lower
-  bound"; it is the upper bound of the 95% percentile interval. boot_ci_50% is the median of the
-  bootstrap alphas, not an interval. The key "alpha se" (line 392) is a dead duplicate of `ase`
-  (line 364). Fix: correct both texts and remove the duplicate key.
-- **Description** `report_alpha()`, lines 288-301: `@return` and `@param file` call result_boot
-  and the bootstrap sheet "confidence intervals", but they hold one row per bootstrap sample (2
-  scales, n.iter = 20: 40 rows). `@param file` says four sheets; a fifth, "call", is written.
-  Fix: describe them as per-sample statistics, list the five sheets, and add a sheet title.
+- **Description** `report_alpha()`: the bootstrap sheet holds one row per bootstrap sample (2
+  scales, n.iter = 20: 40 rows). The help page says so since 2026-12-21, but the sheet doesn't.
+  Fix: give it a title (the `title` argument of `excel_critical_value()`).
 - **Description** `report_alpha()`, lines 377 and 500-505: one comment list goes to all sheets.
-  On "if dropped", raw_alpha, std_alpha, g6(smc), average_r, s/n and med_r are values without the
-  item, but their comments describe the whole scale. The alpha_drop key matches no column, and
-  scale_alpha and var_r get no comment. Fix: give that sheet its own comment list.
-- **Description** `report_alpha()`, line 495: red fill marks alphas above .60, so the acceptable
-  scales are red, while `report_efa()` (GLM_EFA.R line 930) fills alphas below .70 red. Fix:
-  `critical = list(raw_alpha = "<0.60")` (or .70, as `report_efa()`); in "if dropped", flag
-  raw_alpha > scale_alpha.
-- **Description** `report_alpha()`, lines 340-345 and 488-493: the raw_alpha comment has
-  0.56-0.60 "Marginally Acceptable", but alpha_criterion and the `@description` (lines 266-268)
-  call everything below .60 "Unacceptable". Strict bounds give NA for alphas of exactly .6, .7,
-  .8 and .9. `compute_raw_alpha()` (line 144) says .70. Fix: one set of bands with `>=` lower
-  bounds, a cited source and a comment on alpha_criterion.
-- **Description** `compute_shrout()`, line 580, and `extract_components()`, line 544: the help
-  says the results equal `psych::multilevel.reliability()`, but the example model leaves out
-  `r(time):r(item)`. Simulation (30x4x3, seed 3): rc .572 against psych's .787. With that term
-  all four agree exactly. Fix: add it to both examples and say the model needs all six effects.
+  On "if dropped", std_alpha, g6(smc), average_r, s/n and med_r are values without the item, but
+  their comments describe the whole scale (raw_alpha and scale_alpha have their own comments there
+  since 2026-12-21). The alpha_drop key matches no column, and var_r gets no comment. Fix: give
+  the rest of that sheet its own comments too.
+- **Description** `extract_components()`, line 557: its example fits
+  `r(time) * r(person) + r(item) * r(person)`, without the time by item effect that
+  `compute_shrout()` needs. The help of `compute_shrout()` has the model with all six effects since
+  2026-12-21 (`+ r(time) * r(item)`). Fix: the same model in this example, so that the two help
+  pages agree.
 - **Description** `report_alpha()`, line 364: in the bootstrap sheet the column `ase` holds psych's
   Q (.17-.43), not a standard error (.03 in total statistics; ase = sqrt(Q / n)), but its comment
   says "alpha standard error". Fix: rename it q with its own comment, or put sqrt(q / n) in it.
@@ -467,8 +475,8 @@ function again before changing it: the line numbers are those of 2026-12-20.
   "X2-", because `data.frame()` makes the names syntactic. Fix: `check.names = FALSE`.
 - **Description** `report_alpha()`, lines 462-474 and 384: "item statistics" uses raw_alpha for
   the scale's alpha, while "if dropped" calls it scale_alpha and uses raw_alpha for the alpha
-  without the item. The key scores matches no sheet, and alpha_criterion, dimension, items,
-  question and goodfit have no comment. Fix: name it scale_alpha on both sheets and add the
+  without the item. The key scores matches no sheet, and dimension, items, question and goodfit
+  have no comment. Fix: name it scale_alpha on both sheets and add the
   missing comments.
 
 ### GLM_LDA.R
@@ -1154,87 +1162,80 @@ function again before changing it: the line numbers are those of 2026-12-20.
 
 ### FUNCTIONS_TRAIN_TEST.R
 
-- **Calculation** `proportion_accurate()`, lines 557-559: the weighted kappas are wrong on short
+- **Calculation** `proportion_accurate()`, lines 575-577: the weighted kappas are wrong on short
   scales too, not only with 10+ categories. `irr::kappa2(sort.levels = TRUE)` sorts labels as
   text: codes -2..2 sort as -1 -2 0 1 2. On 200 pairs, rwf gives linear .670 and squared .811;
   numeric order and `psych::cohen.kappa()` give .748 and .902. Ordered factor low < medium <
   high: .412/.365 against .592/.728. Fix: code both vectors as integers in one level order and
   use `sort.levels = FALSE`, or compute the kappas from `cmatrix`.
-- **Calculation** `result_confusion_performance()`, lines 233-234 and 244-245:
+- **Calculation** `result_confusion_performance()`, lines 251-252 and 262-263:
   `ifelse(predicted > i, 1, 0)` assumes the outcome is coded 0/1. Coded 1/2, `confusion()`
   builds a 3x3 table, Overall (.77) counts only label 1 and Mean_proportion is about .29;
   no/yes gives all zeros. No warning. Fix: `lv <- sort(unique(observed))`, stop unless 2 levels,
   predict `lv[2]`/`lv[1]`; document that the second level is the positive class.
-- **Calculation** `result_confusion_performance()`, lines 242-244: the cut is picked on
+- **Calculation** `result_confusion_performance()`, lines 260-262: the cut is picked on
   proportions rounded to 2 decimals, so ties are common. n = 1000, seeds 1-15: 7 seeds returned
   several cuts (seed 2: 6 cuts, a caption of 6 strings); in 5 none was the unrounded best. The
   final matrix uses `mean()` of the tied cuts (.6317 in seed 2), which is none of them. Fix:
   use unrounded proportions and one cut, `cut_points[which.max(mean_proportion)]`.
-- **Calculation** `proportion_accurate()`, line 545: "one class away" uses only the levels that
+- **Calculation** `proportion_accurate()`, line 563: "one class away" uses only the levels that
   occur. Observed `c(1, 2, 4, 4, 2, 1)`, predicted `c(2, 4, 4, 2, 2, 1)`: no 3, so 2 and 4 count
   as adjacent and `cm_off_diagonal` is 1.00 against .667 within one scale point. Fix: document it,
   or add a `levels` argument passed to `confusion()` and the kappa weights.
-- **Calculation** `confusion_matrix_percent()`, lines 655-661: the loop runs over the sum row too,
-  so the p cells of the sum row and column always read 1.00. Line 661 turns NaN into 0: with
+- **Calculation** `confusion_matrix_percent()`, lines 673-679: the loop runs over the sum row too,
+  so the p cells of the sum row and column always read 1.00. Line 679 turns NaN into 0: with
   observed `c(1, 2, 3, 3)`, predicted `c(1, 2, 2, 2)`, class 3 (never predicted) gets precision
   0.00 instead of undefined. Fix: loop to `dimensions[1] - 1`, put NA in the sum cells, keep NA.
-- **Failure** `plot_confusion_extended()`, line 730: one NA makes TP, FP, Precision, Sensitivity,
+- **Failure** `plot_confusion_extended()`, line 748: one NA makes TP, FP, Precision, Sensitivity,
   Specificity, Accuracy and Prevalence NA, and the caption reads "Observations: NA". Observed
   `c(0, 1, 1, 0, NA, 1)`: only FN, TN and NPV get values; `proportion_accurate()` gives the
   complete-case accuracy .80. Fix: drop incomplete pairs at the top.
-- **Failure** `k_fold()`, `k_sample()`, lines 317-318 and 414-416: a factor outcome (iris
+- **Failure** `k_fold()`, `k_sample()`, lines 335-336 and 432-434: a factor outcome (iris
   Species) stops with "'label' must be a numeric variable"; a single factor predictor (infert
   `case ~ education`) stops with "'data' has class 'character'". One numeric predictor gives a
   vector without column names. Fix: `train[, predictors, drop = FALSE]` everywhere, and
   `label = as.numeric(outcome) - 1` for factors or a clear `stop()`.
-- **Failure** `k_fold()`, `k_sample()`, lines 308 and 395: `mpg ~ .` stops with "undefined
+- **Failure** `k_fold()`, `k_sample()`, lines 326 and 413: `mpg ~ .` stops with "undefined
   columns selected", because `all.vars(model_formula[[3]])` is ".". Fix:
   `predictors <- setdiff(names(df), outcome)` after `stats::get_all_vars()`.
-- **Failure** `plot_roc()`, line 28: the help example fails in about 1 run in 4 (37 of 200
-  seeds): `round(abs(rnorm(100, sd = 0.5)))` gives a third class, and `pROC::roc()` stops with
-  "'levels' argument must have length 2". R CMD check can fail at random. Fix:
-  `observed <- rbinom(100, 1, 0.5)`; say in `@param observed` that it needs two classes.
-- **Failure** `confusion_matrix_percent()`, line 652: with one class
+- **Failure** `confusion_matrix_percent()`, line 670: with one class
   (`observed = predicted = c(1, 1, 1)`) it stops with "dim(X) must have a positive length", and
   so do `plot_confusion()` and `result_confusion_performance()`. Fix: `rowSums()`/`colSums()` or
   `drop = FALSE`.
-- **Description** `result_confusion_performance()`, lines 235-236: the column names are reversed.
+- **Description** `result_confusion_performance()`, lines 253-254: the column names are reversed.
   Column_Observed.* is the precision of the predicted rows (NPV, PPV) and Row_Predicted.* is the
   recall of the observed columns (specificity, sensitivity). infert, cut .4376: Column_Observed
   .80/.64 = 138/173, 48/75. Same in the plot legend and in the test's
-  `reference_cut_performance()` (lines 400-403). Fix: names like `precision_<level>` and
+  `reference_cut_performance()` (lines 486-489). Fix: names like `precision_<level>` and
   `recall_<level>`, add sheet comments, update the test.
-- **Description** `proportion_accurate()`, line 535: `@details` and the column name
+- **Description** `proportion_accurate()`, line 553: `@details` and the column name
   `cm_off_diagonal` say "off-diagonal proportion", but the value is the share on or next to the
-  diagonal (.737 = `mean(abs(o - p) <= 1)`; the off-diagonal share is .677). `@return` (line 521)
+  diagonal (.737 = `mean(abs(o - p) <= 1)`; the off-diagonal share is .677). `@return` (line 539)
   is right. Fix: "proportion on the diagonal or next to it (adjacent accuracy)"; a rename such as
   `cm_adjacent` needs your OK.
-- **Description** `result_confusion_performance()`, about line 250: the plot caption
+- **Description** `result_confusion_performance()`, about line 268: the plot caption
   "Observations:" is `nrow(df_cut_performance)`, the number of cut points (71 for n = 248, part of
-  the known test skip at line 431). The y axis says "Proportion Correct" for lines that are
+  the known test skip at line 517). The y axis says "Proportion Correct" for lines that are
   accuracy, PPV, NPV, sensitivity and specificity. Fix: count complete pairs; label the lines by
   measure.
-- **Description** `result_confusion_performance()`, lines 241-243: the cut maximizes the mean of
+- **Description** `result_confusion_performance()`, lines 259-261: the cut maximizes the mean of
   the four class-wise precision and recall values (Mean_proportion), not the proportion correct
   that `@return` names, and that mean is not plotted (melted before it is added). Fix: say so in
   `@return` and `@details`, and plot Mean_proportion or name the criterion in the caption.
-- **Description** `confusion_matrix_percent()`, line 606: `@title` and `@description` promise row
+- **Description** `confusion_matrix_percent()`, line 624: `@title` and `@description` promise row
   and column percentages; the cells stay counts, with only a p column (precision) and p row
-  (recall). The `@note` (lines 611-622) lists 11 binary measures the function doesn't return.
+  (recall). The `@note` (lines 629-640) lists 11 binary measures the function doesn't return.
   Fix: title "Confusion matrix with sums, precision and recall"; move the `@note` to
   `plot_confusion_extended()` (your call).
-- **Description** `plot_confusion()`, line 70: `@description` promises row and column percentages,
-  but the tiles show only counts; `cmatrixp` (line 100) is computed and never used. Fix: drop the
+- **Description** `plot_confusion()`, line 88: `@description` promises row and column percentages,
+  but the tiles show only counts; `cmatrixp` (line 118) is computed and never used. Fix: drop the
   claim, or show the percentages.
-- **Description** `plot_roc()`, line 20: `@details` says the confidence interval is computed;
-  `ci = TRUE` (lines 43-44) computes it, but it is neither in the caption nor returned. Fix: add
-  the AUC 95% CI to the caption, or drop `ci = TRUE` and the claim.
-- **Description** `plot_roc()`, line 51, and `plot_separability()`, line 175: "Observations"
-  counts rows with NA predictions (60, while `pROC::roc()` uses 58). Fix:
-  `sum(stats::complete.cases(observed, predicted))`.
-- **Description** `recode_scale_dummy()`, line 459: `@return` doesn't say that factors with
+- **Description** `plot_separability()`, line 193: "Observations" is `nrow(df)`, so it counts
+  rows with an NA class or prediction, which the densities leave out. Fix:
+  `sum(stats::complete.cases(observed, predicted))`, as `plot_roc()` does since 2026-12-21.
+- **Description** `recode_scale_dummy()`, line 477: `@return` doesn't say that factors with
   `categories` or more levels and logical columns are dropped, and a constant numeric column
-  becomes NaN (0/0 at line 503). Fix: document the dropped columns (or keep them) and set constant
+  becomes NaN (0/0 at line 521). Fix: document the dropped columns (or keep them) and set constant
   columns to 0 or warn.
 
 ### FUNCTIONS_EXCEL.R
@@ -1727,7 +1728,7 @@ messages, so `test()` shows none of these. To see them, run the tests on a scrat
 `helper-quietly.R` lets warnings and messages through. Found that way on 2026-12-20:
 
 - `geom_line(size = 1)` in [FUNCTIONS_TRAIN_TEST.R](working_functions/FUNCTIONS_TRAIN_TEST.R),
-  line 247: ggplot2 wants `linewidth`.
+  line 265: ggplot2 wants `linewidth`.
 - `geom_rug(size = 0.1)` in `plot_scatterplot()`
   ([GLM_LINEAR_REGRESSION.R](working_functions/GLM_LINEAR_REGRESSION.R), line 100): ggplot2
   wants `linewidth`. `report_correlation()` calls it too.
@@ -1811,6 +1812,10 @@ Problems found on 2026-12-13 in `rwf/vignettes/articles` and the built pages.
   `-d / a1`.
 - **FUNCTIONS_TRAIN_TEST**: two sections are titled "Confusion Matrix Percent" (lines 118 and
   125; the second shows `plot_confusion_extended()`), and line 63 has "matrix,and".
+- **FUNCTIONS_TRAIN_TEST** lines 24-27: the ROC chunk draws `observed` with
+  `round(abs(rnorm(100, m = 0, sd = .5)))`, which gives a third class in about 1 run in 4, and
+  `plot_roc()` then stops ("observed needs two classes, not 3"). Fix as in its help example
+  (2026-12-21): `rbinom(n = 100, size = 1, prob = 0.5)` and `runif(n = 100)`.
 - **NLP** line 60: `text4` contains `#' ` pasted from roxygen.
 - **GLM_MEANS** lines 105-168: "cohen's d", "bartlett", "bonferroni" and "wilcoxon" in
   lowercase, and "a=0.05" for alpha.

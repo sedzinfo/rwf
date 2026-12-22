@@ -96,6 +96,19 @@ test_that("compute_alpha_diagnostics returns one row per item", {
   expect_equal(rownames(rwf), names(items))
 })
 
+test_that("compute_alpha_diagnostics works on a two-item scale", {
+  items <- bfi_reversed()[, c("A2", "A3")]
+  rwf <- compute_alpha_diagnostics(df = items)
+  reference <- psych::alpha(items, check.keys = FALSE, warnings = FALSE)
+  # one item left has no alpha
+  expect_type(rwf$alpha.if.item.removed, "double")
+  expect_true(all(is.na(rwf$alpha.if.item.removed)))
+  expect_equal(rwf$item.total.correlation, reference$item.stats$raw.r)
+  expect_equal(rwf$item.total.correlation.r.drop, reference$item.stats$r.drop)
+  # with two items the corrected item-total correlation is the correlation of the two items
+  expect_equal(rwf$item.total.correlation.r.drop, rep(stats::cor(items$A2, items$A3), 2))
+})
+
 ##########################################################################################
 # compute_mean_sd_alpha
 ##########################################################################################
@@ -208,14 +221,18 @@ test_that("report_alpha reverses items with psych::reverse.code", {
   expect_false(isTRUE(all.equal(not_reversed$result_total$raw_alpha, result$result_total$raw_alpha)))
 })
 
-test_that("report_alpha classifies alpha values", {
+test_that("report_alpha classifies alpha values after George and Mallery (2003)", {
   items <- bfi_reversed()
-  key <- list(A = paste0("A", 1:5), C = paste0("C", 1:5), weak = c("A1", "C1"), all = names(items))
+  key <- list(
+    A = paste0("A", 1:5), C = paste0("C", 1:5), weak = c("A1", "C1"), all = names(items),
+    poor = c("C1", "C2"), questionable = c("A2", "A3")
+  )
   result <- quietly(report_alpha(df = items, key = key, check.keys = FALSE))
-  expected <- as.character(cut(result$result_total$raw_alpha, c(-Inf, 0.6, 0.7, 0.8, 0.9, Inf),
-    labels = c("Unacceptable", "Acceptable", "Good and Acceptable", "Good", "Excellent")
-  ))
-  expect_equal(result$result_total$alpha_criterion, expected)
+  # their alphas are .70, .72, .12, .74, .56 and .65
+  expect_equal(
+    result$result_total$alpha_criterion,
+    c("Acceptable", "Acceptable", "Unacceptable", "Acceptable", "Poor", "Questionable")
+  )
 })
 
 test_that("report_alpha treats all columns as one scale when key is NULL and skips single-item scales", {
@@ -272,6 +289,68 @@ test_that("report_alpha writes the bootstrap sheet when psych::alpha bootstraps"
   expect_equal(nrow(written), 6)
   expect_equal(written$raw_alpha, result$result_boot$raw_alpha, tolerance = 1e-6)
   expect_equal(written$dimension, rep("A", 6))
+})
+
+test_that("report_alpha comments the bootstrap percentiles and the standard error of each sheet", {
+  withr::local_options(mc.cores = 1)
+  withr::local_dir(withr::local_tempdir())
+  withr::local_seed(7)
+  quietly(report_alpha(df = bfi_reversed(), key = alpha_key["A"], check.keys = FALSE, n.iter = 6, file = "boot"))
+  workbook <- openxlsx::loadWorkbook("boot.xlsx")
+  # the text of the header comment of a column; the first column of a sheet holds the row names
+  comment_of <- function(sheet, column) {
+    header <- names(openxlsx::read.xlsx(workbook, sheet = sheet, check.names = FALSE, sep.names = " "))
+    comments <- workbook$comments[[which(openxlsx::sheets(workbook) == sheet)]]
+    references <- vapply(comments, function(x) x$ref, "")
+    paste(comments[[which(references == paste0(openxlsx::int2col(which(header == column)), "1"))]]$comment, collapse = "")
+  }
+  expect_match(comment_of("total statistics", "boot_ci_2_5%"), "lower bound")
+  expect_match(comment_of("total statistics", "boot_ci_50%"), "median")
+  expect_match(comment_of("total statistics", "boot_ci_97_5%"), "upper bound")
+  # psych calls the standard error "ase" in the total statistics and "alpha se" when an item is dropped
+  expect_match(comment_of("total statistics", "ase"), "alpha standard error")
+  expect_match(comment_of("if dropped", "alpha se"), "alpha standard error")
+})
+
+test_that("report_alpha fills alphas below .70 red, and alphas that rise without the item", {
+  withr::local_dir(withr::local_tempdir())
+  result <- quietly(report_alpha(df = bfi_reversed(), key = alpha_key, check.keys = FALSE, file = "alpha"))
+  workbook <- openxlsx::loadWorkbook("alpha.xlsx")
+  # the column letter of a header; the first column of a sheet holds the row names
+  letter_of <- function(sheet, column) {
+    header <- names(openxlsx::read.xlsx(workbook, sheet = sheet, check.names = FALSE, sep.names = " "))
+    openxlsx::int2col(which(header == column))
+  }
+  # the formulas of the conditional formats on a column, named by their cell
+  rules_of <- function(sheet, column) {
+    rules <- workbook$worksheets[[which(openxlsx::sheets(workbook) == sheet)]]$conditionalFormatting
+    rules <- rules[grepl(paste0("^", letter_of(sheet, column), "[0-9]+:"), names(rules))]
+    formulas <- gsub("&gt;", ">", gsub("&lt;", "<", sub(".*<formula>(.*)</formula>.*", "\\1", rules)))
+    stats::setNames(formulas, sub(":.*", "", names(rules)))
+  }
+  total <- rules_of("total statistics", "raw_alpha")
+  expect_length(total, nrow(result$result_total))
+  expect_equal(unname(total), paste0(names(total), "<0.70"))
+  items <- rules_of("item statistics", "raw_alpha")
+  expect_length(items, nrow(result$result_item_statistics))
+  expect_equal(unname(items), paste0(names(items), "<0.70"))
+  scale <- rules_of("if dropped", "scale_alpha")
+  expect_length(scale, nrow(result$result_dropped))
+  expect_equal(unname(scale), paste0(names(scale), "<0.70"))
+  # there raw_alpha is the alpha without the item, red when it is higher than scale_alpha in its row
+  dropped <- rules_of("if dropped", "raw_alpha")
+  expect_length(dropped, nrow(result$result_dropped))
+  expect_equal(unname(dropped), paste0(names(dropped), ">", letter_of("if dropped", "scale_alpha"), sub("^[A-Z]+", "", names(dropped))))
+  # the header comments say what the colors and the classes mean
+  comment_of <- function(sheet, column) {
+    comments <- workbook$comments[[which(openxlsx::sheets(workbook) == sheet)]]
+    references <- vapply(comments, function(x) x$ref, "")
+    paste(comments[[which(references == paste0(letter_of(sheet, column), "1"))]]$comment, collapse = "")
+  }
+  # loadWorkbook() keeps the XML escapes, so & comes back as &amp;
+  expect_match(comment_of("total statistics", "alpha_criterion"), "Mallery, 2003", fixed = TRUE)
+  expect_match(comment_of("total statistics", "raw_alpha"), "red when below .70", fixed = TRUE)
+  expect_match(comment_of("if dropped", "raw_alpha"), "without this item", fixed = TRUE)
 })
 
 test_that("report_alpha replaces an existing workbook instead of appending to it", {
@@ -430,20 +509,44 @@ test_that("extract_components returns a bar chart of the percentages", {
 ##########################################################################################
 # compute_shrout
 ##########################################################################################
+# 20 people answer the items i1 to i3 at 4 time points, with effects of person, time, item, person by time and
+# person by item, so that no variance component that compute_shrout uses is estimated below 0
 shrout_data <- function() {
   withr::local_seed(2)
   d <- expand.grid(id = 1:20, time = 1:4)
   person <- stats::rnorm(20, sd = 1.5)
   person_time <- matrix(stats::rnorm(80, sd = 0.7), 20)
-  for (j in 1:3) d[[paste0("i", j)]] <- person[d$id] + person_time[cbind(d$id, d$time)] + j * 0.3 + stats::rnorm(80, sd = 0.6)
-  d
+  person_item <- matrix(stats::rnorm(60, sd = 0.5), 20)
+  for (j in 1:3) {
+    d[[paste0("i", j)]] <- person[d$id] + 0.5 * d$time + j * 0.3 + person_time[cbind(d$id, d$time)] +
+      person_item[d$id, j] + stats::rnorm(80, sd = 0.6)
+  }
+  return(d)
 }
 
-test_that("compute_shrout matches the reliability coefficients of psych::mlr", {
-  reference <- suppressWarnings(psych::mlr(shrout_data(),
+# The same answers in long form, one row per person, time point and item, for mixlm
+shrout_long <- function() {
+  long <- stats::reshape(shrout_data(),
+    direction = "long", varying = c("i1", "i2", "i3"), v.names = "response",
+    timevar = "item", idvar = c("id", "time")
+  )
+  result <- data.frame(
+    person = factor(long$id), time = factor(long$time), item = factor(long$item),
+    response = long$response
+  )
+  return(result)
+}
+
+shrout_mlr <- function() {
+  result <- suppressWarnings(psych::mlr(shrout_data(),
     grp = "id", Time = "time", items = c("i1", "i2", "i3"),
     aov = TRUE, lmer = FALSE, lme = FALSE, alpha = FALSE, plot = FALSE
   ))
+  return(result)
+}
+
+test_that("compute_shrout matches the reliability coefficients of psych::mlr", {
+  reference <- shrout_mlr()
   vc <- reference$components
   rwf <- compute_shrout(
     sperson = vc["ID", 1], spersonitem = vc["ID x items", 1], stime = vc["Time", 1],
@@ -456,6 +559,27 @@ test_that("compute_shrout matches the reliability coefficients of psych::mlr", {
   expect_equal(unname(value["rc"]), reference$Rc)
 })
 
+test_that("compute_shrout on extract_components of a model with all six effects matches psych::mlr", {
+  reference <- shrout_mlr()
+  expected <- c(rkf = reference$RkF, r1r = reference$R1R, rkr = reference$RkR, rc = reference$Rc)
+  shrout_of_model <- function(formula) {
+    model <- mixlm::lm(formula, data = shrout_long())
+    vc <- quietly(extract_components(model = model))$components
+    v <- stats::setNames(vc$VC, vc$component)
+    rwf <- compute_shrout(
+      sperson = v[["person"]], spersonitem = v[["person:item"]], stime = v[["time"]],
+      spersontime = v[["time:person"]], serror = v[["Residuals"]], m = 3, k = 4
+    )
+    result <- stats::setNames(rwf$result, rwf$measure)[names(expected)]
+    return(result)
+  }
+  # the model of the help example: every pair of time, person and item crossed
+  expect_equal(shrout_of_model(response ~ r(time) * r(person) + r(item) * r(person) + r(time) * r(item)), expected)
+  # without time by item, that effect merges into the error, which changes all the components and so the
+  # coefficients
+  expect_false(isTRUE(all.equal(shrout_of_model(response ~ r(time) * r(person) + r(item) * r(person)), expected)))
+})
+
 test_that("compute_shrout follows the Shrout and Lane formulas", {
   sperson <- 2
   spersonitem <- 0.4
@@ -464,7 +588,10 @@ test_that("compute_shrout follows the Shrout and Lane formulas", {
   serror <- 1.2
   m <- 4
   k <- 5
-  rwf <- compute_shrout(sperson, spersonitem, stime, spersontime, serror, m, k)
+  rwf <- compute_shrout(
+    sperson = sperson, spersonitem = spersonitem, stime = stime, spersontime = spersontime,
+    serror = serror, m = m, k = k
+  )
   value <- stats::setNames(rwf$result, rwf$measure)
   between <- sperson + spersonitem / m
   expect_equal(unname(value["r1f"]), between / (between + serror / m))
@@ -472,17 +599,78 @@ test_that("compute_shrout follows the Shrout and Lane formulas", {
   expect_equal(unname(value["r1r"]), between / (between + stime + spersontime + serror / m))
   expect_equal(unname(value["rkr"]), between / (between + stime / k + spersontime / k + serror / (k * m)))
   expect_equal(unname(value["rc"]), spersontime / (spersontime + serror / m))
+  # r1f is rkf at one time point
+  one_time_point <- compute_shrout(
+    sperson = sperson, spersonitem = spersonitem, stime = stime, spersontime = spersontime,
+    serror = serror, m = m, k = 1
+  )
+  expect_equal(one_time_point$result[one_time_point$measure == "rkf"], unname(value["r1f"]))
 })
 
 test_that("compute_shrout returns one described row per coefficient", {
-  rwf <- compute_shrout(2, 0.4, 0.3, 0.6, 1.2, 4, 5)
+  expect_no_warning(rwf <- compute_shrout(sperson = 2, spersonitem = 0.4, stime = 0.3, spersontime = 0.6, serror = 1.2, m = 4, k = 5))
   expect_s3_class(rwf, "data.frame")
   expect_named(rwf, c("measure", "result", "description"))
-  expect_setequal(rwf$measure, c("r1f", "r1r", "rkf", "rkr", "rc"))
-  expect_equal(rwf$description[rwf$measure == "rc"], "Reliability (within persons) of change")
+  expect_equal(rwf$measure, c("r1f", "r1r", "rkf", "rkr", "rc"))
+  expect_equal(rwf$description, c(
+    "Reliability (between persons) of the m-item average at one fixed time point",
+    "Reliability (between persons) of the m-item average at one random time point",
+    "Reliability (between persons) of the average over m items and k fixed time points",
+    "Reliability (between persons) of the average over m items and k random time points",
+    "Reliability (within persons) of change"
+  ))
   expect_true(all(rwf$result > 0 & rwf$result < 1))
   # averaging over more items and time points increases reliability
   value <- stats::setNames(rwf$result, rwf$measure)
   expect_gt(value[["rkf"]], value[["r1f"]])
   expect_gt(value[["rkr"]], value[["r1r"]])
+})
+
+test_that("compute_shrout stops when an argument is not one finite number", {
+  v <- c(person = 2, "person:item" = 0.4, time = 0.3, "time:person" = 0.6, Residuals = 1.2)
+  # a component name that is not in the table: numeric(0) from a selection of the table, NA from single brackets
+  expect_error(
+    compute_shrout(sperson = 2, spersonitem = numeric(0), stime = 0.3, spersontime = 0.6, serror = 1.2, m = 4, k = 5),
+    "^these arguments are not one finite number: spersonitem$"
+  )
+  expect_error(
+    compute_shrout(
+      sperson = v["person"], spersonitem = v["item:person"], stime = v["time"],
+      spersontime = v["time:person"], serror = v["Residuals"], m = 4, k = 5
+    ),
+    "^these arguments are not one finite number: spersonitem$"
+  )
+  expect_error(
+    compute_shrout(sperson = c(2, 3), spersonitem = 0.4, stime = 0.3, spersontime = 0.6, serror = "1.2", m = 4, k = 5),
+    "^these arguments are not one finite number: sperson, serror$"
+  )
+  expect_error(
+    compute_shrout(sperson = Inf, spersonitem = 0.4, stime = NaN, spersontime = 0.6, serror = 1.2, m = TRUE, k = NA),
+    "^these arguments are not one finite number: sperson, stime, m, k$"
+  )
+})
+
+test_that("compute_shrout stops when m or k is below 1", {
+  for (mk in list(c(0, 5), c(4, 0), c(4, -1), c(0.5, 5), c(4, 0.5))) {
+    expect_error(
+      compute_shrout(sperson = 2, spersonitem = 0.4, stime = 0.3, spersontime = 0.6, serror = 1.2, m = mk[1], k = mk[2]),
+      "^m and k must be at least 1$"
+    )
+  }
+  expect_no_error(compute_shrout(sperson = 2, spersonitem = 0.4, stime = 0.3, spersontime = 0.6, serror = 1.2, m = 1, k = 1))
+})
+
+test_that("compute_shrout gives numbers for integer m and k whose product is beyond the integer range", {
+  expect_no_warning(rwf <- compute_shrout(sperson = 2, spersonitem = 0.4, stime = 0.3, spersontime = 0.6, serror = 1.2, m = 50000L, k = 50000L))
+  between <- 2 + 0.4 / 50000
+  expect_equal(rwf$result[rwf$measure == "rkf"], between / (between + 1.2 / 2.5e9))
+  expect_false(anyNA(rwf$result))
+})
+
+test_that("compute_shrout warns about negative variance components and uses them as they are", {
+  expect_warning(
+    rwf <- compute_shrout(sperson = 2, spersonitem = 0.4, stime = 0.3, spersontime = -0.1, serror = 1.2, m = 4, k = 5),
+    "^negative variance components: spersontime; the coefficients that use them can be below 0 or above 1$"
+  )
+  expect_equal(rwf$result[rwf$measure == "rc"], -0.1 / (-0.1 + 1.2 / 4))
 })

@@ -1,6 +1,6 @@
 ---
 title: "Reliability and validity"
-description: "Reliability and validity with rwf: Cronbach's alpha and its item diagnostics, the multitrait-multimethod (MTMM) matrix and Shrout-Fleiss reliability."
+description: "Reliability and validity with rwf: Cronbach's alpha and its item diagnostics, the multitrait-multimethod (MTMM) matrix and the reliability of repeated measures from variance components."
 ---
 
 ```{r options,echo=FALSE,warning=FALSE,message=FALSE}
@@ -13,7 +13,7 @@ library(ggplot2)
 
 ## Description
 
-This shows the output of reliability and validity functions from the package rwf. The functions include Cronbach's alpha and its item-level diagnostics, a Multitrait-Multimethod (MTMM) matrix for convergent and discriminant validity, and variance-components-based reliability (Shrout-Fleiss) for person × item × time measurement designs.
+This shows the output of reliability and validity functions from the package rwf. The functions include Cronbach's alpha and its item-level diagnostics, a Multitrait-Multimethod (MTMM) matrix for convergent and discriminant validity, and reliability from variance components (Cranford et al., 2006; Shrout & Lane, 2012) for designs in which people answer the same items at several time points.
 
 Installation instructions for rwf can be found [here](https://github.com/sedzinfo/rwf)
 
@@ -44,9 +44,21 @@ Campbell & Fiske (1959)'s MTMM design measures several **traits** using several 
 
 Good construct validity shows high monotrait-heteromethod correlations (convergence) and low heterotrait correlations of both kinds (discrimination).
 
-### Generalizability theory and Shrout-Fleiss reliability
+### Generalizability theory and the reliability of repeated measures
 
-When a measurement design has multiple facets of variation (e.g. multiple raters/items *and* multiple time points), classical reliability doesn't distinguish between different *sources* of unreliability. Extracting **variance components** from a mixed model (person, item, time, and their interactions) lets you compute several distinct reliability coefficients (Shrout & Fleiss, 1979) tailored to how scores will actually be used — a single measurement vs. an average of several, at fixed vs. randomly-sampled time points.
+When people answer the same items at several time points, as in diary studies, classical reliability doesn't distinguish between different *sources* of unreliability. A mixed model with person, item, time and their two-way interactions gives a **variance component** for each source, and the components give several reliability coefficients (Cranford et al., 2006; Shrout & Lane, 2012), one for each way the scores are used: one time point or the average of several, at fixed or random time points, or change within a person. With $m$ items, $k$ time points and the variance components of person $\sigma^2_P$, time $\sigma^2_T$, person by item $\sigma^2_{PI}$, person by time $\sigma^2_{PT}$ and error $\sigma^2_E$:
+
+$$r_{1f} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_E/m}$$
+
+$$r_{1r} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_T + \sigma^2_{PT} + \sigma^2_E/m}$$
+
+$$r_{kf} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_E/(km)}$$
+
+$$r_{kr} = \frac{\sigma^2_P + \sigma^2_{PI}/m}{\sigma^2_P + \sigma^2_{PI}/m + \sigma^2_T/k + \sigma^2_{PT}/k + \sigma^2_E/(km)}$$
+
+$$r_c = \frac{\sigma^2_{PT}}{\sigma^2_{PT} + \sigma^2_E/m}$$
+
+Fixed time points are the same for everyone, so the effects of time are not error. Random time points are a sample of possible ones, as when people are measured on different days, so the variance of time and of person by time is error. The items are fixed in all five, so the person by item variance is never error: r1f, r1r, rkf and rkr count it as true variance, and rc, which looks at change within persons, leaves it out.
 
 ---
 
@@ -128,43 +140,73 @@ Here, the same three latent traits were simply duplicated across three "methods"
 cat(key_to_cfa_model(key_mtmm))
 ```
 
-## Variance Components and Shrout-Fleiss Reliability
+## Variance Components and the Reliability of Repeated Measures
 
-`extract_components` pulls variance components out of a `mixlm::lm` mixed model (person, item, time, and their interactions specified with `r(...)`), reporting each component's percentage of total variance.
+`extract_components` pulls variance components out of a `mixlm::lm` mixed model whose effects are random (`r(...)`), reporting each component's percentage of total variance. Here 20 people answer 3 items at 4 time points. For `compute_shrout` the model needs all six effects: person, item, time and their three two-way interactions, written as every pair of the three crossed. Without one of them, such as time by item, that effect merges into the error, which changes all the components and so the coefficients.
 
 ```{r variance_components,fig.width=8,fig.height=5}
-design <- expand.grid(time = 1:3, item = 1:3, person = 1:10)
-design <- change_data_type(design, type = "factor")
-design$response <- rowSums(change_data_type(design[, 1:2], type = "numeric")) + rnorm(90, 0, 0.1)
-model_vc <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person), data = design)
-result_vc <- extract_components(model_vc)
+set.seed(12345)
+design <- expand.grid(time = 1:4, item = 1:3, person = 1:20)
+# stable differences between people
+person <- stats::rnorm(n = 20)
+# people change differently over time
+person_time <- matrix(data = stats::rnorm(n = 80, sd = 0.7), nrow = 20)
+# people answer the items differently
+person_item <- matrix(data = stats::rnorm(n = 60, sd = 0.4), nrow = 20)
+# the items change differently over time
+time_item <- matrix(data = stats::rnorm(n = 12, sd = 0.3), nrow = 4)
+response <- person[design$person] + 0.5 * design$time + 0.3 * design$item +
+  person_time[cbind(design$person, design$time)] +
+  person_item[cbind(design$person, design$item)] +
+  time_item[cbind(design$time, design$item)] +
+  stats::rnorm(n = nrow(x = design), sd = 0.5)
+design <- change_data_type(df = design, type = "factor")
+design$response <- response
+model_vc <- mixlm::lm(
+  formula = response ~ r(time) * r(person) + r(item) * r(person) + r(time) * r(item),
+  data = design
+)
+result_vc <- extract_components(model = model_vc)
 result_vc$components
 result_vc$plot
 ```
 
-`compute_shrout` then converts these variance components into the five Shrout-Fleiss reliability coefficients:
+`compute_shrout` then converts these variance components into the five reliability coefficients of the formulas above, with $m = 3$ items and $k = 4$ time points:
 
 ```{r shrout}
-vc <- result_vc$components
+vc <- stats::setNames(object = result_vc$components$VC, nm = result_vc$components$component)
 compute_shrout(
-  sperson = vc[vc$component == "person", "VC"],
-  spersonitem = vc[vc$component == "item:person", "VC"],
-  stime = vc[vc$component == "time", "VC"],
-  spersontime = vc[vc$component == "time:person", "VC"],
-  serror = vc[vc$component == "Residuals", "VC"],
-  m = 3, k = 3
+  sperson = vc[["person"]], spersonitem = vc[["person:item"]], stime = vc[["time"]],
+  spersontime = vc[["time:person"]], serror = vc[["Residuals"]], m = 3, k = 4
 )
 ```
 
-- **r1f/r1r**: reliability of a *single* measurement, at fixed vs. random time points.
-- **rkf/rkr**: reliability of scores *averaged* over `m` items and `k` time points — always at least as high as the single-measurement coefficients, since averaging reduces error.
-- **rc**: reliability of *change* across time — a different question from the others (how confidently can you say a person's score has changed?), directly tied to the person×time interaction variance.
+`psych::multilevel.reliability` gives the same rkf, r1r, rkr and rc from the same answers in wide form, one row per person and time point. It does not report r1f, which is rkf with $k = 1$.
+
+```{r shrout_psych}
+wide <- stats::reshape(
+  data = data.frame(
+    person = as.numeric(x = design$person), time = as.numeric(x = design$time),
+    item = as.numeric(x = design$item), response = design$response
+  ),
+  idvar = c("person", "time"), timevar = "item", direction = "wide"
+)
+psych_vc <- psych::multilevel.reliability(
+  x = wide, grp = "person", Time = "time", items = c("response.1", "response.2", "response.3"),
+  lmer = FALSE, lme = FALSE, alpha = FALSE, plot = FALSE
+)
+unlist(x = psych_vc[c("RkF", "R1R", "RkR", "Rc")])
+```
+
+- **r1f/r1r**: reliability of the 3-item average at *one* time point, fixed or random.
+- **rkf/rkr**: reliability of the average over 3 items and 4 time points: higher than at one time point, since averaging reduces error.
+- **rc**: reliability of *change* within a person over time, a different question from the others (can the scale detect that a person's score changed?), tied to the person by time variance.
 
 ---
 
 ## Conclusion
 
-`compute_raw_alpha`/`compute_alpha_diagnostics`/`report_alpha` cover classical internal-consistency reliability at both the scale and item level; `plot_mtmm`/`key_to_cfa_model` extend reliability into a full construct-validity design distinguishing convergent from discriminant validity; and `extract_components`/`compute_shrout` bring in generalizability theory for measurement designs with multiple facets of variation (raters, items, and time), producing reliability coefficients tailored to exactly how the scores will be used.
+`compute_raw_alpha`/`compute_alpha_diagnostics`/`report_alpha` cover classical internal-consistency reliability at both the scale and item level; `plot_mtmm`/`key_to_cfa_model` extend reliability into a full construct-validity design distinguishing convergent from discriminant validity; and `extract_components`/`compute_shrout` bring in generalizability theory for measurement designs with multiple facets of variation (items and time points), producing reliability coefficients tailored to exactly how the scores will be used.
 
 ---
 
