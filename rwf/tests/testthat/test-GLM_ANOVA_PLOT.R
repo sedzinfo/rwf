@@ -83,7 +83,7 @@ test_that("plot_oneway applies base_size, title, note and width to the panel tex
   plot <- rwf$plots[[1]]
   # theme_bw(base_size): plot title 1.2 x, caption 0.8 x, axis titles 1 x base_size
   expect_equal(panel_text_anova_plot(plot, "title"), list(label = "My title", size = 14 * 1.2))
-  expect_equal(panel_text_anova_plot(plot, "caption"), list(label = "Bars are confidence intervals My note", size = 14 * 0.8))
+  expect_equal(panel_text_anova_plot(plot, "caption"), list(label = "Bars are 95% confidence intervals of the mean My note", size = 14 * 0.8))
   expect_equal(panel_text_anova_plot(plot, "ylab-l")$size, 14)
   # the axis title of the IV is wrapped at width characters
   expect_equal(panel_text_anova_plot(plot, "ylab-l")$label, "Transmission\ngroup\nvariable\nlabel")
@@ -94,7 +94,7 @@ test_that("plot_oneway applies base_size, title, note and width to the panel tex
 
 test_that("plot_oneway caption names the error-bar type", {
   local_null_device_anova_plot()
-  captions <- c(se = "Bars are standard errors n", ci = "Bars are confidence intervals n", sd = "Bars are standard deviations n")
+  captions <- c(se = "Bars are standard errors n", ci = "Bars are 95% confidence intervals of the mean n", sd = "Bars are standard deviations n")
   for (type in names(captions)) {
     rwf <- quietly(plot_oneway(df = mtcars, dv = 1, iv = 2, type = type, note = "n"))
     expect_equal(panel_text_anova_plot(rwf$plots[[1]], "caption")$label, captions[[type]])

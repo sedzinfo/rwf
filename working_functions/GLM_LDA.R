@@ -1,11 +1,12 @@
 ##########################################################################################
 # LDA
 ##########################################################################################
-#' @title Report for MASS::lda
-#' @description Reports a linear discriminant analysis from \code{MASS::lda}: priors, group means, coefficients and the confusion matrix of its predictions, and writes them to an Excel file when \code{file} is given.
+#' @title Report a linear discriminant analysis
+#' @description Reports a linear discriminant analysis from \code{MASS::lda}: priors, group means, coefficients and the confusion matrix of its predictions on the training data (resubstitution, so its accuracy is optimistic), and writes them to an Excel file when \code{file} is given.
 #' @param model object from MASS::lda
-#' @param file output filename
-#' @return list with \code{prior_counts}, \code{means}, \code{coefficients}, \code{terms}, \code{model_description}, \code{cmatrix} (from \code{confusion_matrix_percent}) and \code{call}
+#' @param file output filename, without extension
+#' @return list with \code{prior_counts}, \code{means}, \code{coefficients}, \code{terms}, \code{model_description} (the number of observations and, in \code{SDV}, the singular value of each linear discriminant), \code{cmatrix} (from \code{confusion_matrix_percent}) and \code{call}
+#' @details \code{SDV} holds the singular values \eqn{d_j}{d_j} of \code{MASS::lda}, not standard deviations: \eqn{d_j}{d_j} is the ratio of the between-group to the within-group standard deviation on linear discriminant j. The proportion of trace that \code{print(model)} shows is \deqn{\frac{d_j^2}{\sum_k d_k^2}}{d_j^2 / sum_k d_k^2}
 #' @importFrom stats get_all_vars
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords ML
@@ -21,6 +22,10 @@ report_lda <- function(model, file = NULL) {
   terms <- model$terms
   scaling <- model$scaling
   model_description <- data.frame(Observations = model$N, SDV = model$svd)
+  comment_description <- list(
+    Observations = "Number of observations used to fit the model",
+    SDV = "Singular value of each linear discriminant, not a standard deviation: the ratio of the between-group to the within-group standard deviation on it. SDV^2 / sum(SDV^2) is its proportion of trace"
+  )
   call <- data.frame(call = stringr::str_replace_all(toString(deparse(model$call)), stringr::fixed(" "), ""))
   predicted <- predict(model)
   observed <- stats::get_all_vars(model$call, model.frame(model))[, 1]
@@ -31,10 +36,10 @@ report_lda <- function(model, file = NULL) {
     if (file.exists(filename)) file.remove(filename)
     wb <- openxlsx::createWorkbook()
     excel_critical_value(result$coefficients, workbook = wb, sheet = "Coefficients", numFmt = "#0.00")
-    excel_confusion_matrix(cmatrix, wb)
+    excel_confusion_matrix(df = cmatrix, workbook = wb, title = "Predictions on the training data (resubstitution), so the accuracy is optimistic. Rows: predicted class. Columns: observed class. p column: precision; p row: recall; bottom right: accuracy")
     excel_critical_value(result$prior_counts, workbook = wb, sheet = "Priors and Counts", numFmt = "#0.00")
     excel_critical_value(result$means, workbook = wb, sheet = "Means", numFmt = "#0.00")
-    excel_critical_value(result$model_description, workbook = wb, sheet = "Descriptives", numFmt = "#0.00")
+    excel_critical_value(result$model_description, workbook = wb, sheet = "Descriptives", comment = comment_description, numFmt = "#0.00")
     excel_critical_value(result$call, workbook = wb, sheet = "Call", numFmt = "#0.00")
     openxlsx::saveWorkbook(wb, invisible(paste0(filename)), TRUE)
   }

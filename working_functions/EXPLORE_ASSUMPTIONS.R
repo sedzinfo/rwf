@@ -214,7 +214,7 @@ plot_outlier <- function(df, method = "mean", title = "", base_size = 10, pb = F
 #' @title Histograms per numeric column
 #' @description Produces one \code{ggplot} histogram per numeric column of
 #'   \code{df}. Each plot caption shows the observation count, mean, SD, and
-#'   median of the column. A progress bar is printed to the console.
+#'   median of the column. A progress bar is printed to the console when \code{pb = TRUE}.
 #' @param df Data frame or numeric vector. Non-numeric columns are silently
 #'   dropped.
 #' @param bins Number of histogram bins passed to
@@ -288,7 +288,7 @@ plot_histogram <- function(df, bins = 30, title = "", base_size = 10, xlims = NU
 #'   \code{df}, comparing the empirical distribution to the theoretical normal.
 #'   A reference line is fitted through the 25th and 75th percentiles (the same
 #'   convention used by \code{stats::qqline()}). Non-numeric columns are
-#'   skipped silently. A progress bar is printed to the console.
+#'   skipped silently. A progress bar is printed to the console when \code{pb = TRUE}.
 #' @param df Data frame or vector. Non-numeric columns are skipped.
 #' @param title Character string used as the plot title. Default is \code{""}.
 #' @param base_size Base font size passed to \code{theme_bw()}. Default is
@@ -509,8 +509,8 @@ report_normality_tests <- function(df, file = NULL) {
 ##########################################################################################
 #' @title Percentage of outliers at three z-score thresholds
 #' @description Z-standardizes \code{vector} and counts the percentage of
-#'   observations whose absolute z-score exceeds 1.96, 2.58, and 3.29,
-#'   corresponding approximately to the 95 \%, 99 \%, and 99.9 \% tails of the
+#'   observations whose absolute z-score is at least 1.96, 2.58, and 3.29,
+#'   the cut-offs of the two-sided 5 \%, 1 \%, and 0.1 \% tails of the
 #'   normal distribution. Designed to be applied across columns with
 #'   \code{sapply}.
 #' @param vector Numeric vector. Missing values are removed before the

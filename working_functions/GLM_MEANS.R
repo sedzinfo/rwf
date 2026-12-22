@@ -287,8 +287,8 @@ report_ttests <- function(df, dv, iv, file = NULL, ...) {
 #' r = abs(Z) / sqrt(N), with Z derived from the p-value of
 #' stats::wilcox.test (Z = qnorm(p / 2, lower.tail = FALSE)). This avoids a
 #' dependency on rstatix / coin, using only stats::wilcox.test under the hood.
-#' The effect size magnitude is computed from the two-sided p-value
-#' regardless of the alternative used for the underlying hypothesis test.
+#' The test is always two-sided (\code{alternative} cannot be changed), and r
+#' is computed from its p-value.
 #'
 #' @param formula a formula of the form dv ~ group, same as used by
 #' stats::wilcox.test's formula method. Note: as with

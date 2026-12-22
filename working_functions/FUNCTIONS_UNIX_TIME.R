@@ -19,18 +19,16 @@ convert_excel_unix_timestamp <- function(timestamp) {
 # DECOMPOSE DATE TIME
 ##########################################################################################
 #' @title Decompose datetime objects to dataframe columns
-#' @description Splits dates and times into columns for the year, month, day, hour, minute and second, and with \code{extended=TRUE} adds the quarter, month name, Julian day, weekday and part of the day.
+#' @description Splits dates and times into columns for the year, month, day, hour, minute and second, and with \code{extended = TRUE} adds the quarter, month name, day of the year, weekday and part of the day.
 #' @param x datetime object
 #' @param format date time format
-#' @param origin Starting date. The default is the unix time origin "1970-01-01"
-#' @param tz Timezone
-#' @param extended if TRUE it will display additional day time categories \cr
-#' WEEKDAY MONTH JULIAN QUARTER DAY_PERIOD
-#' @param breaks Numeric vector Breaks define hour of day for classifying into  \cr
-#' "Night", "Morning", "Noon", "Afternoon", "Evening". \cr
-#' This argument is used if extended=TRUE
+#' @param origin starting date of numeric input; the default is the Unix time origin "1970-01-01"
+#' @param tz time zone in which the parts are given; other date-times are converted to it (default GMT)
+#' @param extended if TRUE, adds the columns QUARTER, MONTH, JULIAN, WEEKDAY and DAY_PERIOD
+#' @param breaks six break points, in hours, that bound the parts of the day in DAY_PERIOD (Night, Morning, Noon, Afternoon and Evening), used when \code{extended = TRUE}; the default gives Night 0-5, Morning 6-11, Noon 12-13, Afternoon 14-17 and Evening 18-23
 #' @param ... arguments passed to as.POSIXct
-#' @return data frame with YEAR, MONTH_NUMERIC and DAY_NUMERIC, HOUR, MINUTE and SECOND when the input has a time, FULL_DATE and, with a time, FULL_TIME; with \code{extended=TRUE}, QUARTER, MONTH, JULIAN, WEEKDAY and DAY_PERIOD come first
+#' @return data frame with YEAR, MONTH_NUMERIC and DAY_NUMERIC, HOUR, MINUTE and SECOND when the input has a time, FULL_DATE and, with a time, FULL_TIME; with \code{extended = TRUE}, QUARTER, MONTH, JULIAN (the day of the year, "001" to "366"), WEEKDAY and DAY_PERIOD come first
+#' @details With \code{extended = TRUE}, hour \eqn{h} gets part of the day \eqn{k} when \eqn{b_k < h \le b_{k+1}}, where \eqn{b_1, \ldots, b_6} are the \code{breaks}, as in \code{cut()}. JULIAN is the day of the year, \code{format(x, "\%j")}, not R's \code{julian()}, which counts days since 1970-01-01.
 #' @importFrom stringr str_pad str_count
 #' @keywords timestamp
 #' @export
@@ -56,18 +54,18 @@ convert_excel_unix_timestamp <- function(timestamp) {
 #'   x = as.Date(as.POSIXct(timestamp2, origin = "1970-01-01")),
 #'   format = "%m/%e/%Y"
 #' )
-decompose_datetime <- function(x, format = "", origin = "1970-01-01", tz = "GMT", extended = FALSE, breaks = c(-1, 5, 13, 16, 20, 23), ...) {
+decompose_datetime <- function(x, format = "", origin = "1970-01-01", tz = "GMT", extended = FALSE, breaks = c(-1, 5, 11, 13, 17, 23), ...) {
   dt_pad <- function(x) stringr::str_pad(x, 2, pad = "0")
   column_names <- c("YEAR", "MONTH_NUMERIC", "DAY_NUMERIC", "HOUR", "MINUTE", "SECOND", "MILLISECOND")
   dt <- as.POSIXct(x, format = format, origin = origin, tz = tz, na.rm = TRUE, ...)
-  date_data <- str_mgsub(dt, c(" ", ":", "/", "-", ".", "."), ";", fixed = TRUE)
+  date_data <- str_mgsub(mydata = dt, pattern = c(" ", ":", "/", "-", ".", "."), replacement = ";", fixed = TRUE)
   separators_n <- max(stringr::str_count(date_data, ";"), na.rm = TRUE)
   for (i in 1:length(date_data)) {
     if (is.na(date_data[i])) {
       date_data[i] <- gsub(",", " ", toString(rep(";", separators_n + 1)))
     }
   }
-  converted_date <- str_split(date_data, split = ";", include_original = FALSE)
+  converted_date <- str_split(vector = date_data, split = ";", include_original = FALSE)
   names(converted_date)[1:length(converted_date)] <- column_names[1:length(converted_date)]
   converted_date$FULL_DATE <- paste0(converted_date$YEAR, "-", dt_pad(converted_date$MONTH), "-", dt_pad(converted_date$DAY))
   if (length(converted_date) > 4) {
@@ -76,12 +74,12 @@ decompose_datetime <- function(x, format = "", origin = "1970-01-01", tz = "GMT"
   converted_date <- data.frame(converted_date, stringsAsFactors = FALSE)
   if (extended) {
     heure <- as.integer(substr(as.character(dt), 12, 13))
-    WEEKDAY <- weekdays(dt)
-    MONTH <- months(dt)
-    JULIAN <- julian(dt)
-    QUARTER <- quarters(dt)
-    DAY_PERIOD <- as.character(cut(heure, breaks = breaks, labels = c("Night", "Morning", "Noon", "Afternoon", "Evening")))
-    converted_date <- data.frame(QUARTER = QUARTER, MONTH = MONTH, JULIAN = JULIAN, WEEKDAY = WEEKDAY, DAY_PERIOD = DAY_PERIOD, converted_date, stringsAsFactors = FALSE, check.names = FALSE)
+    weekday <- weekdays(dt)
+    month <- months(dt)
+    day_of_year <- format(dt, "%j")
+    quarter <- quarters(dt)
+    day_period <- as.character(cut(heure, breaks = breaks, labels = c("Night", "Morning", "Noon", "Afternoon", "Evening")))
+    converted_date <- data.frame(QUARTER = quarter, MONTH = month, JULIAN = day_of_year, WEEKDAY = weekday, DAY_PERIOD = day_period, converted_date, stringsAsFactors = FALSE, check.names = FALSE)
   }
   return(converted_date)
 }

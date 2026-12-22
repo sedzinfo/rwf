@@ -529,7 +529,7 @@ test_that("report_manova prints and writes the four multivariate tests", {
   withr::local_options(contrasts = c("contr.helmert", "contr.poly"))
   withr::local_dir(withr::local_tempdir())
   model <- stats::manova(cbind(Sepal.Length, Petal.Length) ~ Species, data = iris)
-  expect_output(report_manova(model = model), "Pillai,Wilks,Hotelling-Lawley,Roy Statistics")
+  expect_output(report_manova(model = model), "Pillai, Wilks, Hotelling-Lawley and Roy statistics, sequential (Type I)", fixed = TRUE)
   quietly(report_manova(model = model, file = "manova"))
   expect_true(file.exists("manova.xlsx"))
   written <- openxlsx::read.xlsx("manova.xlsx", sheet = "critical")

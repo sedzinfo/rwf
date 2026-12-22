@@ -92,6 +92,10 @@ test_that("decompose_datetime reports the time in the requested time zone", {
   athens <- decompose_datetime(x = as.POSIXct("2020-07-15 23:30:00", tz = "GMT"), tz = "Europe/Athens")
   expect_identical(athens$FULL_DATE, "2020-07-16")
   expect_identical(athens$FULL_TIME, "02:30")
+  # the day of the year and the part of the day are those of Athens too
+  athens <- decompose_datetime(x = as.POSIXct("2020-07-15 23:30:00", tz = "GMT"), tz = "Europe/Athens", extended = TRUE)
+  expect_identical(athens$JULIAN, "198")
+  expect_identical(athens$DAY_PERIOD, "Night")
 })
 
 test_that("decompose_datetime converts numeric input from the origin", {
@@ -138,13 +142,22 @@ test_that("decompose_datetime extended adds calendar fields matching base R", {
   expect_identical(rwf$QUARTER, quarters(times))
   expect_identical(rwf$MONTH, months(times))
   expect_identical(rwf$WEEKDAY, weekdays(times))
-  expect_equal(as.numeric(rwf$JULIAN), as.numeric(julian(times)))
-  expect_identical(rwf$DAY_PERIOD, c("Morning", "Night", "Afternoon", "Evening", "Noon"))
+  # JULIAN is the day of the year (2020 is a leap year)
+  expect_identical(rwf$JULIAN, c("015", "106", "197", "305", "336"))
+  expect_identical(rwf$DAY_PERIOD, c("Noon", "Night", "Evening", "Evening", "Afternoon"))
   hours <- as.integer(format(times, "%H", tz = "GMT"))
   expect_identical(rwf$DAY_PERIOD, as.character(cut(hours,
-    breaks = c(-1, 5, 13, 16, 20, 23),
+    breaks = c(-1, 5, 11, 13, 17, 23),
     labels = c("Night", "Morning", "Noon", "Afternoon", "Evening")
   )))
+})
+
+test_that("decompose_datetime extended splits the day at the documented hours", {
+  # Night 0-5, Morning 6-11, Noon 12-13, Afternoon 14-17, Evening 18-23
+  hours <- c(0, 5, 6, 11, 12, 13, 14, 17, 18, 23)
+  times <- as.POSIXct(sprintf("2020-01-15 %02d:30:00", hours), tz = "GMT")
+  rwf <- decompose_datetime(x = times, extended = TRUE)
+  expect_identical(rwf$DAY_PERIOD, rep(c("Night", "Morning", "Noon", "Afternoon", "Evening"), each = 2))
 })
 
 test_that("decompose_datetime extended uses custom breaks", {

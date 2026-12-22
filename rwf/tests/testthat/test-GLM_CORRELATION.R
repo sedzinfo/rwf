@@ -387,6 +387,18 @@ test_that("report_choric_serial biserial and polyserial match psych", {
   )
 })
 
+test_that("report_choric_serial passes ... to psych::polyserial and psych::biserial", {
+  # an argument that psych does not take reaches psych and fails there, instead of being dropped
+  expect_error(
+    report_choric_serial(x = mtcars[, c("mpg", "wt")], y = mtcars[, c("gear", "cyl")], type = "polyserial", global = FALSE),
+    "unused argument"
+  )
+  expect_error(
+    report_choric_serial(x = mtcars[, c("mpg", "wt")], y = mtcars[, c("am", "vs")], type = "biserial", global = FALSE),
+    "unused argument"
+  )
+})
+
 test_that("report_choric_serial writes pdf and xlsx output for tetrachoric and biserial", {
   local_null_device_correlation()
   dir <- withr::local_tempdir()
