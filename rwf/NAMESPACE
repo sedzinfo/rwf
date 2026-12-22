@@ -211,6 +211,7 @@ importFrom(car,
   leveneTest,
   vif
 )
+importFrom(emmeans,emmeans)
 importFrom(ez,ezANOVA)
 importFrom(future,
   multisession,
@@ -228,7 +229,10 @@ importFrom(ggplot2,
   coord_fixed,
   coord_flip,
   element_blank,
+  element_line,
+  element_rect,
   element_text,
+  facet_grid,
   facet_wrap,
   geom_abline,
   geom_bar,
@@ -242,10 +246,13 @@ importFrom(ggplot2,
   geom_tile,
   ggplot,
   ggplotGrob,
+  guide_colorbar,
+  guides,
   labs,
   lims,
   position_dodge,
   scale_color_manual,
+  scale_fill_brewer,
   scale_fill_continuous,
   scale_fill_gradient2,
   scale_x_continuous,
@@ -276,6 +283,7 @@ importFrom(graphics,
   boxplot,
   hist,
   lines,
+  pairs,
   par,
   plot,
   title
@@ -380,6 +388,7 @@ importFrom(pwr,pwr.r.test)
 importFrom(reshape2,melt)
 importFrom(rlang,.data)
 importFrom(scales,wrap_format)
+importFrom(sjstats,anova_stats)
 importFrom(spelling,spell_check_text)
 importFrom(stats,
   IQR,

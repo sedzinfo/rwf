@@ -1,36 +1,32 @@
 ##########################################################################################
 # PLOT MTMM
 ##########################################################################################
-#' @title Multitrait-multimethod (MTMM) matrix plot
-#' @description Visualizes a Campbell-Fiske multitrait-multimethod matrix as a
-#'   faceted tile plot. For each trait-method combination the function computes
-#'   a scale score (row mean of items), calculates Cronbach's alpha (shown on
-#'   the diagonal), and correlates all scale scores across traits and methods.
-#'   Each cell is color-coded by its MTMM classification, making it easy to
-#'   evaluate convergent and discriminant validity at a glance.
-#' @param df A data frame in long format where each row corresponds to one
-#'   subject under one method. Item response columns must be present for all
-#'   traits and methods.
-#' @param key A named list mapping trait names to character vectors of item
-#'   column names, e.g. \code{list(t1 = c("x1","x2","x3"), t2 = c("x4","x5","x6"))}.
-#' @param method Character string giving the name of the column that identifies
-#'   the measurement method for each row.
-#' @param subject Character string giving the name of the column that identifies
-#'   the subject (used to align scores across methods).
-#' @param title Character string appended to the plot title. Default is \code{""}.
-#' @return A \code{ggplot} object showing a faceted tile plot where rows and
-#'   columns correspond to traits, facets correspond to method pairs, cell
-#'   values are correlations (or alpha on the diagonal), and fill color
-#'   encodes one of four MTMM relationship types:
+#' @title Plot a multitrait-multimethod matrix
+#' @description Plots a multitrait-multimethod (MTMM) matrix, with the alphas of the scales on the diagonal, their correlations in the other cells and each cell colored by its type.
+#' @param df data frame in long format, with one row per subject and method and the item columns of every trait
+#' @param key named list of the item columns of each trait, such as \code{list(t1 = c("x1", "x2", "x3"), t2 = c("x4", "x5", "x6"))}
+#' @param method name of the column that holds the method of each row
+#' @param subject name of the column that identifies the subject, used to align the scores of the methods
+#' @param title text added to the plot title
+#' @details The matrix is the one of Campbell and Fiske (1959). For each trait and method, a subject's scale score is the
+#'   mean of the trait's items, leaving out missing answers. The diagonal holds Cronbach's alpha of the items, from
+#'   \code{\link{compute_raw_alpha}},
+#'   \deqn{\alpha = \frac{k}{k - 1} \left( 1 - \frac{\sum \mathrm{diag}(\Sigma)}{\sum \Sigma} \right)}{alpha = k / (k - 1) * (1 - sum(diag(S)) / sum(S))}
+#'   where \eqn{k} is the number of items and \eqn{\Sigma}{S} their covariance matrix, from pairwise complete
+#'   observations. The other cells hold the Pearson correlations of the scale scores, each from the pairs without a
+#'   missing score. Each cell has one of four types:
 #'   \describe{
-#'     \item{monotrait-monomethod (reliability)}{Same trait, same method — Cronbach's alpha.}
-#'     \item{monotrait-heteromethod (validity)}{Same trait, different methods — convergent validity.}
-#'     \item{heterotrait-monomethod}{Different traits, same method — discriminant validity within method.}
-#'     \item{heterotrait-heteromethod}{Different traits, different methods — discriminant validity across methods.}
+#'     \item{monotrait-monomethod (reliability)}{same trait, same method: Cronbach's alpha}
+#'     \item{monotrait-heteromethod (validity)}{same trait, different methods: convergent validity}
+#'     \item{heterotrait-monomethod}{different traits, same method: discriminant validity within a method}
+#'     \item{heterotrait-heteromethod}{different traits, different methods: discriminant validity across methods}
 #'   }
+#' @return ggplot object with one panel per pair of methods, the traits as rows and columns, and the type of each cell as its fill
+#' @references Campbell, D. T., & Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix. Psychological Bulletin, 56(2), 81-105. \doi{10.1037/h0046016}
 #' @importFrom stats cor
 #' @importFrom reshape2 melt
 #' @importFrom stringr str_split_fixed str_replace
+#' @importFrom ggplot2 ggplot geom_tile aes geom_text facet_grid labs theme_bw theme element_rect element_blank element_line element_text scale_fill_brewer
 #' @keywords reliability
 #' @export
 #' @examples
@@ -38,7 +34,7 @@
 #' population_model <- "t1=~x1+.9*x2+.9*x3
 #'                      t2=~x4+.9*x5+.9*x6
 #'                      t3=~x7+.9*x8+.9*x9"
-#' model_data <- lavaan::simulateData(population_model, sample.nobs = 1000)
+#' model_data <- lavaan::simulateData(model = population_model, sample.nobs = 1000)
 #' model_data <- model_data[sample(1:1000, 1000, TRUE), ]
 #' model_data <- rbind(model_data, model_data, model_data)
 #' model_data$method <- c(rep("m1", 1000), rep("m2", 1000), rep("m3", 1000))
@@ -52,48 +48,48 @@ plot_mtmm <- function(df, key, method, subject, title = "") {
   for (z in unique(df[, method])) {
     for (i in names(key)) {
       trait[, paste0(i, ".", z)] <- rowMeans(df[df[, method] %in% z, key[[i]]], na.rm = TRUE)
-      alpha_result[[paste0(i, ".", z)]] <- compute_raw_alpha(df[df[, method] %in% z, key[[i]]])
+      alpha_result[[paste0(i, ".", z)]] <- compute_raw_alpha(df = df[df[, method] %in% z, key[[i]]])
     }
   }
   alphas <- data.frame(scale = names(unlist(alpha_result)), rel = unlist(alpha_result))
   cors <- stats::cor(trait[2:length(trait)], use = "pairwise")
-  corm <- reshape2::melt(cors)
-  corm <- corm[corm[, "Var1"] != corm[, "Var2"], ]
+  corm <- reshape2::melt(cors, varnames = c("var1", "var2"))
+  corm <- corm[corm[, "var1"] != corm[, "var2"], ]
   rel <- alphas
-  names(rel) <- c("Var1", "value")
-  rel$Var2 <- rel$Var1
-  rel <- rel[which(rel$Var1 %in% colnames(cors)), c("Var1", "Var2", "value")]
+  names(rel) <- c("var1", "value")
+  rel$var2 <- rel$var1
+  rel <- rel[which(rel$var1 %in% colnames(cors)), c("var1", "var2", "value")]
   corm <- rbind(corm, rel)
-  corm[, c("trait_X", "method_X")] <- stringr::str_split_fixed(corm$Var1, "\\.", n = 2)
-  corm[, c("trait_Y", "method_Y")] <- stringr::str_split_fixed(corm$Var2, "\\.", n = 2)
-  corm[, c("var1.s", "var2.s")] <- t(apply(corm[, c("Var1", "Var2")], 1, sort))
-  corm[which(corm[, "trait_X"] == corm[, "trait_Y"] & corm[, "method_X"] != corm[, "method_Y"]), "type"] <- "monotrait-heteromethod (validity)"
-  corm[which(corm[, "trait_X"] != corm[, "trait_Y"] & corm[, "method_X"] == corm[, "method_Y"]), "type"] <- "heterotrait-monomethod"
-  corm[which(corm[, "trait_X"] != corm[, "trait_Y"] & corm[, "method_X"] != corm[, "method_Y"]), "type"] <- "heterotrait-heteromethod"
-  corm[which(corm[, "trait_X"] == corm[, "trait_Y"] & corm[, "method_X"] == corm[, "method_Y"]), "type"] <- "monotrait-monomethod (reliability)"
-  corm$trait_X <- factor(corm$trait_X)
-  corm$method_X <- factor(corm$method_X)
-  corm$trait_Y <- factor(corm$trait_Y, levels = rev(levels(corm$trait_X)))
-  corm$method_Y <- factor(corm$method_Y, levels = levels(corm$method_X))
-  corm <- corm[order(corm$method_X, corm$trait_X), ]
+  corm[, c("trait_x", "method_x")] <- stringr::str_split_fixed(corm$var1, "\\.", n = 2)
+  corm[, c("trait_y", "method_y")] <- stringr::str_split_fixed(corm$var2, "\\.", n = 2)
+  corm[, c("var1.s", "var2.s")] <- t(apply(corm[, c("var1", "var2")], 1, sort))
+  corm[which(corm[, "trait_x"] == corm[, "trait_y"] & corm[, "method_x"] != corm[, "method_y"]), "type"] <- "monotrait-heteromethod (validity)"
+  corm[which(corm[, "trait_x"] != corm[, "trait_y"] & corm[, "method_x"] == corm[, "method_y"]), "type"] <- "heterotrait-monomethod"
+  corm[which(corm[, "trait_x"] != corm[, "trait_y"] & corm[, "method_x"] != corm[, "method_y"]), "type"] <- "heterotrait-heteromethod"
+  corm[which(corm[, "trait_x"] == corm[, "trait_y"] & corm[, "method_x"] == corm[, "method_y"]), "type"] <- "monotrait-monomethod (reliability)"
+  corm$trait_x <- factor(corm$trait_x)
+  corm$method_x <- factor(corm$method_x)
+  corm$trait_y <- factor(corm$trait_y, levels = rev(levels(corm$trait_x)))
+  corm$method_y <- factor(corm$method_y, levels = levels(corm$method_x))
+  corm <- corm[order(corm$method_x, corm$trait_x), ]
   corm <- corm[!duplicated(corm[, c("var1.s", "var2.s")]), ]
-  names(corm) <- tolower(names(corm))
-  ggplot(data = corm) +
-    geom_tile(aes(x = trait_x, y = trait_y, fill = type), size = 5) +
-    geom_text(aes(x = trait_x, y = trait_y, label = stringr::str_replace(round(value, 2), "0\\.", "."))) +
-    facet_grid(method_y ~ method_x) +
-    labs(x = "", y = "", title = paste("Multitrait Multimethod Matrix", title)) +
-    theme_bw(base_size = 10) +
-    theme(
-      panel.background = element_rect(colour = NA),
-      panel.grid.minor = element_blank(),
-      axis.line = element_line(),
-      strip.background = element_blank(),
-      panel.grid = element_blank(),
-      axis.text.x = element_text(angle = 45, hjust = 1),
-      legend.title = element_blank()
+  plot <- ggplot2::ggplot(data = corm) +
+    ggplot2::geom_tile(ggplot2::aes(x = trait_x, y = trait_y, fill = type), linewidth = 5) +
+    ggplot2::geom_text(ggplot2::aes(x = trait_x, y = trait_y, label = stringr::str_replace(round(value, 2), "0\\.", "."))) +
+    ggplot2::facet_grid(method_y ~ method_x) +
+    ggplot2::labs(x = "", y = "", title = paste("Multitrait Multimethod Matrix", title)) +
+    ggplot2::theme_bw(base_size = 10) +
+    ggplot2::theme(
+      panel.background = ggplot2::element_rect(colour = NA),
+      panel.grid.minor = ggplot2::element_blank(),
+      axis.line = ggplot2::element_line(),
+      strip.background = ggplot2::element_blank(),
+      panel.grid = ggplot2::element_blank(),
+      axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
+      legend.title = ggplot2::element_blank()
     ) +
-    scale_fill_brewer("type")
+    ggplot2::scale_fill_brewer("type")
+  return(plot)
 }
 ##########################################################################################
 # KEY TO CFA MODEL

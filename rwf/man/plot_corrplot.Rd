@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_CORRELATION.R
 \name{plot_corrplot}
 \alias{plot_corrplot}
-\title{Correlation matrix plots}
+\title{Plot a correlation matrix}
 \usage{
 plot_corrplot(mydata, title = "", base_size = 10, fill_limits = c(-1, 0, 1))
 }
@@ -13,7 +13,7 @@ plot_corrplot(mydata, title = "", base_size = 10, fill_limits = c(-1, 0, 1))
 
 \item{base_size}{base font size}
 
-\item{fill_limits}{lower and upper limit for fill}
+\item{fill_limits}{lower limit, midpoint and upper limit of the fill scale}
 }
 \value{
 ggplot object
@@ -22,7 +22,7 @@ ggplot object
 Plots the upper triangle of a correlation matrix as a heatmap, with the coefficients in the cells.
 }
 \examples{
-plot_corrplot(stats::cor(mtcars), title = "Correlation")
-plot_corrplot(stats::cor(mtcars), base_size = 20)
+plot_corrplot(mydata = stats::cor(mtcars), title = "Correlation")
+plot_corrplot(mydata = stats::cor(mtcars), base_size = 20)
 }
 \keyword{correlation}

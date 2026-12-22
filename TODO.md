@@ -3,18 +3,16 @@
 ## Package
 
 - **Changes of 2026-12-22, only in `working_functions`** (pwf follows). Left: run
-  `generate_package.R` before the push; until then the tests named below fail against
-  `rwf/rwf/R`.
-  - `report_xgboost()`: a model trained on a matrix without column names now scores
-    `validation_data` (its columns other than `label` are the predictors, in their order, and
-    there must be as many as the model has features). Without `validation_data`, the features
-    of such a model are named f0, f1, ... as xgboost names them, each with its own importance:
-    the names of the tree dump came in the order of each feature's first split, so the
-    importance went to the wrong features, and a model that split on only some of them had no
-    importance table and a wrong count of features. The label is checked first. Help page in
-    the house style, with the formulas of the validation metrics. Tests: the five in
-    test-ML_XGBOOST.R that are no longer skipped (four bugs had been fixed already), and new
-    ones for the importance and the column count.
+  `generate_package.R` before the push.
+  - `report_factorial_anova()`: numeric covariates stay numbers, and ez adjusts the dependent
+    variable for each with a straight line (before, each value was a group of its own, so the
+    covariates did nothing or the model failed). `diff` works, and so does a `within_full` with
+    factors that are not in `within`: the diff factor is kept when the data are averaged, and
+    the post hoc tests use only the factors of `within` and `between`. Help page in the house
+    style, with the formulas. Tests: the three that were skipped in test-GLM_ANOVA.R (the
+    covariate test now expects ez's F, with 38 error degrees of freedom where a textbook ANCOVA
+    has 37), and new ones. Your commits f58aa69, 9b739f5 and abe5198 have all of it, but
+    `rwf/R` and `man` still have the old help page.
 - **vignettes**: the four copies of `code_rwf.R` in the vignettes repository (cat_irt_eap,
   example, illustration, validation) still have `proportion_accurate()`, renamed
   `compute_proportion_accurate()` on 2026-12-22. They change when you ask.
@@ -77,9 +75,11 @@
   `compute_critical_loading()`, and `compute_scaling()` (FUNCTIONS_STATISTICAL.R, 2026-12-21)
   have no help page there yet. `plot_roc()` changed on 2026-12-21 (the direction of
   `predicted`, the 95% CI in the caption): its help page and the ROC plots of the
-  FUNCTIONS_TRAIN_TEST article follow at the rebuild. Build it with `r_pkgdown_all.ps1`, not
-  `generate_package.R`: its `build_site(lazy = TRUE)` rebuilds only the articles whose `.rmd` is
-  newer than their page (FUNCTIONS_TRAIN_TEST is not), and knitr keeps a cached chunk until the
+  FUNCTIONS_TRAIN_TEST article follow at the rebuild. So does r4 of the GLM_ANOVA article, whose
+  covariates have an effect since 2026-12-22 (`report_factorial_anova()`). Build it with
+  `r_pkgdown_all.ps1`, not `generate_package.R`: its `build_site(lazy = TRUE)` rebuilds only the
+  articles whose `.rmd` is newer than their page (FUNCTIONS_TRAIN_TEST is not), and knitr keeps a
+  cached chunk until the
   chunk's own code changes. `r_pkgdown_all.ps1` deletes the stale caches first and builds the
   whole site. After the rebuild, `docs/reference/proportion_accurate.html` has no function behind
   it (renamed `compute_proportion_accurate()` on 2026-12-22): delete it (needs your OK).
@@ -122,11 +122,12 @@
   only by R-universe, after a push: on 2026-12-21 its three Windows checks caught two tests that
   failed on every Windows machine.
 - The `Title` in DESCRIPTION is not in title case. No `NEWS.md`.
-- **Uppercase names**: `Var1` and `Var2` in [GLM_CORRELATION.R](working_functions/GLM_CORRELATION.R)
-  (3 times) and [GLM_RELIABILITY.R](working_functions/GLM_RELIABILITY.R) (7), against
-  AGENTS.md's "All function names and variables are lowercase" (2026-12-14). They are the
-  default column names of `reshape2::melt()` on a matrix; `varnames = c("var1", "var2")` makes
-  them lowercase.
+- **`Var1` and `Var2` in an Excel sheet**: the used_items_item_correlation sheet of
+  `compute_efa_cfa()` ([GLM_VALIDITY.R](working_functions/GLM_VALIDITY.R), line 470) has the
+  columns Var1 and Var2, the default names of `reshape2::melt()`. `varnames = c("var1", "var2")`
+  makes them lowercase, as `plot_corrplot()` and `plot_mtmm()` do since 2026-12-22. Users see
+  these headers, so it is your call. pwf (`_lower_triangle_long()` in glm_validity.py) and line
+  440 of test-GLM_VALIDITY.R follow.
 - **ENVIRONMENT.R**: line 27 of
   [working_functions/ENVIRONMENT/ENVIRONMENT.R](working_functions/ENVIRONMENT/ENVIRONMENT.R)
   sources `ENVIRONMENT_GENERATE_PACKAGE.R`, which was deleted on 2026-06-19 (d1c84b54), so
@@ -145,7 +146,7 @@
   meant.
 - `plot_cfa()`: the "eq" plots fail for models without labels (caught, with a "Skipping"
   message).
-- **Skipped tests of bugs**: 56 tests in `rwf/tests/testthat` are switched off with
+- **Skipped tests of bugs**: 53 tests in `rwf/tests/testthat` are switched off with
   `skip("rwf bug: ...")`, and the reason says what the bug is (grep `rwf bug` to list them). Each
   test checks what the function should do: once its bug is fixed, delete its `skip()` line, and
   the test then checks the fix. Every bug in this section has such a test except
@@ -155,13 +156,6 @@
   because psych leaves the factor columns of ols loadings unnamed, so
   `colnames(loadings)[primary]` is NULL. `report_efa()` stops on ols models for the same reason.
   pwf names the columns X1, X2, ..., as rwf's tables show them. Found 2026-12-21.
-- `report_factorial_anova()` ([GLM_ANOVA.R](working_functions/GLM_ANOVA.R), line 1007): `diff`
-  and `reverse_diff` finish only when `diff` names a within covariate, and then the (Intercept)
-  row has sums of squares of zero (SSn 9.9e-32, SSd 5.9e-16). In the other cases tried it stops:
-  with ez's 'Variable supplied to "diff" ("W") does not appear to be a within variable' when
-  `diff` is in `within_full` but not in `within`, or in the emmeans loop over
-  `c(within, within_full, between)` with "No variable named W2 in the reference grid", because
-  ez has already collapsed that variable (also with `post_hoc_test = FALSE`). Found 2026-12-21.
 - `plot_histogram()` ([EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R), lines
   254-258): with `pb = TRUE`, the maximum of the progress bar counts the id column that the
   function adds, but the loop stops before it, so with 3 variables the bar ends at 75%.
@@ -213,7 +207,7 @@ on small examples. Each one was reproduced in R.
   the median row (mtcars mpg by am: 17.3 and 22.8; the 10% trimmed means are 17.12 and 24.38).
   The help page says 50% trimmed mean; `compute_descriptives()` uses 10%. The descriptives of
   `report_factorial_anova()` come from it ([GLM_ANOVA.R](working_functions/GLM_ANOVA.R), line
-  952).
+  954).
 - Calculation errors that the tests already skip as "rwf bug:" (see Bugs):
   `compute_proportion_accurate()`'s weighted kappas with 10 or more categories (1-10 ratings: linear
   .396 instead of .651, squared .463 instead of .884; they also show in `plot_confusion()`),
@@ -252,9 +246,9 @@ on small examples. Each one was reproduced in R.
   - [GLM_ANOVA.R](working_functions/GLM_ANOVA.R): `compute_friedman_test()`'s "dim(X) must have
     a positive length" (not reproduced); coverage of the bootstrap CIs; Welch power;
     `report_oneway()`'s plots; `report_factorial_anova()` with mixed designs (sphericity, post
-    hoc), interaction and between post hoc in mixed designs, `diff`, `reverse_diff`, `type = 1`
-    and 2, several dv at once, covariates; `compute_aov_es()` with covariates, aliased terms or
-    NA rows.
+    hoc), interaction and between post hoc in mixed designs, `type = 1` and 2, several dv at
+    once (`diff`, `reverse_diff` and the covariates are checked by hand in its tests since
+    2026-12-22); `compute_aov_es()` with covariates, aliased terms or NA rows.
   - [GLM_EFA.R](working_functions/GLM_EFA.R): `compute_factor_reliability()` on `principal()`
     models; `plot_loadings(matrix_type = "all")`; `compute_item_checks()` on a real Heywood
     case; `report_efa()` with `scores = TRUE` and other score methods, covariance-matrix models,
@@ -466,57 +460,57 @@ function again before changing it: the line numbers are those of 2026-12-20.
   on 2026-12-21 in `working_functions` and pwf (they now match `psych::alpha()`). Left: run
   `generate_package.R` and rebuild the site; the test "matches psych::alpha with missing answers"
   in `tests/testthat` fails until the package is regenerated and installed.
-- **Calculation** `report_alpha()`, line 411: without `mini` and `maxi`, `psych::reverse.code()`
+- **Calculation** `report_alpha()`, line 407: without `mini` and `maxi`, `psych::reverse.code()`
   reverses each item on its own observed range. A 1-5 item seen only up to 4 gets mean 2.18
   instead of 3.18; the scale mean is 2.873 instead of 3.039. `mini = 1` alone gives the same
   error. The help page says so since 2026-12-21. Left (your decision): warn when `reverse` is
   given without both.
-- **Calculation** `compute_mean_sd_alpha()`, lines 253-254: with `divisor`, `rowSums(na.rm = TRUE)`
+- **Calculation** `compute_mean_sd_alpha()`, lines 247-248: with `divisor`, `rowSums(na.rm = TRUE)`
   counts missing answers as 0 and an all-NA row as a score of 0, and both stay in the mean. 6x3
   data, one all-NA row: Mean 8.5, SD 5.54 against 13 and 1.73 on complete cases. This branch also
   names the column "Mean", while `@return` says MEAN. Fix: `rowMeans(df, na.rm = TRUE) *
   ncol(df) / divisor`, and name the column MEAN.
-- **Calculation** `extract_components()`, line 566: `vc_percent` uses `abs(VC)`, so negative
+- **Calculation** `extract_components()`, line 562: `vc_percent` uses `abs(VC)`, so negative
   variance estimates count as positive "Explained variance (%)". 8x3x3 design, seed 11:
   person:item -0.048 shows as 2.36%, and person as 70.7% (73.5% with negatives set to 0). Fix:
   `pmax(VC, 0) / sum(pmax(VC, 0), na.rm = TRUE) * 100`; keep VC signed in the table and say so.
-- **Calculation** `report_alpha()`, line 418: when `eigen()` fails (a constant item), the
+- **Calculation** `report_alpha()`, line 414: when `eigen()` fails (a constant item), the
   eigenvalues stay NA and `length(NA[NA > 1])` gives kaiser_criterion = 1. Fix:
   `if (anyNA(eigenvalues)) NA else sum(eigenvalues > 1)`.
-- **Calculation** `compute_raw_alpha()`, line 167: k is `length(df)`, which is n * k for a matrix.
+- **Calculation** `compute_raw_alpha()`, line 163: k is `length(df)`, which is n * k for a matrix.
   4 items: .759 on the data frame and on `psych::alpha()`, .570 on `as.matrix()`.
   `compute_alpha_diagnostics()` does the same. Fix: `ncol(df)` and `colnames()`, or
   `as.data.frame()` at the top.
-- **Calculation** `plot_mtmm()`, line 67: trait and method are split at the first dot. With keys
+- **Calculation** `plot_mtmm()`, line 63: trait and method are split at the first dot. With keys
   t.1, t.2, t.3 every trait becomes "t", and all 36 off-diagonal cells are "validity" instead of
   18/9/9/9. The plot is silently wrong. Fix: split at the last dot
   (`sub("\\.[^.]*$", "", x)` and `sub("^.*\\.", "", x)`).
 - **Description** `report_alpha()`: the bootstrap sheet holds one row per bootstrap sample (2
   scales, n.iter = 20: 40 rows). The help page says so since 2026-12-21, but the sheet doesn't.
   Fix: give it a title (the `title` argument of `excel_critical_value()`).
-- **Description** `report_alpha()`, lines 377 and 500-505: one comment list goes to all sheets.
+- **Description** `report_alpha()`, lines 373 and 496-501: one comment list goes to all sheets.
   On "if dropped", std_alpha, g6(smc), average_r, s/n and med_r are values without the item, but
   their comments describe the whole scale (raw_alpha and scale_alpha have their own comments there
   since 2026-12-21). The alpha_drop key matches no column, and var_r gets no comment. Fix: give
   the rest of that sheet its own comments too.
-- **Description** `extract_components()`, line 557: its example fits
+- **Description** `extract_components()`, line 553: its example fits
   `r(time) * r(person) + r(item) * r(person)`, without the time by item effect that
   `compute_shrout()` needs. The help of `compute_shrout()` has the model with all six effects since
   2026-12-21 (`+ r(time) * r(item)`). Fix: the same model in this example, so that the two help
   pages agree.
-- **Description** `report_alpha()`, line 364: in the bootstrap sheet the column `ase` holds psych's
+- **Description** `report_alpha()`, line 358: in the bootstrap sheet the column `ase` holds psych's
   Q (.17-.43), not a standard error (.03 in total statistics; ase = sqrt(Q / n)), but its comment
   says "alpha standard error". Fix: rename it q with its own comment, or put sqrt(q / n) in it.
-- **Description** `report_alpha()`, line 348: the g6(smc) comment gives the raw-variance lambda 6,
+- **Description** `report_alpha()`, line 344: the g6(smc) comment gives the raw-variance lambda 6,
   but psych computes it from correlations: .692, against .646 from the comment's formula. Fix:
   "Guttman's lambda 6 from the correlation matrix: 1 - sum(1 - smc) / sum(R)".
-- **Description** `report_alpha()`, lines 373-391: n is not "complete cases" but the answers to
+- **Description** `report_alpha()`, lines 369-387: n is not "complete cases" but the answers to
   the item (180 of 200); miss is the share of respondents who skipped the item; sd of the total
   is the SD of mean scores by default. response_freq matches no column (the columns are named
   1-5). Fix: correct the texts and put the frequency comment on the answer columns.
-- **Description** `report_alpha()`, line 411: items reversed by `reverse` show as "X2." instead of
+- **Description** `report_alpha()`, line 407: items reversed by `reverse` show as "X2." instead of
   "X2-", because `data.frame()` makes the names syntactic. Fix: `check.names = FALSE`.
-- **Description** `report_alpha()`, lines 462-474 and 384: "item statistics" uses raw_alpha for
+- **Description** `report_alpha()`, lines 458-470 and 380: "item statistics" uses raw_alpha for
   the scale's alpha, while "if dropped" calls it scale_alpha and uses raw_alpha for the alpha
   without the item. The key scores matches no sheet, and dimension, items, question and goodfit
   have no comment. Fix: name it scale_alpha on both sheets and add the
@@ -551,16 +545,11 @@ function again before changing it: the line numbers are those of 2026-12-20.
 
 ### GLM_ANOVA.R
 
-- **Calculation** `report_factorial_anova()`, line 1004: for within and mixed designs
+- **Calculation** `report_factorial_anova()`, line 1006: for within and mixed designs
   `sjstats::anova_stats()` uses the last stratum's residual as the error of every term. Help example
   data, W1 (p = .496): partial.etasq .264 vs .020 (`effectsize::eta_squared()`), cohens.f .599 vs
   .141, power 1.000. Residuals rows get effect sizes too. Fix: per-stratum effect sizes with
   effectsize, drop Residuals rows, power with the stratum's error df.
-- **Calculation** `report_factorial_anova()`, lines 947-950: `within_covariates` and
-  `between_covariates` are made factors and grouping columns, so they have no effect. DV2 with
-  covariates DV3, DV4: W1 F .0671, p .935, the same as `ez::ezANOVA()` without covariates; ez with
-  numeric covariates gives F .219, p .804. Fix: convert and group only wid, within, within_full and
-  between; keep covariates numeric.
 - **Calculation** `compute_one_way_test()`, line 391 (also 105-107, 237-238 in
   `compute_kruskal_wallis_test()`, `compute_friedman_test()`): `all.vars()` drops transformations.
   `log(mpg) ~ factor(cyl)` gives F 39.698 (raw mpg); `oneway.test()` on log(mpg) gives F 39.312,
@@ -570,11 +559,8 @@ function again before changing it: the line numbers are those of 2026-12-20.
   `report_oneway()`, lines 105-107, 238, 391-393, 598-600: a tibble fails with "cannot xtfrm data
   frames"; a data.table fails in Friedman. `readxl::read_excel()` returns tibbles. Fix:
   `df <- as.data.frame(df)` first, or take columns with `df[[name]]`.
-- **Failure** `report_factorial_anova()`, line 1007: `within_full` with a factor not in `within`
-  fails with "No variable named W2 in the reference grid", the use `@param within_full` describes.
-  Fix: `iv <- unique(c(within, between))` at line 1007 and the same at line 951.
-- **Failure** `compute_posthoc()`, lines 1457-1461: `tapply()` uses the raw x and y, not the
-  complete cases of line 1456. One NA in bp_before (df_blood_pressure, by agegrp) makes every Tukey
+- **Failure** `compute_posthoc()`, lines 1463-1467: `tapply()` uses the raw x and y, not the
+  complete cases of line 1462. One NA in bp_before (df_blood_pressure, by agegrp) makes every Tukey
   t and p NA, df 117; right: df 116, p .370, 4.7e-05, .0054. An unused factor level fails ("length
   of 'dimnames' [1] not equal to array extent"). Fix: `cc <- complete.cases(x, y)`,
   `x <- droplevels(factor(x[cc]))`, `y <- y[cc]`, and use them in every `tapply()`.
@@ -586,11 +572,11 @@ function again before changing it: the line numbers are those of 2026-12-20.
   ss_error, F and p NA (0 * NA). y = 1,2,3 | 4,6,7 | 9,10 | 12: `aov()` gives F 25.31, p .00189.
   `report_oneway()` filters such groups. Fix: `ss_error <- sum((y - ave(y, g))^2)`, or stop when
   any n < 2.
-- **Description** `report_factorial_anova()`, line 907: the default `white.adjust = TRUE` removes
-  ges in within and mixed designs too (and SSn, SSd in between designs). `@param white.adjust` says
-  it affects only between-only designs; `@param observed` and `@return` describe ges. Fix: pass
-  `white.adjust = TRUE` to ez only without within factors, or correct the help.
-- **Description** `report_manova()`, line 1147: the four tests, the only table in Excel ("critical"
+- **Other** `report_factorial_anova()`, line 905: the default `white.adjust = TRUE` removes ges in
+  within and mixed designs too (and SSn, SSd in between designs), so `observed` has no effect then.
+  The help says so since 2026-12-22. Your call: pass `white.adjust = TRUE` to ez only when every
+  factor is between-subjects, so that within and mixed designs keep ges.
+- **Description** `report_manova()`, line 1153: the four tests, the only table in Excel ("critical"
   sheet), use sequential Type I SSCP; the help says "for every term". mtcars unbalanced, cyl:
   Pillai .826 (Type I) vs .787 (car Type III). Fix: say "sequential (Type I)" in @description,
   @return and the title, or use `car::Anova(type = "III")`; write the Type III table to Excel too.
@@ -612,7 +598,7 @@ function again before changing it: the line numbers are those of 2026-12-20.
 - **Description** `report_oneway()`, line 656: the Descriptives sheet includes groups the tests
   dropped (line 599). mtcars carb 6 and 8 (n 1) are listed; the tests use levels 1-4. Fix: compute
   the descriptives on the filtered data, or add a note on the sheet.
-- **Description** `report_oneway()`, line 629 (`compute_posthoc()`, lines 1468, 1482): Tukey and
+- **Description** `report_oneway()`, line 629 (`compute_posthoc()`, lines 1474, 1488): Tukey and
   Games-Howell sheets give |t| with no direction and no mean difference (3:4 t 4.62, matches
   `TukeyHSD()`). t, df and p have no comments. Fix: add diff and signed t, name the direction
   ("4-3"), and comment t, df (N - k or Welch) and p (adjusted, studentized range).
@@ -620,15 +606,15 @@ function again before changing it: the line numbers are those of 2026-12-20.
   sheets; also missing: method and power (Fisher, Welch), H, epsilonsq (Kruskal), Test, Statistic,
   df_1, df_2 (Homogeneity), LEVEL. Fix: add these keys to `comment_text` and
   `comment_fisher_welch`.
-- **Description** `report_factorial_anova()`, line 932: the "Levene test" columns hold the
+- **Description** `report_factorial_anova()`, line 930: the "Levene test" columns hold the
   median-centered (Brown-Forsythe) test. mtcars mpg ~ cyl * am: F 2.736, p .041 =
   `car::leveneTest(center = median)`; mean-centered gives 2.954, p .031. One test over all cells is
-  copied to every row (line 993). Fix: say Brown-Forsythe across all cells; show it once.
-- **Description** `report_factorial_anova()`, lines 909-938: Effect, F, p and ges have no comment
+  copied to every row (line 995). Fix: say Brown-Forsythe across all cells; show it once.
+- **Description** `report_factorial_anova()`, lines 907-936: Effect, F, p and ges have no comment
   on the ANOVA sheets. statistic/p.value on the effect size sheet are Type I F without HC3 (am 2.68
   vs 5.03 on the ANOVA sheet), and power is observed power. Fix: add F, p, Effect and ges keys;
   explain power and "F (Type I, no HC3)".
-- **Description** `report_manova()`, line 1147: the column `Group` holds model terms ((Intercept),
+- **Description** `report_manova()`, line 1153: the column `Group` holds model terms ((Intercept),
   cyl, am, cyl:am, Residuals), with no comment. Fix: rename it `term` and mention it in @return.
 
 ### GLM_ANOVA_PLOT.R
@@ -732,9 +718,6 @@ function again before changing it: the line numbers are those of 2026-12-20.
   to `psych::polychoric` but goes to all four functions; `polyserial()` and `biserial()` take no
   `...`, so `global = FALSE` fails with "unused argument". Fix: document tetrachoric/polychoric
   only, and don't pass `...` to the other two.
-- **Description** `plot_corrplot()`, line 9: `fill_limits` is documented as "lower and upper limit",
-  but line 25 uses 3 values: lower, midpoint, upper. Fix: "lower limit, midpoint and upper limit
-  of the fill scale".
 
 ### EXPLORE_ASSUMPTIONS.R
 
@@ -1850,6 +1833,11 @@ Problems found on 2026-12-13 in `rwf/vignettes/articles` and the built pages.
   - `post_hoc = TRUE` (lines 123, 132 and 150) works only by partial matching of
     `post_hoc_test`.
   - Line 26 prints all of `mtcars`.
+  - r4 (line 142) adjusts for the covariates DV3 and DV4 since 2026-12-22; before, it gave the
+    same results as r1. The page shows the new numbers after the full rebuild (see **Site**). Line
+    83 calls it ANCOVA, but ez subtracts the covariate effect from the data before the ANOVA, so
+    the covariates take no degrees of freedom; the help page of `report_factorial_anova()`
+    explains this.
 - **GLM_PLOT_ANOVA**: the hidden setup loads reshape (line 11), whose `melt()` ignores reshape2's
   `variable.name` and `value.name` (line 48). The long data has `variable` and `value`, not
   `treatment` and `blood_pressure` as the text says (line 44): the diagnostics read

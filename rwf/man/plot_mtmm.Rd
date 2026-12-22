@@ -2,57 +2,56 @@
 % Please edit documentation in R/GLM_RELIABILITY.R
 \name{plot_mtmm}
 \alias{plot_mtmm}
-\title{Multitrait-multimethod (MTMM) matrix plot}
+\title{Plot a multitrait-multimethod matrix}
 \usage{
 plot_mtmm(df, key, method, subject, title = "")
 }
 \arguments{
-\item{df}{A data frame in long format where each row corresponds to one
-subject under one method. Item response columns must be present for all
-traits and methods.}
+\item{df}{data frame in long format, with one row per subject and method and the item columns of every trait}
 
-\item{key}{A named list mapping trait names to character vectors of item
-column names, e.g. \code{list(t1 = c("x1","x2","x3"), t2 = c("x4","x5","x6"))}.}
+\item{key}{named list of the item columns of each trait, such as \code{list(t1 = c("x1", "x2", "x3"), t2 = c("x4", "x5", "x6"))}}
 
-\item{method}{Character string giving the name of the column that identifies
-the measurement method for each row.}
+\item{method}{name of the column that holds the method of each row}
 
-\item{subject}{Character string giving the name of the column that identifies
-the subject (used to align scores across methods).}
+\item{subject}{name of the column that identifies the subject, used to align the scores of the methods}
 
-\item{title}{Character string appended to the plot title. Default is \code{""}.}
+\item{title}{text added to the plot title}
 }
 \value{
-A \code{ggplot} object showing a faceted tile plot where rows and
-  columns correspond to traits, facets correspond to method pairs, cell
-  values are correlations (or alpha on the diagonal), and fill color
-  encodes one of four MTMM relationship types:
-  \describe{
-    \item{monotrait-monomethod (reliability)}{Same trait, same method — Cronbach's alpha.}
-    \item{monotrait-heteromethod (validity)}{Same trait, different methods — convergent validity.}
-    \item{heterotrait-monomethod}{Different traits, same method — discriminant validity within method.}
-    \item{heterotrait-heteromethod}{Different traits, different methods — discriminant validity across methods.}
-  }
+ggplot object with one panel per pair of methods, the traits as rows and columns, and the type of each cell as its fill
 }
 \description{
-Visualizes a Campbell-Fiske multitrait-multimethod matrix as a
-  faceted tile plot. For each trait-method combination the function computes
-  a scale score (row mean of items), calculates Cronbach's alpha (shown on
-  the diagonal), and correlates all scale scores across traits and methods.
-  Each cell is color-coded by its MTMM classification, making it easy to
-  evaluate convergent and discriminant validity at a glance.
+Plots a multitrait-multimethod (MTMM) matrix, with the alphas of the scales on the diagonal, their correlations in the other cells and each cell colored by its type.
+}
+\details{
+The matrix is the one of Campbell and Fiske (1959). For each trait and method, a subject's scale score is the
+  mean of the trait's items, leaving out missing answers. The diagonal holds Cronbach's alpha of the items, from
+  \code{\link{compute_raw_alpha}},
+  \deqn{\alpha = \frac{k}{k - 1} \left( 1 - \frac{\sum \mathrm{diag}(\Sigma)}{\sum \Sigma} \right)}{alpha = k / (k - 1) * (1 - sum(diag(S)) / sum(S))}
+  where \eqn{k} is the number of items and \eqn{\Sigma}{S} their covariance matrix, from pairwise complete
+  observations. The other cells hold the Pearson correlations of the scale scores, each from the pairs without a
+  missing score. Each cell has one of four types:
+  \describe{
+    \item{monotrait-monomethod (reliability)}{same trait, same method: Cronbach's alpha}
+    \item{monotrait-heteromethod (validity)}{same trait, different methods: convergent validity}
+    \item{heterotrait-monomethod}{different traits, same method: discriminant validity within a method}
+    \item{heterotrait-heteromethod}{different traits, different methods: discriminant validity across methods}
+  }
 }
 \examples{
 set.seed(12345)
 population_model <- "t1=~x1+.9*x2+.9*x3
                      t2=~x4+.9*x5+.9*x6
                      t3=~x7+.9*x8+.9*x9"
-model_data <- lavaan::simulateData(population_model, sample.nobs = 1000)
+model_data <- lavaan::simulateData(model = population_model, sample.nobs = 1000)
 model_data <- model_data[sample(1:1000, 1000, TRUE), ]
 model_data <- rbind(model_data, model_data, model_data)
 model_data$method <- c(rep("m1", 1000), rep("m2", 1000), rep("m3", 1000))
 model_data$id <- rep(1:1000, 3)
 key <- list(t1 = paste0("x", 1:3), t2 = paste0("x", 4:6), t3 = paste0("x", 7:9))
 plot_mtmm(df = model_data, key = key, method = "method", subject = "id")
+}
+\references{
+Campbell, D. T., & Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix. Psychological Bulletin, 56(2), 81-105. \doi{10.1037/h0046016}
 }
 \keyword{reliability}

@@ -1,43 +1,43 @@
 ##########################################################################################
 # CORRELATION MATRIX PLOT
 ##########################################################################################
-#' @title Correlation matrix plots
+#' @title Plot a correlation matrix
 #' @description Plots the upper triangle of a correlation matrix as a heatmap, with the coefficients in the cells.
 #' @param mydata correlation matrix
 #' @param title plot title
 #' @param base_size base font size
-#' @param fill_limits lower and upper limit for fill
+#' @param fill_limits lower limit, midpoint and upper limit of the fill scale
 #' @return ggplot object
-#' @import ggplot2
+#' @importFrom ggplot2 ggplot aes geom_tile scale_fill_gradient2 geom_text theme_bw theme element_text element_blank guides guide_colorbar labs
 #' @importFrom reshape2 melt
 #' @keywords correlation
 #' @export
 #' @examples
-#' plot_corrplot(stats::cor(mtcars), title = "Correlation")
-#' plot_corrplot(stats::cor(mtcars), base_size = 20)
+#' plot_corrplot(mydata = stats::cor(mtcars), title = "Correlation")
+#' plot_corrplot(mydata = stats::cor(mtcars), base_size = 20)
 plot_corrplot <- function(mydata, title = "", base_size = 10, fill_limits = c(-1, 0, 1)) {
-  Var1 <- Var2 <- value <- NULL
+  var1 <- var2 <- value <- NULL
   mydata <- round(mydata, 2)
-  upper_tri <- matrix_triangle(mydata, type = "upper")
-  melted_cormat <- reshape2::melt(upper_tri, na.rm = TRUE)
-  plot <- ggplot(melted_cormat, aes(Var2, Var1, fill = value)) +
-    geom_tile(color = "white") +
-    scale_fill_gradient2(midpoint = fill_limits[2], limit = fill_limits[c(1, 3)]) +
-    geom_text(aes(Var2, Var1, label = value), color = "black", size = base_size / 4) +
-    theme_bw(base_size = base_size) +
-    theme(
-      axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
-      axis.title.x = element_blank(),
-      axis.title.y = element_blank(),
-      panel.grid.major = element_blank(),
-      panel.grid.minor = element_blank(),
-      panel.border = element_blank(),
-      panel.background = element_blank(),
+  upper_tri <- matrix_triangle(m = mydata, type = "upper")
+  melted_cormat <- reshape2::melt(upper_tri, na.rm = TRUE, varnames = c("var1", "var2"))
+  plot <- ggplot2::ggplot(melted_cormat, ggplot2::aes(var2, var1, fill = value)) +
+    ggplot2::geom_tile(color = "white") +
+    ggplot2::scale_fill_gradient2(midpoint = fill_limits[2], limit = fill_limits[c(1, 3)]) +
+    ggplot2::geom_text(ggplot2::aes(var2, var1, label = value), color = "black", size = base_size / 4) +
+    ggplot2::theme_bw(base_size = base_size) +
+    ggplot2::theme(
+      axis.text.x = ggplot2::element_text(angle = 45, vjust = 1, hjust = 1),
+      axis.title.x = ggplot2::element_blank(),
+      axis.title.y = ggplot2::element_blank(),
+      panel.grid.major = ggplot2::element_blank(),
+      panel.grid.minor = ggplot2::element_blank(),
+      panel.border = ggplot2::element_blank(),
+      panel.background = ggplot2::element_blank(),
       legend.justification = c(1, 0),
       legend.position = "none"
     ) +
-    guides(fill = guide_colorbar(barwidth = 7, barheight = 1, title.position = "top", title.hjust = 0.5)) +
-    labs(title = title)
+    ggplot2::guides(fill = ggplot2::guide_colorbar(barwidth = 7, barheight = 1, title.position = "top", title.hjust = 0.5)) +
+    ggplot2::labs(title = title)
   return(plot)
 }
 ##########################################################################################
