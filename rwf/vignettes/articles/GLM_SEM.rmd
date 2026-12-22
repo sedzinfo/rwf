@@ -55,11 +55,11 @@ df_cfa <- lavaan::simulateData(model = model_syntax, model.type = "cfa", return.
 fit <- lavaan::cfa(model_syntax, data = df_cfa)
 ```
 
-```{r plot_cfa_std,fig.width=8,fig.height=6}
+```{r plot_cfa_std,fig.width=8,fig.height=6,fig.alt="Path diagram in a tree layout: LATENT1 and LATENT2 at the top, each linked to its three observed variables below by paths labeled with standardized loadings of about 0.7, and a dashed curve between the two latents labeled with their correlation, near 0."}
 plot_cfa_gg(fit, what = "std", layout = "tree")
 ```
 
-```{r plot_cfa_est,fig.width=8,fig.height=6}
+```{r plot_cfa_est,fig.width=8,fig.height=6,fig.alt="The same model in a circle layout, with the six observed variables around the two latents and the paths labeled with unstandardized estimates of about 1."}
 plot_cfa_gg(fit, what = "est", layout = "circle")
 ```
 
@@ -69,7 +69,7 @@ plot_cfa_gg(fit, what = "est", layout = "circle")
 
 `what = "eq"` labels each loading with its parameter label, so loadings constrained to be equal (sharing the same label) are easy to spot; loadings without a label show their estimate. It needs a model with labeled parameters. Here the loadings of X2 and X3 are constrained to be equal (`a`), and so are those of X5 and X6 (`b`):
 
-```{r plot_cfa_eq,fig.width=8,fig.height=6}
+```{r plot_cfa_eq,fig.width=8,fig.height=6,fig.alt="The model with equality constraints in a spring layout: the paths to X2 and X3 are labeled a, those to X5 and X6 are labeled b, and the first path of each latent is labeled 1.000."}
 model_eq <- "LATENT1=~X1+a*X2+a*X3
              LATENT2=~X4+b*X5+b*X6"
 fit_eq <- lavaan::cfa(model_eq, data = df_cfa)
@@ -80,7 +80,7 @@ plot_cfa_gg(fit_eq, what = "eq", layout = "spring")
 
 `label_size` and `edge_label_size` set the text size of the node and path labels; `color_latent` and `color_observed` set the fill color of the latent and observed nodes:
 
-```{r plot_cfa_style,fig.width=8,fig.height=6}
+```{r plot_cfa_style,fig.width=8,fig.height=6,fig.alt="The tree diagram of standardized estimates again, with dark blue latent nodes, light gray observed nodes and larger labels."}
 plot_cfa_gg(fit, what = "std", layout = "tree",
             label_size = 4, edge_label_size = 3.5,
             color_latent = "#2c3e50", color_observed = "#ecf0f1")
@@ -102,7 +102,7 @@ names(all_plots_eq)
 
 Any diagram can be taken from the list by name:
 
-```{r plot_cfa_batch_one,fig.width=8,fig.height=6}
+```{r plot_cfa_batch_one,fig.width=8,fig.height=6,fig.alt="The diagram of standardized estimates in a spring layout, taken from the list that plot_cfa returns."}
 all_plots$spring_standard_estimates
 ```
 
@@ -110,7 +110,7 @@ all_plots$spring_standard_estimates
 
 `report_cfa` bundles fit indices, R², parameter estimates (unstandardized and standardized), modification indices, sample covariance, model-implied predicted scores, and the path diagrams into one structured report.
 
-```{r report_cfa,results='hide'}
+```{r report_cfa,results='hide',fig.alt=c("Path diagram of the unstandardized estimates in a circle layout, the first of the six diagrams report_cfa draws.", "Path diagram of the standardized estimates in a circle layout.", "Path diagram of the unstandardized estimates in a tree layout.", "Path diagram of the standardized estimates in a tree layout.", "Path diagram of the unstandardized estimates in a spring layout.", "Path diagram of the standardized estimates in a spring layout.")}
 result <- report_cfa(model = fit)
 ```
 
@@ -187,7 +187,7 @@ When the fitted model has more than one group, `report_cfa` additionally returns
 
 `simulate_cfa_fit` refits a CFA model repeatedly across a range of sample sizes, in parallel, and returns fit indices at each size — either generating data from known population parameters (`model_sim`) or resampling from an observed dataset's correlation structure (`df`).
 
-```{r simulate_cfa_fit,results='hide'}
+```{r simulate_cfa_fit,results='hide',fig.alt="Scatterplot of one fit measure against sample size, from 50 to about 10,000, with a regression line and histograms on the margins; simulate_cfa_fit draws one such plot for each fit measure lavaan reports."}
 model_sim <- "LATENT =~ 1*X1 + 0.5*X2 + 1.5*X3 + 1.5*X4 + X5"
 model_est <- "LATENT =~ X1 + X2 + X3 + X4 + X5"
 result_sim <- simulate_cfa_fit(model_sim = model_sim, model = model_est, minnobs = 50, maxnobs = 10000, stepping = 100)
@@ -199,7 +199,7 @@ The first element is a table with one row per sample size and one column per fit
 head(result_sim[[1]][, c("observations", "cfi", "tli", "rmsea", "srmr")])
 ```
 
-```{r simulate_cfa_fit_plots,fig.width=10,fig.height=8}
+```{r simulate_cfa_fit_plots,fig.width=10,fig.height=8,fig.alt="Four scatterplots of fit indices against sample size from 50 to 10,000: CFI and TLI stay close to 1, and RMSEA and SRMR fall toward 0 and vary less as the sample grows."}
 plot_multiplot(plotlist = result_sim[[2]][c("observations_cfi", "observations_tli",
                                             "observations_rmsea", "observations_srmr")],
                cols = 2)

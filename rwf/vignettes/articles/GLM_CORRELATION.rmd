@@ -55,9 +55,9 @@ All four estimate the correlation between the *latent continuous* variables assu
 
 ## Correlation Matrix Plot
 
-`plot_corrplot` draws a correlation matrix as a color-coded, annotated heatmap — only the lower triangle is shown (the matrix is symmetric, so the upper triangle is redundant).
+`plot_corrplot` draws a correlation matrix as a color-coded, annotated heatmap — a symmetric matrix shows one triangle (the other holds the same values), while a table of the correlations between two sets of variables, such as the polyserial and biserial tables below, shows every cell.
 
-```{r plot_corrplot,fig.width=8,fig.height=8,dev='png',fig.retina=2}
+```{r plot_corrplot,fig.width=8,fig.height=8,dev='png',fig.retina=2,fig.alt="Heatmap of the correlations of the 11 mtcars variables, one triangle with the coefficients in the cells, blue for positive and red for negative: mpg correlates negatively with cyl, disp, hp and wt."}
 plot_corrplot(stats::cor(mtcars), title = "mtcars correlation matrix")
 ```
 
@@ -67,7 +67,7 @@ Blue cells indicate positive correlation, red negative, and white near-zero — 
 
 `compute_power_r` sweeps sample size from 10 up to `n` and computes the statistical power to detect a correlation of magnitude `r` at the given significance level, via `pwr::pwr.r.test`.
 
-```{r compute_power_r,fig.width=7,fig.height=5,dev='png',fig.retina=2}
+```{r compute_power_r,fig.width=7,fig.height=5,dev='png',fig.retina=2,fig.alt="Power curve for r = 0.5 and alpha = 0.05: power rises from about 0.33 with 10 observations and comes close to 1 above 50 observations."}
 result <- compute_power_r(n = 100, r = 0.5, sig.level = 0.05, alternative = "two.sided")
 result$plot
 head(result$power_table)
@@ -77,7 +77,7 @@ Power climbs steeply then flattens as it approaches 1 — the sample size at whi
 
 `compute_power_r_matrix` applies this to an entire correlation matrix at once, running the power sweep for the matrix's minimum, maximum, mean, and median absolute correlation (off-diagonal), and arranging all four power curves in one multiplot — a quick way to see the range of power your dataset's correlations imply.
 
-```{r compute_power_r_matrix,fig.width=10,fig.height=8,dev='png',fig.retina=2}
+```{r compute_power_r_matrix,fig.width=10,fig.height=8,dev='png',fig.retina=2,fig.alt="Four power curves, for the smallest, largest, mean and median absolute correlation of mtcars (r = 0.06, 0.9, 0.56 and 0.59): the smallest stays near 0.05 up to 100 observations, the others come close to 1 within 40."}
 result_matrix <- compute_power_r_matrix(m = stats::cor(mtcars, use = "pairwise.complete.obs"), n = 100)
 result_matrix$plot
 ```
@@ -86,7 +86,7 @@ result_matrix$plot
 
 `report_correlation` wraps `psych::corr.test` and returns every quantity you'd need for a correlation table in a paper: r, r², p (raw and adjusted), t, n, and SE — each as a lower-triangle matrix — plus confidence intervals and (optionally) all pairwise scatterplots.
 
-```{r report_correlation,fig.width=8,fig.height=8,dev='png',fig.retina=2,results='hide'}
+```{r report_correlation,fig.width=8,fig.height=8,dev='png',fig.retina=2,results='hide',fig.alt=c("Heatmap of the Pearson correlations of mpg, cyl, disp, hp and drat, one triangle with the coefficients in the cells: mpg correlates negatively with cyl, disp and hp, which correlate positively with each other.", "Scatterplot of cyl against mpg with a regression line, its confidence band and histograms on the margins: r = -0.85.", "The same scatterplot for disp against mpg: r = -0.85.", "The same scatterplot for hp against mpg: r = -0.78.", "The same scatterplot for drat against mpg: r = 0.68.", "The same scatterplot for disp against cyl: r = 0.90.", "The same scatterplot for hp against cyl: r = 0.83.", "The same scatterplot for drat against cyl: r = -0.70.", "The same scatterplot for hp against disp: r = 0.79.", "The same scatterplot for drat against disp: r = -0.71.", "The same scatterplot for drat against hp: r = -0.45.")}
 result <- report_correlation(x = mtcars[, 1:5], scatterplot = TRUE)
 ```
 
@@ -104,35 +104,38 @@ The `scatterplot` argument (when `TRUE`) additionally returns a full set of pair
 
 `report_choric_serial` dispatches to the appropriate `psych` function based on `type`, and produces both a correlation heatmap and (when `file` is set) an Excel export.
 
+The tetrachoric correlations use `psych::lsat6`, the right (1) and wrong (0) answers of 1,000 people to five items of the Law School Admission Test. The polychoric correlations use the five agreeableness items of `psych::bfi`, answered by 2,800 people on a six-point scale; A1 ("Am indifferent to the feelings of others") is worded the other way round, so it correlates negatively with the rest. Each table is followed by the Pearson correlations of the same codes.
+
 ```{r choric_serial_setup}
-set.seed(12345)
-binary_data <- generate_data(min = 0, max = 1, type = "uniform")
-ordinal_data <- generate_data(min = 1, max = 5, type = "uniform")
+binary_data <- psych::lsat6
+ordinal_data <- psych::bfi[, c("A1", "A2", "A3", "A4", "A5")]
 ```
 
-```{r tetrachoric,fig.width=6,fig.height=6,dev='png',fig.retina=2}
-result_tetrachoric <- report_choric_serial(binary_data, type = "tetrachoric")
-result_tetrachoric$rho
+```{r tetrachoric,fig.width=6,fig.height=6,dev='png',fig.retina=2,fig.alt="Heatmap of the tetrachoric correlations of the five LSAT items Q1 to Q5, one triangle: all small and positive, from 0.07 to 0.23."}
+result_tetrachoric <- report_choric_serial(x = binary_data, type = "tetrachoric")
+round(result_tetrachoric$rho, 2)
+round(stats::cor(binary_data), 2)
 ```
 
-```{r polychoric,fig.width=6,fig.height=6,dev='png',fig.retina=2}
-result_polychoric <- report_choric_serial(ordinal_data, type = "polychoric")
-result_polychoric$rho
+```{r polychoric,fig.width=6,fig.height=6,dev='png',fig.retina=2,fig.alt="Heatmap of the polychoric correlations of the agreeableness items A1 to A5, one triangle: A1 correlates negatively with the others, -0.18 to -0.41, and A2 to A5 positively with each other, 0.36 to 0.57."}
+result_polychoric <- report_choric_serial(x = ordinal_data, type = "polychoric")
+round(result_polychoric$rho, 2)
+round(stats::cor(ordinal_data, use = "pairwise.complete.obs"), 2)
 ```
 
 Polyserial and biserial correlations take continuous variables in `x` and discrete ones in `y`: here the continuous `mpg`, `hp` and `wt` of `mtcars`, against its ordered `cyl`, `gear` and `carb`, and its binary `am` and `vs`.
 
-```{r polyserial,fig.width=6,fig.height=6,dev='png',fig.retina=2}
+```{r polyserial,fig.width=6,fig.height=6,dev='png',fig.retina=2,fig.alt="Heatmap of the polyserial correlations of mpg, hp and wt with cyl, gear and carb, all nine cells: the strongest are those of cyl with mpg (-0.98), hp (0.96) and wt (0.90)."}
 result_polyserial <- report_choric_serial(x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("cyl", "gear", "carb")], type = "polyserial")
 result_polyserial
 ```
 
-```{r biserial,fig.width=6,fig.height=6,dev='png',fig.retina=2}
+```{r biserial,fig.width=6,fig.height=6,dev='png',fig.retina=2,fig.alt="Heatmap of the biserial correlations of mpg, hp and wt with am and vs, all six cells: from -0.90 for hp and vs to 0.82 for mpg and vs."}
 result_biserial <- report_choric_serial(x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("am", "vs")], type = "biserial")
 result_biserial
 ```
 
-Notice the tetrachoric/polychoric correlations tend to run *higher in magnitude* than a naive Pearson correlation on the same raw codes would — this is the latent-variable correction described above, not an inflation artifact.
+Every tetrachoric and polychoric correlation above is larger in absolute value than the Pearson correlation of the same codes: the tetrachoric ones 1.6 to 2.8 times as large, the polychoric ones 13% to 26% larger. Coarse categories attenuate the Pearson correlation, and the latent-variable correction described above undoes this; it is not an inflation artifact.
 
 ---
 

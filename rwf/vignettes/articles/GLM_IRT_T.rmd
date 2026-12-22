@@ -121,7 +121,7 @@ cfa_icc_index(nitems = 18, nfactors = 3)$index_vector
 
 `icc_cfa` implements the normal-ogive probability above for one comparison; `compute_icc_thurstonian` evaluates it across a whole vector of comparisons and (optionally) plots the resulting curves via `plot_icc_thurstonian`.
 
-```{r icc,fig.width=8,fig.height=5}
+```{r icc,fig.width=8,fig.height=5,fig.alt="Item characteristic curves of the eight comparisons over eta from -6 to 6: six rise from 0 to 1 and two, with negative loadings, fall from 1 to 0; all cross 0.5 between about -1 and 1.2."}
 gamma <- c(0.556, -1.253, -1.729, 0.618, 0.937, 0.295, -0.672, -1.127, -0.446, 0.632, 1.147, 0.498)
 psi   <- c(2.172, 1.883, 2.055, 1.869, 2.231, 2.100, 1.762, 1.803, 1.565, 1.892, 1.794, 1.686)
 lambda <- c(1.082, 1.082, -1.297, -1.297, 0.802, 0.802, 1.083, 1.083)
@@ -136,7 +136,7 @@ Each curve is one comparison's probability of resolving in the "positive" direct
 
 `compute_ability` scores a single response pattern by evaluating the likelihood (times a normal prior, via `compute_map`) over a grid of `eta` values and taking the grid point with maximum posterior density — a direct, brute-force analogue of the optimization-based MAP scorer described below, useful for a single dimension and small enough grids.
 
-```{r compute_ability,fig.width=8,fig.height=5}
+```{r compute_ability,fig.width=8,fig.height=5,fig.alt="The eight item curves for the alternating response pattern, with the likelihood of the pattern (product) and its posterior (map) as peaked curves near eta = -0.3; the title gives the ML estimate, -0.3, and the MAP estimate, -0.2."}
 map_prior <- compute_map(eta = eta, mean = 0, sd = 1)
 response_all_wrong   <- rep(0, 8)
 response_all_right   <- rep(1, 8)

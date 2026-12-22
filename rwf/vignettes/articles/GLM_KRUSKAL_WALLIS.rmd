@@ -89,7 +89,7 @@ Normality and equal variances are **not** assumed.
 
 The assumptions in `df_blood_pressure`: 40 independent patients per age group, and an outcome measured in whole numbers. The boxplots and the Fligner-Killeen test of equal spread check whether the groups have a similar shape and spread:
 
-```{r assumptions,fig.width=7,fig.height=5}
+```{r assumptions,fig.width=7,fig.height=5,fig.alt="Boxplots of blood pressure before treatment by age group: the medians rise from about 150 for 30-45 to 154 for 46-59 and 162 for 60+, with similar spreads."}
 boxplot(bp_before ~ agegrp, data = df_blood_pressure, xlab = "age group", ylab = "blood pressure before")
 table(df_blood_pressure$agegrp)
 stats::fligner.test(bp_before ~ agegrp, data = df_blood_pressure)

@@ -39,12 +39,14 @@
   ML_NLP.R: `stat_word_char()`.
   Four more copy base R or a common shorthand, so they may be fine: `c_bind()` and `rbind_all()`
   (FUNCTIONS.R), `deg2rad()` and `rad2deg()` (FUNCTIONS_MATHEMATICAL.R).
-- **Site**: rebuild the GLM_ANOVA article (its page is from 2026-12-12): its r4 has covariates
-  with an effect since 2026-12-22 (`report_factorial_anova()`). Its `.rmd` did not change, so
-  `generate_package.R`'s `build_site(lazy = TRUE)` skips it, and knitr keeps a cached chunk
-  until the chunk's own code changes: build it with `r_pkgdown_all.ps1`, which deletes the stale
-  caches first. `docs/reference/proportion_accurate.html` has no function behind it (renamed
-  `compute_proportion_accurate()` on 2026-12-22): delete it (needs your OK).
+- **Site**: rebuild it with `r_pkgdown_all.ps1`, which deletes the stale knitr caches first:
+  knitr keeps a cached chunk until the chunk's own code changes, so `build_site(lazy = TRUE)`
+  alone keeps old output. Waiting for it: the 20 articles changed on 2026-12-22 (fixes and alt
+  texts); the `## NULL` lines (EXPLORE_ASSUMPTIONS, GLM_LINEAR_REGRESSION) and one-triangle
+  heatmaps (GLM_CORRELATION) that the `write_txt()` and `plot_corrplot()` fixes of 2026-12-22
+  remove; and GLM_ANOVA's r4, whose covariates have an effect since 2026-12-22
+  (`report_factorial_anova()`). `docs/reference/proportion_accurate.html` has no function
+  behind it (renamed `compute_proportion_accurate()` on 2026-12-22): delete it (needs your OK).
 - **GLM_EFA.R leftovers** (your decision; kept because they may be notes):
   - `plot_loadings()`: `ncolours`, `colfunc` and `palette_color_complementary` serve only a
     commented-out `scale_fill_manual()` line, `names_order` only a commented-out line, and
@@ -1630,63 +1632,34 @@ messages, so `test()` shows none of these. To see them, run the tests on a scrat
 
 ## Articles
 
-Problems found on 2026-12-13 in `rwf/vignettes/articles` and the built pages.
+Problems found in `rwf/vignettes/articles` and the built pages.
 
-- **GLM_HLR** describes a different function. The text (lines 3, 23 and 33) promises R², F
-  change, ΔR² and coefficients, but `report_hlr()` compares nested multilevel models with
-  likelihood-ratio tests (AIC, BIC, log likelihood). The arguments are explained wrongly too:
-  `corlist` holds the outcomes, `factorlist` isn't used in the models, and `predictor` is a
-  predictor, not the outcome. The example uses `case` as both predictor and random effect.
-- **GLM_EFA**: `plot_scree()` draws the Kaiser (1) and Jolliffe (0.7) lines, not a parallel
-  analysis (line 75). `report_efa()` takes a fitted model; it doesn't fit one (line 111).
-  The article predates the `report_efa()` outputs of 2026-12-20 (parallel analysis, item
-  checks, reliability, score adequacy, sample size, eigenvalues); since then the plots are
-  returned in `plots` and no longer printed, so chunks that relied on the printed plots show
-  none.
-  `compute_residual_stats()` returns no mean, and its threshold is a fixed 0.05 (line 102).
-- **GLM_IRT_U**: the section "The inattentiveness parameter `i` has no effect" (lines 93-106) is
-  out of date. `compute_unidimensional_theta()` has used `i` since 5d6c9e4 (`renum <- i - g`), and
-  the page's own output shows it.
-- **GLM_ANOVA**:
-  - `qsec ~ cyl` with a numeric `cyl` (line 27): `car::Anova()`, `lsr::etaSquared()` and
-    `sjstats::anova_stats()` fit a slope (df 1, F 16.1) and `compute_one_way_test()` three
-    groups (df 2, F 7.8), so "All should agree" (line 49) is false. `factor(cyl)` fixes it.
-  - "All four should produce equivalent results" (line 36), but epsilon² (0.33) and rstatix's
-    eta²[H] (0.28) are different measures.
-  - `car::Anova(..., Type = 3)` (line 222) ignores `Type` (the argument is `type`), so the
-    "Type III" comparison shows Type II. CO2 is balanced, so types I to III agree anyway.
-  - `model_mixed` is called a within-subjects mixed design (line 185); it has no within term.
-  - `post_hoc = TRUE` (lines 123, 132 and 150) works only by partial matching of
-    `post_hoc_test`.
-  - Line 26 prints all of `mtcars`.
-  - r4 (line 142), with the covariates DV3 and DV4: line 83 calls it ANCOVA, but ez subtracts
-    the covariate effect from the data before the ANOVA, so the covariates take no degrees of
-    freedom; the help page of `report_factorial_anova()` explains this. The built page still
-    shows r4 with the results of r1 (see **Site**).
-- **GLM_PLOT_ANOVA**: the hidden setup loads reshape (line 11), whose `melt()` ignores reshape2's
-  `variable.name` and `value.name` (line 48). The long data has `variable` and `value`, not
-  `treatment` and `blood_pressure` as the text says (line 44): the diagnostics read
-  "value ~ sex".
-- **GLM_LOGISTIC_REGRESSION**: "Validation on held-out data" passes the training data
-  (`validation_data = infert`, line 130). `case ~ education` (line 107) has no effect by design,
-  since education is a matching variable in infert, and `stratum` (line 108) is a matched-set
-  number used as a numeric predictor.
-- **GLM_CORRELATION**: `plot_corrplot()` keeps one triangle even for an x-by-y table, so the
-  polyserial heatmap shows 6 of its 9 correlations and the biserial one 5 of 6. Line 135 says
-  tetrachoric and polychoric correlations run higher than Pearson's, but the page shows no
-  Pearson values, and its data are 10 rows of independent random numbers.
 - **GLM_RELIABILITY** line 112 gives the old alpha classes, "Unacceptable" (<0.60) through
   "Excellent" (>0.90), while `report_alpha()` uses those of George and Mallery (2003): make it
   Unacceptable (below .50) through Excellent (.90 or more).
-- **GLM_IRT** line 124 calls mirt's `d` the difficulty. It is the intercept: the difficulty is
-  `-d / a1`.
-- **FUNCTIONS_TRAIN_TEST**: two sections are titled "Confusion Matrix Percent" (lines 118 and
-  125; the second shows `plot_confusion_extended()`), and line 63 has "matrix,and".
-- **NLP** line 60: `text4` contains `#' ` pasted from roxygen.
-- **GLM_MEANS** lines 105-168: "cohen's d", "bartlett", "bonferroni" and "wilcoxon" in
-  lowercase, and "a=0.05" for alpha.
-- **`## NULL`** after `report_normality_tests()` (EXPLORE_ASSUMPTIONS) and twice after
-  `report_regression()` (GLM_LINEAR_REGRESSION): `write_txt()` prints the `NULL` value of the
-  reports' `{...}` block.
-- **Alt text**: none of the 199 figures has `fig.alt` or `fig.cap`, so knitr writes `alt=""` and
-  screen readers skip them.
+- **GLM_MEANS**: the `method` rows of both tables (lines 99 and 149) still read "name of method
+  should be displayed here". Line 121 says the Wilcoxon test compares group medians, which line
+  59 qualifies: only when both groups have the same shape. Line 132 passes `var.equal = FALSE`
+  to `report_wtests()`, which hands it to `wilcox.test()`, where it does nothing.
+- **GLM_ONE_WAY** (Observed power, line 177): "a study with p=0.05 always has an observed power
+  of about 0.5" holds for tests with 1 degree of freedom. With three groups of 20, the page's own
+  simulation gives 0.61 at p = .05, so its dashed lines don't meet on the curve.
+- **GLM_LOGISTIC_REGRESSION** line 83 says the fitted curve of `pc2` rises more steeply than
+  that of `pc1`. Both curves fall, since the outcome is 1 for the low values, and both
+  predictors separate the outcome completely: `glm()` warns that fitted probabilities of 0 or 1
+  occurred, and the slopes are arbitrary (pc1's, -14.0, is steeper than pc2's, -4.0).
+- **GLM_LINEAR_REGRESSION**: the `all_orders = TRUE` example (line 45) also passes
+  `combinations`, which `plot_scatterplot()` uses instead, so it draws one plot (cyl against
+  mpg), not both orders as line 34 says. The `mpg`-`mpg` combination of the example before it
+  draws nothing.
+- **Plots shown twice**: in EXPLORE_ASSUMPTIONS, `plot_histogram()`, `plot_qq()` and
+  `plot_outlier()` print each plot as they make it (see `plot_histogram()` under **Package**),
+  so each plot appears alone and again in the `plot_multiplot()` grid, and
+  plot_histogram_options shows the same histogram twice. In GLM_SEM, `simulate_cfa_fit()`
+  prints its 43 plots, one for each fit measure, and the next chunk shows four of them again.
+  `fig.keep = "last"` (EXPLORE_ASSUMPTIONS) and `fig.show = "hide"` (the simulate_cfa_fit
+  chunk) would drop the repeats; shorten the chunks' `fig.alt` to match.
+- **No `set.seed()`**: FUNCTIONS_TRAIN_TEST (plot_roc, plot_confusion_performance,
+  confusion_percent), GLM_LINEAR_REGRESSION (the two simulations), GLM_EFA (plot_loadings) and
+  GLM_SEM (cfa_model, simulate_cfa_fit) draw random data without a seed, so their numbers change
+  at every build. The alt texts of their figures give only rough values.

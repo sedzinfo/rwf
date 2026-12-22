@@ -91,7 +91,7 @@ all.equal(compute_standard(z, mean = mean(vector), sd = sd(vector), type = "uz")
 
 `"normal_density"` evaluates the density at each value and `"cumulative_density"` adds the values up in order. Multiplied by the grid step $\Delta x$, the running sum of the density approximates the cumulative distribution function, $\Phi(x_i)\approx\sum_{j\le i}f(x_j)\,\Delta x$:
 
-```{r compute_standard_density,fig.width=10,fig.height=4}
+```{r compute_standard_density,fig.width=10,fig.height=4,fig.alt="Two line plots over x from -4 to 4: the bell-shaped standard normal density, peaking at 0.4 at x = 0, and the S-shaped cumulative curve that rises from 0 to 1."}
 grid <- seq(-4, 4, 0.01)
 density <- compute_standard(grid, mean = 0, sd = 1, type = "normal_density")
 cumulative <- compute_standard(density, type = "cumulative_density")

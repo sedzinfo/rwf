@@ -100,7 +100,7 @@ data.frame(test = c("Fisher", "Welch"),
 
 In `df_blood_pressure` there are 40 independent patients per age group. The group standard deviations, the Q-Q plot of the residuals and Levene's test (with the median, the Brown-Forsythe version) check normality and equal variances:
 
-```{r assumptions,fig.width=10,fig.height=5}
+```{r assumptions,fig.width=10,fig.height=5,fig.alt="Two panels: boxplots of blood pressure before treatment by age group, with medians rising from about 150 to 162, and a normal Q-Q plot of the ANOVA residuals that follows the line, with a slight curve at the top."}
 data.frame(n = tapply(df_blood_pressure$bp_before, df_blood_pressure$agegrp, length),
            mean = tapply(df_blood_pressure$bp_before, df_blood_pressure$agegrp, mean),
            sd = tapply(df_blood_pressure$bp_before, df_blood_pressure$agegrp, sd))
@@ -184,7 +184,7 @@ where $F_{0.95;\,df_{\text{effect}},\,df_{\text{error}}}$ is the critical value 
 
 Observed power adds no information beyond the p value (Hoenig & Heisey, 2001). Both come from the same $F$, so a study with $p=0.05$ always has an observed power of about 0.5, and a non-significant result always has low observed power. It cannot show that a non-significant study "had enough power". Each point below is one simulated study:
 
-```{r observed_power,fig.width=7,fig.height=5}
+```{r observed_power,fig.width=7,fig.height=5,fig.alt="Observed power against p value for 500 simulated studies: the points lie on one falling curve, from 1 at p = 0 through about 0.6 at p = 0.05 to below 0.1 at p = 1, with dashed lines at p = 0.05 and at power 0.5."}
 set.seed(1)
 studies <- do.call(rbind, lapply(1:500, function(i) {
   sim <- data.frame(group = rep(c("a", "b", "c"), each = 20),

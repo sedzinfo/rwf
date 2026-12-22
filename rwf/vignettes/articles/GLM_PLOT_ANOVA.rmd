@@ -8,7 +8,6 @@ library(rwf)
 options(width = 200)
 knitr::opts_chunk$set(message = FALSE, warning = FALSE, cache = TRUE,
                       fig.width = 7, fig.height = 6, fig.align = "center", out.width = "100%")
-library(reshape)
 library(ggplot2)
 library(ggfortify)
 ```
@@ -41,13 +40,13 @@ The four calls demonstrate the key combinations:
 - Wide-format data with multiple DVs and one IV, SD bars — produces one panel per DV.
 - Multiple DVs and multiple IVs without specifying `type` (uses the default) — shows how the function handles a fully crossed design.
 
-The `df_blood_pressure` data is first reshaped from wide to long format using `melt`, so that each treatment condition becomes a level of a single `treatment` factor rather than separate columns.
+The `df_blood_pressure` data is first reshaped from wide to long format using `reshape2::melt`, so that the two measurements, `bp_before` and `bp_after` the treatment, become the levels of a single `treatment` factor, and their values a single `blood_pressure` column, rather than separate columns.
 
-```{r plot_oneway,fig.width=10,fig.height=10,echo=TRUE,message=FALSE,warning=FALSE,results='show',dev='png'}
-df_blood_pressure_melt<-melt(df_blood_pressure,
-                             variable.name="treatment",
-                             value.name="blood_pressure",
-                             id.vars=c("patient","sex","agegrp"))
+```{r plot_oneway,fig.width=10,fig.height=10,echo=TRUE,message=FALSE,warning=FALSE,results='show',dev='png',fig.alt=c("Mean blood pressure with standard error bars by age group: about 148 for 30-45, 153 for 46-59 and 161 for 60+.", "Mean blood pressure with standard error bars by treatment: about 156.5 before and 151.4 after.", "Mean bp_after with confidence intervals by sex: about 147 for females and 155.5 for males.", "Mean bp_before with standard deviation bars by sex: about 154 for females and 159 for males, with wide, overlapping bars.", "Mean bp_after with standard deviation bars by sex: about 147 for females and 155.5 for males, with wide, overlapping bars.", "Mean bp_before with standard error bars by sex: about 154 for females and 159 for males.", "Mean bp_before with standard error bars by age group: about 152 for 30-45, 155 for 46-59 and 163 for 60+.", "Mean bp_after with standard error bars by sex: about 147 for females and 155.5 for males.", "Mean bp_after with standard error bars by age group: about 144 for 30-45, 151 for 46-59 and 159 for 60+.")}
+df_blood_pressure_melt<-reshape2::melt(df_blood_pressure,
+                                       variable.name="treatment",
+                                       value.name="blood_pressure",
+                                       id.vars=c("patient","sex","agegrp"))
 plot_oneway(df=df_blood_pressure_melt,dv=5,iv=3:4,type="se")
 plot_oneway(df=df_blood_pressure,dv=5,iv=2,type="ci")
 plot_oneway(df=df_blood_pressure,dv=4:5,iv=2,type="sd")
@@ -68,7 +67,7 @@ The two calls demonstrate different contexts:
 - **Blood pressure data** (three IVs: `sex`, `agegrp`, `treatment`): a three-way interaction plot using the melted long-format data. With `base_size = 20` the text is scaled up for readability. This is useful when presenting findings where the treatment effect differs across sex and age groups.
 - **Crop yield data** (two IVs: fertilizer, irrigation): `order_factor = TRUE` reorders factor levels by their mean, which can make patterns in the interaction easier to read when factor levels have no natural order.
 
-```{r plot_interactions,fig.width=15,fig.height=10,echo=TRUE,message=FALSE,warning=FALSE,results='show',dev='png'}
+```{r plot_interactions,fig.width=15,fig.height=10,echo=TRUE,message=FALSE,warning=FALSE,results='show',dev='png',fig.alt=c("Interaction plot of mean blood pressure with standard error bars by age group, one line for each sex: the means rise with age for both, and males are higher in every age group.", "Mean blood pressure by treatment, one line for each sex: lower after than before for both sexes, and higher for males.", "Mean blood pressure by sex, one line for each age group: males are higher in every age group, most of all in the 46-59 group.", "Mean blood pressure by treatment, one line for each age group: lower after than before in every age group, and higher in the older groups.", "Mean blood pressure by sex, one line for each treatment: males are higher, and before is higher than after for both sexes.", "Mean blood pressure by age group, one line for each treatment: the means rise with age, and before is above after in every age group.", "Mean crop yield by water, one line for each fertilizer: with fertilizer B the yield rises from about 24.5 with low water to 30 with high water, with A only from 30 to 32, so the lines are not parallel.", "The same interaction by fertilizer, one line for each water level: low water lowers the yield much more with fertilizer B than with A.")}
 plot_interaction(df=df_blood_pressure_melt,
                  dv=5,iv=2:4,base_size=20,title="",type="se")
 plot_interaction(df=df_crop_yield,dv=3,iv=1:2,type="se",order_factor=TRUE)
@@ -88,6 +87,6 @@ The key plots produced are:
 
 Here the blood pressure data is used in long format with blood pressure as the DV and sex, age group, and treatment as IVs, allowing diagnostics to be assessed across all three grouping factors simultaneously.
 
-```{r plot_anova_diagnostics,fig.width=20,fig.height=15,echo=TRUE,message=FALSE,warning=FALSE,results='show',dev='png'}
+```{r plot_anova_diagnostics,fig.width=20,fig.height=15,echo=TRUE,message=FALSE,warning=FALSE,results='show',dev='png',fig.alt=c("Six diagnostic panels for blood pressure by sex: residuals against fitted values, normal Q-Q plot, scale-location, Cook's distance by observation, residuals by factor level, and Cook's distance against leverage.", "The same six diagnostic panels for blood pressure by age group.", "The same six diagnostic panels for blood pressure by treatment.")}
 plot_oneway_diagnostics(df=df_blood_pressure_melt,dv=5,iv=2:4,base_size=15)
 ```

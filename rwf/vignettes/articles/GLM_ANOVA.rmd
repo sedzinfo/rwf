@@ -20,26 +20,28 @@ Installation instructions for rwf can be found [here](https://github.com/sedzinf
 The code can be found [here](https://github.com/sedzinfo/rwf/blob/main/rwf/R/GLM_ANOVA.R)
 
 ## Formula
-The built-in `mtcars` dataset is used throughout the non-parametric and one-way sections. The formula `qsec ~ cyl` models quarter-mile time (`qsec`) as a function of number of cylinders (`cyl`), treating cylinders as a grouping factor.
+The built-in `mtcars` dataset is used throughout the non-parametric and one-way sections. The formula `qsec ~ cyl` models quarter-mile time (`qsec`) as a function of number of cylinders (`cyl`), treating cylinders as a grouping factor. `cyl` is a number in `mtcars`, so a copy of the data, `df_cars`, turns it into a factor with three groups: 4, 6 and 8 cylinders. As a number, `aov()` and `lm()` would fit a slope with 1 degree of freedom instead of comparing the three groups with 2.
 
 ```{r Kruskal-Wallis0,echo=TRUE}
-mtcars
-form<-formula(qsec~cyl)
+df_cars <- mtcars
+df_cars$cyl <- factor(df_cars$cyl)
+form <- formula(qsec ~ cyl)
+head(df_cars[, c("qsec", "cyl")])
 ```
 
 ## Kruskal-Wallis Test
 
 The Kruskal-Wallis test is the non-parametric equivalent of a one-way ANOVA. It tests whether the distributions of two or more independent groups differ, without assuming normality. Use it when your data violate the normality assumption or when you have ordinal outcomes.
 
-The effect size reported here is **epsilon-squared (ε²)**, the rank-based analogue of eta-squared. Values close to 0 indicate no effect; values close to 1 indicate a strong effect.
+The effect sizes reported here are **epsilon-squared (ε²)** and **eta-squared based on H (η²[H])**, two rank-based analogues of eta-squared. Values close to 0 indicate no effect; values close to 1 indicate a strong effect.
 
-`compute_kruskal_wallis_test` is verified against `stats::kruskal.test` (test statistic and p-value), `rcompanion::epsilonSquared` (effect size with confidence intervals), and `rstatix::kruskal_effsize` (effect size via bootstrap CI). All four should produce equivalent results.
+`compute_kruskal_wallis_test` is verified against `stats::kruskal.test` (test statistic and p-value), `rcompanion::epsilonSquared` (effect size with confidence intervals), and `rstatix::kruskal_effsize` (effect size via bootstrap CI). Its H, df and p should equal those of `stats::kruskal.test`. Its `epsilonsq` should equal the ε² of `rcompanion`, $\varepsilon^2=H/(n-1)$, and its `etasq` the η²[H] of `rstatix`, $\eta^2_H=(H-k+1)/(n-k)$ for $k$ groups: a different measure, which comes out smaller.
 
 ```{r Kruskal-Wallis2,echo=TRUE}
-stats::kruskal.test(formula=form,data=mtcars)
-rcompanion::epsilonSquared(x=mtcars$qsec,g=mtcars$cyl,group="row",ci=TRUE,conf=0.95,type="perc",R=1000,digits=3)
-rstatix::kruskal_effsize(mtcars,form,ci=TRUE,conf.level=0.95,ci.type="perc",nboot=100)
-compute_kruskal_wallis_test(formula=form,df=mtcars)
+stats::kruskal.test(formula=form,data=df_cars)
+rcompanion::epsilonSquared(x=df_cars$qsec,g=df_cars$cyl,group="row",ci=TRUE,conf=0.95,type="perc",R=1000,digits=3)
+rstatix::kruskal_effsize(df_cars,form,ci=TRUE,conf.level=0.95,ci.type="perc",nboot=100)
+compute_kruskal_wallis_test(formula=form,df=df_cars)
 ```
 
 ## One-Way ANOVA
@@ -49,13 +51,13 @@ compute_kruskal_wallis_test(formula=form,df=mtcars)
 Results are verified against `oneway.test` (F and p), `car::Anova` (type II SS), `lsr::etaSquared` (η²), and `sjstats::anova_stats` (full table). All should agree.
 
 ```{r one-way,echo=TRUE}
-compute_one_way_test(formula=form,df=mtcars,var.equal=TRUE)
-compute_one_way_test(formula=form,df=mtcars,var.equal=FALSE)
-oneway.test(formula=form,data=mtcars,var.equal=TRUE)
-oneway.test(formula=form,data=mtcars,var.equal=FALSE)
-car::Anova(aov(form,data=mtcars),type=2)
-model<-lm(form,data=mtcars)
-lsr::etaSquared(aov(form,data=mtcars),type=3,anova=TRUE)
+compute_one_way_test(formula=form,df=df_cars,var.equal=TRUE)
+compute_one_way_test(formula=form,df=df_cars,var.equal=FALSE)
+oneway.test(formula=form,data=df_cars,var.equal=TRUE)
+oneway.test(formula=form,data=df_cars,var.equal=FALSE)
+car::Anova(aov(form,data=df_cars),type=2)
+model<-lm(form,data=df_cars)
+lsr::etaSquared(aov(form,data=df_cars),type=3,anova=TRUE)
 sjstats::anova_stats(model,digits=22)
 ```
 
@@ -68,7 +70,7 @@ sjstats::anova_stats(model,digits=22)
 
 The chunk uses `results='hide'` to suppress raw output during computation; the formatted results are printed in the next chunk.
 
-```{r report_one-way,echo=TRUE,message=FALSE,warning=FALSE,results='hide'}
+```{r report_one-way,echo=TRUE,message=FALSE,warning=FALSE,results='hide',fig.alt=c("Six diagnostic panels for the ANOVA of cyl by am: residuals against fitted values, normal Q-Q plot, scale-location, Cook's distance by observation, residuals against leverage, and Cook's distance against leverage.", "The same six diagnostic panels for the ANOVA of cyl by gear.", "The same six diagnostic panels for the ANOVA of disp by am.", "The same six diagnostic panels for the ANOVA of disp by gear.", "The same six diagnostic panels for the ANOVA of hp by am.", "The same six diagnostic panels for the ANOVA of hp by gear.", "Means of cyl with confidence intervals for am = 0 and am = 1: about 6.9 and 5.1 cylinders.", "Means of cyl with confidence intervals for 3, 4 and 5 gears: about 7.5, 4.7 and 6, with a wide interval for the 5 cars with 5 gears.", "Means of disp with confidence intervals for am = 0 and am = 1: about 290 and 143.", "Means of disp with confidence intervals for 3, 4 and 5 gears: about 326, 123 and 202, with a wide interval for 5 gears.", "Means of hp with confidence intervals for am = 0 and am = 1: about 160 and 127, with overlapping intervals.", "Means of hp with confidence intervals for 3, 4 and 5 gears: about 176, 89 and 196, with a wide interval for 5 gears.")}
 result0<-report_oneway(df=mtcars,dv=2:4,iv=9:10,plot_diagnostics=FALSE,plot_means=FALSE)
 result1<-report_oneway(df=mtcars,dv=2:4,iv=9:10,plot_diagnostics=TRUE,plot_means=TRUE)
 ```
@@ -80,7 +82,7 @@ result1
 
 ## Report Factorial ANOVA
 
-`report_factorial_anova` handles designs with multiple factors, both within-subjects (repeated measures) and between-subjects, including mixed designs and ANCOVA (with covariates). It returns effect sizes and optionally post hoc comparisons.
+`report_factorial_anova` handles designs with multiple factors, both within-subjects (repeated measures) and between-subjects, including mixed designs, and can adjust for covariates. It returns effect sizes and optionally post hoc comparisons. Covariates are handled as `ez::ezANOVA()` handles them: the dependent variable is adjusted for each covariate before the ANOVA, $y_{adjusted}=y-b(x-\bar{x})$ with $b$ the slope of $y$ on the covariate $x$. Unlike an ANCOVA, the covariates then take no degrees of freedom; the help page of `report_factorial_anova` explains this.
 
 ### Define models
 
@@ -89,7 +91,7 @@ A synthetic dataset is generated here with 80 subjects (`id`), four independent 
 - **r1**: Fully within-subjects design (IV1 × IV2 repeated, with post hocs)
 - **r2**: Fully between-subjects design (IV1 × IV2, with post hocs)
 - **r3**: Between-subjects design without post hocs
-- **r4**: Within-subjects design with covariates (DV3, DV4 as within-covariates)
+- **r4**: The within-subjects design of r1, adjusted for the within-subjects covariates DV3 and DV4
 
 ```{r report_factorial0,echo=TRUE,warning=FALSE}
 set.seed(12345)
@@ -120,7 +122,7 @@ r1<-report_factorial_anova(df=df,
                            between=NULL,
                            within_covariates=NULL,
                            between_covariates=NULL,
-                           post_hoc=TRUE)
+                           post_hoc_test=TRUE)
 r2<-report_factorial_anova(df=df,
                            wid="id",
                            dv=c("DV1","DV2"),
@@ -129,7 +131,7 @@ r2<-report_factorial_anova(df=df,
                            between=c("IV1","IV2"),
                            within_covariates=NULL,
                            between_covariates=NULL,
-                           post_hoc=TRUE)
+                           post_hoc_test=TRUE)
 r3<-report_factorial_anova(df=df,
                            wid="id",
                            dv=c("DV1","DV2"),
@@ -138,7 +140,7 @@ r3<-report_factorial_anova(df=df,
                            between=c("IV1","IV2"),
                            within_covariates=NULL,
                            between_covariates=NULL,
-                           post_hoc=FALSE)
+                           post_hoc_test=FALSE)
 r4<-report_factorial_anova(df=df,
                            wid="id",
                            dv=c("DV1","DV2"),
@@ -147,7 +149,7 @@ r4<-report_factorial_anova(df=df,
                            between=NULL,
                            within_covariates=c("DV3","DV4"),
                            between_covariates=NULL,
-                           post_hoc=TRUE)
+                           post_hoc_test=TRUE)
 ```
 
 ### Within-subjects with post hocs
@@ -182,15 +184,15 @@ MANOVA (Multivariate Analysis of Variance) extends ANOVA to situations where you
 
 Two models are demonstrated:
 
-- `model_mixed`: a within-subjects mixed design using the `npk` dataset (nitrogen/phosphate/potassium effects on crop yield) with an added random noise variable `foo`.
+- `model_factorial`: a 2 × 2 × 2 between-subjects factorial design on the `npk` dataset (nitrogen, phosphate and potassium, each applied or not, and their effects on crop yield), with two dependent variables: the yield and `foo`, an added column of random noise.
 - `model_between`: a fully between-subjects design with randomly generated variables, serving as a baseline showing near-null results.
 
 ```{r report_manova,echo=TRUE}
 ## Set orthogonal contrasts.
 op<-options(contrasts=c("contr.helmert","contr.poly"))
-model_mixed<-manova(cbind(yield,foo)~N*P*K,within(npk,foo<-rnorm(24)))
+model_factorial<-manova(cbind(yield,foo)~N*P*K,within(npk,foo<-rnorm(24)))
 model_between<-manova(cbind(rnorm(24),rnorm(24))~round(rnorm(24),0)*round(rnorm(24),0))
-report_manova(model=model_mixed)
+report_manova(model=model_factorial)
 report_manova(model=model_between)
 ```
 
@@ -202,7 +204,7 @@ report_manova(model=model_between)
 - **Type II**: each factor is adjusted for all other main effects but not interactions — recommended for main effects when no significant interaction is present.
 - **Type III**: each term is adjusted for all other terms including interactions — required when testing main effects in the presence of interactions.
 
-Results are compared against `sjstats::anova_stats` using the `CO2` dataset, with `uptake` as the outcome. Both one-way (`Treatment`) and factorial (`Treatment × Type`) models are shown.
+Results are compared against `sjstats::anova_stats` using the `CO2` dataset, with `uptake` as the outcome. Both one-way (`Treatment`) and factorial (`Treatment × Type`) models are shown. For Type III, `sjstats::anova_stats` takes the table of `car::Anova(type = 3)`, which needs contrasts that sum to zero: the Helmert contrasts set in the MANOVA section above. `CO2` is balanced, with 21 rows in each Treatment × Type cell, so the three types give the same sums of squares here; they differ when the cells have different numbers of rows.
 
 ```{r effect_size,echo=TRUE}
 form<-formula(uptake~Treatment)
@@ -219,7 +221,7 @@ sjstats::anova_stats(factorial_between,digits=10)
 compute_aov_es(model=factorial_between,ss="II")
 sjstats::anova_stats(factorial_between,digits=10)
 compute_aov_es(model=factorial_between,ss="III")
-sjstats::anova_stats(car::Anova(factorial_between,Type=3),digits=10)
+sjstats::anova_stats(car::Anova(factorial_between,type=3),digits=10)
 ```
 
 ## Post Hoc

@@ -61,7 +61,7 @@ $$\text{slope}=\frac{Q_3-Q_1}{\Phi^{-1}(0.75)-\Phi^{-1}(0.25)},\qquad \text{inte
 
 Points close to the line mean the data are close to normal; a curve means skew and an S shape means heavier or lighter tails than normal.
 
-```{r plot_normality_diagnostics,fig.width=8,fig.height=8,results='hide'}
+```{r plot_normality_diagnostics,fig.width=8,fig.height=8,results='hide',fig.alt=c("Four panels for the normal variable: a bell-shaped histogram and density curve, a boxplot with one low and one high outlier, and Q-Q points that follow the reference line.", "Four panels for the skewed variable: the histogram and density peak near 0 with a long right tail, the boxplot has many high outliers, and the Q-Q points curve above the line at the top.", "Four panels for the heavy-tailed variable: a narrow peaked histogram and density, a boxplot with outliers on both sides, and Q-Q points in an S shape around the line.")}
 plot_normality_diagnostics(df = df, title = "Simulated data")
 ```
 
@@ -71,13 +71,13 @@ One `ggplot2` histogram per numeric variable, with the number of observations, m
 
 $$w=\frac{x_{(n)}-x_{(1)}}{\text{bins}-1}$$
 
-```{r plot_histogram,fig.width=10,fig.height=4}
+```{r plot_histogram,fig.width=10,fig.height=4,fig.alt=c("Histogram of the normal variable: roughly bell-shaped around 50, from about 20 to 77.", "Histogram of the skewed variable: most values lie below 20, with a long right tail up to about 66.", "Histogram of the heavy-tailed variable: peaked around 50, with a few values far out on both sides, from about 5 to 112.", "The three histograms side by side: normal, skewed and heavy_tails.")}
 invisible(plot_multiplot(plotlist = plot_histogram(df = df, bins = 30), cols = 3))
 ```
 
 `xlims` fixes the x-axis range, `fill` and `color` set the bar colors:
 
-```{r plot_histogram_options,fig.width=5,fig.height=4}
+```{r plot_histogram_options,fig.width=5,fig.height=4,fig.alt="Histogram of the skewed variable with 20 steel blue bars with white borders, on an x axis from 0 to 60: most values lie below 20."}
 plot_histogram(df = df$skewed, bins = 20, xlims = c(0, 60), fill = "steelblue", color = "white")[[1]]
 ```
 
@@ -85,7 +85,7 @@ plot_histogram(df = df$skewed, bins = 20, xlims = c(0, 60), fill = "steelblue", 
 
 One `ggplot2` Q-Q plot per numeric variable, with the same plotting positions $p_i$ and quartile reference line as in [plot_normality_diagnostics](#plot_normality_diagnostics).
 
-```{r plot_qq,fig.width=10,fig.height=4}
+```{r plot_qq,fig.width=10,fig.height=4,fig.alt=c("Normal Q-Q plot of the skewed variable: the points curve away above the reference line at the right end.", "Normal Q-Q plot of the heavy-tailed variable: an S shape, with points below the line on the left and above it on the right.", "The two Q-Q plots side by side: skewed and heavy_tails.")}
 invisible(plot_multiplot(plotlist = plot_qq(df = df[, c("skewed", "heavy_tails")]), cols = 2))
 ```
 
@@ -97,7 +97,7 @@ All numeric variables as side-by-side boxplots on one plot. `ggplot2` draws the 
 
 $$\left[Q_1-1.5\,IQR,\ \ Q_3+1.5\,IQR\right]$$
 
-```{r plot_boxplot,fig.width=8,fig.height=3}
+```{r plot_boxplot,fig.width=8,fig.height=3,fig.alt="Horizontal boxplots of normal, skewed and heavy_tails on one axis from 0 to about 110: skewed lies low with many high outliers, and heavy_tails has outliers on both sides."}
 plot_boxplot(df = df, title = "Simulated data")
 ```
 
@@ -159,7 +159,7 @@ One dot plot per numeric variable with outliers colored and labeled by row name.
 
 Dividing the MAD by 0.6745 $\left(=\Phi^{-1}(0.75)\right)$ makes it estimate the standard deviation for normal data (Leys et al., 2013). The mean and SD are pulled towards outliers themselves, so the median and boxplot rules are more robust. The plots below apply the three rules to the first 100 cases of the skewed variable.
 
-```{r plot_outlier,fig.width=10,fig.height=8}
+```{r plot_outlier,fig.width=10,fig.height=8,fig.alt=c("Dot plot of the first 100 skewed values by observation ID, with dashed lines at the mean and 2 SD on each side: the 5 values above the upper line are colored and labeled as outliers.", "The same values with the median rule: the lines lie closer together, and 14 values above the upper line are colored and labeled as outliers.", "The same values with the boxplot rule: the 5 values above the upper fence are colored and labeled as outliers.", "The three dot plots side by side: mean (5 outliers), median (14 outliers) and boxplot (5 outliers).")}
 skewed <- df$skewed[1:100]
 invisible(plot_multiplot(plotlist = c(plot_outlier(df = skewed, method = "mean", title = "mean"),
                                       plot_outlier(df = skewed, method = "median", title = "median"),

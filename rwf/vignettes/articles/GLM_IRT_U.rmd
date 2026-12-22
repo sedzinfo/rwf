@@ -23,11 +23,11 @@ The code can be found [here](https://github.com/sedzinfo/rwf/blob/main/rwf/R/GLM
 
 ### The item response function
 
-For a single item with discrimination $a$, difficulty $b$, and guessing $g$, the probability of a correct response at ability $\theta$ is
+For a single item with discrimination $a$, difficulty $b$, guessing $g$ and inattentiveness $i$, the probability of a correct response at ability $\theta$ is
 
-$$P(\theta) = g + \frac{1-g}{1+e^{-Da(\theta-b)}}$$
+$$P(\theta) = g + \frac{i-g}{1+e^{-Da(\theta-b)}}$$
 
-where $D$ is a scaling constant (1, or 1.702 to make the logistic curve closely approximate the normal ogive). Setting $g=0$ collapses this to the 2PL model; additionally fixing $a$ across items gives the 1PL/Rasch model.
+where $D$ is a scaling constant (1, or 1.702 to make the logistic curve closely approximate the normal ogive). This is the 4PL model: $g$ is the lower asymptote and $i$ the upper one. Setting $i=1$ gives the 3PL model, setting $g=0$ as well collapses this to the 2PL model, and additionally fixing $a$ across items gives the 1PL/Rasch model.
 
 ### Newton-Raphson Maximum Likelihood ability estimation
 
@@ -53,7 +53,7 @@ and the standard error of the ability estimate at that point is $SE(\theta)=1/\s
 
 ## The Item Response Function
 
-```{r theta_curves,fig.width=8,fig.height=6}
+```{r theta_curves,fig.width=8,fig.height=6,fig.alt="Five item response curves over theta from -3 to 3: with b = 0, a = 1 gives a gentle slope and a = 5 and a = 10 steeper ones; with a = 5, b = -1 and b = 1 shift the curve to the left and right."}
 x <- seq(-3, 3, by = 0.01)
 df_curves <- data.frame(
   theta = x,
@@ -74,7 +74,7 @@ Higher `a` produces a steeper curve (sharper discrimination around `b`); `b` shi
 
 ### Checking the guessing parameter
 
-```{r guessing_check,fig.width=8,fig.height=6}
+```{r guessing_check,fig.width=8,fig.height=6,fig.alt="Three item response curves with a = 10 and b = 0, for g = 0, 0.1 and 0.5: each is flat at its value of g below theta = 0 and rises steeply to 1."}
 df_guess <- data.frame(
   theta = x,
   g0.0 = compute_unidimensional_theta(a = 10, b = 0, g = 0, theta = x),
@@ -90,20 +90,23 @@ ggplot(df_guess_long, aes(x = theta, y = P, color = g)) +
 
 Increasing `g` raises the curve's lower asymptote — even at very low ability, the probability of a correct response never drops below `g`, exactly as intended for a 3PL guessing parameter.
 
-### The inattentiveness parameter `i` has no effect
+### Checking the inattentiveness parameter
 
-The function signature also accepts an inattentiveness parameter `i` (documented as making the function compute a "4PL score" when `i != 1`) — but checking the source shows the function body never actually uses `i` in its formula. This is verifiable directly:
-
-```{r i_parameter_check}
-data.frame(
-  theta = x[1:5],
-  i_1.0 = compute_unidimensional_theta(a = 10, b = 0, g = 0, i = 1, theta = x[1:5]),
-  i_0.9 = compute_unidimensional_theta(a = 10, b = 0, g = 0, i = .9, theta = x[1:5]),
-  i_0.6 = compute_unidimensional_theta(a = 10, b = 0, g = 0, i = .6, theta = x[1:5])
+```{r inattentiveness_check,fig.width=8,fig.height=6,fig.alt="Three item response curves with a = 10 and b = 0, for i = 1, 0.9 and 0.6: each rises steeply from 0 around theta = 0 and levels off at its own value of i."}
+df_inattentive <- data.frame(
+  theta = x,
+  i1.0 = compute_unidimensional_theta(a = 10, b = 0, g = 0, i = 1, theta = x),
+  i0.9 = compute_unidimensional_theta(a = 10, b = 0, g = 0, i = .9, theta = x),
+  i0.6 = compute_unidimensional_theta(a = 10, b = 0, g = 0, i = .6, theta = x)
 )
+df_inattentive_long <- reshape2::melt(df_inattentive, id.vars = "theta", variable.name = "i", value.name = "P")
+ggplot(df_inattentive_long, aes(x = theta, y = P, color = i)) +
+  geom_line(linewidth = 1) +
+  labs(title = "Effect of inattentiveness (i): lowers the upper asymptote", x = expression(theta), y = expression(P(theta))) +
+  theme_bw(base_size = 12)
 ```
 
-All three columns are identical regardless of `i` — so despite the documentation, this function only ever computes a 3PL (or 2PL/1PL) curve, never a true 4PL curve with a lowered upper asymptote. If a genuine 4PL upper asymptote is needed, the numerator `renum <- 1-g` inside the function would need to become `renum <- i-g`.
+Lowering `i` lowers the curve's upper asymptote: even at very high ability, the probability of a correct response never rises above `i`, as when a careless or inattentive person misses an item they know. With both `g` and `i`, the function computes the full 4PL curve.
 
 ## Newton-Raphson Ability Estimation
 
@@ -133,7 +136,7 @@ All three match to at least 6 decimal places, confirming the Newton-Raphson impl
 
 ## Item and Test Information
 
-```{r info_curves,fig.width=8,fig.height=6}
+```{r info_curves,fig.width=8,fig.height=6,fig.alt="Item information curves over theta from -6 to 6: the 2PL curves with a = 1, 2 and 3 peak at their b of -2, 0 and 2, higher and narrower as a grows; the 1PL curve peaks at b = 1, and the 3PL curve with g = 0.2 a little above its b of 1."}
 theta_grid <- seq(-6, 6, by = 0.01)
 df_info <- data.frame(
   theta = theta_grid,
@@ -155,7 +158,7 @@ Every curve peaks near its own difficulty `b`. Higher discrimination (`a`) produ
 
 ## Standard Error from Information
 
-```{r se_curve,fig.width=8,fig.height=6}
+```{r se_curve,fig.width=8,fig.height=6,fig.alt="Two panels against theta from -6 to 6: the information of a 2PL item with a = 1.5 and b = 0 peaks at about 0.56 at theta = 0, and the standard error is lowest there and rises to about 60 at both ends."}
 info_2pl <- compute_info_2pl(a = 1.5, b = 0, theta = theta_grid)
 df_se <- data.frame(theta = theta_grid, information = info_2pl, se = compute_se_theta(info_2pl))
 df_se_long <- reshape2::melt(df_se, id.vars = "theta", variable.name = "quantity", value.name = "value")
@@ -172,7 +175,7 @@ As information peaks near $\theta=b=0$, SE simultaneously reaches its minimum th
 
 ## Conclusion
 
-This file implements the two pillars of unidimensional IRT scoring entirely in base R: the item response function (validated to behave correctly for discrimination, difficulty, and guessing, though the documented `i`/4PL inattentiveness behavior turned out not to be implemented) and Newton-Raphson ML ability estimation (validated exactly against its own documented worked examples), plus the 1PL/2PL/3PL information formulas that convert a fitted model into a standard error at any ability level.
+This file implements the two pillars of unidimensional IRT scoring entirely in base R: the item response function (checked for discrimination, difficulty, guessing and inattentiveness, up to the full 4PL curve) and Newton-Raphson ML ability estimation (validated exactly against its own documented worked examples), plus the 1PL/2PL/3PL information formulas that convert a fitted model into a standard error at any ability level.
 
 ---
 

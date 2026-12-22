@@ -19,7 +19,7 @@ Installation instructions for rwf can be found [here](https://github.com/sedzinf
 The code can be found [here](https://github.com/sedzinfo/rwf/blob/main/rwf/R/FUNCTIONS_TRAIN_TEST.R)
 
 ## Plot Receiver Operating Characteristic ROC Curve
-```{r plot_roc,echo=TRUE,message=FALSE,warning=FALSE,results='hide'}
+```{r plot_roc,echo=TRUE,message=FALSE,warning=FALSE,results='hide',fig.alt=c("ROC curve of random predictions, sensitivity against specificity, with control level 1: the curve stays close to the diagonal line of chance.", "ROC curve of the same random predictions with control level 0: the curve again stays close to the diagonal.", "ROC curve of strongly related predictions with control level 1: the curve rises straight to the top left corner, far above the diagonal, with an AUC near 100%.", "ROC curve of the same predictions with control level 0: again close to the top left corner, with an AUC near 100%.")}
 # Observed vector binary
 observed <- rbinom(n = 100, size = 1, prob = 0.5)
 # Predicted vector continuous
@@ -38,7 +38,7 @@ plot_roc(observed=round(abs(df1$X1),0),predicted=abs(df1$X2))
 ```
 
 ## Plot Confusion Matrix
-```{r plot_confusion}
+```{r plot_confusion,fig.alt=c("Confusion matrix heatmap of 6 observations in 3 classes: 2 in each diagonal cell and 0 elsewhere, with accuracy and kappa equal to 1 in the caption.", "Confusion matrix heatmap of male and female: 10 correct in each diagonal cell and 2 males predicted as female, with accuracy 0.91 in the caption.")}
 plot_confusion(observed=c(1,2,3,1,2,3),predicted=c(1,2,3,1,2,3))
 observed<-c(rep("male",10),rep("female",10),"male","male")
 predicted<-c(rep("male",10),rep("female",10),"female","female")
@@ -48,7 +48,7 @@ plot_confusion(observed=observed,predicted=predicted)
 ## Plot Separability
 This function generates a separability plot using ggplot2. It shows the density distribution of predicted probabilities for different observed categories. The plot helps to visualize how well the predicted probabilities separate the different observed categories.
 
-```{r plot_separability}
+```{r plot_separability,fig.alt="Density curves of the predicted probabilities for observed 0 and observed 1: the curve for 0 lies mostly below 0.3 and the curve for 1 mostly above it, with little overlap."}
 df1<-data.frame(matrix(.999,ncol=2,nrow=2))
 correlation_matrix<-as.matrix(df1)
 diag(correlation_matrix)<-1
@@ -60,9 +60,9 @@ plot_separability(observed=round(abs(df1$X1),0),predicted=abs(df1$X2))
 ```
 
 ## Plot Confusion Matrix Performance
-This function evaluates the performance of a confusion matrix at different cut-off points. It iterates through a range of cut-off points, calculates the confusion matrix,and evaluates the proportion of correct classifications for each cut-off.
+This function evaluates the performance of a confusion matrix at different cut-off points. It iterates through a range of cut-off points, calculates the confusion matrix, and evaluates the proportion of correct classifications for each cut-off.
 
-```{r plot_confusion_performance,fig.width=9}
+```{r plot_confusion_performance,fig.width=9,fig.alt=c("Proportion correct against cut point from 0 to 1 for the overall rate and for each observed column and predicted row: the overall line peaks near 1 at the cut point marked by a vertical line.", "The same plot for 6 observations in 3 classes with small random predictions, over a short range of cut points.")}
 df<-data.frame(matrix(.999,ncol=2,nrow=2))
 correlation_matrix<-as.matrix(df)
 diag(correlation_matrix)<-1
@@ -122,8 +122,8 @@ predicted<-factor(round(rnorm(10000,m=10,sd=1)))
 confusion_matrix_percent(observed,predicted)
 ```
 
-## Confusion Matrix Percent
-```{r confusion_extended}
+## Plot Confusion Extended
+```{r confusion_extended,fig.alt="A 2 by 2 confusion matrix with 3 true positives and 3 true negatives and no errors, with a margin of statistics: precision, negative predictive value, sensitivity, specificity and accuracy all 100%."}
 plot_confusion_extended(observed=c(0,0,0,1,1,1),predicted=c(0,0,0,1,1,1))
 ```
 

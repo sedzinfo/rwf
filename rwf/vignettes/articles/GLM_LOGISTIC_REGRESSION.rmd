@@ -54,7 +54,7 @@ Logistic regression carries over the same influence diagnostics as OLS — stand
 
 ## The Logistic Function
 
-```{r compute_y_logistic,fig.width=7,fig.height=5}
+```{r compute_y_logistic,fig.width=7,fig.height=5,fig.alt="S-shaped logistic curve of P(y=1) against x from -10 to 10: it crosses the dashed line at 0.5 at x = 0."}
 x <- -10:10
 plot(x, compute_y_logistic(intercept = 0, coefficient = 1, x = x), type = "l",
      xlab = "x", ylab = "P(y=1)", main = "Logistic function (intercept=0, coefficient=1)")
@@ -68,7 +68,7 @@ The curve crosses $P=0.5$ exactly at $x=-\text{intercept}/\text{coefficient}$ (h
 
 `plot_logistic_model` overlays a fitted logistic curve for every predictor in a data frame against a single binary outcome, letting you compare how strongly each predictor separates the two outcome classes.
 
-```{r plot_logistic_model,fig.width=8,fig.height=6}
+```{r plot_logistic_model,fig.width=8,fig.height=6,fig.alt="Fitted logistic curves of the outcome against each of the four predictors, with the observations as points sized by count: the curves of the binary predictors pd1 and pd2 jump between 0 and 1, and those of pc1 and pc2 fall steeply from 1 to 0 at about 7.5 and 12.5."}
 set.seed(12345)
 df <- data.frame(
   outcome = c(rep(1, 10), rep(0, 10)),
@@ -86,26 +86,30 @@ plot_logistic_model(df = df, base_size = 15)
 
 `output_compare_model_logistic` runs the likelihood-ratio test described above between two fitted `glm` models.
 
-```{r compare_models}
-modelcategoricalpredictor <- glm(case ~ education, data = infert, family = binomial)
-modelcontinuouspredictor  <- glm(case ~ age, data = infert, family = binomial)
-modeltwopredictors        <- glm(case ~ education * age, data = infert, family = binomial)
+The models from here on use the built-in `infert` data. They predict `case` (1 for the 83 women with infertility, 0 for the 165 controls) from their number of earlier spontaneous and induced abortions. In `infert`, each case was matched with two controls of the same age, parity and education, so these three variables can't predict `case`, and `stratum` only numbers the matched sets. Matched data are best analyzed with conditional logistic regression (`survival::clogit()`); the models here show the functions.
 
-anova(modelcategoricalpredictor, modelcontinuouspredictor)
-output_compare_model_logistic(model1 = modelcategoricalpredictor, model2 = modeltwopredictors)
-output_compare_model_logistic(model1 = modelcontinuouspredictor, model2 = modeltwopredictors)
-output_compare_model_logistic(model1 = modelcontinuouspredictor, model2 = modelcategoricalpredictor)
+```{r compare_models}
+model_spontaneous <- glm(case ~ spontaneous, data = infert, family = binomial)
+model_induced     <- glm(case ~ induced, data = infert, family = binomial)
+model_both        <- glm(case ~ spontaneous + induced, data = infert, family = binomial)
+
+anova(model_spontaneous, model_both, test = "Chisq")
+output_compare_model_logistic(model1 = model_spontaneous, model2 = model_both)
+output_compare_model_logistic(model1 = model_induced, model2 = model_both)
+output_compare_model_logistic(model1 = model_induced, model2 = model_spontaneous)
 ```
 
-Note the last comparison: `model1` and `model2` here are **not nested** (`education` and `age` are different, non-overlapping predictor sets) — the likelihood-ratio test's $\chi^2$ approximation is only valid for nested models, so a non-nested comparison like this one should not be interpreted as a formal significance test, only as a raw deviance difference.
+`anova()` gives the same test as the first comparison: adding `induced` to `spontaneous` improves the model. Note the last comparison: `model1` and `model2` here are **not nested** (`induced` and `spontaneous` are different, non-overlapping predictor sets) — the likelihood-ratio test's $\chi^2$ approximation is only valid for nested models, so a non-nested comparison like this one should not be interpreted as a formal significance test, only as a raw deviance difference. Here both models have the same number of parameters, so df is 0 and the p value means nothing.
 
 ## Full Model Report
 
 `report_logistic` runs the model through a comprehensive diagnostic pipeline: pseudo-$R^2$, coefficient table, residual/influence diagnostics, VIF, and confusion-matrix-based classification performance (with an optimal cut-point search).
 
-```{r report_logistic,results='hide'}
-model_simple <- glm(case ~ education, data = infert, family = binomial)
-model_two    <- glm(case ~ education + stratum, data = infert, family = binomial)
+The models predict `case` from the number of earlier spontaneous abortions, and from the numbers of spontaneous and induced abortions together, as in [Comparing Nested Models](#comparing-nested-models).
+
+```{r report_logistic,results='hide',fig.alt=c("Four diagnostic panels for case ~ spontaneous: residuals against predicted values, normal Q-Q plot of the standardized deviance residuals, scale-location, and standardized Pearson residuals against leverage.", "Proportion correct against cut point for case ~ spontaneous: the overall rate is 0.68 up to a cut of about 0.43 and 0.71 above it; vertical lines mark the cut points the report picks, from 0.20 to 0.42.", "Density curves of the predicted probabilities of case ~ spontaneous for controls (0) and cases (1): they overlap heavily, and the controls gather near 0.2.", "The same four diagnostic panels for case ~ spontaneous + induced.", "Proportion correct against cut point for case ~ spontaneous + induced: the overall rate rises from 0.55 to about 0.71; vertical lines mark the cut points the report picks, about 0.30 to 0.37.", "Density curves of the predicted probabilities of case ~ spontaneous + induced: the controls peak near 0.2 and the cases spread further to the right, with much overlap.")}
+model_simple <- glm(case ~ spontaneous, data = infert, family = binomial)
+model_two    <- glm(case ~ spontaneous + induced, data = infert, family = binomial)
 result_simple <- report_logistic(model = model_simple)
 result_two    <- report_logistic(model = model_two)
 ```
@@ -120,15 +124,22 @@ result_two$VIF
 - **`result_X2_logistic`**: the omnibus test of the full model against the null (intercept-only) model — analogous to the F-test in OLS regression.
 - **`result_R2_logistic`**: all three pseudo-$R^2$ measures side by side.
 - **`coefficients`**: standard `glm` coefficient table (estimate, SE, z, p).
-- **`VIF`**: only populated when the model has more than one predictor — flags multicollinearity among predictors (values above 10 are conventionally considered problematic).
+- **`VIF`**: only populated when the model has more than one predictor — flags multicollinearity among predictors (values above 10 are conventionally considered problematic). Here both are about 1.1: the numbers of spontaneous and induced abortions are only weakly related.
 
 ### Validation on held-out data
 
-`report_logistic` accepts a `validation_data` argument to evaluate classification performance on data the model wasn't fit to, rather than on its own training data (which otherwise gives an optimistic, resubstitution estimate of accuracy):
+`report_logistic` accepts a `validation_data` argument to evaluate classification performance on data the model wasn't fit to, rather than on its own training data (which otherwise gives an optimistic, resubstitution estimate of accuracy). Here the model is fitted to a random two thirds of `infert` (165 rows) and validated on the other 83 rows:
 
-```{r validation,results='hide'}
-result_validated <- report_logistic(model = model_simple, validation_data = infert)
+```{r validation,results='hide',fig.alt=c("The four diagnostic panels for case ~ spontaneous + induced, fitted to the 165 training rows.", "Proportion correct against cut point on the 83 held-out rows: the overall rate rises from about 0.53 to 0.72; vertical lines mark the cut points the report picks, about 0.73 to 0.78.", "Density curves of the predicted probabilities on the 83 held-out rows: the controls peak near 0.2 and the cases spread evenly from 0.2 to 0.8, with much overlap.")}
+set.seed(12345)
+rows <- sample(nrow(infert), size = 165)
+infert_train <- infert[rows, ]
+infert_validation <- infert[-rows, ]
+model_train <- glm(case ~ spontaneous + induced, data = infert_train, family = binomial)
+result_validated <- report_logistic(model = model_train, validation_data = infert_validation)
 ```
+
+With `validation_data`, the classification plots above (performance at each cut-off, and separability) come from the 83 held-out rows, and so do the confusion matrices the report prints (hidden here). The coefficients, pseudo-$R^2$ and residual statistics still describe the model on its 165 training rows, as `score_descriptives` shows:
 
 ```{r validation_output}
 result_validated$score_descriptives
@@ -138,9 +149,9 @@ result_validated$score_descriptives
 
 Because `report_logistic` operates on the generic `glm` object, it works across GLM families beyond binomial — though pseudo-$R^2$ and the confusion-matrix performance metrics are only meaningful for binary outcomes:
 
-```{r other_families,results='hide'}
-model_gaussian <- glm(case ~ education, data = infert, family = gaussian)
-model_poisson  <- glm(case ~ education, data = infert, family = poisson)
+```{r other_families,results='hide',fig.alt=c("Four diagnostic panels for the gaussian model of case ~ spontaneous: residuals against predicted values, normal Q-Q plot, scale-location, and standardized Pearson residuals against leverage.", "Proportion correct against cut point for the gaussian model: the overall rate is 0.68 up to a cut of about 0.43 and 0.71 above it; vertical lines mark the cut points the report picks.", "Density curves of the fitted values of the gaussian model for controls (0) and cases (1): they overlap heavily, and the controls gather near 0.2.", "The same four diagnostic panels for the poisson model, whose predicted values are on the log scale, from -1.6 to -0.4.", "Proportion correct against cut point for the poisson model: the same pattern, with the step at a cut of about 0.39.", "Density curves of the fitted values of the poisson model for controls and cases: they overlap heavily, and the controls gather near 0.2.")}
+model_gaussian <- glm(case ~ spontaneous, data = infert, family = gaussian)
+model_poisson  <- glm(case ~ spontaneous, data = infert, family = poisson)
 result_gaussian <- report_logistic(model = model_gaussian)
 result_poisson  <- report_logistic(model = model_poisson)
 ```

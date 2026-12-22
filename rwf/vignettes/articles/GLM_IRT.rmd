@@ -65,7 +65,7 @@ model_lowdisc <- mirt::mirt(cormatrix_lowdisc, 1, empiricalhist = TRUE, calcNull
 
 ### A normally-targeted item bank
 
-```{r plot_normal,fig.width=10,fig.height=6}
+```{r plot_normal,fig.width=10,fig.height=6,fig.alt="Three panels against theta from -6 to 6 for the normal test: the five item curves, spread across the ability range; the item information curves, peaking from about theta = -4.5 to 4; and the low, nearly flat test information, with the expected total score rising steadily from 0 to about 5."}
 plot_irt_onefactor(model = model_normal, base_size = 10, title = "Normal Test")
 ```
 
@@ -73,7 +73,7 @@ Items targeted across the middle of the ability range produce information that p
 
 ### Items that are too easy
 
-```{r plot_easy,fig.width=10,fig.height=6}
+```{r plot_easy,fig.width=10,fig.height=6,fig.alt="The same three panels for the easy items: the item curves rise below theta = -3, the item and test information peak near theta = -3.5, and the expected total score is close to 5 for everyone above theta = -2."}
 plot_irt_onefactor(model = model_easy, base_size = 10, title = "Easy Items")
 ```
 
@@ -81,7 +81,7 @@ Information concentrates at very low $\theta$ — the test discriminates well am
 
 ### Items that are too hard
 
-```{r plot_hard,fig.width=10,fig.height=6}
+```{r plot_hard,fig.width=10,fig.height=6,fig.alt="The same three panels for the hard items: the item curves rise above theta = 2, the item and test information peak near theta = 3, and the expected total score stays near 0 below theta = 1."}
 plot_irt_onefactor(model = model_hard, base_size = 10, title = "Difficult Items")
 ```
 
@@ -89,7 +89,7 @@ The mirror image of the easy case — information concentrates at high $\theta$,
 
 ### Low discrimination
 
-```{r plot_lowdisc,fig.width=10,fig.height=6}
+```{r plot_lowdisc,fig.width=10,fig.height=6,fig.alt="The same three panels for the low-discrimination items: the item curves are nearly flat, one of them falling, the information is below 0.06 everywhere, and the expected total score stays at about 2.5."}
 plot_irt_onefactor(model = model_lowdisc, base_size = 10, title = "Low Discrimination")
 ```
 
@@ -97,7 +97,7 @@ With discrimination near zero, information is low and nearly flat across the who
 
 ### Graded response (polytomous) items
 
-```{r plot_graded,fig.width=10,fig.height=6}
+```{r plot_graded,fig.width=10,fig.height=6,fig.alt="The same three panels for five graded items with five categories: the expected item scores rise from 0 to 4 at different theta values, the item information curves are broad, and the expected total score rises from about 2 to 18."}
 cormatrix_graded <- psych::sim.poly(nvar = 5, n = 5000, low = -4, high = 4, a = 1, c = 0, z = 1, d = NULL,
                                      mu = 0, sd = 1, cat = 5, mod = "logistic", theta = NULL)$items
 model_graded <- mirt::mirt(cormatrix_graded, 1, itemtype = "graded")
@@ -121,7 +121,7 @@ result$item_fit
 result$m2_fit
 ```
 
-- **`model_coefficients`**: discrimination (`a1`), difficulty (`d`), guessing (`g`), and inattentiveness (`u`) for each item.
+- **`model_coefficients`**: discrimination (`a1`), intercept (`d`), guessing (`g`), and inattentiveness (`u`, the upper asymptote) for each item. mirt writes the model as $P(\theta)=g+\frac{u-g}{1+e^{-(a_1\theta+d)}}$, so `d` is not the difficulty: the difficulty is $b=-d/a_1$, and a large positive `d` marks an easy item.
 - **`q3_matrix`**: pairwise residual correlations (lower triangle) plus each item's min/max residual correlation with any other item — a quick scan for local dependence.
 - **`item_fit`**: per-item fit statistics; large values / small p-values flag items that don't behave as the model predicts.
 - **`m2_fit`**: the overall M2 test and its associated RMSEA/SRMR/CFI/TLI — the standard "does this model fit at all" check.
