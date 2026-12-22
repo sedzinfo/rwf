@@ -782,8 +782,9 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
 #'   regression is fit across participants, on the mean \eqn{y} of each participant; for a within-subjects covariate
 #'   it is fit within each participant, on the cell means, so each participant has their own \eqn{b} and
 #'   \eqn{\bar{x}}{mean(x)}. A covariate that is not numeric is a factor: the values of each of its levels are moved
-#'   so that the level means are equal. Each covariate is fit on its own, on the data before any adjustment, and the
-#'   adjustments add up. The ANOVA of the adjusted values gives the covariates no degrees of freedom: with 40
+#'   so that the level means are equal. Each covariate is fit on its own and the adjustments add up: the
+#'   between-subjects covariates on the data as they are, the within-subjects covariates on the data adjusted for
+#'   the between-subjects ones. The ANOVA of the adjusted values gives the covariates no degrees of freedom: with 40
 #'   participants in 2 groups, the F test of the groups has 38 error degrees of freedom, while the ANCOVA
 #'   \code{lm(y ~ group + x)} has 37 and a slightly different F.
 #'
