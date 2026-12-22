@@ -54,18 +54,21 @@ report_random_forest<-function(model,validation_data,file=NULL,w=10,h=10,base_si
   variable_names<-all.vars(formula(model$call))
   observed<-validation_data[,variable_names[1]]
   predicted<-predict(model,validation_data)
-  confusion_matrix<-confusion_matrix_percent(observed=observed,predicted=predict(model,validation_data))
+  if (is.factor(predicted)) observed <- factor(observed, levels = levels(predicted))
+  confusion_matrix<-confusion_matrix_percent(observed=observed,predicted=predicted)
   importance<-data.frame(model$importance,SD=model$importanceSD)
   ##########################################################################################
   importance<-data.frame(model$importance)
-  importance_data<-data.frame(variable=row.names(importance),importance)
-  lni<-length(names(importance_data))
-  names(importance_data)[c((lni-1),lni)]<-c("Mean Decrease Accuracy","Mean Decrease Gini")
-  names(importance_data)[1]<-"Factor"
-  importance_data$`Mean Decrease Gini`<-importance_data$`Mean Decrease Gini`/100
-  importance_data$Factor<-factor(importance_data$Factor,levels=importance_data[order(importance_data$`Mean Decrease Gini`),"Factor"])
+  # randomForest's own names: %IncMSE and IncNodePurity for regression, MeanDecreaseAccuracy and MeanDecreaseGini for classification
+  importance_data <- data.frame(Factor = row.names(importance), model$importance, check.names = FALSE)
+  importance_data$Factor <- factor(importance_data$Factor, levels = importance_data$Factor[order(importance_data[[ncol(importance_data)]])])
   importance_data<-reshape2::melt(importance_data,id.vars="Factor")
-  importance_plot<-ggplot(data=importance_data,aes(y=value,x=Factor,fill=variable))+geom_bar(stat="identity",position=position_dodge(),colour="white")+labs(x="Predictor",y="Relative Importance",title="Importance Plot")+theme_bw(base_size=base_size)+coord_flip()
+  # one panel per measure: their scales differ by orders of magnitude
+  importance_plot <- ggplot(data = importance_data, aes(x = value, y = Factor)) +
+    geom_col(colour = "white") +
+    facet_wrap(~variable, scales = "free_x") +
+    labs(x = "Importance", y = "Predictor", title = "Importance Plot") +
+    theme_bw(base_size = base_size)
   ##########################################################################################
   if(model$type=="classification") {
     error<-reshape2::melt(data.frame(Tree=factor(1:nrow(model$err.rate)),model$err.rate),id.vars="Tree",variable.name="Measure")
@@ -89,7 +92,7 @@ report_random_forest<-function(model,validation_data,file=NULL,w=10,h=10,base_si
     error<-reshape2::melt(error,id.vars="Tree",measure.vars=c("Pseudo.R.Squared","Mean.Square.Error"),variable.name="Measure")
     names(error)[2]<-"Measure"
     error$Measure<-gsub("."," ",error$Measure,fixed=TRUE)
-    error_plot<-ggplot(data=error,aes(y=value,x=as.numeric(Tree),group=Measure,color=Measure))+geom_line(size=1)+labs(x="Trees",y="",title="Regression Error Rate")+theme_bw(base_size=base_size)
+    error_plot<-ggplot(data=error,aes(y=value,x=as.numeric(Tree),group=Measure,color=Measure))+geom_line(size=1)+facet_wrap(~Measure,ncol=1,scales="free_y")+labs(x="Trees",y="",title="Regression Error Rate")+theme_bw(base_size=base_size)
     ##########################################################################################
     outliers<-confusion_matrix_model<-data.frame()
     error<-data.frame(MSE=model$mse,RSQ=model$rsq)

@@ -29,6 +29,7 @@ report_svm<-function(model,validation_data,file="support_vector_machine",w=10,h=
   variable_names<-all.vars(formula(model$call))
   observed<-validation_data[,variable_names[1]]
   predicted<-predict(model,newdata=validation_data)
+  if (is.factor(predicted)) observed <- factor(observed, levels = levels(predicted))
   model_summary<-summary(model)
   model_call<-data.frame(call=stringr::str_replace_all(toString(deparse(model$call)),stringr::fixed(" "),""))
   terms<-model$terms

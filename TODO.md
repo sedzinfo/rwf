@@ -284,10 +284,6 @@ line numbers are those of 2026-12-20.
 
 ### GLM_RELIABILITY.R
 
-- **Calculation** `report_alpha()`, line 407 (your decision): warn when `reverse` is given
-  without both `mini` and `maxi`. Without them, `psych::reverse.code()` reverses each item on its
-  own observed range: a 1-5 item seen only up to 4 gets mean 2.18 instead of 3.18, and the scale
-  mean is 2.873 instead of 3.039. `mini = 1` alone gives the same error. The help page says so.
 - **Calculation** `compute_mean_sd_alpha()`, lines 247-248: with `divisor`, `rowSums(na.rm = TRUE)`
   counts missing answers as 0 and an all-NA row as a score of 0, and both stay in the mean. 6x3
   data, one all-NA row: Mean 8.5, SD 5.54 against 13 and 1.73 on complete cases. This branch also
@@ -297,6 +293,10 @@ line numbers are those of 2026-12-20.
   variance estimates count as positive "Explained variance (%)". 8x3x3 design, seed 11:
   person:item -0.048 shows as 2.36%, and person as 70.7% (73.5% with negatives set to 0). Fix:
   `pmax(VC, 0) / sum(pmax(VC, 0), na.rm = TRUE) * 100`; keep VC signed in the table and say so.
+- **Calculation** `report_alpha()`, line 407 (your decision): warn when `reverse` is given
+  without both `mini` and `maxi`. Without them, `psych::reverse.code()` reverses each item on its
+  own observed range: a 1-5 item seen only up to 4 gets mean 2.18 instead of 3.18, and the scale
+  mean is 2.873 instead of 3.039. `mini = 1` alone gives the same error. The help page says so.
 - **Calculation** `report_alpha()`, line 414: when `eigen()` fails (a constant item), the
   eigenvalues stay NA and `length(NA[NA > 1])` gives kaiser_criterion = 1. Fix:
   `if (anyNA(eigenvalues)) NA else sum(eigenvalues > 1)`.
@@ -308,35 +308,6 @@ line numbers are those of 2026-12-20.
   t.1, t.2, t.3 every trait becomes "t", and all 36 off-diagonal cells are "validity" instead of
   18/9/9/9. The plot is silently wrong. Fix: split at the last dot
   (`sub("\\.[^.]*$", "", x)` and `sub("^.*\\.", "", x)`).
-- **Description** `report_alpha()`: the bootstrap sheet holds one row per bootstrap sample (2
-  scales, n.iter = 20: 40 rows). The help page says so, but the sheet doesn't.
-  Fix: give it a title (the `title` argument of `excel_critical_value()`).
-- **Description** `report_alpha()`, lines 373 and 496-501: one comment list goes to all sheets.
-  On "if dropped", std_alpha, g6(smc), average_r, s/n and med_r are values without the item, but
-  their comments describe the whole scale. The alpha_drop key matches no column, and var_r gets no
-  comment. Fix: give these columns their own comments on that sheet, as raw_alpha and scale_alpha
-  have.
-- **Description** `extract_components()`, line 553: its example fits
-  `r(time) * r(person) + r(item) * r(person)`, without the time by item effect that
-  `compute_shrout()` needs. The help of `compute_shrout()` has the model with all six effects
-  (`+ r(time) * r(item)`). Fix: the same model in this example, so that the two help pages agree.
-- **Description** `report_alpha()`, line 358: in the bootstrap sheet the column `ase` holds psych's
-  Q (.17-.43), not a standard error (.03 in total statistics; ase = sqrt(Q / n)), but its comment
-  says "alpha standard error". Fix: rename it q with its own comment, or put sqrt(q / n) in it.
-- **Description** `report_alpha()`, line 344: the g6(smc) comment gives the raw-variance lambda 6,
-  but psych computes it from correlations: .692, against .646 from the comment's formula. Fix:
-  "Guttman's lambda 6 from the correlation matrix: 1 - sum(1 - smc) / sum(R)".
-- **Description** `report_alpha()`, lines 369-387: n is not "complete cases" but the answers to
-  the item (180 of 200); miss is the share of respondents who skipped the item; sd of the total
-  is the SD of mean scores by default. response_freq matches no column (the columns are named
-  1-5). Fix: correct the texts and put the frequency comment on the answer columns.
-- **Description** `report_alpha()`, line 407: items reversed by `reverse` show as "X2." instead of
-  "X2-", because `data.frame()` makes the names syntactic. Fix: `check.names = FALSE`.
-- **Description** `report_alpha()`, lines 458-470 and 380: "item statistics" uses raw_alpha for
-  the scale's alpha, while "if dropped" calls it scale_alpha and uses raw_alpha for the alpha
-  without the item. The key scores matches no sheet, and dimension, items, question and goodfit
-  have no comment. Fix: name it scale_alpha on both sheets and add the
-  missing comments.
 
 ### GLM_LDA.R
 
@@ -1118,21 +1089,6 @@ line numbers are those of 2026-12-20.
 - **Failure** `excel_critical_value()`, lines 278 and 285: a `critical` name that matches no
   column stops with "undefined columns selected", while unmatched `comment` names are skipped
   (line 71). Fix: `critical <- critical[intersect(names(critical), names(df))]`.
-- **Description** `excel_confusion_matrix()`, line 408: the default title "Rows: Expected Columns:
-  Observed" calls the predicted rows "Expected", so a reader can swap precision and recall. The
-  margins "sum" and "p" (p column precision, p row recall, corner accuracy) are not explained, and
-  "p" reads as a p value. Used by `report_lda()`, `report_logistic()` and the xgboost report.
-  Fix: "Rows: predicted class. Columns: observed class. p column: precision; p row: recall;
-  bottom right: accuracy", or rename the margins in `confusion_matrix_percent()`.
-- **Description** `excel_generic_format()`, lines 73 and 78: comment boxes have a fixed size.
-  Header comments are 100 columns wide (`width = 100`), and the title comment is the default
-  2x4-cell box even for a 330-character title, as in `report_efa()`. Checked in the VML anchors,
-  not in Excel. Fix: size boxes from the text, such as `width = 5`,
-  `height = max(3, ceiling(nchar(text) / 45))`.
-- **Description** `excel_generic_format()`, line 9: `@param df` says integer columns get
-  whole-number format; really any numeric column whose values are all whole gets "#0", and one
-  with an NA among whole values gets no style. Fix: reword, and use `all(..., na.rm = TRUE)`,
-  which also fixes the known NA skip (test-FUNCTIONS_EXCEL.R:101).
 
 ### EXPLORE_DESCRIPTIVES.R
 
@@ -1150,33 +1106,6 @@ line numbers are those of 2026-12-20.
 - **Failure** `response_frequency()`, line 287: `min(df, na.rm = TRUE)` fails on factor or text
   Likert items ("only defined on a data frame with all numeric-alike variables"). Fix: run the
   range test only for numeric columns; otherwise use the levels and `length(uniqueitems) > max`.
-- **Description** `compute_descriptives()`, line 65: the Excel comment on `se` calls it the
-  dispersion of observations from the mean. It is sd / sqrt(n) (1.065 for mtcars mpg), the standard
-  error of the mean. Fix: "standard error of the mean, sd / sqrt(n): how precisely the sample mean
-  estimates the population mean; it gets smaller as n grows".
-- **Description** `compute_descriptives()` and `compute_aggregate()`, lines 29, 59, 125: `mad` is
-  called the median absolute deviation, but `stats::mad()` is scaled by 1.4826 (mpg: 5.41 against a
-  raw 3.65). Fix: "scaled median absolute deviation, 1.4826 * median(|x - median|); estimates the
-  SD for normal data" in the comment and both help pages.
-- **Description** `compute_descriptives()`, line 64: the kurtosis comment speaks of flat and sharp
-  peaks; kurtosis measures the tails (Westfall, 2014; rwf's own `compute_kurtosis()` help). Fix:
-  "excess kurtosis (0 for a normal distribution); positive values indicate heavier tails than
-  normal, negative values lighter tails".
-- **Description** `plot_mosaic()`, line 539: both axes say "Proportion", the fill label is the
-  first variable though the colors are levels of the second, the legend has no title, and the
-  default `title = ""` gives "\nA By B". Fix: label x and y with the variable names, set
-  `fill = str_aes(y)`, show the legend title, drop the leading newline.
-- **Description** `response_frequency()`, line 252: `@return` says "percent of respondents", but
-  the columns are percent of valid responses (1,2,2,3,NA,5,9 gives 20/40/20/0/20, miss 28.6 of 7).
-  `miss` counts `NA` too. Fix: "percent of valid responses"; `miss`: "missing or out-of-range
-  values, as a share of all cases".
-- **Description** `compute_frequencies()`, line 183: "one row per observed level", but unused
-  factor levels appear with frequency 0. Fix: say "one row per level (unused factor levels too,
-  with 0)", or use `droplevels()`.
-- **Description** `compute_descriptives()`, lines 52, 66: the levels comment calls the categories
-  "variables"; IQR is "the range around the median", but it is the width Q0.75 - Q0.25 (7.375 for
-  mpg) and not centered on the median. Fix: "group (category) of the independent variable" and
-  "interquartile range, Q0.75 - Q0.25: width of the interval that holds the middle 50%".
 - **Other** `plot_mosaic()`, line 538: with one observed level, the label "Second Level is Not
   Available" is drawn at x = 0 though its bar is dropped (data a = x,x,x,NA, b = p,q,q,q). This
   also explains the "2 rows removed" warning; the plot does use complete cases. Fix:
@@ -1508,6 +1437,9 @@ line numbers are those of 2026-12-20.
 
 ### OTHER/HRV.R
 
+- **Other** `signal()`, `time.domain()`, `time.domain.data.frame()`, `report_random_forest()`,
+  `report_svm()` and `report_rtree()` got description fixes (2026-12-22) but are still in the old
+  compact style: restyle them with styler, `pkg::` calls and `return()` once the files parse.
 - **Calculation** `signal()`, line 185: band powers are about 41% too low. `hammingfactor` (1.586)
   is an amplitude correction (power needs 2.52), and the zero-padded length is the denominator. On
   one 480-sample window: rwf total 746.6, window variance 1265.0, correct normalization 1266.0. LF/HF
@@ -1524,14 +1456,6 @@ line numbers are those of 2026-12-20.
   stripped, so `for(iin1:nw)` gives "unexpected ':'" and line 146 `elsefun=splinefun(...)` assigns a
   variable. Messages read "Numberofbeats:", "Windowingsignal" (lines 143, 181, 251). Fix:
   `for (i in 1:nw) {`, `else fun <- splinefun(...)`, and put the spaces back in the messages.
-- **Description** `signal()`, line 166: default bands are RHRV's (ULF 0-0.03, VLF 0.03-0.05, LF
-  0.05-0.15 Hz), not the Task Force's (ULF <= 0.003, VLF 0.003-0.04, LF 0.04-0.15). A 0.045 Hz
-  tone gives VLF 691.9 and LF 48.2. Fix: ULFmax = 0.003, VLFmin = 0.003, VLFmax = 0.04, LFmin =
-  0.04, or say in the help that the bands are RHRV's.
-- **Description** `time.domain()`, `time.domain.data.frame()`, line 282: SDANN and SDNNIDX use
-  size = 100 s windows, not the standard 300 s, and `time.domain.data.frame()` uses 1 ms bins, not
-  7.8125 ms: HRV_index 54.55 vs 10.54 from `time.domain()` on the same beats. Fix: size = 300 and
-  interval = 7.8125, or name the window and bin width in the help.
 
 ### OTHER/ML_BOOST.R
 
@@ -1555,17 +1479,6 @@ line numbers are those of 2026-12-20.
   the result list. A confusion matrix is built for regression forests too (line 57). Fix:
   `if (!is.null(file))`, end with `return(result)`, and build the confusion matrix only for
   classification.
-- **Description** `report_random_forest()`, line 63: for regression forests %IncMSE and
-  IncNodePurity are labeled "Mean Decrease Accuracy" and "Mean Decrease Gini", and line 65 divides
-  the second by 100 without saying so (lstat 13707.66 plotted as 137.08). The error plot puts MSE
-  and pseudo R-squared on one axis (line 88). Fix: use `colnames(model$importance)`, drop the /100,
-  and use facets.
-
-### OTHER/ML_SVM.R
-
-- **Description** `report_svm()`, line 30: observed is numeric 0/1 and predicted a factor, so the
-  confusion matrix gets an all-zero class "2" (3 x 3). The 0/1 cells are right. Same in
-  ML_RANDOM_FOREST.R lines 55-57. Fix: `observed <- factor(observed, levels = levels(predicted))`.
 
 ### OTHER/ML_TREE.R
 
@@ -1581,9 +1494,6 @@ line numbers are those of 2026-12-20.
   line 77 ("differing number of rows: 506, 0"), even with `fast = TRUE`. With `x = TRUE`,
   `fast = FALSE` fails at line 91: result has no data and no `confusion_matrix$df.train`. Fix: build
   data without `model$x`, add `data = data` to result, and compute or drop the "Predict" sheet.
-- **Description** `report_rtree()`, line 87: the CP and Frame sheets use numFmt "#0", so CP 0.4527,
-  rel error 0.5473 and xerror 0.6354 show as 0, 1, 1 in Excel (line 88 for Frame). Fix: "#0.0000"
-  for CP and "#0.00" or per column for Frame.
 
 ## Warnings
 

@@ -156,13 +156,35 @@ hrv.interpolate<-function(mydata,freqhr=4,method="linear"){
 #############################################################################################################################################################################################################
 #FOURIER
 #############################################################################################################################################################################################################
-#'TITLE
-#'DESCRIPTION
-#'@param
-#'@keywordsHRV
-#'@export
-#'@examples
-#'
+#' @title Compute frequency-domain heart rate variability
+#' @description Computes the power of the heart rate variability spectrum in each frequency band, window by window, from an interpolated heart rate series.
+#' @param interpolated.hr heart rate in beats per minute, sampled at \code{freqhr}, as from \code{hrv.interpolate()}
+#' @param freqhr sampling frequency of \code{interpolated.hr} in Hz
+#' @param size window length in seconds
+#' @param shift shift between consecutive windows in seconds
+#' @param sizesp number of points of each window after zero padding; the next power of 2 when \code{NULL}
+#' @param scale not used
+#' @param ULFmin lower limit of the ULF band in Hz
+#' @param ULFmax upper limit of the ULF band in Hz
+#' @param VLFmin lower limit of the VLF band in Hz
+#' @param VLFmax upper limit of the VLF band in Hz
+#' @param LFmin lower limit of the LF band in Hz
+#' @param LFmax upper limit of the LF band in Hz
+#' @param HFmin lower limit of the HF band in Hz
+#' @param HFmax upper limit of the HF band in Hz
+#' @param bandtolerance not used
+#' @param relative not used
+#' @return list of the power per window of the whole spectrum (\code{HRV}) and of each band (\code{ULF}, \code{VLF}, \code{LF}, \code{HF}), the ratio \code{LFHF}, and the \code{size}, \code{shift} and \code{sizesp} used
+#' @details A band holds the frequencies \eqn{f} with \eqn{f_{min} \le f < f_{max}}{fmin <= f < fmax}.
+#' The default bands are those of the RHRV package: ULF 0 to 0.03 Hz, VLF 0.03 to 0.05 Hz, LF 0.05 to 0.15 Hz and HF 0.15 to 0.4 Hz.
+#' The Task Force (1996) bands differ: ULF up to 0.003 Hz, VLF 0.003 to 0.04 Hz and LF 0.04 to 0.15 Hz.
+#' For them, set \code{ULFmax = 0.003}, \code{VLFmin = 0.003}, \code{VLFmax = 0.04} and \code{LFmin = 0.04}.
+#' @references Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology (1996). Heart rate variability: standards of measurement, physiological interpretation and clinical use. Circulation, 93(5), 1043-1065.
+#' @keywords HRV
+#' @export
+#' @examples
+#' hr <- 70 + 5 * sin(2 * pi * 0.1 * seq(0, 600, by = 0.25))
+#' signal(interpolated.hr = hr, freqhr = 4, size = 100, shift = 10)
 signal<-function(interpolated.hr,freqhr=4,size=100,shift=10,sizesp=NULL,scale="linear",ULFmin=0,ULFmax=0.03,VLFmin=0.03,VLFmax=0.05,LFmin=0.05,LFmax=0.15,HFmin=0.15,HFmax=0.4,bandtolerance=0.1,relative=FALSE){
   FreqAnalysis<-list()
   signal=1000/(interpolated.hr/60)
@@ -208,13 +230,22 @@ signal<-function(interpolated.hr,freqhr=4,size=100,shift=10,sizesp=NULL,scale="l
 #############################################################################################################################################################################################################
 #TIMEDOMAIN
 #############################################################################################################################################################################################################
-#'TITLE
-#'DESCRIPTION
-#'@param
-#'@keywordsHRV
-#'@export
-#'@examples
-#'
+#' @title Compute time-domain heart rate variability
+#' @description Computes time-domain heart rate variability measures from beat times.
+#' @param mydata beat times in seconds
+#' @param size window length in seconds for SDANN and SDNNIDX
+#' @param numofbins number of bins of the RR histogram; when \code{NULL}, the bins are \code{interval} wide
+#' @param interval bin width of the RR histogram in milliseconds
+#' @return data frame of \code{RRWindowMean}, \code{RRWindowSD}, the bin width (\code{bin_width_in_histogram_msec}), the window size (\code{window_size_sec}), the number of \code{windows}, \code{SDNN_msec}, \code{SDANN_msec}, \code{SDNNIDX_msec}, \code{pNN50_msec_percent}, \code{SDSD_msec}, \code{r-MSSD_msec}, \code{IRRR_msec}, \code{MADRR_msec}, \code{TINN_msec} and \code{HRV_index}
+#' @details SDANN and SDNNIDX use windows of \code{size} seconds: 100 s by default, as in the RHRV package, not the 5-minute (300 s) segments of the Task Force (1996).
+#' Set \code{size = 300} for those.
+#' The RR histogram behind TINN and the HRV index has bins of \code{interval} ms: 7.8125 ms (1/128 s) by default, as the Task Force (1996) suggests.
+#' @references Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology (1996). Heart rate variability: standards of measurement, physiological interpretation and clinical use. Circulation, 93(5), 1043-1065.
+#' @keywords HRV
+#' @export
+#' @examples
+#' beats <- cumsum(rnorm(600, mean = 0.8, sd = 0.05))
+#' time.domain(mydata = beats, size = 300)
 time.domain<-function(mydata,size=100,numofbins=NULL,interval=7.8125){
   rr<-RR(mydata)
   hr<-HR(mydata)
@@ -272,13 +303,25 @@ time.domain<-function(mydata,size=100,numofbins=NULL,interval=7.8125){
 #############################################################################################################################################################################################################
 #
 #############################################################################################################################################################################################################
-#'TITLE
-#'DESCRIPTION
-#'@param
-#'@keywordsHRV
-#'@export
-#'@examples
-#'
+#' @title Compute time-domain heart rate variability from a data frame
+#' @description Computes the time-domain heart rate variability measures of \code{time.domain()} from a data frame of RR intervals.
+#' @param mydata data frame with the beat times in seconds in column \code{Time} and the RR intervals in milliseconds in column \code{r.r.interval}
+#' @param size window length in seconds for SDANN and SDNNIDX
+#' @param numofbins number of bins of the RR histogram; when \code{NULL}, the bins are \code{interval} wide
+#' @param interval bin width of the RR histogram in milliseconds
+#' @param verbose not used
+#' @return data frame of \code{RRWindowMean}, \code{RRWindowSD}, the bin width (\code{bin_width_in_histogram_msec}), the window size (\code{window_size_sec}), the number of \code{windows}, \code{SDNN_msec}, \code{SDANN_msec}, \code{SDNNIDX_msec}, \code{pNN50_msec_percent}, \code{SDSD_msec}, \code{r-MSSD_msec}, \code{IRRR_msec}, \code{MADRR_msec}, \code{TINN_msec} and \code{HRV_index}
+#' @details SDANN and SDNNIDX use windows of \code{size} seconds: 100 s by default, as in the RHRV package, not the 5-minute (300 s) segments of the Task Force (1996).
+#' Set \code{size = 300} for those.
+#' The RR histogram behind TINN and the HRV index has bins of \code{interval} ms: 1 ms by default, not the 7.8125 ms of \code{time.domain()} and the Task Force (1996).
+#' So the TINN and HRV index of the two functions differ on the same beats (HRV index 54.55 against 10.54 in one test); set \code{interval = 7.8125} to match \code{time.domain()}.
+#' @references Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology (1996). Heart rate variability: standards of measurement, physiological interpretation and clinical use. Circulation, 93(5), 1043-1065.
+#' @keywords HRV
+#' @export
+#' @examples
+#' beats <- cumsum(rnorm(600, mean = 0.8, sd = 0.05))
+#' rr <- data.frame(Time = beats[-1], r.r.interval = 1000 * diff(beats))
+#' time.domain.data.frame(mydata = rr, size = 300, interval = 7.8125)
 time.domain.data.frame<-function(mydata,size=100,numofbins=NULL,interval=1,verbose=NULL){
   minRR=min(mydata$r.r.interval)
   maxRR=max(mydata$r.r.interval)

@@ -98,7 +98,6 @@ test_that("excel_generic_format freezes the header, sets the font, widths and nu
 })
 
 test_that("excel_generic_format gives integer columns with NA the whole-number format", {
-  skip("rwf bug: all(y == round(y)) is NA for integer columns with NA, so they get no number format")
   df <- data.frame(whole = c(1, NA, 3), ratio = c(0.5, NA, 2))
   wb <- openxlsx::createWorkbook()
   openxlsx::addWorksheet(wb, "sheet")
@@ -277,7 +276,7 @@ test_that("excel_confusion_matrix writes a numeric 'Confusion Matrix' sheet", {
   wb <- openxlsx::createWorkbook()
   excel_confusion_matrix(cm, wb)
   expect_equal(names(wb), "Confusion Matrix")
-  expect_equal(vapply(wb$comments[[1]], `[[`, character(1), "comment"), "Rows: Expected Columns: Observed")
+  expect_equal(vapply(wb$comments[[1]], `[[`, character(1), "comment"), "Rows: predicted class. Columns: observed class. p column: precision; p row: recall; bottom right: accuracy")
   file <- save_and_reload(wb)
   back <- openxlsx::read.xlsx(file, sheet = "Confusion Matrix", rowNames = TRUE, check.names = FALSE)
   expect_equal(dim(back), dim(cm))

@@ -26,7 +26,7 @@
 #'     \item{sd}{Standard deviation.}
 #'     \item{median}{Median.}
 #'     \item{trimmed}{10\% trimmed mean.}
-#'     \item{mad}{Median absolute deviation.}
+#'     \item{mad}{Scaled median absolute deviation, 1.4826 * median(|x - median|); estimates the SD for normal data.}
 #'     \item{min}{Minimum observed value.}
 #'     \item{max}{Maximum observed value.}
 #'     \item{range}{Difference between maximum and minimum.}
@@ -49,21 +49,21 @@
 compute_descriptives <- function(df, dv, iv = NULL, file = NULL) {
   comment <- list(
     factor = "independent variable",
-    levels = "levels of independent variable\n\ndiscrete variables observed in independent variable",
+    levels = "levels of independent variable\n\ngroup (category) of the independent variable",
     variable = "dependent variable\n\ncontinuous variable",
     n = "sample size",
     mean = "measure of central tendency\n\nmean",
     sd = "measure of dispersion\nstandard deviation\n\nlow values indicate low dispersion of observations from the mean",
     median = "measure of central tendency\n\nmedian\n\nvalue separating lower half from higher half of ordered observations",
     trimmed = "measure of central tendency\n\ntrimmed mean\n\nmean after dropping .1 of minimum and maximum values in data",
-    mad = "measure of dispersion\n\nmedian absolute deviation\n\nlow values indicate low dispersion of observations from the median",
+    mad = "measure of dispersion\n\nscaled median absolute deviation, 1.4826 * median(|x - median|)\n\nestimates the SD for normal data",
     min = "minimum value observed",
     max = "maximum value observed",
     range = "measure of dispersion\n\nrange\n\ndifference between minimum and maximum value",
     skew = "skewness\nnegative values indicate a left skewed distribution\n\npositive values indicate a right skewed distribution\n\ndeviations from 0 indicate deviation from normality",
-    kurtosis = "kurtosis\n\nnegative values generally indicate flat peak\n\npositive values generally indicate sharp peak\n\ndeviations from 0 indicate deviation from normality",
-    se = "measure of dispersion\n\nstandard error\n\nlow values indicate low dispersion of observations from the mean",
-    IQR = "measure of dispersion\n\ninterquartile range\n\nthe range around the median where 50% of observations fall",
+    kurtosis = "excess kurtosis (0 for a normal distribution)\n\npositive values indicate heavier tails than normal\n\nnegative values indicate lighter tails",
+    se = "standard error of the mean, sd / sqrt(n)\n\nhow precisely the sample mean estimates the population mean\n\nit gets smaller as n grows",
+    IQR = "measure of dispersion\n\ninterquartile range, Q0.75 - Q0.25\n\nwidth of the interval that holds the middle 50% of observations",
     Q0.1 = "percentile\n\n10% of observations fall below this value",
     Q0.25 = "percentile\n\n25% of observations fall below this value",
     Q0.5 = "percentile\n\n50% of observations fall below this value",
@@ -122,7 +122,7 @@ compute_descriptives <- function(df, dv, iv = NULL, file = NULL) {
 #'     \item{mean}{Arithmetic mean.}
 #'     \item{SD}{Standard deviation.}
 #'     \item{median}{Median.}
-#'     \item{mad}{Median absolute deviation.}
+#'     \item{mad}{Scaled median absolute deviation, 1.4826 * median(|x - median|); estimates the SD for normal data.}
 #'     \item{trimmed mean}{50\% trimmed mean.}
 #'     \item{N}{Number of non-missing observations.}
 #'     \item{min}{Minimum observed value.}
@@ -180,8 +180,8 @@ compute_aggregate <- function(df, iv, file = NULL) {
 #'   columns. All columns are processed regardless of class.
 #' @param file Character string naming the output Excel file (without
 #'   extension). When \code{NULL} (default) no file is written.
-#' @return A data frame in long format with one row per observed level per
-#'   variable, containing the following columns:
+#' @return A data frame in long format with one row per level per variable
+#'   (unused factor levels too, with 0), containing the following columns:
 #'   \describe{
 #'     \item{variable}{Name of the column from \code{df}.}
 #'     \item{Observation}{Observed level (category label).}
@@ -249,10 +249,10 @@ compute_frequencies <- function(df, file = NULL) {
 #'     \item{variable}{Name of the column from \code{df}.}
 #'     \item{(response columns)}{One column per value in \code{uniqueitems},
 #'       named by the response value, containing the frequency, proportion, or
-#'       percent of respondents who chose that category.}
-#'     \item{miss}{Observations with values outside \code{uniqueitems}. For
-#'       proportions this is the missing rate; for percent it is the missing
-#'       percentage.}
+#'       percent of valid responses in that category.}
+#'     \item{miss}{Missing (\code{NA}) or out-of-range values (outside
+#'       \code{uniqueitems}): a count, or a share of all cases for proportion
+#'       and percent.}
 #'     \item{responses}{Total number of valid (non-missing) responses.}
 #'   }
 #'   Returns \code{NULL} if the number of unique values exceeds \code{max}.
@@ -537,15 +537,14 @@ plot_mosaic <- function(df, factor_index, base_size = 10, title = "", pb = FALSE
           # geom_bar(stat="identity",aes(width=marginVar1,fill=v2),col="White")+
           geom_text(aes(label = v1, x = var1Center, y = .5, angle = 90)) +
           labs(
-            x = paste("Proportion"),
-            y = paste("Proportion"),
-            title = paste0(title, "\n", str_aes(i), " By ", str_aes(y)),
-            fill = i,
+            x = str_aes(i),
+            y = str_aes(y),
+            title = paste0(if (nzchar(title)) paste0(title, "\n"), str_aes(i), " By ", str_aes(y)),
+            fill = str_aes(y),
             caption = paste("Observations:", nrow(tempdata))
           ) +
           theme_bw(base_size = base_size) +
           theme(
-            legend.title = element_blank(),
             panel.grid.major = element_blank(),
             panel.grid.minor = element_blank()
           ) +
