@@ -387,51 +387,39 @@ line numbers are those of 2026-12-20.
 
 ### GLM_MEANS.R
 
-- **Calculation** `report_wtests()`, lines 507-511: its own copy of the exact-Z bug listed for
+- **Calculation** `report_wtests()`, lines 515-519: its own copy of the exact-Z bug listed for
   `compute_wilcoxon_effect_size()`. `wilcox.test()` keeps `exact = NULL`, so for small samples r
   comes from an exact p. y = 1:12 vs 101:112: rwf r = 1.011; `wilcox.test(exact = FALSE, correct =
   FALSE)` and `rstatix::wilcox_effsize()` give .849. Fix: set `args_two_sided$exact <- FALSE` and
   `$correct <- FALSE`, or call the fixed `compute_wilcoxon_effect_size()`.
-- **Calculation** `compute_wilcoxon_effect_size()`, line 334: add to the existing exact-Z item.
+- **Calculation** `compute_wilcoxon_effect_size()`, line 338: add to the existing exact-Z item.
   Since R 4.6.0 `wilcox.test()` runs the exact test with ties too when n < 50, so the bug is not
   limited to data without ties, and `correct = FALSE` has no effect. Data with ties, n = 75: rwf r
   = .1839 with either `correct`, rstatix .1843. Fix: `exact = FALSE, correct = FALSE`.
-- **Failure** `report_ttests()`, `report_wtests()`, lines 222 and 485: both fail on a tibble with
+- **Failure** `report_ttests()`, `report_wtests()`, lines 226 and 493: both fail on a tibble with
   "cannot xtfrm data frames", because `tempdata[, independent]` stays a tibble. A numeric iv on a
   data.frame works, so this replaces the lead "may fail on a numeric iv". Fix: `df <-
   as.data.frame(df)` at the start, or use `tempdata[[independent]]`.
-- **Failure** `report_ttests()`, `report_wtests()`, lines 230 and 493: column names with spaces
+- **Failure** `report_ttests()`, `report_wtests()`, lines 234 and 501: column names with spaces
   ("blood pressure", "age group") fail with "unexpected symbol" in the pasted formula. Fix: put the
   names in backticks, or use `stats::reformulate()`.
-- **Failure** `report_ttests()`, `report_wtests()`, lines 232 and 496: one level with a single
+- **Failure** `report_ttests()`, `report_wtests()`, lines 236 and 504: one level with a single
   case (groups of 10, 12 and 1) stops the whole report ("not enough 'y' observations", or
   Bartlett's "at least 2 observations"); no row comes back for the valid pair. Fix: skip such pairs
   with a message, or `tryCatch()` and write NA.
-- **Description** `compute_cohens_d()`, `report_ttests()`, `report_wtests()`, lines 55, 240, 503
-  (comments 199, 462; @return 100-102, 380-382): `sd_pooled` is `sqrt((sd1^2 + sd2^2) / 2)`, not
-  the pooled SD, so d is d_av (`effectsize::cohens_d(pooled_sd = FALSE)`). `report_ttests(df_insurance,
-  charges, iv = 4)`, children 0/2/3 vs 5: rwf .401/.661/.720, pooled d .302/.503/.558. The
-  examples compare with `pooled_sd = TRUE`, equal only when n1 = n2. Fix: use the n-weighted pooled
-  SD (also fixes the listed r), or rename the column and say d_av.
-- **Description** `report_wtests()`, lines 521-522 (comments 454-455): CI_l and CI_u are the CI of
-  the Hodges-Lehmann location shift, not of a mean difference, and the exact test gives its own
-  level (a "99.3 percent" interval on 30 vs 45 values with ties). Neither the level nor the
-  estimate is in the table. Fix: add `estimate` and `conf_level` columns and say so in the comments.
-- **Description** `report_ttests()`, `report_wtests()`, lines 204, 209, 467, 472: Bartlett's test
-  is read as "significant values indicate heteroscedasticity", but it assumes normality. Equal
-  variances, n = 40 + 40: p < .05 in 26% (exponential) and 35% (t(3)) of samples, against 4-5% for
-  `car::leveneTest(center = median)`. Fix: use Brown-Forsythe, or say Bartlett needs normal data.
-- **Description** `report_wtests()`, line 545: the Wilcoxon results go to a sheet named "t test".
-  Fix: `sheet = "wilcoxon test"`.
-- **Description** `report_ttests()`, `report_wtests()`, lines 277-278 and 543-544: `bonferroni_p`
+- **Description** `compute_cohens_d()`, `report_ttests()`, `report_wtests()`, lines 57, 244, 511:
+  the column `sd_pooled` is `sqrt((sd1^2 + sd2^2) / 2)`, not the pooled SD, so d is d_av.
+  `report_ttests(df_insurance, charges, iv = 4)`, children 0/2/3 vs 5: rwf .401/.661/.720, pooled
+  d .302/.503/.558. Fix (changes the output: your decision): use the n-weighted pooled SD (also
+  fixes the listed r), or rename the columns (sd_average, d_av).
+- **Description** `report_wtests()`, lines 529-530: the exact test gives CI_l and CI_u its own
+  level (a "99.3 percent" interval on 30 vs 45 values with ties), and neither the level nor the
+  Hodges-Lehmann estimate is in the table. Fix (changes the output: your decision): add `estimate`
+  and `conf_level` columns.
+- **Description** `report_ttests()`, `report_wtests()`, lines 281-282 and 551-552: `bonferroni_p`
   holds the adjusted alpha 0.05 / k (0.00833 on every row of iris, 6 rows), not
-  `p.adjust(p, "bonferroni")`. Fix: rename it `bonferroni_alpha` (needs your OK), or add a
-  `p_bonferroni` column.
-- **Description** `report_ttests()`, `report_wtests()`, comments at lines 191-194, 202-203, 451-452,
-  457, 465-466: W's comment doesn't say it is the Mann-Whitney U of level1; the t test's CI doesn't
-  say mean1 - mean2, its level, or -Inf/Inf when one-sided; K-squared and Bartlett's df share one
-  text; `method` has an empty comment box; the `df` key of `report_wtests()` matches no column.
-  Fix: write these comments, drop the `df` key.
+  `p.adjust(p, "bonferroni")`. Fix (changes the output: your decision): rename it
+  `bonferroni_alpha`, or add a `p_bonferroni` column.
 
 ### GLM_CORRELATION.R
 
@@ -452,49 +440,42 @@ line numbers are those of 2026-12-20.
   (line 158).
 - **Description** `report_correlation()`, lines 179-180: the p and p_adjusted sheets use
   `numFmt = "#0.00"`, so p = 1.13e-06 reads 0.00. With `y`, the CI sheet gets a duplicate `r.1`
-  column from `result$ci.adj`. Fix: `"0.000"` or `"0.00E+00"`; take only `lower.adj` and
-  `upper.adj` from `ci.adj`.
-- **Description** `compute_power_r()`, line 67: column `p` holds alpha (0.05 on every row); the
-  caption doesn't name the alternative ("greater" gives .497 at n = 30, two-sided .371);
-  `compute_power_r_matrix()` (line 101) has no column for min/max/mean/median. Fix: rename to
-  `sig_level`, add the alternative to the caption, add a `statistic` column.
+  column from `result$ci.adj`. Fix (changes the output: your decision): `"0.000"` or `"0.00E+00"`;
+  take only `lower.adj` and `upper.adj` from `ci.adj`.
+- **Description** `compute_power_r()`, line 67: column `p` holds alpha (0.05 on every row);
+  `compute_power_r_matrix()` (line 101) has no column for min/max/mean/median. Fix (changes the
+  output: your decision): rename it `sig_level`, add a `statistic` column.
 
 ### EXPLORE_ASSUMPTIONS.R
 
-- **Calculation** `outlier_summary()`, line 535: z uses the sample's own mean and SD, so |z| <=
+- **Calculation** `outlier_summary()`, line 548: z uses the sample's own mean and SD, so |z| <=
   (n-1)/sqrt(n). 3.29 can't be reached for n <= 12, 2.58 for n <= 8, 1.96 for n <= 5.
   `c(rep(0, 9), 100)` gives 0% beyond 3.29 (z = 2.85). Fix: say so in @details (Shiffler, 1988), or
   return NA for the unreachable columns.
-- **Failure** `report_normality_tests()`, line 425: a factor column stops it with "Calling var(x)
+- **Failure** `report_normality_tests()`, line 427: a factor column stops it with "Calling var(x)
   on a factor x is defunct". A character column is not dropped either: it warns "NAs introduced
   by coercion" and is reported as "OUT OF BOUNDS SAMPLE SIZE" with n = 20. Fix:
   `df <- df[, sapply(df, is.numeric), drop = FALSE]`, as `plot_boxplot()` does.
-- **Failure** `report_normality_tests()`, line 505: when every column is skipped and `file` is
+- **Failure** `report_normality_tests()`, line 518: when every column is skipped and `file` is
   given, it fails with "undefined columns selected" in `excel_critical_value()`. A constant column
-  is reported as a sample-size problem, here and in `plot_normality_diagnostics()` (line 86). Fix:
+  is reported as a sample-size problem, here and in `plot_normality_diagnostics()` (line 87). Fix:
   write the xlsx only when rows exist; give zero variance its own message.
-- **Description** `plot_boxplot()`, line 388: the caption "Observations=" is `nrow(df)`, NAs
+- **Description** `plot_boxplot()`, line 390: the caption "Observations=" is `nrow(df)`, NAs
   included. rnorm(40) plus 10 NAs gives 50; mtcars mpg with 20 NAs gives 32, but the box holds 12.
-  Fix: show the non-missing count of each variable.
-- **Description** `report_normality_tests()`, line 505: the xlsx shows p with 2 decimals. mtcars
-  hp: Shapiro-Wilk .0488 shows "0.05" in red, Shapiro-Francia .0548 "0.05" uncolored. Fix: format
-  p as `"0.000"`.
-- **Description** `report_normality_tests()`, line 425: a vector input is labeled "df" in all 7
-  rows. Fix: use the `data_name` / `is_vector` pattern of the plot functions.
-- **Description** `plot_histogram()`, lines 251-253: with one numeric column the name is set to
-  "", so the x label and list name are empty (`mtcars[, "mpg", drop = FALSE]`, vectors). Fix:
-  remove `names(df)[1] <- ""` and use the `plot_qq()` pattern for vectors.
-- **Description** `plot_histogram()`, line 261: `xlims` drops values from the bars silently, but
-  the caption still counts them: mtcars hp with c(0, 150) plots 19 values, caption says 32. Fix:
-  `coord_cartesian(xlim = xlims)`, or document it.
-- **Description** `report_normality_tests()`, lines 494-497: the note "Significant values indicate
-  deviation from normality" is defined but never used (`instruction = ""`); the statistic column
-  mixes seven statistics without a comment. Fix: pass `instruction = message`, add header comments.
-- **Description** `plot_normality_diagnostics()`, line 92: the PDF is named "file_title.pdf"
-  ("pnd_.pdf" with the default title), and the title is not in the PDF metadata, while the help
-  says "as the PDF title". Fix: say it is added to the file name, or skip it when empty.
-- **Description** `report_normality_tests()`, line 416: it now always returns invisible NULL
-  (with `file` it used to return 1), but never the results. Fix: return
+  Fix (changes the plot: your decision): show the non-missing count of each variable.
+- **Description** `report_normality_tests()`, line 518: the xlsx shows p with 2 decimals. mtcars
+  hp: Shapiro-Wilk .0488 shows "0.05" in red, Shapiro-Francia .0548 "0.05" uncolored. Fix (changes
+  the output: your decision): format p as `"0.000"`.
+- **Description** `report_normality_tests()`, line 427: a vector input is labeled "df" in all 7
+  rows. Fix (changes the output: your decision): use the `data_name` / `is_vector` pattern of the
+  plot functions.
+- **Description** `plot_histogram()`, lines 253-255: with one numeric column the name is set to
+  "", so the x label and list name are empty (`mtcars[, "mpg", drop = FALSE]`, vectors). Fix
+  (changes the output: your decision): remove `names(df)[1] <- ""` and use the `plot_qq()` pattern
+  for vectors.
+- **Description** `report_normality_tests()`, line 418: it now always returns invisible NULL
+  (with `file` it used to return 1), but never the results. Fix (changes the output: your
+  decision): return
   `invisible(list(result = result_df))`, update @return, and in pwf's make_reference.R take
   `result` from it in place of the body trick.
 
@@ -522,52 +503,22 @@ line numbers are those of 2026-12-20.
   gives the equation and angle of a straight line that the plot doesn't draw (lines 88-96 check
   only `formula`). Fix: leave out the slope, equation and angle when the slope is NA or `method`
   is not `lm`.
-- **Description** `report_regression()`, lines 250 and 321: the ANOVA sheet is `anova(model)`,
-  sequential (type I) tests, but its comment and title describe the overall model against the
-  baseline. `lm(mpg ~ qsec + hp + wt)`: qsec F = 29.71, p = 8.1e-06; in the order wt + hp + qsec,
-  F = 1.35, p = .255. The overall F(3, 28) = 47.15, p = 4.5e-11 is in no sheet nor `result$r`.
-  Fix: add the overall F, df and p to `result$r`; describe the rows as type I tests (or use
-  `car::Anova(type = 2)`).
-- **Description** `report_regression()`, lines 331 and 391-397: the Durbin-Watson columns are
-  named dw.r, dw.dw, dw.p, dw.alternative, but the comment keys are r, dw, p, so no column comment
-  reaches the sheet (only the A1 title). Fix: key the comments as dw.r, dw.dw, dw.p (the tests
-  read these names), or rename the columns and update test-GLM_LINEAR_REGRESSION.R lines 155-158.
+- **Description** `report_regression()`, line 321: the overall F(3, 28) = 47.15, p = 4.5e-11 of
+  `lm(mpg ~ qsec + hp + wt)` is in no sheet nor `result$r`. Fix (changes the output: your
+  decision): add the overall F, df and p to `result$r`.
 - **Description** `report_regression()`, line 283: the VIF table has rows 1..k, no predictor
   names, because `car::vif(type = "predictor")` returns an unnamed vector. With 10 mtcars
-  predictors, nothing shows that row 2 (VIF 21.6) is disp. Fix: use `car::vif(model)`, or set the
-  row names to the term labels.
+  predictors, nothing shows that row 2 (VIF 21.6) is disp. Fix (changes the output: your
+  decision): use `car::vif(model)`, or set the row names to the term labels.
 - **Description** `report_regression()`, line 302: the Diagnostics column "effects" is
   `model$effects` (Q'y), not a per-case value: the intercept's -113.65 sits on the row Mazda RX4.
-  Fix: drop it from the diagnostics; return it on its own if wanted.
-- **Description** `report_regression()`, line 278: the Durbin-Watson p is a bootstrap p
-  (1000 reps, no seed) that changes between runs: .072, .066, .056 for three seeds, against the
-  exact p = .059 of `lmtest::dwtest()`. Nothing says so. Fix: describe it as a bootstrap p, or
-  use `lmtest::dwtest(model, alternative = "two.sided")`.
-- **Description** `report_regression()`, line 414: standardized residuals beyond +-1.96 are
-  called problematic and highlighted, but about 5% of cases fall there in a correct model (4.9%
-  in a simulation, n = 1000). Same in the @note (line 175). Fix: say about 5% beyond 1.96 and 1%
-  beyond 2.58 are expected; highlight at +-3.29 (Field et al., 2012).
-- **Description** `report_regression()`, line 416: "Cook's distance indicates leverage" (also the
-  @note, line 185). Cook's D measures influence: residual and leverage combined. Fix: "measures
-  the influence of a case on the model as a whole; values > 1 are a concern".
-- **Description** `report_regression()`, line 417: the average leverage is given as (k+1)/n with
-  k predictors. It is p/n, p = number of coefficients: `lm(mpg ~ factor(cyl) + wt)` has mean hat
-  .125 = 4/32, not .094. "Between 0 and 1" is between 1/n and 1 with an intercept. Fix: write p/n
-  with p = `length(coef(model))`.
-- **Description** `report_regression()`, line 420: the DFFITS comment describes the raw change in
-  the fitted value, but `stats::dffits()` is scaled: Mazda RX4 raw -0.2696, column -0.2756. Fix:
-  "change in the predicted value when the case is left out, in standard errors".
-- **Description** `report_regression()`, line 264: "average VIF greater than 1" flags every model
-  (VIF >= 1; independent predictors give 1.00004). The tolerance cut-offs .1/.2 are credited to
-  "Field & Myers(2012)". Fix: "substantially greater than 1 (Bowerman & O'Connell, 1990)" and
-  "tolerance below .1 serious, below .2 potential problem (Menard, 1995)".
-- **Description** `report_regression()`, line 245: the "standardized" comment omits that the
-  outcome is in SDs too, and the 2.5 %/97.5 % columns are commented just "Confidence Intervals",
-  though they bound the unstandardized Estimate. Fix: say both.
-- **Description** `plot_scatterplot()`, line 84: the caption's "Angle" is in data units, without a
-  unit, so it matches the drawn line only with `coord_equal = TRUE`; the `degrees > 180` branch
-  (lines 85-87) never runs, since `atan()` lies in (-90, 90). Fix: show the angle only with equal
-  axes or label it so; remove the dead branch.
+  Fix (changes the output: your decision): drop it from the diagnostics; return it on its own if
+  wanted.
+- **Description** `report_regression()`, line 421: standardized residuals beyond +-1.96 are
+  highlighted, but about 5% of cases fall there in a correct model (4.9% in a simulation,
+  n = 1000). Fix (changes the output: your decision): highlight at +-3.29 (Field et al., 2012).
+- **Description** `plot_scatterplot()`, lines 85-87: the `degrees > 180` branch never runs, since
+  `atan()` lies in (-90, 90). Fix (deletes code: your decision): remove the dead branch.
 
 ### GLM_LOGISTIC_REGRESSION.R
 
@@ -606,38 +557,19 @@ line numbers are those of 2026-12-20.
 - **Failure** `report_logistic()`, line 232: a model fitted with `na.action = na.exclude` makes it
   stop ("differing number of rows: 243, 248"): the residuals are padded to 248 rows. Fix: build
   scores from unpadded values, or pad `model$model` the same way.
-- **Description** `report_logistic()`, lines 326, 328 and 330: the residual cut-off notes and "VIFs
-  over 10 are problematic" are passed as unnamed `comment =` strings, which `excel_generic_format()`
-  drops; those three sheets get no comment. Fix: pass them as `title =`, or as comments named after
-  the columns.
-- **Description** `report_logistic()`, line 201: the rule "dfbeta >= 1" (and @note, lines 138-139)
-  is for standardized DFBETAS, but the columns are unstandardized `dfbeta()` (max .218 against
-  dfbetas .522 on infert), which depend on units. Fix: report `dfbetas()` with the rule, or drop
-  the cut-off.
+- **Description** `report_logistic()`, line 242: the dfbeta columns are unstandardized
+  `dfbeta()` (max .218 against dfbetas .522 on infert), so the cut-off of 1 doesn't apply to them.
+  Fix (changes the output: your decision): report `dfbetas()`.
 - **Description** `report_logistic()`, line 237: "residuals" are working residuals, not y - p,
-  and "effects" is Q'y, not a per-case value (its first values belong to the coefficients). Fix:
-  rename to working_residuals or use response residuals, drop effects, and say which residuals in
-  @return.
-- **Description** `report_logistic()`, line 299: the Confusion Matrix title says "Rows: Expected",
-  but the rows are predicted classes; the cut-off used (.4376 on infert) is not in the workbook,
-  and the "p" row and column are unexplained. Fix: "Rows: predicted, columns: observed;
-  cut-off = <value>; p column = precision, p row = recall, corner = accuracy".
-- **Description** `report_logistic()`, line 219: "Hosmer and Lemeshow R^2" is McFadden's R2 (.1156)
-  and reads like the Hosmer-Lemeshow test, which rwf doesn't compute; the X^2 sheet calls it "R2"
-  and its note doesn't say it is a test against the intercept-only model. The header's R^2L (line
-  8) is 1 minus the computed value, and BIC (line 10) should be -2LL + k log(n). Fix: relabel,
-  rewrite the note and both formulas.
-- **Description** `report_logistic()`, line 202: the average leverage (k+1)/n (also @note, lines
-  140-145) is wrong with factors: `case ~ education + age` has sum of hat values 4, not 3. Fix:
-  p/n with p = `model$rank`.
+  and "effects" is Q'y, not a per-case value. Fix (changes the output: your decision): rename to
+  working_residuals or use response residuals, and drop effects.
 - **Description** `report_logistic()`, line 159: the help examples pass gaussian, poisson and quasi
-  models, whose output is still labeled "Odds Ratio" and logistic pseudo R2. The
-  `plot_logistic_model()` @param says "outcome should be last", but the outcome is found by name.
-  Fix: stop unless binomial with logit link, drop those examples, fix the @param.
+  models, whose output is still labeled "Odds Ratio" and logistic pseudo R2. Fix (changes the output:
+  your decision): stop unless binomial with the logit link, and drop those examples.
 
 ### GLM_EFA.R
 
-- **Calculation** `report_efa()`, lines 777-786: the score adequacy sheet uses psych's `model$R2`,
+- **Calculation** `report_efa()`, lines 780-789: the score adequacy sheet uses psych's `model$R2`,
   which is too low for oblique rotations (oblimin, psych's default). bfi[1:15], 3 oblimin factors:
   correlation .80 .84 .78, where sqrt(diag(S'R^-1 S)) gives .891 .868 .883; minimum_correlation
   .28 .40 .23 should be .59 .51 .56. Varimax is right. Fix: `S <- unclass(model$Structure)`;
@@ -647,7 +579,7 @@ line numbers are those of 2026-12-20.
   RMSR .1357 against psych's rms .0490; count 7 against 1; proportion 1.40 against .10. Fix: use
   `(model - data)[upper.tri(model)]`; update test-GLM_EFA.R:120-127; drop "or covariance" from
   the help.
-- **Calculation** `report_efa()`, line 786: for `principal()` models the score adequacy sheet shows
+- **Calculation** `report_efa()`, line 789: for `principal()` models the score adequacy sheet shows
   r2 below 1 and adequate FALSE (bfi[1:15], 3 oblimin components: correlation .89 .90 .87), but
   component scores are exact: diag(S'R^-1 S) = 1 1 1. Fix: the diag(S'R^-1 S) fix above gives 1;
   or skip the sheet when `model$fm` is NULL.
@@ -657,12 +589,12 @@ line numbers are those of 2026-12-20.
   P2F1 is -0.0024 in psych) and the returned loadings are rounded. Fix: apply the cut to the
   unrounded values, then round; `efa_loadings()` can use cut = 0. This replaces the A4 (-0.0017)
   entry under compute_efa_cfa().
-- **Calculation** `report_efa()`, line 789: complete_cases and missing_percent use every column of
+- **Calculation** `report_efa()`, line 792: complete_cases and missing_percent use every column of
   `df`, not the items. `report_efa(model, df = psych::bfi)` for a bfi[, 1:15] model shows 2236 and
   0.93%; the items have 2563 and 0.73%. Fix: use
   `df[, intersect(colnames(model$r), colnames(df)), drop = FALSE]`, or say `df` must hold only the
   items.
-- **Calculation** `report_efa()`, line 722: `principal()` stores no `nh`, so with missing data
+- **Calculation** `report_efa()`, line 723: `principal()` stores no `nh`, so with missing data
   harmonic_n and Bartlett's N are the row count. bfi[1:15]: 2800 and chi square 10631.24, where
   fa() gives 2762.26 and 10487.59. Fix: when `model$nh` is NULL,
   `np <- psych::pairwiseCount(df[, colnames(model$r)])`; `nh <- 1 / mean(1 / np)` (whole matrix,
@@ -675,109 +607,69 @@ line numbers are those of 2026-12-20.
   named "a-1", "a 3", "1a4" become a.1, a.3, X1a4 on the x axis only, and the columns are sorted
   by the changed names. Fix: `check.names = FALSE`, and the same factor levels for relation and
   variable.
-- **Description** `compute_factor_reliability()`, line 498, and `report_efa()`, line 675: omega is
-  (sum |pattern loading|)^2 / 1'R1, not McDonald's omega total, so it falls below alpha. bfi, 5
-  oblimin factors: .554 against alpha .762 (psych::omega one-factor .764). Yet the help (line 472)
-  and the Excel comment say alpha is at most omega, and the omega < .70 flag (line 930) marks the
-  factor unreliable. Fix: use `psych::omega(R_items, nfactors = 1)$omega.tot` per factor, or
-  reword both texts.
-- **Description** `plot_loadings()`, line 102: the stacked chart plots abs(loading) summed across
-  factors under "Loading". bfi A1's -0.41 is drawn positive, and the bar length is neither a
-  loading nor a communality. Fix: plot signed loadings (dodge or facets), or say in the title that
-  the bars are stacked absolute loadings.
-- **Description** `report_efa()`, lines 632 and 772: for N < 50, .75 is called the significant or
-  critical loading for this N, but Hair et al. (2010) start at 50. Every mtcars example (N = 32)
-  hits it. Fix: say in the comment and title that the sample is below Hair's table and .75 is a
-  floor, or return NA with a message.
-- **Description** `report_efa()`, line 942: the communalities sheet's title is
-  `instruction_kaiser`, which is mostly about eigenvalues and the residual histogram; the
-  eigenvalues sheet has no title. Fix: move the Kaiser and eigenvalue sentences to the eigenvalues
-  sheet, the histogram sentence to residual stats, and keep only the communality part here.
+- **Description** `compute_factor_reliability()`, line 498: omega is (sum |pattern loading|)^2 /
+  1'R1, not McDonald's omega total, so it can fall below alpha (bfi, 5 oblimin factors: .554
+  against alpha .762; psych::omega one-factor .764), and the .70 flag of `report_efa()` (line 933)
+  applies to it. Fix (changes the output: your decision): use
+  `psych::omega(R_items, nfactors = 1)$omega.tot` per factor.
 
 ### GLM_SEM.R
 
-- **Failure** `report_cfa()`, line 362: a CFA fitted from `sample.cov` and `sample.nobs` stops at
+- **Failure** `report_cfa()`, line 361: a CFA fitted from `sample.cov` and `sample.nobs` stops at
   `lavaan::predict()` ("sample statistics were used for fitting and newdata is empty"), so nothing
   is returned. Fix: compute the scores only when `model@Data@data.type == "full"`; otherwise use
   an empty data frame and skip the Scores sheet.
-- **Failure** `simulate_cfa_fit()`, lines 479-480: one fit that does not converge stops the whole
+- **Failure** `simulate_cfa_fit()`, lines 460-461: one fit that does not converge stops the whole
   simulation: `lavaan::inspect(fit, "fit")` errors and future_lapply passes it up. Common at
   minnobs = 50 with weak loadings. Fix: wrap the fit in tryCatch; when it fails or
   `lavInspect(fit, "converged")` is FALSE, return NA indices and a converged column.
-- **Description** `report_cfa()`, lines 362-366: the Scores sheet renames the items X1..Xp and
+- **Description** `report_cfa()`, lines 361-365: the Scores sheet renames the items X1..Xp and
   numbers rows 1..n. After listwise deletion (10 NAs in 100 cases), row 3 holds case 4, and every
-  row after is shifted; with groups the items are V1..V9 and rows are sorted by group. Fix: name
+  row after is shifted; with groups the items are V1..V9 and rows are sorted by group. Fix (changes the output: your decision): name
   columns with `lavaan::lavNames(model, "ov")`, add a case column from
-  `lavInspect(model, "case.idx")`, and say in @return that only used cases appear.
-- **Description** `report_cfa()`, line 361: the Sample_Covariance sheet has columns X1..X5 and no
+  `lavInspect(model, "case.idx")`.
+- **Description** `report_cfa()`, line 360: the Sample_Covariance sheet has columns X1..X5 and no
   item names; two groups sit side by side unlabeled (9 x 18); with `missing = "ML"` it is not the
-  H1 matrix lavaan fits (ITEM1 variance 1.500 against 1.485). Fix: use
+  H1 matrix lavaan fits (ITEM1 variance 1.500 against 1.485). Fix (changes the output: your decision): use
   `lavaan::lavInspect(model, "sampstat")` and its `$cov` per group.
-- **Description** `simulate_cfa_fit()`, lines 417-418 and 430-431: "bootstrapped from the observed
-  correlation structure" is wrong. The data are drawn with `MASS::mvrnorm()` from the pairwise
-  covariance and the means: no rows are resampled, and non-normality is lost. Fix: say "simulated
-  from a multivariate normal with the means and covariance of df".
-- **Description** `simulate_cfa_fit()`, lines 408-410: "repeatedly" and "useful for power
-  analysis" overstate it: each sample size gets one data set and one fit, so the curve is sampling
-  noise, and no power is computed. Fix: add a `reps` argument with mean indices and the share
-  meeting cut-offs, or say it fits one simulated data set per sample size.
-- **Description** `report_cfa()`, line 360: `free.remove = FALSE` lists the 10 free parameters in
-  Modification_Indices too, with mi of about 0, sepc.all up to 1.000 and decision "(i)". Fix: use
+- **Description** `report_cfa()`, line 359: `free.remove = FALSE` lists the 10 free parameters in
+  Modification_Indices too, with mi of about 0, sepc.all up to 1.000 and decision "(i)". Fix (changes the output: your decision): use
   lavaan's default `free.remove = TRUE`.
-- **Description** `report_cfa()`, lines 392-395: Fit_Indices, Parameters and Modification_Indices
+- **Description** `report_cfa()`, lines 391-394: Fit_Indices, Parameters and Modification_Indices
   use numFmt "#0.00", so p = .0038 shows as 0.00, p = .049 as 0.05, RMSEA .055 as 0.06 and npar as
-  11.00. The stored values are exact. Fix: numFmt "0.000", or a p value format for the pvalue
+  11.00. The stored values are exact. Fix (changes the output: your decision): numFmt "0.000", or a p value format for the pvalue
   columns.
 - **Description** `plot_cfa_gg()`, line 149: in "eq" mode, the factor covariance arcs get empty
   labels (HS model with labels a and b: the visual-textual arc shows "" for est 0.42), while
-  loadings fall back to the estimate. Fix: use the same `ifelse(is.na(label) | label == "", ...)`
+  loadings fall back to the estimate. Fix (changes the plot: your decision): use the same `ifelse(is.na(label) | label == "", ...)`
   fallback as lines 123-127.
-- **Description** `plot_cfa()`, lines 269-273: the help calls plot_cfa a "drop-in replacement for
-  plot_cfa()" with "same keys as the original". Fix: say it draws the diagram in circle, tree and
-  spring layouts with unstandardized, standardized and labeled parameters, keyed
-  `<layout>_<estimates|standard_estimates|parameters_with_equality_constraints>`, failed plots
-  dropped.
-- **Description** `simulate_cfa_fit()`, lines 464-468: the "Correlation-based: resample from
-  observed data" example builds `df` but never calls `simulate_cfa_fit(df = df)`. Fix: add the
-  call (for example minnobs = 50, maxnobs = 500, stepping = 150) and say "simulate from the
-  covariance matrix of the observed data".
-- **Other** `report_cfa()`, line 343: `options(fit = ...)` has no effect: lavaan never reads it, and
+- **Other** `report_cfa()`, line 342: `options(fit = ...)` has no effect: lavaan never reads it, and
   the sheet holds all 50 `fitMeasures()`. AGFI, AICc and CAIC are not lavaan names. Fix: drop the
   line; for a short list use `lavaan::fitMeasures(model, c("chisq", "df", "pvalue", "cfi", ...))`.
 
 ### GLM_VALIDITY.R
 
-- **Calculation** `compute_efa_cfa()`, line 261: lavaan fixes the first loading to +1, so when a
+- **Calculation** `compute_efa_cfa()`, line 263: lavaan fixes the first loading to +1, so when a
   dimension's first item is reverse keyed, the CFA loadings and scores are reversed. bfi:
   cor(cfa_scores, reverse-scored mean) is -0.965 for A and -0.993 for E; the used_items_cfa_score
   sheet gives A-C -0.25 where the mean scores give +0.26. Fix: in the lavaan syntax only, put a
   forward item first (`order(dimensions$key[...])`; key = -1 is forward); say in @details that the
   EFA sign is psych's choice.
-- **Failure** `compute_efa_cfa()`, lines 261-263: item names with spaces make every CFA fail
+- **Failure** `compute_efa_cfa()`, lines 263-265: item names with spaces make every CFA fail
   silently ("a name that contains spaces must be quoted" becomes "Skipping the CFA of C"); all CFA
   columns are NA and cfa_scores has 0 columns, while the EFA runs. Fix: fit on a copy with
   `make.names(unique = TRUE)` names and map them back before the merges, then document it.
-- **Failure** `compute_efa_cfa()`, lines 387 and 459: numeric dimension codes are used as column
+- **Failure** `compute_efa_cfa()`, lines 389 and 462: numeric dimension codes are used as column
   positions. Codes 2 and 3 stop with "new columns would leave holes"; codes 1 and 2 give columns
   named V1 and V2. Fix: `dimensions$dimension <- as.character(dimensions$dimension)` after line
-  141.
-- **Description** `compute_efa_cfa()`, line 284: Model 5 is reported as valid when the solution is
+  143.
+- **Description** `compute_efa_cfa()`, line 286: Model 5 is reported as valid when the solution is
   improper. bfi A: RI variance -0.846 (post.check FALSE), standardized_RI 1.03, yet CFI .971 is
-  shown as ordinary. RI_u is the loading fixed at 1, and the RI variance is in no output. Fix:
-  check `lavInspect(model_ri, "post.check")` and flag or blank Model 5; report the RI variance;
-  comment RI_u as "fixed to 1".
-- **Description** `compute_efa_cfa()`, lines 255 and 423-425: column n is the row number within
-  the dimension (bfi A: A3 = 1 ... A1 = 5, then 6-7 for fit rows), not a sample size, and has no
-  comment; dimension and variable get empty comment boxes. Fix: rename n (for example "row") or
-  comment it, describe it in @return (line 70), and fill or remove the empty comments. (Empty
-  comments not double-checked.)
-- **Description** `compute_efa_cfa()`, line 350: the CFA_RI_Coefficients sheet has merge-suffix
-  columns ri.x (unstandardized, always 1) and ri.y (standardized), with no comments. Fix: name them
-  ri and ri_std at lines 340 and 343, like lambda and lambda_std.
-- **Description** `compute_efa_cfa()`, line 447: the CFA rows give RMSEA.CI.LOWER and UPPER but
-  not the level (lavaan's is 90%), while the EFA rows show RMSEA_CONF. Fix: add "rmsea.ci.level"
-  to names_fit and desired_order (lines 331 and 374), or write "90% confidence interval" in the
-  comment and @return.
+  shown as ordinary. RI_u is the loading fixed at 1, and the RI variance is in no output. Fix (changes the output: your decision):
+  check `lavInspect(model_ri, "post.check")` and flag or blank Model 5; report the RI variance.
+- **Description** `compute_efa_cfa()`, line 352: the CFA_RI_Coefficients sheet has merge-suffix
+  columns ri.x (unstandardized, always 1) and ri.y (standardized). Fix (changes the output: your decision): name them
+  ri and ri_std at lines 342 and 345, like lambda and lambda_std.
 
 ### GLM_IRT_T.R
 

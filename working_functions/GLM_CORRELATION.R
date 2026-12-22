@@ -55,7 +55,7 @@ plot_corrplot <- function(mydata, title = "", base_size = 10, fill_limits = c(-1
 #' @param alternative a character string specifying the alternative hypothesis, which must be one of "two.sided" (default), "greater" or "less"
 #' @param title plot title
 #' @param base_size base font size
-#' @return list with \code{plot}, the power curve, and \code{power_table}, the power at each sample size
+#' @return list with \code{plot}, the power curve, and \code{power_table}, the power at each sample size (its column \code{p} holds the alpha, \code{sig.level}, not a p value)
 #' @import ggplot2
 #' @importFrom pwr pwr.r.test
 #' @importFrom plyr rbind.fill
@@ -77,7 +77,7 @@ compute_power_r <- function(n = 100, r = NULL, sig.level = 0.05, alternative = c
     labs(
       x = "Observations", y = "Power",
       title = title,
-      caption = paste0("r power curve:", " r = ", round(r, 2), ", alpha = ", sig.level)
+      caption = paste0("r power curve:", " r = ", round(r, 2), ", alpha = ", sig.level, ", alternative = ", df_power$alternative[1])
     ) +
     lims(y = c(0, 1)) +
     theme_bw(base_size = base_size)

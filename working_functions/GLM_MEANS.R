@@ -4,7 +4,9 @@
 #' @title Compute Cohen's d Effect Size
 #' @description Computes Cohen's d effect size for a two-group comparison as
 #' abs(mean1 - mean2) / sd_pooled, with
-#' sd_pooled = sqrt((sd1^2 + sd2^2) / 2). This is the same formula used
+#' sd_pooled = sqrt((sd1^2 + sd2^2) / 2), the average of the two variances: this is d_av,
+#' which equals the d with the n-weighted pooled standard deviation only when the groups
+#' have the same size. This is the same formula used
 #' inline by report_ttests, extracted here as a standalone, reusable
 #' function so it can be called on its own.
 #'
@@ -40,7 +42,7 @@
 #' effectsize::cohens_d(
 #'   bp_before ~ agegrp,
 #'   data = df_blood_pressure[df_blood_pressure$agegrp %in% c("30-45", "46-59"), ],
-#'   pooled_sd = TRUE
+#'   pooled_sd = FALSE
 #' )
 compute_cohens_d <- function(formula, data) {
   mf <- stats::model.frame(formula, data = data)
@@ -89,22 +91,24 @@ compute_cohens_d <- function(formula, data) {
 #'   \item t: t statistic from t.test.
 #'   \item df: Degrees of freedom for the t statistic.
 #'   \item p: p-value from t.test.
-#'   \item CI_l: Lower confidence interval bound for the mean difference.
-#'   \item CI_u: Upper confidence interval bound for the mean difference.
+#'   \item CI_l: Lower bound of the confidence interval of mean1 - mean2 (level 1 minus
+#'   level 2), at conf.level (95\% unless given in ...); -Inf when alternative is "less".
+#'   \item CI_u: Upper bound of the same interval; Inf when alternative is "greater".
 #'   \item alternative: Alternative hypothesis used by t.test.
 #'   \item method: Test label from t.test (for example Welch Two Sample t-test).
 #'   \item mean1: Mean of the dependent variable in level1.
 #'   \item mean2: Mean of the dependent variable in level2.
 #'   \item sd1: Standard deviation in level1.
 #'   \item sd2: Standard deviation in level2.
-#'   \item sd_pooled: Pooled standard deviation,
-#'   sqrt((sd1^2 + sd2^2) / 2).
-#'   \item d: Cohen d effect size, abs(mean2 - mean1) / sd_pooled.
+#'   \item sd_pooled: Average standard deviation,
+#'   sqrt((sd1^2 + sd2^2) / 2); the pooled standard deviation only when n1 = n2.
+#'   \item d: Cohen's d_av, abs(mean2 - mean1) / sd_pooled.
 #'   \item r: Effect-size r derived from d using the function formula.
 #'   \item k_squared[bartlett]: Bartlett test statistic for equal variances.
 #'   \item df[bartlett]: Degrees of freedom of Bartlett test.
 #'   \item p[bartlett]: p-value of Bartlett test.
-#'   Small values suggest heteroscedasticity.
+#'   Small values suggest unequal variances, but the test assumes normal data:
+#'   with skewed or heavy-tailed data it is often small when the variances are equal.
 #'   \item bonferroni_p: Bonferroni-adjusted alpha threshold computed for the
 #'   number of tests in the output table.
 #'   \item significant: Logical-like character flag (TRUE / FALSE) indicating
@@ -163,10 +167,10 @@ compute_cohens_d <- function(formula, data) {
 #'   var.equal = TRUE,
 #'   file = file.path(tempdir(), "ttest")
 #' )
-#' effectsize::cohens_d(bp_before ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
-#' effectsize::cohens_d(bp_after ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
-#' effectsize::hedges_g(bp_before ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
-#' effectsize::hedges_g(bp_after ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
+#' effectsize::cohens_d(bp_before ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
+#' effectsize::cohens_d(bp_after ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
+#' effectsize::hedges_g(bp_before ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
+#' effectsize::hedges_g(bp_after ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
 #' report_ttests(
 #'   df = df_blood_pressure,
 #'   dv = which("bp_before" == names(df_blood_pressure)),
@@ -188,20 +192,20 @@ report_ttests <- function(df, dv, iv, file = NULL, ...) {
     t = "t statistic",
     df = "degrees of freedom for t statistic",
     p = "p value",
-    CI_l = "confidence interval lower bound",
-    CI_u = "confidence interval upper bound",
+    CI_l = "confidence interval lower bound\n\nof mean1 - mean2 (level 1 minus level 2), at conf.level (95% by default); -Inf when alternative is less",
+    CI_u = "confidence interval upper bound\n\nof mean1 - mean2 (level 1 minus level 2), at conf.level (95% by default); Inf when alternative is greater",
     alternative = "alternative hypothesis",
-    method = "",
+    method = "the test run: Welch Two Sample t-test (unequal variances, the default) or Two Sample t-test (var.equal = TRUE)",
     mean1 = "mean for level 1",
     mean2 = "mean for level 2",
     sd1 = "standard deviation for level 1",
     sd2 = "standard deviation for level 2",
-    sd_pooled = "pooled standard deviation\n\ncombined standard deviation of both levels",
-    d = "measure of effect size\n\nCohen's d\n\nVery small\t0.01\t\tSawilowsky (2009)\nSmall\t\t0.20\t\tCohen (1988)\nMedium\t\t0.50\t\tCohen (1988)\nLarge\t\t0.80\t\tCohen (1988)\nVery large\t1.20\t\tSawilowsky (2009)\nHuge\t\t2.0\t\tSawilowsky (2009)",
+    sd_pooled = "average standard deviation\n\nsqrt((sd1^2 + sd2^2) / 2); the pooled standard deviation only when n1 = n2",
+    d = "measure of effect size\n\nCohen's d_av: |mean2 - mean1| / sd_pooled, with the average standard deviation\n\nVery small\t0.01\t\tSawilowsky (2009)\nSmall\t\t0.20\t\tCohen (1988)\nMedium\t\t0.50\t\tCohen (1988)\nLarge\t\t0.80\t\tCohen (1988)\nVery large\t1.20\t\tSawilowsky (2009)\nHuge\t\t2.0\t\tSawilowsky (2009)",
     r = "measure of effect size\n\ncorrelation effect size",
-    "k_squared[bartlett]" = "bartlett test for homogeneity of variances\n\n",
-    "df[bartlett]" = "bartlett test for homogeneity of variances\n\n",
-    "p[bartlett]" = "bartlett test for homogeneity of variances\n\nsignificant values indicate heteroscedasticity",
+    "k_squared[bartlett]" = "Bartlett's test for homogeneity of variances\n\nK-squared, compared with chi-square",
+    "df[bartlett]" = "Bartlett's test for homogeneity of variances\n\ndegrees of freedom of the chi-square: 1 for two groups",
+    "p[bartlett]" = "Bartlett's test for homogeneity of variances\n\nsignificant values suggest unequal variances, but the test assumes normal data: with skewed or heavy-tailed data it is often significant when the variances are equal",
     bonferroni_p = "bonferroni adjusted critical value for a=0.05",
     significant = "if TRUE result is significant after bonferroni adjustment"
   )
@@ -367,24 +371,29 @@ compute_wilcoxon_effect_size <- function(formula, data,
 #'   \item level2: Second group level being compared.
 #'   \item n1: Sample size in level1.
 #'   \item n2: Sample size in level2.
-#'   \item W: Wilcoxon test statistic from wilcox.test.
+#'   \item W: Wilcoxon rank sum statistic from wilcox.test: the Mann-Whitney U of
+#'   level1, the number of pairs in which the level1 value is larger (ties count half).
 #'   \item p: p-value from wilcox.test.
-#'   \item CI_l: Lower confidence interval bound from wilcox.test.
-#'   \item CI_u: Upper confidence interval bound from wilcox.test.
+#'   \item CI_l: Lower bound of the confidence interval of the Hodges-Lehmann location
+#'   shift from wilcox.test (the median of the differences between level1 and level2
+#'   values), not of a mean difference. With the exact test its level can differ from
+#'   conf.level, and neither the level nor the estimate is in the table.
+#'   \item CI_u: Upper bound of the same interval.
 #'   \item alternative: Alternative hypothesis used by wilcox.test.
 #'   \item method: Test label from wilcox.test.
 #'   \item mean1: Mean of the dependent variable in level1.
 #'   \item mean2: Mean of the dependent variable in level2.
 #'   \item sd1: Standard deviation in level1.
 #'   \item sd2: Standard deviation in level2.
-#'   \item sd_pooled: Pooled standard deviation,
-#'   sqrt((sd1^2 + sd2^2) / 2).
-#'   \item d: Cohen d effect size, abs(mean2 - mean1) / sd_pooled.
+#'   \item sd_pooled: Average standard deviation,
+#'   sqrt((sd1^2 + sd2^2) / 2); the pooled standard deviation only when n1 = n2.
+#'   \item d: Cohen's d_av, abs(mean2 - mean1) / sd_pooled.
 #'   \item r: Wilcoxon effect size from compute_wilcoxon_effect_size.
 #'   \item k_squared[bartlett]: Bartlett test statistic for equal variances.
 #'   \item df[bartlett]: Degrees of freedom of Bartlett test.
 #'   \item p[bartlett]: p-value of Bartlett test.
-#'   Small values suggest heteroscedasticity.
+#'   Small values suggest unequal variances, but the test assumes normal data:
+#'   with skewed or heavy-tailed data it is often small when the variances are equal.
 #'   \item bonferroni_p: Bonferroni-adjusted alpha threshold computed for the
 #'   number of tests in the output table.
 #'   \item significant: Logical-like character flag (TRUE / FALSE) indicating
@@ -448,23 +457,22 @@ report_wtests <- function(df, dv, iv, file = NULL, ...) {
     level2 = "level 2",
     n1 = "sample size for level 1",
     n2 = "sample size for level 2",
-    W = "wilcoxon statistic",
-    df = "degrees of freedom for t statistic",
+    W = "Wilcoxon rank sum statistic W: the Mann-Whitney U of level 1, the number of pairs in which the level 1 value is larger (ties count half)",
     p = "p value",
-    CI_l = "confidence interval lower bound",
-    CI_u = "confidence interval upper bound",
+    CI_l = "confidence interval lower bound\n\nof the Hodges-Lehmann location shift (the median of the differences between level 1 and level 2 values), not of a mean difference; with the exact test its level can differ from conf.level",
+    CI_u = "confidence interval upper bound\n\nof the Hodges-Lehmann location shift (the median of the differences between level 1 and level 2 values), not of a mean difference; with the exact test its level can differ from conf.level",
     alternative = "alternative hypothesis",
-    method = "",
+    method = "the test run: Wilcoxon rank sum exact test, or the test with the normal approximation (and continuity correction)",
     mean1 = "mean for level 1",
     mean2 = "mean for level 2",
     sd1 = "standard deviation for level 1",
     sd2 = "standard deviation for level 2",
-    sd_pooled = "pooled standard deviation\n\ncombined standard deviation of both levels",
-    d = "measure of effect size\n\nCohen's d\n\nVery small\t0.01\t\tSawilowsky (2009)\nSmall\t\t0.20\t\tCohen (1988)\nMedium\t\t0.50\t\tCohen (1988)\nLarge\t\t0.80\t\tCohen (1988)\nVery large\t1.20\t\tSawilowsky (2009)\nHuge\t\t2.0\t\tSawilowsky (2009)",
+    sd_pooled = "average standard deviation\n\nsqrt((sd1^2 + sd2^2) / 2); the pooled standard deviation only when n1 = n2",
+    d = "measure of effect size\n\nCohen's d_av: |mean2 - mean1| / sd_pooled, with the average standard deviation\n\nVery small\t0.01\t\tSawilowsky (2009)\nSmall\t\t0.20\t\tCohen (1988)\nMedium\t\t0.50\t\tCohen (1988)\nLarge\t\t0.80\t\tCohen (1988)\nVery large\t1.20\t\tSawilowsky (2009)\nHuge\t\t2.0\t\tSawilowsky (2009)",
     r = "measure of effect size\n\ncorrelation effect size",
-    "k_squared[bartlett]" = "bartlett test for homogeneity of variances\n\n",
-    "df[bartlett]" = "bartlett test for homogeneity of variances\n\n",
-    "p[bartlett]" = "bartlett test for homogeneity of variances\n\nsignificant values indicate heteroscedasticity",
+    "k_squared[bartlett]" = "Bartlett's test for homogeneity of variances\n\nK-squared, compared with chi-square",
+    "df[bartlett]" = "Bartlett's test for homogeneity of variances\n\ndegrees of freedom of the chi-square: 1 for two groups",
+    "p[bartlett]" = "Bartlett's test for homogeneity of variances\n\nsignificant values suggest unequal variances, but the test assumes normal data: with skewed or heavy-tailed data it is often significant when the variances are equal",
     bonferroni_p = "bonferroni adjusted critical value for a=0.05",
     significant = "if TRUE result is significant after bonferroni adjustment"
   )
@@ -542,6 +550,6 @@ report_wtests <- function(df, dv, iv, file = NULL, ...) {
   adjustment <- compute_adjustment(0.05, nrow(df_wtest))
   df_wtest$bonferroni_p <- adjustment$bonferroni
   df_wtest$significant <- as.character(adjustment$bonferroni > df_wtest$p)
-  report_dataframe(df_wtest, file = file, sheet = "t test", comment = comment, critical = critical)
+  report_dataframe(df_wtest, file = file, sheet = "wilcoxon test", comment = comment, critical = critical)
   return(df_wtest)
 }

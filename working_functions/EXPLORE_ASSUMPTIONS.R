@@ -13,8 +13,9 @@
 #'   may be a method name (\code{"Sturges"}, \code{"Scott"}, \code{"FD"}) or a
 #'   positive integer specifying the number of bins. Default is
 #'   \code{"Sturges"}.
-#' @param title Character string used as the outer plot title and as the PDF
-#'   title. Default is \code{""}.
+#' @param title Character string used as the outer plot title and added to the
+#'   PDF file name (\code{file_title.pdf}); it is not the title in the PDF's
+#'   metadata. Default is \code{""}.
 #' @param file Character string naming the output PDF file (without extension).
 #'   When \code{NULL} (default) no PDF is written.
 #' @param w Width of the PDF in inches. Default is \code{10}.
@@ -221,7 +222,8 @@ plot_outlier <- function(df, method = "mean", title = "", base_size = 10, pb = F
 #'   \code{ggplot2::geom_histogram()}. Default is \code{30}.
 #' @param xlims Length-2 numeric vector setting the x-axis limits, e.g.
 #'   \code{c(0, 50)}. When \code{NULL} (default) limits are determined
-#'   automatically.
+#'   automatically. Values outside the limits are dropped from the bars, but the
+#'   caption still counts them.
 #' @param title Character string used as the plot title. Default is \code{""}.
 #' @param ylab Y-axis label. Default is \code{"Count"}.
 #' @param base_size Base font size passed to \code{theme_bw()}. Default is
@@ -491,7 +493,7 @@ report_normality_tests <- function(df, file = NULL) {
   message <- "Significant values indicate deviation from normality,p values depend on sample size"
   write_txt(
     input = {
-      output_separator(string = "NORMALITY TESTS", output = result_df, instruction = "")
+      output_separator(string = "NORMALITY TESTS", output = result_df, instruction = message)
     },
     file = file
   )
@@ -499,7 +501,18 @@ report_normality_tests <- function(df, file = NULL) {
     filename <- paste0(file, ".xlsx")
     if (file.exists(filename)) file.remove(filename)
     wb <- openxlsx::createWorkbook()
-    excel_critical_value(df = result_df, workbook = wb, sheet = "Normality Tests", critical = list(p = "<=0.05"), numFmt = "#0.00")
+    comment_normality <- list(
+      "variable" = "Variable tested",
+      "n" = "Number of non-missing values",
+      "statistic" = "Statistic of the test named in method, not comparable across tests: W (Shapiro-Wilk), A (Anderson-Darling), W (Cramer-von Mises), W (Shapiro-Francia), X-squared (robust Jarque-Bera), D (Lilliefors), P (Pearson chi-square)",
+      "df" = "Degrees of freedom of the chi-square tests (robust Jarque-Bera, Pearson); empty for the others",
+      "p" = "p value: significant values indicate deviation from normality; p values depend on sample size",
+      "method" = "Name of the test",
+      "alternative" = "Alternative hypothesis",
+      "n.classes" = "Number of classes of the Pearson chi-square test",
+      "instruction" = "Notes on the test"
+    )
+    excel_critical_value(df = result_df, workbook = wb, sheet = "Normality Tests", title = message, comment = comment_normality, critical = list(p = "<=0.05"), numFmt = "#0.00")
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
   }
   return(invisible(NULL))

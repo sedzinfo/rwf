@@ -5,9 +5,9 @@
 # Deviance=-2LL=-2xloglikelihood has a chi square distribution and thus can be tested for significance
 # Likelihood ratio=(model deviance) - (deviance for the baseline model where the constant is removed)
 # R statistic=partial correlation between the outcome variable and each of the predictor variables range=-1,1 R=sqrt((z^2-2df)/-2LL(baseline))
-# R^2L is the proportional reduction in the absolute value of the log likelihood measure R^2L=-2LL(model)/-2LL(baseline)
+# R^2L (McFadden) is the proportional reduction in the absolute value of the log likelihood measure R^2L=1-(-2LL(model))/(-2LL(baseline))
 # Akaike Information Criterion: AIC=-2LL+2k k=number of predictors
-# Bayesian Information Criterion: BIC=-2LL+2k log(n) k=number of predictors
+# Bayesian Information Criterion: BIC=-2LL+k log(n) k=number of estimated parameters
 # z=b/SEb tells is whether the b coefficient differs significantly from zero also called wald statistic
 # The Z statistic should be interpreted cautiously when b is large the standard error inflates resulting in underestimated z statistic
 # The Null deviance describes the model with no predictors=-2LL(baseline)
@@ -40,7 +40,7 @@ compute_y_logistic <- function(intercept, coefficient, x) {
 ##########################################################################################
 #' @title Logistic model plot
 #' @description Plots the outcome against each predictor, with the fitted logistic curve and the observed values.
-#' @param df dataframe with predictor and outcome outcome should be last
+#' @param df dataframe with the predictors and the outcome, which is found by its name
 #' @param outcome name of outcome variable
 #' @param title Character plot title
 #' @param base_size base font size
@@ -108,7 +108,7 @@ output_compare_model_logistic <- function(model1, model2) {
 # LOGISTIC
 ##########################################################################################
 #' @title Report logistic regression
-#' @description Reports a model from \code{glm}: pseudo R squared, the chi-square test of the model, coefficients with odds ratios, residual diagnostics and classification performance, printed and written to text, PDF and Excel files when \code{file} is given.
+#' @description Reports a model from \code{glm}: pseudo R squared, the chi-square test of the model, coefficients with odds ratios, residual diagnostics and classification performance, printed and written to text, PDF and Excel files when \code{file} is given. It is meant for binomial models with the logit link: the odds ratios, the pseudo R squared and the classification assume them.
 #' @param model object glm
 #' @param validation_data validation data
 #' @param base_size base font size
@@ -120,11 +120,11 @@ output_compare_model_logistic <- function(model1, model2) {
 #' @return list with
 #' \describe{
 #'   \item{model_summary}{output of \code{summary(model)}}
-#'   \item{result_R2_logistic}{data frame of the Hosmer and Lemeshow, Cox and Snell, and Nagelkerke pseudo R squared}
-#'   \item{result_X2_logistic}{chi-square test of the model against the intercept-only model, with df, p value and R squared}
+#'   \item{result_R2_logistic}{data frame of the McFadden (likelihood ratio), Cox and Snell, and Nagelkerke pseudo R squared}
+#'   \item{result_X2_logistic}{likelihood-ratio chi-square test of the model against the intercept-only model, with df, p value and McFadden's R squared}
 #'   \item{coefficients}{coefficient table of \code{summary(model)}, with odds ratios}
 #'   \item{logistic_output}{one-row data frame with AIC, degrees of freedom, deviances and fitting details}
-#'   \item{scores}{model data with weights, linear predictors, fitted values, residuals, dfbeta, dffits and hat values for each case}
+#'   \item{scores}{model data with weights, linear predictors, fitted values, the working residuals (\code{residuals}), dfbeta (unstandardized), dffits and hat values for each case; \code{effects} is Q'y from the QR decomposition of the model, not a value of the case}
 #'   \item{score_descriptives}{descriptive statistics of the numeric columns of \code{scores}}
 #'   \item{VIF}{variance inflation factors, empty when the model has one predictor}
 #'   \item{model_call}{model call as text}
@@ -135,14 +135,14 @@ output_compare_model_logistic <- function(model1, model2) {
 #' 95\% of z-scores should lie between -1.96 and +1.96 \cr
 #' 99\% of z-scores should lie between -2.58 and +2.58 \cr
 #' 99.9\% of z-scores should lie between -3.29 and +3.29 \cr
-#' (2) Problematic values for dfBeta >=1 \cr
-#' dfBeta estimates coefficients if the respective case is removed from the dataset \cr
-#' (3) Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n \cr
+#' (2) dfBeta is the change in each coefficient when the respective case is removed from the dataset, in the units of the coefficient. \cr
+#' The cut-off of 1 is for the standardized DFBETAS, which the scores do not have \cr
+#' (3) Problematic values for Hat values (leverage) 2 or 3 times the average p/n \cr
 #' Hat values (leverage) gauge the influence of the observed value of the outcome variable over the predicted values \cr
-#' The average leverage value is defined as (k+1)/n, k=number of predictors, n=number of participants. Leverage values lie between 0 (no influence) and 1 (complete influence over prediction) \cr
-#' If no cases exert undue influence over the model then all leverage values should be close to (k+1)/n \cr
-#' Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2(k+1)/n) \cr
-#' Stevens (2002) recommends investigating cases with values greater than three times the average (3(k+1)/n) \cr
+#' The average leverage value is p/n, p=number of coefficients (the intercept included, so factors count once per dummy), n=number of participants. Leverage values lie between 0 (no influence) and 1 (complete influence over prediction) \cr
+#' If no cases exert undue influence over the model then all leverage values should be close to p/n \cr
+#' Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2p/n) \cr
+#' Stevens (2002) recommends investigating cases with values greater than three times the average (3p/n) \cr
 #' (4) Problematic values for VIFs > 10 \cr
 #' ASSUMPTIONS  \cr
 #' (1) Linearity between continuous predictors and the logit (test whether the interaction term between the predictor and its log transformation is significant) \cr
@@ -198,8 +198,8 @@ report_logistic <- function(model, validation_data = NULL, file = NULL, title = 
   rstandard <- rstudent <- dfbeta <- dffits <- hatvalues <- NULL
   score_notes <- c(
     "Problematic values for standardized residuals > +- 1.96",
-    "Problematic values for dfbeta >= 1",
-    "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+    "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have",
+    "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"
   )
   modelchisquare <- model$null.deviance - model$deviance
   R2 <- modelchisquare / model$null.deviance
@@ -210,13 +210,13 @@ report_logistic <- function(model, validation_data = NULL, file = NULL, title = 
     df = modeldf,
     p = modelprobability,
     R2 = R2,
-    Note = c("Significance indicates that the model is better than chance at predicting the outcome")
+    Note = c("Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2")
   )
   R.l <- 1 - (model$deviance / model$null.deviance)
   R.cs <- 1 - exp((model$deviance - model$null.deviance) / length(model$fitted.values))
   R.n <- R.cs / (1 - (exp(-(model$null.deviance / length(model$fitted.values)))))
   pseudor2 <- data.frame(rbind(
-    data.frame(Test = "Hosmer and Lemeshow R^2", Statistic = R.l, Notes = ""),
+    data.frame(Test = "McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance)", Statistic = R.l, Notes = ""),
     data.frame(Test = "Cox and Snell R^2", Statistic = R.cs, Notes = "Cox and Snell R^2 never reaches maximum of 1"),
     data.frame(Test = "Nagelkerke R^2", Statistic = R.n, Notes = "")
   ))
@@ -318,16 +318,16 @@ report_logistic <- function(model, validation_data = NULL, file = NULL, title = 
     wb <- openxlsx::createWorkbook()
     excel_critical_value(result$logistic_output, wb, "summary", numFmt = "#0.00")
     excel_critical_value(result$coefficients, wb, "coefficients", numFmt = "#0.00", critical = list("Pr(>|z|)" = "<0.05"))
-    excel_confusion_matrix(cmatrix, wb)
+    excel_confusion_matrix(cmatrix, wb, title = paste0("Rows: predicted class. Columns: observed class. Cut-off of the predicted probability: ", round(mean(confusion_performance$cut, na.rm = TRUE), 4), ". p column: precision; p row: recall; bottom right: accuracy"))
     excel_critical_value(confusion_performance$cut_performance, wb, "confusion matrix performance", numFmt = "#0.00")
     excel_critical_value(result$result_X2_logistic, wb, "X^2", numFmt = "#0.00")
     excel_critical_value(result$result_R2_logistic, wb, "pseudo R^2", numFmt = "#0.00")
     if (!fast) {
-      excel_critical_value(result$scores, wb, "scores residuals", comment = toString(score_notes), numFmt = "#0.00")
+      excel_critical_value(result$scores, wb, "scores residuals", title = toString(score_notes), numFmt = "#0.00")
     }
-    excel_critical_value(result$score_descriptives, wb, "score residual descriptives", comment = toString(score_notes), numFmt = "#0.00")
+    excel_critical_value(result$score_descriptives, wb, "score residual descriptives", title = toString(score_notes), numFmt = "#0.00")
     if (nrow(result$VIF) > 0) {
-      excel_critical_value(result$VIF, wb, "VIF", comment = "VIFs over 10 are problematic", numFmt = "#0.00")
+      excel_critical_value(result$VIF, wb, "VIF", title = "VIFs over 10 are problematic", numFmt = "#0.00")
     }
     excel_critical_value(result$model_call, wb, "Call", numFmt = "#0.00")
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
