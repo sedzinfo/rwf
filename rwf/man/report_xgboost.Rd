@@ -60,17 +60,18 @@ Works with xgboost 3, which keeps the call, the parameters and the evaluation lo
   passed to the model in its own feature order. A model trained on a matrix without column names has no feature
   names: then the columns of \code{validation_data} other than \code{label} are its predictors, in their order,
   and there must be as many as the model has features. Without \code{validation_data}, such a model's features
-  are named as in its tree dump.
+  are named f0, f1, ..., as \code{xgboost::xgb.importance()} names them.
 
-  For a regression objective, with \eqn{y_i} the observed and \eqn{\hat{y}_i} the predicted value of the \eqn{n}
-  pairs without a missing value, the validation metrics are
+  For a regression objective, with \eqn{y_i} the observed and \eqn{\hat{y}_i}{yhat_i} the predicted value of the
+  \eqn{n} pairs without a missing value, the validation metrics are
   \deqn{RMSE = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2}, \quad MAE = \frac{1}{n} \sum_{i=1}^{n} |\hat{y}_i - y_i|}{RMSE = sqrt(mean((predicted - observed)^2)), MAE = mean(|predicted - observed|)}
-  the mean error \eqn{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)}, and as R squared the squared correlation of
-  \eqn{y} and \eqn{\hat{y}}. For an outcome coded 0/1 and predicted as probabilities \eqn{p_i}, kept between
-  \eqn{10^{-15}} and \eqn{1 - 10^{-15}}, they are the AUC of \code{pROC::auc()}, the log loss
+  the mean error \eqn{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)}{mean(predicted - observed)}, and as R squared
+  the squared correlation of \eqn{y} and \eqn{\hat{y}}{yhat}. For an outcome coded 0/1 and predicted as
+  probabilities \eqn{p_i}, kept between \eqn{10^{-15}}{1e-15} and \eqn{1 - 10^{-15}}{1 - 1e-15}, they are the AUC
+  of \code{pROC::auc()}, the log loss
   \deqn{-\frac{1}{n} \sum_{i=1}^{n} \left[ y_i \log p_i + (1 - y_i) \log(1 - p_i) \right]}{-mean(y log(p) + (1 - y) log(1 - p))}
-  and the accuracy at a cut-off of 0.5, \eqn{\frac{1}{n} \sum_{i=1}^{n} I(c_i = y_i)}, where \eqn{c_i} is 1 when
-  \eqn{p_i \ge 0.5} and 0 otherwise.
+  and the accuracy at a cut-off of 0.5, \eqn{\frac{1}{n} \sum_{i=1}^{n} I(c_i = y_i)}{mean(c = y)}, where
+  \eqn{c_i} is 1 when \eqn{p_i \ge 0.5} and 0 otherwise.
 
   When \code{file} is given, the plots are written to \code{<file>_<title>.pdf} (\code{<file>_.pdf} with the
   default title) and the tables to \code{<file>.xlsx}, with the sheets Confusion Matrix (classification, at the
