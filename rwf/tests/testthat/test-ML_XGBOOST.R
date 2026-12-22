@@ -146,7 +146,6 @@ test_that("report_xgboost writes the pdf and Excel reports", {
 })
 
 test_that("report_xgboost reports the hyperparameters and the evaluation log", {
-  skip("rwf bug: with xgboost >= 3 model$params and model$evaluation_log are NULL (they are attributes), so both tables are empty")
   skip_if_no_xgboost()
   withr::local_pdf(file.path(withr::local_tempdir(), "plots.pdf"))
   fit <- fit_classification()
@@ -158,7 +157,6 @@ test_that("report_xgboost reports the hyperparameters and the evaluation log", {
 })
 
 test_that("report_xgboost does not run classification diagnostics for a regression model", {
-  skip("rwf bug: with xgboost >= 3 the objective is read from model$params (NULL), so regression is never detected")
   skip_if_no_xgboost()
   withr::local_pdf(file.path(withr::local_tempdir(), "plots.pdf"))
   fit <- fit_regression()
@@ -179,7 +177,6 @@ test_that("report_xgboost regression reports the observed outcome and the featur
 })
 
 test_that("report_xgboost predicts with the columns in the model's feature order", {
-  skip("rwf bug: with xgboost >= 3 feature names fall back to tree-dump order, so validation columns are passed in the wrong order")
   skip_if_no_xgboost()
   withr::local_pdf(file.path(withr::local_tempdir(), "plots.pdf"))
   fit <- fit_regression()
@@ -413,18 +410,43 @@ test_that("report_xgboost works on a model reloaded from disk, which has no hype
   expect_true("Model Summary" %in% sheets)
 })
 
-test_that("report_xgboost finds the features of a model without feature names in its trees", {
+test_that("report_xgboost names the features of a model without feature names as xgboost does", {
   skip_if_no_xgboost()
   withr::local_pdf(file.path(withr::local_tempdir(), "plots.pdf"))
   fit <- fit_unnamed()
   rwf <- quietly(report_xgboost(model = fit$model, file = NULL))
-  # the three columns are found, whatever names the fallback gives them
-  expect_length(rwf$feature_names, 3)
+  expect_equal(rwf$feature_names, c("f0", "f1", "f2"))
+  expect_equal(rwf$result$model_summary$value[rwf$result$model_summary$Statistic == "Features"], "3")
+  expect_equal(rwf$result$importance, as.data.frame(xgboost::xgb.importance(model = fit$model)))
+})
+
+test_that("report_xgboost gives each feature of a model without feature names its own importance", {
+  skip_if_no_xgboost()
+  withr::local_pdf(file.path(withr::local_tempdir(), "plots.pdf"))
+  withr::local_seed(1)
+  x <- matrix(stats::rnorm(1200), ncol = 3)
+  # the third column decides the outcome, so the trees split on it first: the tree dump
+  # lists the features in the order 2, 0, 1, which is not the order of the columns
+  y <- as.numeric(x[, 3] + 0.3 * x[, 1] + stats::rnorm(400, sd = 0.3) > 0)
+  model <- xgboost::xgb.train(
+    params = list(objective = "binary:logistic", nthread = 1, max_depth = 2),
+    data = xgboost::xgb.DMatrix(data = x, label = y), nrounds = 5, verbose = 0
+  )
+  rwf <- quietly(report_xgboost(model = model, file = NULL))
+  importance <- rwf$result$importance
+  expect_equal(importance$Feature[which.max(importance$Gain)], "f2")
+  expect_equal(importance, as.data.frame(xgboost::xgb.importance(model = model)))
+  # a model that splits on one column still has three features
+  one_split <- xgboost::xgb.train(
+    params = list(objective = "binary:logistic", nthread = 1, max_depth = 1),
+    data = xgboost::xgb.DMatrix(data = x, label = y), nrounds = 1, verbose = 0
+  )
+  rwf <- quietly(report_xgboost(model = one_split, file = NULL))
+  expect_equal(rwf$result$importance$Feature, "f2")
   expect_equal(rwf$result$model_summary$value[rwf$result$model_summary$Statistic == "Features"], "3")
 })
 
 test_that("report_xgboost scores validation data for a model trained on an unnamed matrix", {
-  skip("rwf bug: a model trained on a matrix without column names gets the feature names 0, 1, 2 from the tree dump, so any validation data frame is rejected as missing them")
   skip_if_no_xgboost()
   withr::local_pdf(file.path(withr::local_tempdir(), "plots.pdf"))
   fit <- fit_unnamed()
@@ -433,6 +455,22 @@ test_that("report_xgboost scores validation data for a model trained on an unnam
   x <- data.matrix(test[, c("spontaneous", "induced", "age")])
   colnames(x) <- NULL
   expect_equal(rwf$predicted, predict(fit$model, xgboost::xgb.DMatrix(data = x)))
+  expect_equal(rwf$feature_names, c("spontaneous", "induced", "age"))
+  expect_equal(
+    rwf$result$importance,
+    as.data.frame(xgboost::xgb.importance(model = fit$model, feature_names = c("spontaneous", "induced", "age")))
+  )
+})
+
+test_that("report_xgboost stops when validation_data has more columns than a model without feature names has features", {
+  skip_if_no_xgboost()
+  withr::local_pdf(file.path(withr::local_tempdir(), "plots.pdf"))
+  fit <- fit_unnamed()
+  test <- cbind(fit$split$f$test$f1, extra = 1)
+  expect_error(
+    suppressWarnings(report_xgboost(model = fit$model, validation_data = test, label = "case", file = NULL)),
+    "the model has no feature names and 3 features, but validation_data has 4 columns besides label"
+  )
 })
 
 test_that("report_xgboost takes the predictors from validation_data when the model has no splits", {
@@ -448,13 +486,14 @@ test_that("report_xgboost takes the predictors from validation_data when the mod
   expect_equal(length(rwf$predicted), nrow(test))
 })
 
-test_that("report_xgboost with a model without splits and no validation data has no features", {
+test_that("report_xgboost with a model without splits and no validation data counts the model's features", {
   skip_if_no_xgboost()
   withr::local_pdf(file.path(withr::local_tempdir(), "plots.pdf"))
   fit <- fit_stump()
   rwf <- quietly(report_xgboost(model = fit$model, file = NULL))
-  expect_equal(rwf$feature_names, character(0))
-  expect_equal(rwf$result$model_summary$value[rwf$result$model_summary$Statistic == "Features"], "0")
+  expect_equal(rwf$feature_names, c("f0", "f1", "f2"))
+  expect_equal(rwf$result$model_summary$value[rwf$result$model_summary$Statistic == "Features"], "3")
+  expect_equal(nrow(rwf$result$importance), 0)
 })
 
 test_that("report_xgboost without a label for a model without splits asks for the label", {
@@ -515,7 +554,6 @@ test_that("plot_trees_xgboost writes a self-contained html file", {
 })
 
 test_that("plot_trees_xgboost uses only arguments that xgboost still accepts", {
-  skip("rwf bug: plot_trees_xgboost() passes feature_names, fill and use.names, which xgboost >= 3 removed (warning now, error later)")
   skip_if_no_xgboost()
   withr::local_pdf(file.path(withr::local_tempdir(), "plots.pdf"))
   skip_if_not_installed("DiagrammeR")

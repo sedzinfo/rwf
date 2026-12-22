@@ -65,46 +65,59 @@ plot_trees_xgboost <- function(model, train, file = "xgboost") {
 ##########################################################################################
 # XGBOOST
 ##########################################################################################
-#' @title Report for xgboost::xgb.train
-#' @description Reports a model from \code{xgboost::xgb.train}: feature importance, tree structure, the training log and, with validation data, prediction accuracy, and writes them to PDF and Excel files unless \code{file} is \code{NULL}.
-#' @param model object from xgboost::xgb.train
-#' @param validation_data validation data
-#' @param label outcome variable name
-#' @param file output filename
-#' @param w width of pdf file
-#' @param h height of pdf file
-#' @param base_size base font size
-#' @param title plot title
-#' @param fast if TRUE error values are not saved in output
-#' @details Works with xgboost 3, which stores the call, parameters and
-#'   evaluation log as attributes of the model, and with older versions that
-#'   store them as list elements. Validation predictions use the model's own
-#'   feature order. When \code{file} is given, the plots are written to
-#'   \code{<file>.pdf} and the tables to \code{<file>.xlsx} (sheets: confusion
-#'   matrix for classification, Model Summary, Validation Metrics, Feature
-#'   Importance, Hyperparameters and, unless \code{fast = TRUE}, Evaluation Log).
-#' @return Invisibly, a list with
+#' @title Report an xgboost model
+#' @description Reports a model from \code{xgboost::xgb.train()}: feature importance, tree structure, the training log and, with validation data, the predictions and their accuracy, and writes them to PDF and Excel files unless \code{file} is \code{NULL}.
+#' @param model booster from \code{xgboost::xgb.train()}
+#' @param validation_data data frame with the outcome and the predictors to score the model on, or \code{NULL}
+#' @param label name of the outcome column of \code{validation_data}
+#' @param file output filename without extension, or \code{NULL} for no files
+#' @param w width of the pdf file in inches
+#' @param h height of the pdf file in inches
+#' @param base_size base font size of the plots
+#' @param title text added to the plot titles and to the name of the pdf file
+#' @param fast if \code{TRUE}, the Excel file has no Evaluation Log sheet
+#' @details Works with xgboost 3, which keeps the call, the parameters and the evaluation log as attributes of the
+#'   model, and with older versions, which keep them as list elements. The predictors of \code{validation_data} are
+#'   passed to the model in its own feature order. A model trained on a matrix without column names has no feature
+#'   names: then the columns of \code{validation_data} other than \code{label} are its predictors, in their order,
+#'   and there must be as many as the model has features. Without \code{validation_data}, such a model's features
+#'   are named as in its tree dump.
+#'
+#'   For a regression objective, with \eqn{y_i} the observed and \eqn{\hat{y}_i} the predicted value of the \eqn{n}
+#'   pairs without a missing value, the validation metrics are
+#'   \deqn{RMSE = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2}, \quad MAE = \frac{1}{n} \sum_{i=1}^{n} |\hat{y}_i - y_i|}{RMSE = sqrt(mean((predicted - observed)^2)), MAE = mean(|predicted - observed|)}
+#'   the mean error \eqn{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)}, and as R squared the squared correlation of
+#'   \eqn{y} and \eqn{\hat{y}}. For an outcome coded 0/1 and predicted as probabilities \eqn{p_i}, kept between
+#'   \eqn{10^{-15}} and \eqn{1 - 10^{-15}}, they are the AUC of \code{pROC::auc()}, the log loss
+#'   \deqn{-\frac{1}{n} \sum_{i=1}^{n} \left[ y_i \log p_i + (1 - y_i) \log(1 - p_i) \right]}{-mean(y log(p) + (1 - y) log(1 - p))}
+#'   and the accuracy at a cut-off of 0.5, \eqn{\frac{1}{n} \sum_{i=1}^{n} I(c_i = y_i)}, where \eqn{c_i} is 1 when
+#'   \eqn{p_i \ge 0.5} and 0 otherwise.
+#'
+#'   When \code{file} is given, the plots are written to \code{<file>_<title>.pdf} (\code{<file>_.pdf} with the
+#'   default title) and the tables to \code{<file>.xlsx}, with the sheets Confusion Matrix (classification, at the
+#'   cut point that \code{\link{result_confusion_performance}} chooses), Model Summary, Validation Metrics, Feature
+#'   Importance, Hyperparameters and, unless \code{fast = TRUE}, Evaluation Log.
+#' @return list, returned invisibly, with
 #'   \describe{
-#'     \item{plots}{ggplot objects: \code{regression} (observed vs predicted on
-#'       the validation data), \code{performance} (cut-point diagnostics, not for
-#'       regression objectives), \code{depth}, \code{cover}, \code{weight}
-#'       (tree structure), \code{error} (training log) and \code{importance}.}
-#'     \item{result}{tables: \code{importance} (from
-#'       \code{xgboost::xgb.importance}), \code{parameters} (hyperparameters),
-#'       \code{model_call}, \code{evaluation_log}, \code{model_summary} (objective,
-#'       boosting rounds, number of features, and with early stopping the best
-#'       iteration and score). With validation data, there is also
-#'       \code{validation_metrics} (regression: N, RMSE, MAE, mean error, R squared; binary
-#'       classification: N, AUC, log loss and accuracy at a 0.5 cut-off).}
-#'     \item{observed, predicted}{validation outcome and predictions
-#'       (\code{NULL} without \code{validation_data}).}
-#'     \item{feature_names}{the model's features, in the model's order.}
+#'     \item{plots}{\code{regression}, the list of \code{\link{plot_scatterplot}} with observed against predicted
+#'       on the validation data; \code{performance}, the list of \code{\link{result_confusion_performance}} (not
+#'       for regression objectives); and the ggplot objects \code{depth}, \code{cover}, \code{weight} (tree
+#'       structure), \code{error} (training log) and \code{importance}}
+#'     \item{result}{tables: \code{importance} (from \code{xgboost::xgb.importance()}), \code{parameters}
+#'       (hyperparameters), \code{model_call}, \code{evaluation_log}, \code{model_summary} (objective, boosting
+#'       rounds, number of features and, with early stopping, the best iteration and score) and, with validation
+#'       data, \code{validation_metrics} (regression: N, RMSE, MAE, mean error, R squared; binary classification:
+#'       N, AUC, log loss and accuracy at a 0.5 cut-off)}
+#'     \item{observed, predicted}{validation outcome and predictions, \code{NULL} without \code{validation_data}}
+#'     \item{feature_names}{the model's features, in the model's order}
 #'   }
-#' @import ggplot2
+#' @importFrom ggplot2 ggplot aes geom_point labs theme_bw geom_line geom_bar position_dodge coord_flip
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @importFrom stringr str_replace_all fixed
-#' @importFrom xgboost xgb.DMatrix xgb.plot.deepness xgb.importance xgb.ggplot.importance
+#' @importFrom xgboost xgb.DMatrix xgb.plot.deepness xgb.importance xgb.ggplot.importance xgb.config getinfo xgb.model.dt.tree
 #' @importFrom reshape2 melt
+#' @importFrom stats predict cor
+#' @importFrom pROC auc
 #' @keywords ML
 #' @export
 #' @examples
@@ -150,6 +163,9 @@ report_xgboost <- function(model,
   if (!inherits(model, "xgb.Booster")) {
     stop("model must be an xgboost booster object from xgboost::xgb.train")
   }
+  if (!is.null(validation_data) && (is.null(label) || !(label %in% names(validation_data)))) {
+    stop("label must be provided and exist in validation_data")
+  }
 
   plots <- list()
   result <- list()
@@ -160,51 +176,46 @@ report_xgboost <- function(model,
   model_info <- function(name) {
     value <- attr(model, name, exact = TRUE)
     if (is.null(value)) value <- tryCatch(model[[name]], error = function(e) NULL)
-    value
+    return(value)
   }
 
   objective <- tryCatch(xgboost::xgb.config(model)$learner$objective$name, error = function(e) NULL)
   if (is.null(objective)) objective <- model_info("params")$objective
   is_regression <- !is.null(objective) && grepl("^reg:|^count:|^survival:", objective)
 
-  # helper: robust feature-name resolution
+  # the features in the model's order: the model's own names; for a model trained on a matrix
+  # without column names, the predictors of validation_data in their order; without
+  # validation_data, the names xgboost gives such a model (f0, f1, ...). The names of the tree
+  # dump are not used: they come in the order in which the trees first split on them
   resolve_feature_names <- function(model, validation_data = NULL, label = NULL) {
-    # the model's own feature order (xgboost >= 3), then the older list element
     fn <- tryCatch(xgboost::getinfo(model, "feature_name"), error = function(e) NULL)
-    if (is.null(fn) || length(fn) == 0) fn <- tryCatch(model$feature_names, error = function(e) NULL)
-    if (!is.null(fn) && length(fn) > 0) {
+    if (length(fn) == 0) fn <- tryCatch(model$feature_names, error = function(e) NULL)
+    if (length(fn) > 0) {
       return(fn)
     }
-
-    # fallback from tree dump
-    fn_tree <- tryCatch(
-      {
-        dt <- xgboost::xgb.model.dt.tree(model = model)
-        unique(dt$Feature[dt$Feature != "Leaf"])
-      },
-      error = function(e) NULL
+    n_features <- tryCatch(
+      as.integer(xgboost::xgb.config(model)$learner$learner_model_param$num_feature),
+      error = function(e) NA_integer_
     )
-    if (!is.null(fn_tree) && length(fn_tree) > 0) {
-      return(fn_tree)
-    }
-
-    # fallback from validation data
     if (!is.null(validation_data)) {
-      if (!is.null(label) && label %in% names(validation_data)) {
-        return(setdiff(names(validation_data), label))
+      predictors <- setdiff(names(validation_data), label)
+      if (length(predictors) > 0 && isTRUE(n_features != length(predictors))) {
+        stop(
+          "the model has no feature names and ", n_features, " features, but validation_data has ",
+          length(predictors), " columns besides label: give only the label and the predictors, in the training order"
+        )
       }
-      return(names(validation_data))
+      return(predictors)
     }
-
-    character(0)
+    if (isTRUE(n_features > 0)) {
+      return(paste0("f", seq_len(n_features) - 1))
+    }
+    return(character(0))
   }
 
-  feature_names <- resolve_feature_names(model, validation_data, label)
+  feature_names <- resolve_feature_names(model = model, validation_data = validation_data, label = label)
 
   if (!is.null(validation_data)) {
-    if (is.null(label) || !(label %in% names(validation_data))) {
-      stop("label must be provided and exist in validation_data")
-    }
     if (length(feature_names) == 0) {
       stop("Could not infer predictor columns. Provide validation_data with predictor columns and label.")
     }
@@ -219,9 +230,9 @@ report_xgboost <- function(model,
 
     observed <- validation_data[, label]
     vx <- data.matrix(validation_data[, feature_names, drop = FALSE])
-    predicted <- predict(model, newdata = xgboost::xgb.DMatrix(data = vx))
+    predicted <- stats::predict(model, newdata = xgboost::xgb.DMatrix(data = vx))
 
-    plots$regression <- plot_scatterplot(data.frame(observed = observed, predicted = predicted))
+    plots$regression <- plot_scatterplot(df = data.frame(observed = observed, predicted = predicted))
 
     # validation metrics: error measures for regression; AUC, log loss and accuracy for a
     # binary outcome predicted as probabilities
@@ -323,7 +334,7 @@ report_xgboost <- function(model,
   if (nrow(evaluation_log) > 0 && "iter" %in% names(evaluation_log)) {
     error_df <- reshape2::melt(evaluation_log, id.vars = "iter", variable.name = "Metric")
     names(error_df) <- c("Iteration", "Metric", "value")
-    error_df$Metric <- str_aes(error_df$Metric)
+    error_df$Metric <- str_aes(vector = error_df$Metric)
 
     plots$error <- ggplot2::ggplot(error_df, ggplot2::aes(y = value, x = Iteration, color = Metric)) +
       ggplot2::geom_line(linewidth = base_size / 15) +
@@ -378,35 +389,35 @@ report_xgboost <- function(model,
     wb <- openxlsx::createWorkbook()
 
     if (!is.null(plots$performance) && !is.null(plots$performance$confusion_matrix)) {
-      excel_confusion_matrix(plots$performance$confusion_matrix, wb)
+      excel_confusion_matrix(df = plots$performance$confusion_matrix, workbook = wb)
     }
 
-    excel_critical_value(result$model_summary, wb, "Model Summary", numFmt = "#0.00")
+    excel_critical_value(df = result$model_summary, workbook = wb, sheet = "Model Summary", numFmt = "#0.00")
 
     if (!is.null(result$validation_metrics)) {
-      excel_critical_value(result$validation_metrics, wb, "Validation Metrics", numFmt = "#0.000")
+      excel_critical_value(df = result$validation_metrics, workbook = wb, sheet = "Validation Metrics", numFmt = "#0.000")
     }
 
     if (nrow(importance_data) > 0) {
-      excel_critical_value(importance_data, wb, "Feature Importance", numFmt = "#0.00")
+      excel_critical_value(df = importance_data, workbook = wb, sheet = "Feature Importance", numFmt = "#0.00")
     }
 
     if (nrow(result$parameters) > 0) {
-      excel_critical_value(result$parameters, wb, "Hyperparameters", numFmt = "#0.00")
+      excel_critical_value(df = result$parameters, workbook = wb, sheet = "Hyperparameters", numFmt = "#0.00")
     }
 
     if (!fast && nrow(result$evaluation_log) > 0) {
-      excel_critical_value(result$evaluation_log, wb, "Evaluation Log", numFmt = "#0.00")
+      excel_critical_value(df = result$evaluation_log, workbook = wb, sheet = "Evaluation Log", numFmt = "#0.00")
     }
 
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
   }
 
-  invisible(list(
+  return(invisible(list(
     plots = plots,
     result = result,
     observed = observed,
     predicted = predicted,
     feature_names = feature_names
-  ))
+  )))
 }

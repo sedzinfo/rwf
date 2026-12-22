@@ -5,16 +5,19 @@
 - **Changes of 2026-12-22, only in `working_functions`** (pwf follows). Left: run
   `generate_package.R` before the push; until then the tests named below fail against
   `rwf/rwf/R`.
-  - `confusion()`: a factor in one of the two vectors counts by its labels, not its codes (the
-    empty classes 1, 2, ... are gone, also from `report_lda()`), and the classes are sorted by the
-    new internal `sort_labels()` ([FUNCTIONS.R](working_functions/FUNCTIONS.R)) in place of
-    `gtools::mixedsort()`. Tests: the two that are no longer skipped (test-FUNCTIONS_TRAIN_TEST.R
-    and test-GLM_LDA.R) and the `sort_labels()` tests in test-FUNCTIONS.R.
-  - `proportion_accurate()` is now `compute_proportion_accurate()`, with a help page in the house
-    style that gives its formulas. `plot_confusion()` calls it and now uses `ggplot2::`, with a new
-    help page. The tests in test-FUNCTIONS_TRAIN_TEST.R, the article FUNCTIONS_TRAIN_TEST.rmd,
-    working_examples/MLR.R and the Compute section of `_pkgdown.yml` use the new name. The four
-    copies of `code_rwf.R` in the vignettes repository keep the old name until you ask.
+  - `report_xgboost()`: a model trained on a matrix without column names now scores
+    `validation_data` (its columns other than `label` are the predictors, in their order, and
+    there must be as many as the model has features). Without `validation_data`, the features
+    of such a model are named f0, f1, ... as xgboost names them, each with its own importance:
+    the names of the tree dump came in the order of each feature's first split, so the
+    importance went to the wrong features, and a model that split on only some of them had no
+    importance table and a wrong count of features. The label is checked first. Help page in
+    the house style, with the formulas of the validation metrics. Tests: the five in
+    test-ML_XGBOOST.R that are no longer skipped (four bugs had been fixed already), and new
+    ones for the importance and the column count.
+- **vignettes**: the four copies of `code_rwf.R` in the vignettes repository (cat_irt_eap,
+  example, illustration, validation) still have `proportion_accurate()`, renamed
+  `compute_proportion_accurate()` on 2026-12-22. They change when you ask.
 - **gtools**: only `cdf()` uses it now, for MIN and MAX of columns that are not double
   ([FUNCTIONS_CHECK_DATAFRAME.R](working_functions/FUNCTIONS_CHECK_DATAFRAME.R), lines 104-105).
   With `sort_labels()` there too, gtools leaves Imports, and dates such as 2026-01-05 and
@@ -110,7 +113,7 @@
   `atan()` gives angles between -90 and 90 degrees.
 - **`file.remove()` before saving** (your decision): 17 functions remove an existing workbook
   before `openxlsx::saveWorkbook(overwrite = TRUE)`, which replaces it anyway, so the tests can't
-  tell whether the line is there (for example GLM_LDA.R line 31, ML_XGBOOST.R line 377).
+  tell whether the line is there (for example GLM_LDA.R line 31, ML_XGBOOST.R line 388).
   `report_efa()` needs its own (GLM_EFA.R line 899): its `saveWorkbook()` at line 948 has no
   `overwrite = TRUE`, and without the removal it stops with "File already exists!".
 - **Tests**: the colors and `base_size` of the heatmap of `plot_loadings()` are not tested: the
@@ -142,7 +145,7 @@
   meant.
 - `plot_cfa()`: the "eq" plots fail for models without labels (caught, with a "Skipping"
   message).
-- **Skipped tests of bugs**: 61 tests in `rwf/tests/testthat` are switched off with
+- **Skipped tests of bugs**: 56 tests in `rwf/tests/testthat` are switched off with
   `skip("rwf bug: ...")`, and the reason says what the bug is (grep `rwf bug` to list them). Each
   test checks what the function should do: once its bug is fixed, delete its `skip()` line, and
   the test then checks the fix. Every bug in this section has such a test except
@@ -159,11 +162,6 @@
   `diff` is in `within_full` but not in `within`, or in the emmeans loop over
   `c(within, within_full, between)` with "No variable named W2 in the reference grid", because
   ez has already collapsed that variable (also with `post_hoc_test = FALSE`). Found 2026-12-21.
-- `report_xgboost()` ([ML_XGBOOST.R](working_functions/ML_XGBOOST.R), lines 171-215): for a
-  model trained on a matrix without column names, `resolve_feature_names()` takes the names
-  0, 1, 2 of the tree dump before it can fall back to the columns of `validation_data`, so any
-  validation data stop with "validation_data is missing required features: 0, 1, 2".
-  Found 2026-12-21.
 - `plot_histogram()` ([EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R), lines
   254-258): with `pb = TRUE`, the maximum of the progress bar counts the id column that the
   function adds, but the loop stops before it, so with 3 variables the bar ends at 75%.
@@ -1451,26 +1449,28 @@ function again before changing it: the line numbers are those of 2026-12-20.
 - **Failure** `plot_trees_xgboost()`, line 63: the file is `paste0(getwd(), "/", file, ".html")`,
   so an absolute path, as in its own commented examples, fails in `saveWidget()`. Fix:
   `paste0(file, ".html")` as in `report_xgboost()`, and say "at <file>.html" in the help.
-- **Failure** `report_xgboost()`, line 222: a model from `xgboost::xgboost()` (class "xgboost",
-  "xgb.Booster") passes the check on line 150, then `predict()` fails on the DMatrix. Fix: reject
+- **Failure** `report_xgboost()`, line 233: a model from `xgboost::xgboost()` (class "xgboost",
+  "xgb.Booster") passes the check on line 163, then `predict()` fails on the DMatrix. Fix: reject
   that class in the check with a message pointing to `xgb.train()`.
-- **Description** `report_xgboost()`, line 235: "R squared" is cor(observed, predicted)^2, so
+- **Description** `report_xgboost()`, line 246: "R squared" is cor(observed, predicted)^2, so
   biased predictions keep it: Boston fold 1 .823 against 1 - SSE/SST .778; with predictions +10
-  still .823 against -.88. "Mean error" is predicted - observed, unstated. Fix: compute
-  1 - SSE/SST, or rename the row; label "Mean error (predicted - observed)".
-- **Description** `report_xgboost()`, line 380: the Confusion Matrix sheet uses a data-driven cut
-  (.424 on infert fold 1, accuracy .64 against .60 at 0.5) that the workbook never states, and its
-  title says "Rows: Expected" though rows are predicted classes. Fix: title with "Rows: Predicted
-  (cut-off ...)" and document the cut, or build it at 0.5.
-- **Description** `report_xgboost()`, line 372: `@details` says plots go to `<file>.pdf`, but the
-  default `title = ""` makes `<file>_.pdf`. Fix: pass `title = NULL` to `report_pdf()` when
-  `title` is empty, or document `<file>_<title>.pdf`.
+  still .823 against -.88. The help says so since 2026-12-22, and gives "Mean error" as
+  predicted - observed. Left (your call): compute 1 - SSE/SST, or rename the rows, such as
+  "Mean error (predicted - observed)".
+- **Description** `report_xgboost()`, line 391: the Confusion Matrix sheet uses a data-driven cut
+  (.424 on infert fold 1, accuracy .64 against .60 at 0.5) that the workbook never states (the
+  help says so since 2026-12-22), and its title says "Rows: Expected" though rows are predicted
+  classes. Fix: title with "Rows: Predicted (cut-off ...)", or build it at 0.5.
 - **Description** `plot_trees_xgboost()`, line 6: "keeping the 10 most important features" is
   wrong; `features_keep` keeps up to 10 features at each node position, ranked by Gain. Fix: say
   so.
-- **Description** `report_xgboost()`, line 88: `@return` calls the plots ggplot objects, but
-  `performance` and `regression` are lists, and `report_pdf()` prints their tables to the console.
-  Fix: store `perf_obj$plot_performance` and keep the tables in `result`, or document the lists.
+- **Other** `report_xgboost()`, line 383: `plots$performance` and `plots$regression` are lists
+  with tables as well as plots (the help says so since 2026-12-22), and `report_pdf()` prints
+  those tables to the console when `file` is given. Fix: store `perf_obj$plot_performance` and
+  keep the tables in `result`.
+- **Other** `report_xgboost()`, lines 116-117: it imports `stringr::str_replace_all`,
+  `stringr::fixed` and `xgboost::xgb.ggplot.importance` but uses none of them (GLM_SEM.R imports
+  the two stringr functions too). Delete them? (your call)
 
 ### DATA.R
 
