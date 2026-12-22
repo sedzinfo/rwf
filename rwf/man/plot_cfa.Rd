@@ -2,21 +2,20 @@
 % Please edit documentation in R/GLM_SEM.R
 \name{plot_cfa}
 \alias{plot_cfa}
-\title{Batch-plot CFA across layouts and display modes}
+\title{Plot a CFA model in several layouts}
 \usage{
 plot_cfa(model, ...)
 }
 \arguments{
-\item{model}{A fitted lavaan object}
+\item{model}{fitted lavaan model}
 
-\item{...}{Extra arguments forwarded to \code{plot_cfa_gg()}}
+\item{...}{other arguments passed to \code{\link{plot_cfa_gg}}}
 }
 \value{
-Named list of ggplot objects (same keys as the original \code{plot_cfa})
+named list of ggplot objects, keyed \code{<layout>_<estimates|standard_estimates|parameters_with_equality_constraints>}, such as \code{tree_standard_estimates}; plots that fail are left out
 }
 \description{
-Drop-in replacement for \code{plot_cfa()} - same signature,
-  returns a named list of ggplot objects instead of base-graphics recordings.
+Draws the path diagram of a lavaan model in circle, tree and spring layouts, each with the unstandardized estimates, the standardized estimates and the parameter labels.
 }
 \examples{
 model_sim <- "LATENT1=~X1+X2+X3

@@ -2,21 +2,21 @@
 % Please edit documentation in R/GLM_SEM.R
 \name{report_cfa}
 \alias{report_cfa}
-\title{Report}
+\title{Report a CFA model}
 \usage{
 report_cfa(model, file = NULL, w = 10, h = 10)
 }
 \arguments{
 \item{model}{lavaan object}
 
-\item{file}{output filename}
+\item{file}{output filename, without extension}
 
-\item{w}{width of pdf file}
+\item{w}{width of the PDF in inches}
 
-\item{h}{height of pdf file}
+\item{h}{height of the PDF in inches}
 }
 \value{
-list with \code{r_squared}, \code{fit_indices}, \code{parameters}, \code{modification_indices}, \code{sample_covariance}, \code{unstandardized_estimates}, \code{standardized_estimates}, \code{group}, \code{predict} (the data with the factor scores) and \code{call}
+list with \code{r_squared}, \code{fit_indices}, \code{parameters}, \code{modification_indices}, \code{sample_covariance} (the sample covariance matrix lavaan stores, with columns X1, X2, ... in the order of the observed variables and the groups side by side; with \code{missing = "ML"} it is not the matrix lavaan fits), \code{unstandardized_estimates}, \code{standardized_estimates}, \code{group}, \code{predict} (the data with the factor scores, only for the cases lavaan used, with the items named X1, X2, ... and the rows numbered 1 to n, grouped by group) and \code{call}
 }
 \description{
 Reports a lavaan CFA model: fit indices, R squared, parameters, modification indices and factor scores, with the path diagrams, printed and written to text, PDF and Excel files when \code{file} is given.

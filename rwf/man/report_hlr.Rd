@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_HLR.R
 \name{report_hlr}
 \alias{report_hlr}
-\title{Report HLR}
+\title{Report multilevel model comparisons}
 \usage{
 report_hlr(
   df,
@@ -15,19 +15,19 @@ report_hlr(
 )
 }
 \arguments{
-\item{df}{dataframe}
+\item{df}{data frame}
 
-\item{corlist}{Numeric outcome index}
+\item{corlist}{column numbers of the outcomes}
 
-\item{factorlist}{Numeric predictor index}
+\item{factorlist}{column numbers of other columns whose missing values drop a row, such as the random effect; these columns are in no model}
 
-\item{predictor}{Character predictor name}
+\item{predictor}{name of the fixed predictor, which also gets the random slope}
 
-\item{random_effect}{Character random effect name}
+\item{random_effect}{name of the grouping column of the random intercept and slope}
 
-\item{file}{Character file}
+\item{file}{output filename, without extension}
 
-\item{sheet}{Character sheet}
+\item{sheet}{name of the Excel sheet}
 }
 \value{
 data frame with one row per model and outcome: the outcome, the model, its fixed and random formulas, and the \code{anova} comparison (AIC, BIC, log likelihood, likelihood ratio and p value)
@@ -35,9 +35,15 @@ data frame with one row per model and outcome: the outcome, the model, its fixed
 \description{
 Compares nested multilevel models of each outcome with likelihood-ratio tests: intercept only, random intercept, random intercept with the predictor and, when it can be fitted, random slope.
 }
+\details{
+Each model is compared with the one above it by the likelihood-ratio test \eqn{L = 2(\ell_1 - \ell_0)}{L = 2 (logLik1 - logLik0)}, with its p value from \eqn{\chi^2}{chi2} with df the difference in the number of parameters. The rows that add the random intercept or the random slope test a variance at its boundary of 0, so their p value is too large (conservative): under the null hypothesis L follows \deqn{\frac{1}{2}\chi^2_{df-1} + \frac{1}{2}\chi^2_{df}}{0.5 chi2(df - 1) + 0.5 chi2(df)} so the right p value is half the printed one when one variance is added (Self & Liang, 1987).
+}
 \examples{
 report_hlr(
-  df = infert, corlist = 8, factorlist = 1,
-  predictor = "case", random_effect = "case"
+  df = lme4::sleepstudy, corlist = 1, factorlist = 3,
+  predictor = "Days", random_effect = "Subject"
 )
+}
+\references{
+Self, S. G., & Liang, K.-Y. (1987). Asymptotic properties of maximum likelihood estimators and likelihood ratio tests under nonstandard conditions. Journal of the American Statistical Association, 82(398), 605-610.
 }

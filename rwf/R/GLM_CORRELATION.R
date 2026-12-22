@@ -55,7 +55,7 @@ plot_corrplot <- function(mydata, title = "", base_size = 10, fill_limits = c(-1
 #' @param alternative a character string specifying the alternative hypothesis, which must be one of "two.sided" (default), "greater" or "less"
 #' @param title plot title
 #' @param base_size base font size
-#' @return list with \code{plot}, the power curve, and \code{power_table}, the power at each sample size
+#' @return list with \code{plot}, the power curve, and \code{power_table}, the power at each sample size (its column \code{p} holds the alpha, \code{sig.level}, not a p value)
 #' @import ggplot2
 #' @importFrom pwr pwr.r.test
 #' @importFrom plyr rbind.fill
@@ -77,7 +77,7 @@ compute_power_r <- function(n = 100, r = NULL, sig.level = 0.05, alternative = c
     labs(
       x = "Observations", y = "Power",
       title = title,
-      caption = paste0("r power curve:", " r = ", round(r, 2), ", alpha = ", sig.level)
+      caption = paste0("r power curve:", " r = ", round(r, 2), ", alpha = ", sig.level, ", alternative = ", df_power$alternative[1])
     ) +
     lims(y = c(0, 1)) +
     theme_bw(base_size = base_size)
@@ -202,7 +202,7 @@ report_correlation <- function(x, y = NULL, use = "pairwise", method = "pearson"
 ##########################################################################################
 #' @title Report polychoric tetrachoric polyserial biserial correlation
 #' @description Computes tetrachoric, polychoric, polyserial or biserial correlations, plots them, and writes them to PDF and Excel files when \code{file} is given.
-#' @param x The input may be in one of four forms:\cr
+#' @param x the input, in one of four forms:\cr
 #' a) a data frame or matrix of dichotomous data (e.g., the lsat6 from the bock data set) or discrete numerical (i.e., not too many levels, e.g., the big 5 data set, bfi) for polychoric, or continuous for the case of biserial and polyserial\cr
 #' b) a 2 x 2 table of cell counts or cell frequencies (for tetrachoric) or an n x m table of cell counts (for both tetrachoric and polychoric)\cr
 #' c) a vector with elements corresponding to the four cell frequencies (for tetrachoric)\cr
@@ -212,17 +212,19 @@ report_correlation <- function(x, y = NULL, use = "pairwise", method = "pearson"
 #' @param w width of pdf file
 #' @param h height of pdf file
 #' @param type "tetrachoric" "polychoric" "polyserial" "biserial"
-#' @param ... arguments passed to psych::polychoric
+#' @param ... arguments passed to the psych function that \code{type} selects: \code{psych::tetrachoric()}, \code{psych::polychoric()}, \code{psych::polyserial()} or \code{psych::biserial()}
 #' @return for tetrachoric and polychoric, the result of \code{psych::tetrachoric} or \code{psych::polychoric} (a list with \code{rho}, \code{tau} and others); for polyserial and biserial, a data frame of correlations
-#' @importFrom psych tetrachoric polyserial
+#' @importFrom psych tetrachoric polychoric polyserial biserial
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords correlation
 #' @export
 #' @examples
-#' report_choric_serial(generate_data(min = 0, max = 1, type = "uniform"),
+#' report_choric_serial(
+#'   x = generate_data(min = 0, max = 1, type = "uniform"),
 #'   type = "tetrachoric", file = file.path(tempdir(), "tetrachoric")
 #' )
-#' report_choric_serial(generate_data(nrows = 100, min = 1, max = 5, type = "uniform"),
+#' report_choric_serial(
+#'   x = generate_data(nrows = 100, min = 1, max = 5, type = "uniform"),
 #'   type = "polychoric"
 #' )
 #' report_choric_serial(
@@ -248,21 +250,21 @@ report_choric_serial <- function(x, y = NULL, file = NULL, w = 10, h = 10, type 
   }
 
   if (type == "polyserial" || type == "biserial") {
-    report_pdf(plot_corrplot(result, title = type), w = w, h = h, file = file, title = type)
-    report_dataframe(result, sheet = type, file = file)
+    report_pdf(plot_corrplot(mydata = result, title = type), w = w, h = h, file = file, title = type)
+    report_dataframe(df = result, sheet = type, file = file)
   }
 
   if (type == "tetrachoric" || type == "polychoric") {
-    report_pdf(plot_corrplot(result$rho, title = type), w = w, h = h, file = file, title = type)
+    report_pdf(plot_corrplot(mydata = result$rho, title = type), w = w, h = h, file = file, title = type)
     if (!is.null(file)) {
       filename <- paste0(file, ".xlsx")
       if (file.exists(filename)) file.remove(filename)
       wb <- openxlsx::createWorkbook()
-      excel_matrix(data.frame(result$rho), wb, sheet = "R", conditional_formatting = TRUE, comment = NULL)
-      excel_matrix(data.frame(result$rho * result$rho), wb, sheet = "R Squared", conditional_formatting = TRUE, comment = NULL)
-      excel_matrix(data.frame(result$tau), wb, sheet = "Tau", comment = NULL)
-      excel_matrix(data.frame(Observations = result$n.obs), wb, sheet = "Observations", comment = NULL)
-      excel_matrix(data.frame(call = toString(result$Call)), wb, sheet = "Call", comment = NULL)
+      excel_matrix(df = data.frame(result$rho), workbook = wb, sheet = "R", conditional_formatting = TRUE, comment = NULL)
+      excel_matrix(df = data.frame(result$rho * result$rho), workbook = wb, sheet = "R Squared", conditional_formatting = TRUE, comment = NULL)
+      excel_matrix(df = data.frame(result$tau), workbook = wb, sheet = "Tau", comment = NULL)
+      excel_matrix(df = data.frame(Observations = result$n.obs), workbook = wb, sheet = "Observations", comment = NULL)
+      excel_matrix(df = data.frame(call = toString(result$Call)), workbook = wb, sheet = "Call", comment = NULL)
       openxlsx::saveWorkbook(wb, file = filename, overwrite = TRUE)
     }
   }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/GLM_ANOVA.R
 \name{report_manova}
 \alias{report_manova}
-\title{MANOVA Report}
+\title{Report a MANOVA}
 \usage{
 report_manova(model, file = NULL)
 }
@@ -16,7 +16,9 @@ report_manova(model, file = NULL)
 Invisibly, a list with:
 \itemize{
   \item \code{multivariate}: data frame with the Pillai, Wilks, Hotelling-Lawley and Roy
-  statistics, their approximate F tests and p-values (column \code{type} names the test)
+  statistics, their sequential (Type I) approximate F tests and p-values; column
+  \code{Group} names the model term ((Intercept), the terms and Residuals) and
+  column \code{type} the test
   \item \code{type_three}: Type III MANOVA table from \code{car::Anova}
   \item \code{call}: the model call
 }
@@ -24,7 +26,8 @@ Invisibly, a list with:
 \description{
 Reports the four multivariate test statistics (Pillai's trace,
 Wilks' lambda, the Hotelling-Lawley trace and Roy's largest root) with their
-approximate F tests for every term of a \code{manova} model, and the Type III
+approximate F tests for the terms of a \code{manova} model, entered in sequence
+(Type I: each term adjusted only for the terms before it), and the Type III
 MANOVA table from \code{car::Anova}. The tables are printed and can also be
 written to an Excel workbook.
 
@@ -50,6 +53,10 @@ cross-products matrix of a term:
 The four tests agree when the term has one degree of freedom. The table also
 includes the intercept.
 
+The four tests are sequential (Type I), as \code{summary(manova)} gives them: each
+term is adjusted only for the terms before it in the formula. With unbalanced data
+they depend on the order of the terms and differ from the Type III table.
+
 The Type III table tests each term adjusted for all the others, so it needs
 sum-to-zero contrasts such as \code{contr.sum} or \code{contr.helmert}. Set them
 with \code{options(contrasts = c("contr.sum", "contr.poly"))} before fitting the
@@ -64,7 +71,8 @@ Assumptions of MANOVA:
   each dependent variable and equal correlations between them in every group
 }
 
-The Excel workbook has the sheets "critical" (the four tests) and "call".
+The Excel workbook has the sheets "critical" (the four sequential tests) and "call";
+the Type III table is not written to it.
 }
 \examples{
 ## Set orthogonal contrasts.

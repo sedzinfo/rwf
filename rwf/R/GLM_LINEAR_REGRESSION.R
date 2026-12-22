@@ -92,7 +92,7 @@ plot_scatterplot <- function(df, method = lm, formula = y ~ x, base_size = 10, c
           "\nExplained Variance = ", round(pearsonr^2, 4) * 100, "%",
           "\ny = ", round(model_coef[[2]], 4),
           "x + ", round(model_coef[[1]], 4),
-          "\nAngle = ", round(degrees, 2)
+          "\nAngle = ", round(degrees, 2), " (degrees, in data units)"
         )
       } else {
         note <- paste0("Pairwise n = ", nrow(tempdata[complete.cases(tempdata), ]))
@@ -172,7 +172,7 @@ plot_scatterplot <- function(df, method = lm, formula = y ~ x, base_size = 10, c
 #' @return list with \code{r}, \code{coefficients}, \code{anova}, \code{deviance}, \code{variance_covariance}, \code{outlier_test}, \code{durbin_watson}, \code{vif}, \code{call} and \code{diagnostics} (the residuals and influence measures of each case)
 #' @note
 #' \enumerate{
-#' \item Problematic values for standardized residuals > +-1.96 \cr
+#' \item Standardized residuals beyond +-1.96 are highlighted, but in a correct model about 5\% of cases lie there, so they are a concern only when many more do; values beyond +-3.29 are outliers (Field et al., 2012) \cr
 #' \strong{Standardized residuals} are residuals divided by an estimated standard deviation and they can be interpreted as z scores in that:
 #' \itemize{
 #'   \item 95.00\% of z-scores lie between -1.96 and +1.96
@@ -180,15 +180,15 @@ plot_scatterplot <- function(df, method = lm, formula = y ~ x, base_size = 10, c
 #'   \item 99.90\% of z-scores lie between -3.29 and +3.29
 #'   }
 #' \item \strong{Studentized residuals}: indicate the ability of the model to predict that case. They follow a t distribution.
-#' \item \strong{DFFITS}: indicate the difference between the adjusted predicted value and the original predicted value.
+#' \item \strong{DFFITS}: indicate the difference between the adjusted predicted value and the original predicted value, in standard errors.
 #' Adjusted predicted value for a case refers to the predicted value of that case, when that case is excluded from model fit.
-#' \item \strong{Cook's distance}: indicates leverage. Problematic values for cook's distance > 1 Cook and Weisberg (1982).
-#' \item \strong{Hat values}: indicate leverage. Problematic values for Hat values 2 or 3 times the average (k+1)/n.
-#' The average leverage value is defined as (k+1)/n, k=number of predictors, n=number of participants.
-#' Leverage values lie between 0 (no influence) and 1 (complete influence over prediction).
+#' \item \strong{Cook's distance}: measures the influence of a case on the model as a whole: its residual and leverage combined. Values > 1 are a concern (Cook and Weisberg, 1982).
+#' \item \strong{Hat values}: indicate leverage. Problematic values for Hat values 2 or 3 times the average p/n.
+#' The average leverage value is p/n, p=number of coefficients (the intercept included), n=number of participants.
+#' With an intercept, leverage values lie between 1/n (no influence) and 1 (complete influence over prediction).
 #' \itemize{
-#'   \item Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2(k+1)/n)
-#'   \item Stevens (2002) recommends investigating cases with values greater than three times the average (3(k+1)/n)
+#'   \item Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2p/n)
+#'   \item Stevens (2002) recommends investigating cases with values greater than three times the average (3p/n)
 #'   }
 #' }
 #' \strong{T-tests}: test the hypothesis that b's are different from 0 \cr
@@ -242,26 +242,26 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
   anova <- NULL
   instruction_coefficients <- c(
     "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor",
-    "Standardized coefficients (for more than one predictors), indicate the change in outcome as a result of a unit change by a standard deviation of the predictor",
+    "Standardized coefficients (for more than one predictor): the change in the outcome, in standard deviations of the outcome, for a change of one standard deviation in the predictor",
     "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects",
     "Significance value for t-test"
   )
   instruction_anova <- c(
-    "ANOVA tests for differences between the baseline model (model with no coefficient) and the predictive model (model with coefficient). A significant F shows that the predictor(s) significantly changes model predictability",
-    "Significance value for ANOVA",
-    "Null hypothesis: no variance explained by the predictor"
+    "Sequential (type I) F test of each term: the variance it explains beyond the terms listed before it, so the order of the terms matters. A significant F shows that the term adds to the prediction. The F test of the whole model is in summary(model)",
+    "Significance value for the F test of the term",
+    "Null hypothesis: the term explains no variance beyond the terms before it"
   )
   instruction_durbin <- c(
     "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.
                         \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals.",
     "Autocorrelation",
     "Durbin-Watson Statistic",
-    "Significance value for Durbin-Watson Statistic"
+    "Significance value for Durbin-Watson Statistic, from 1000 bootstrap samples (car::durbinWatsonTest), so it changes a little from run to run"
   )
   instruction_vif <- c(
     "Variance Inflation Factor VIF indicates whether a predictor has strong linear relationship with other predictors. If the largest VIF is greater than 10 it is problematic Myers(1990).",
-    "Tolerance=1/VIF Tolerance below .1 indicates serious problem. Tolerance below .2 indicates potential problem Field & Myers(2012).",
-    "Mean VIF if average VIF is greater than 1 the regression may be biased."
+    "Tolerance=1/VIF. Tolerance below .1 indicates a serious problem, below .2 a potential problem (Menard, 1995).",
+    "Mean VIF: if the average VIF is substantially greater than 1, the regression may be biased (Bowerman & O'Connell, 1990)."
   )
   if (plot_diagnostics) {
     plot <- autoplot(model, which = 1:6, ncol = 2) +
@@ -369,8 +369,8 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
         "t value" = instruction_coefficients[3],
         "Pr(>|t|)" = instruction_coefficients[4],
         "Std. Error" = "Standard Error of Estimates",
-        "2.5 %" = "Confidence Intervals",
-        "97.5 %" = "Confidence Intervals"
+        "2.5 %" = "Lower bound of the 95% confidence interval of the unstandardized Estimate",
+        "97.5 %" = "Upper bound of the 95% confidence interval of the unstandardized Estimate"
       ),
       critical = list("Pr(>|t|)" = "<0.05"),
       numFmt = "#0.00"
@@ -391,9 +391,10 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
     excel_critical_value(result$durbin_watson,
       workbook = wb, sheet = "Durbin Watson", title = toString(instruction_durbin[1]),
       comment = list(
-        r = instruction_durbin[2],
-        dw = instruction_durbin[3],
-        p = instruction_durbin[4]
+        dw.r = instruction_durbin[2],
+        dw.dw = instruction_durbin[3],
+        dw.p = instruction_durbin[4],
+        dw.alternative = "Alternative hypothesis"
       ),
       numFmt = "#0.00"
     )
@@ -411,14 +412,11 @@ report_regression <- function(model, base_size = 10, title = "", file = NULL, w 
     excel_critical_value(result$diagnostics,
       workbook = wb, sheet = "Diagnostics",
       comment = list(
-        standard_residuals = "Problematic values for standardized residuals > +-1.96",
+        standard_residuals = "Standardized residuals are z scores: in a correct model about 5% of cases lie beyond +-1.96, 1% beyond +-2.58 and 0.1% beyond +-3.29. Values beyond +-1.96 are highlighted, but they are a concern only when many more than 5% of cases lie there; values beyond +-3.29 are outliers (Field et al., 2012)",
         student_residuals = "Studentized residuals indicate the ability of the model to predict that case. They follow a t distribution",
-        cooks_distance = "Cook's distance indicates leverage. Problematic values for cook's distance > 1 Cook and Weisberg (1982).",
-        hatvalues = "Hat values indicate leverage. Problematic values are 2 or 3 times the average (k+1)/n,
-                                      Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2(k+1)/n), 
-                                      Stevens (2002) recommend investigating cases with values greater than three times the average (3(k+1)/n)",
-        dffits = "DFFits indicate the difference between the adjusted predicted value and the original predicted value.
-                                      Adjusted predicted value for a case refers to the predicted value of that case, when that case is excluded from model fit."
+        cooks_distance = "Cook's distance measures the influence of a case on the model as a whole: its residual and leverage combined. Values > 1 are a concern (Cook and Weisberg, 1982).",
+        hatvalues = "Hat values indicate leverage. The average leverage is p/n, with p the number of coefficients (the intercept included) and n the number of cases; with an intercept, values lie between 1/n and 1. Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2p/n), Stevens (2002) greater than three times the average (3p/n)",
+        dffits = "DFFITS: the change in the predicted value of a case when the case is left out of the model fit, in standard errors"
       ),
       critical = list(standard_residuals = c("<-1.96", ">1.96"), cooks_distance = ">1"),
       numFmt = "#0.00"

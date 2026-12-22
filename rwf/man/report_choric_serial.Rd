@@ -15,7 +15,7 @@ report_choric_serial(
 )
 }
 \arguments{
-\item{x}{The input may be in one of four forms:\cr
+\item{x}{the input, in one of four forms:\cr
 a) a data frame or matrix of dichotomous data (e.g., the lsat6 from the bock data set) or discrete numerical (i.e., not too many levels, e.g., the big 5 data set, bfi) for polychoric, or continuous for the case of biserial and polyserial\cr
 b) a 2 x 2 table of cell counts or cell frequencies (for tetrachoric) or an n x m table of cell counts (for both tetrachoric and polychoric)\cr
 c) a vector with elements corresponding to the four cell frequencies (for tetrachoric)\cr
@@ -31,7 +31,7 @@ d) a vector with elements of the two marginal frequencies (row and column) and t
 
 \item{type}{"tetrachoric" "polychoric" "polyserial" "biserial"}
 
-\item{...}{arguments passed to psych::polychoric}
+\item{...}{arguments passed to the psych function that \code{type} selects: \code{psych::tetrachoric()}, \code{psych::polychoric()}, \code{psych::polyserial()} or \code{psych::biserial()}}
 }
 \value{
 for tetrachoric and polychoric, the result of \code{psych::tetrachoric} or \code{psych::polychoric} (a list with \code{rho}, \code{tau} and others); for polyserial and biserial, a data frame of correlations
@@ -40,10 +40,12 @@ for tetrachoric and polychoric, the result of \code{psych::tetrachoric} or \code
 Computes tetrachoric, polychoric, polyserial or biserial correlations, plots them, and writes them to PDF and Excel files when \code{file} is given.
 }
 \examples{
-report_choric_serial(generate_data(min = 0, max = 1, type = "uniform"),
+report_choric_serial(
+  x = generate_data(min = 0, max = 1, type = "uniform"),
   type = "tetrachoric", file = file.path(tempdir(), "tetrachoric")
 )
-report_choric_serial(generate_data(nrows = 100, min = 1, max = 5, type = "uniform"),
+report_choric_serial(
+  x = generate_data(nrows = 100, min = 1, max = 5, type = "uniform"),
   type = "polychoric"
 )
 report_choric_serial(

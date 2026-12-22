@@ -28,6 +28,8 @@ For every combination of independent variable (IV) and dependent
   variable (DV), fits a linear model and produces a 6-panel diagnostic plot
   via \code{ggfortify::autoplot}: Residuals vs Fitted, Normal Q-Q, Scale-Location,
   Cook's Distance, Residuals vs Leverage, and Cook's Distance vs Leverage.
+  Rows with a missing value in the pair are left out, and so are groups with one
+  observation, whose variance cannot be estimated; the caption names those groups.
   \strong{Interpretation:}
   \itemize{
     \item \emph{Residuals vs Fitted} — points should be randomly scattered

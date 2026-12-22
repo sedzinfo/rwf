@@ -265,12 +265,11 @@ plot_cfa_gg <- function(model,
 ##########################################################################################
 # MODEL PLOT
 ##########################################################################################
-#' @title Batch-plot CFA across layouts and display modes
-#' @description Drop-in replacement for \code{plot_cfa()} - same signature,
-#'   returns a named list of ggplot objects instead of base-graphics recordings.
-#' @param model A fitted lavaan object
-#' @param ... Extra arguments forwarded to \code{plot_cfa_gg()}
-#' @return Named list of ggplot objects (same keys as the original \code{plot_cfa})
+#' @title Plot a CFA model in several layouts
+#' @description Draws the path diagram of a lavaan model in circle, tree and spring layouts, each with the unstandardized estimates, the standardized estimates and the parameter labels.
+#' @param model fitted lavaan model
+#' @param ... other arguments passed to \code{\link{plot_cfa_gg}}
+#' @return named list of ggplot objects, keyed \code{<layout>_<estimates|standard_estimates|parameters_with_equality_constraints>}, such as \code{tree_standard_estimates}; plots that fail are left out
 #' @export
 #' @examples
 #' model_sim <- "LATENT1=~X1+X2+X3
@@ -315,13 +314,13 @@ plot_cfa <- function(model, ...) {
 ##########################################################################################
 # MODEL
 ##########################################################################################
-#' @title Report
+#' @title Report a CFA model
 #' @description Reports a lavaan CFA model: fit indices, R squared, parameters, modification indices and factor scores, with the path diagrams, printed and written to text, PDF and Excel files when \code{file} is given.
 #' @param model lavaan object
-#' @param file output filename
-#' @param w width of pdf file
-#' @param h height of pdf file
-#' @return list with \code{r_squared}, \code{fit_indices}, \code{parameters}, \code{modification_indices}, \code{sample_covariance}, \code{unstandardized_estimates}, \code{standardized_estimates}, \code{group}, \code{predict} (the data with the factor scores) and \code{call}
+#' @param file output filename, without extension
+#' @param w width of the PDF in inches
+#' @param h height of the PDF in inches
+#' @return list with \code{r_squared}, \code{fit_indices}, \code{parameters}, \code{modification_indices}, \code{sample_covariance} (the sample covariance matrix lavaan stores, with columns X1, X2, ... in the order of the observed variables and the groups side by side; with \code{missing = "ML"} it is not the matrix lavaan fits), \code{unstandardized_estimates}, \code{standardized_estimates}, \code{group}, \code{predict} (the data with the factor scores, only for the cases lavaan used, with the items named X1, X2, ... and the rows numbered 1 to n, grouped by group) and \code{call}
 #' @importFrom stats predict
 #' @importFrom lavaan inspect parameterEstimates modificationIndices
 #' @importFrom stringr str_replace_all fixed
@@ -405,47 +404,24 @@ report_cfa <- function(model, file = NULL, w = 10, h = 10) {
 # SIMULATE CFA FROM FROM COEFFICIENTS
 ##########################################################################################
 #' @title Simulate CFA model fit across sample sizes
-#' @description Runs a confirmatory factor analysis (CFA) repeatedly across a
-#'   range of sample sizes and returns fit indices for each. Useful for power
-#'   analysis and sample size planning in SEM.
-#'
-#'   Two workflows are supported:
-#'   \itemize{
-#'     \item \strong{Coefficient-based}: supply \code{model_sim} with fixed
-#'       loadings - data are generated from those population parameters at each
-#'       sample size.
-#'     \item \strong{Correlation-based}: supply \code{df} - data are
-#'       bootstrapped from the observed correlation structure of \code{df} at
-#'       each sample size.
-#'   }
-#'   Iterations run in parallel via \code{future.apply}. Results are written to
-#'   a PDF (scatter plots of fit indices vs. sample size) and an Excel file.
-#'
-#' @param model_sim A \code{lavaan} model string with fixed coefficients (e.g.
-#'   \code{"F =~ 1*x1 + 0.8*x2"}). Used to generate population data. Mutually
-#'   exclusive with \code{df}; supply one or the other.
-#' @param model A \code{lavaan} model string with free coefficients specifying
-#'   the CFA structure to be estimated at each sample size (e.g.
-#'   \code{"F =~ x1 + x2"}).
-#' @param df A data frame of observed data. When supplied, each iteration
-#'   simulates data by sampling from the observed correlation structure.
-#'   Mutually exclusive with \code{model_sim}.
-#' @param minnobs Integer. Smallest sample size to evaluate. Default \code{50}.
-#' @param maxnobs Integer. Largest sample size to evaluate. Default \code{1000}.
-#' @param stepping Integer. Increment between sample sizes. Default \code{10}.
-#' @param file Character. Base name (without extension) for the output PDF and
-#'   Excel files. If \code{NULL} no files are written.
-#' @param w Numeric. Width of the output PDF in inches. Default \code{10}.
-#' @param h Numeric. Height of the output PDF in inches. Default \code{10}.
-#'
-#' @return A list of two elements:
-#'   \itemize{
-#'     \item \code{[[1]]} - a data frame with one row per sample size and one
-#'       column per lavaan fit index (CFI, RMSEA, SRMR, etc.).
-#'     \item \code{[[2]]} - a named list of ggplot scatter plots, one per fit
-#'       index, showing how the index changes with sample size.
-#'   }
-#'
+#' @description Fits a confirmatory factor analysis (CFA) model to one simulated data set for each sample size and returns the fit indices of each fit.
+#' @param model_sim lavaan model string with fixed coefficients, such as \code{"F =~ 1*x1 + 0.8*x2"}, from which the data are generated; give it or \code{df}
+#' @param model lavaan model string with free coefficients, such as \code{"F =~ x1 + x2"}: the CFA model fitted at each sample size
+#' @param df data frame of observed data, from whose means and covariance matrix the data are simulated; give it or \code{model_sim}
+#' @param minnobs smallest sample size
+#' @param maxnobs largest sample size
+#' @param stepping step between sample sizes
+#' @param file output filename, without extension, for the PDF of the plots and the Excel file of the fit indices; when NULL, no files are written
+#' @param w width of the PDF in inches
+#' @param h height of the PDF in inches
+#' @return list of two elements: a data frame with one row per sample size and one column per lavaan fit index (\code{[[1]]}), and a list of ggplot scatter plots of each fit index against the sample size (\code{[[2]]})
+#' @details Each sample size gets one simulated data set and one fit, so the curve of an index against the sample size also shows sampling noise: it is not an average over replications, and no power is computed.
+#' The data are generated in one of two ways:
+#' \itemize{
+#'   \item from \code{model_sim}: \code{lavaan::simulateData()} draws multivariate normal data from its population parameters, with uncorrelated factors unless \code{model_sim} gives their covariances;
+#'   \item from \code{df}: \code{\link{simulate_correlation_from_sample}} draws multivariate normal data with the means and the pairwise covariance matrix of \code{df}. No rows of \code{df} are resampled, so its non-normality is lost.
+#' }
+#' The fits run in parallel through \code{future.apply}, with as many workers as the machine has cores.
 #' @importFrom future plan multisession sequential
 #' @importFrom future.apply future_lapply
 #' @importFrom parallel detectCores
@@ -455,17 +431,22 @@ report_cfa <- function(model, file = NULL, w = 10, h = 10) {
 #' file <- file.path(tempdir(), "report")
 #' model_sim <- "LATENT =~ 1*X1 + 0.5*X2 + 1.5*X3 + 1.5*X4 + X5"
 #' model <- "LATENT =~ X1 + X2 + X3 + X4 + X5"
-#' # Coefficient-based: generate data from known population parameters
+#' # from known population parameters
 #' result <- simulate_cfa_fit(
 #'   model_sim = model_sim, model = model,
 #'   minnobs = 50, maxnobs = 1000, stepping = 100, file = file
 #' )
 #' plot_multiplot(plotlist = result[[2]][1:2], cols = 2)
-#' # Correlation-based: resample from observed data
+#' # from the means and covariance matrix of observed data
 #' df <- lavaan::simulateData(
 #'   model = model_sim, model.type = "cfa",
 #'   return.type = "data.frame", sample.nobs = 1000
 #' )
+#' result <- simulate_cfa_fit(
+#'   model = model, df = df,
+#'   minnobs = 50, maxnobs = 500, stepping = 150
+#' )
+#' result[[1]][, c("observations", "cfi", "rmsea")]
 simulate_cfa_fit <- function(model_sim = NULL, model = NULL, df = NULL, minnobs = 50, maxnobs = 1000, stepping = 10, file = NULL, w = 10, h = 10) {
   sequence <- seq(from = minnobs, to = maxnobs, by = stepping)
   future::plan(future::multisession, workers = parallel::detectCores())
@@ -474,17 +455,17 @@ simulate_cfa_fit <- function(model_sim = NULL, model = NULL, df = NULL, minnobs 
       sim <- lavaan::simulateData(model = model_sim, model.type = "cfa", return.type = "data.frame", sample.nobs = nobs, orthogonal = TRUE)
     }
     if (!is.null(df)) {
-      sim <- rwf::simulate_correlation_from_sample(df, nrows = nobs)
+      sim <- rwf::simulate_correlation_from_sample(cordata = df, nrows = nobs)
     }
     fit <- lavaan::cfa(model, data = sim)
     fit_indices <- data.frame(FIT = lavaan::inspect(fit, "fit"))
     data.frame(observations = nobs, data.frame(t(fit_indices)), row.names = NULL)
   }, future.seed = TRUE))
   future::plan(future::sequential)
-  plot_data <- remove_nc(sim_results, remove_rows = TRUE, aggressive = FALSE, remove_cols = TRUE, remove_zero_variance = TRUE)
+  plot_data <- remove_nc(df = sim_results, remove_rows = TRUE, aggressive = FALSE, remove_cols = TRUE, remove_zero_variance = TRUE)
   combinations <- data.frame(X1 = rep("observations", length(names(plot_data))), X2 = names(plot_data), stringsAsFactors = FALSE)
   plots <- plot_scatterplot(df = plot_data, combinations = combinations)
-  report_dataframe(sim_results, sheet = "simulation", file = file)
+  report_dataframe(df = sim_results, sheet = "simulation", file = file)
   report_pdf(plotlist = plots, w = w, h = h, file = file)
   return(list(sim_results, plots))
 }

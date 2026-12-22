@@ -24,8 +24,9 @@ may be a method name (\code{"Sturges"}, \code{"Scott"}, \code{"FD"}) or a
 positive integer specifying the number of bins. Default is
 \code{"Sturges"}.}
 
-\item{title}{Character string used as the outer plot title and as the PDF
-title. Default is \code{""}.}
+\item{title}{Character string used as the outer plot title and added to the
+PDF file name (\code{file_title.pdf}); it is not the title in the PDF's
+metadata. Default is \code{""}.}
 
 \item{file}{Character string naming the output PDF file (without extension).
 When \code{NULL} (default) no PDF is written.}

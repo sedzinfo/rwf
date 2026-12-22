@@ -10,7 +10,7 @@ decompose_datetime(
   origin = "1970-01-01",
   tz = "GMT",
   extended = FALSE,
-  breaks = c(-1, 5, 13, 16, 20, 23),
+  breaks = c(-1, 5, 11, 13, 17, 23),
   ...
 )
 }
@@ -19,24 +19,24 @@ decompose_datetime(
 
 \item{format}{date time format}
 
-\item{origin}{Starting date. The default is the unix time origin "1970-01-01"}
+\item{origin}{starting date of numeric input; the default is the Unix time origin "1970-01-01"}
 
-\item{tz}{Timezone}
+\item{tz}{time zone in which the parts are given; other date-times are converted to it (default GMT)}
 
-\item{extended}{if TRUE it will display additional day time categories \cr
-WEEKDAY MONTH JULIAN QUARTER DAY_PERIOD}
+\item{extended}{if TRUE, adds the columns QUARTER, MONTH, JULIAN, WEEKDAY and DAY_PERIOD}
 
-\item{breaks}{Numeric vector Breaks define hour of day for classifying into  \cr
-"Night", "Morning", "Noon", "Afternoon", "Evening". \cr
-This argument is used if extended=TRUE}
+\item{breaks}{six break points, in hours, that bound the parts of the day in DAY_PERIOD (Night, Morning, Noon, Afternoon and Evening), used when \code{extended = TRUE}; the default gives Night 0-5, Morning 6-11, Noon 12-13, Afternoon 14-17 and Evening 18-23}
 
 \item{...}{arguments passed to as.POSIXct}
 }
 \value{
-data frame with YEAR, MONTH_NUMERIC and DAY_NUMERIC, HOUR, MINUTE and SECOND when the input has a time, FULL_DATE and, with a time, FULL_TIME; with \code{extended=TRUE}, QUARTER, MONTH, JULIAN, WEEKDAY and DAY_PERIOD come first
+data frame with YEAR, MONTH_NUMERIC and DAY_NUMERIC, HOUR, MINUTE and SECOND when the input has a time, FULL_DATE and, with a time, FULL_TIME; with \code{extended = TRUE}, QUARTER, MONTH, JULIAN (the day of the year, "001" to "366"), WEEKDAY and DAY_PERIOD come first
 }
 \description{
-Splits dates and times into columns for the year, month, day, hour, minute and second, and with \code{extended=TRUE} adds the quarter, month name, Julian day, weekday and part of the day.
+Splits dates and times into columns for the year, month, day, hour, minute and second, and with \code{extended = TRUE} adds the quarter, month name, day of the year, weekday and part of the day.
+}
+\details{
+With \code{extended = TRUE}, hour \eqn{h} gets part of the day \eqn{k} when \eqn{b_k < h \le b_{k+1}}, where \eqn{b_1, \ldots, b_6} are the \code{breaks}, as in \code{cut()}. JULIAN is the day of the year, \code{format(x, "\%j")}, not R's \code{julian()}, which counts days since 1970-01-01.
 }
 \examples{
 # a fixed date and time, so that the output is the same on every run

@@ -37,7 +37,7 @@ Reports a linear model from \code{lm}: fit, coefficients, ANOVA, outliers, the D
 }
 \note{
 \enumerate{
-\item Problematic values for standardized residuals > +-1.96 \cr
+\item Standardized residuals beyond +-1.96 are highlighted, but in a correct model about 5\% of cases lie there, so they are a concern only when many more do; values beyond +-3.29 are outliers (Field et al., 2012) \cr
 \strong{Standardized residuals} are residuals divided by an estimated standard deviation and they can be interpreted as z scores in that:
 \itemize{
   \item 95.00\% of z-scores lie between -1.96 and +1.96
@@ -45,15 +45,15 @@ Reports a linear model from \code{lm}: fit, coefficients, ANOVA, outliers, the D
   \item 99.90\% of z-scores lie between -3.29 and +3.29
   }
 \item \strong{Studentized residuals}: indicate the ability of the model to predict that case. They follow a t distribution.
-\item \strong{DFFITS}: indicate the difference between the adjusted predicted value and the original predicted value.
+\item \strong{DFFITS}: indicate the difference between the adjusted predicted value and the original predicted value, in standard errors.
 Adjusted predicted value for a case refers to the predicted value of that case, when that case is excluded from model fit.
-\item \strong{Cook's distance}: indicates leverage. Problematic values for cook's distance > 1 Cook and Weisberg (1982).
-\item \strong{Hat values}: indicate leverage. Problematic values for Hat values 2 or 3 times the average (k+1)/n.
-The average leverage value is defined as (k+1)/n, k=number of predictors, n=number of participants.
-Leverage values lie between 0 (no influence) and 1 (complete influence over prediction).
+\item \strong{Cook's distance}: measures the influence of a case on the model as a whole: its residual and leverage combined. Values > 1 are a concern (Cook and Weisberg, 1982).
+\item \strong{Hat values}: indicate leverage. Problematic values for Hat values 2 or 3 times the average p/n.
+The average leverage value is p/n, p=number of coefficients (the intercept included), n=number of participants.
+With an intercept, leverage values lie between 1/n (no influence) and 1 (complete influence over prediction).
 \itemize{
-  \item Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2(k+1)/n)
-  \item Stevens (2002) recommends investigating cases with values greater than three times the average (3(k+1)/n)
+  \item Hoaglin and Welsch (1978) recommend investigating cases with values greater than twice the average (2p/n)
+  \item Stevens (2002) recommends investigating cases with values greater than three times the average (3p/n)
   }
 }
 \strong{T-tests}: test the hypothesis that b's are different from 0 \cr

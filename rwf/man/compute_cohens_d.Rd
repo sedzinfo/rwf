@@ -22,7 +22,9 @@ A single numeric value, Cohen's d effect size.
 \description{
 Computes Cohen's d effect size for a two-group comparison as
 abs(mean1 - mean2) / sd_pooled, with
-sd_pooled = sqrt((sd1^2 + sd2^2) / 2). This is the same formula used
+sd_pooled = sqrt((sd1^2 + sd2^2) / 2), the average of the two variances: this is d_av,
+which equals the d with the n-weighted pooled standard deviation only when the groups
+have the same size. This is the same formula used
 inline by report_ttests, extracted here as a standalone, reusable
 function so it can be called on its own.
 }
@@ -45,7 +47,7 @@ compute_cohens_d(
 effectsize::cohens_d(
   bp_before ~ agegrp,
   data = df_blood_pressure[df_blood_pressure$agegrp \%in\% c("30-45", "46-59"), ],
-  pooled_sd = TRUE
+  pooled_sd = FALSE
 )
 }
 \keyword{cohens-d}

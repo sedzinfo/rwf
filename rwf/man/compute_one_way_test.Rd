@@ -24,7 +24,7 @@ uses Welch's F test.}
 A one-row data frame with:
 \itemize{
   \item \code{formula}: model formula used
-  \item \code{method}: "Assuming homoscedasticity" (Fisher) or "Assuming heteroscedasticity" (Welch)
+  \item \code{method}: "Assuming homoscedasticity (Fisher)" or "Not assuming homoscedasticity (Welch)"
   \item \code{ss_effect}, \code{ss_error}: sums of squares between and within groups
   \item \code{ms_effect}, \code{ms_error}: mean squares, \eqn{SS/df}
   \item \code{etasq}: eta-squared, \eqn{SS_{effect}/SS_{total}}

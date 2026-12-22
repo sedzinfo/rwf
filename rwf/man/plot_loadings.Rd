@@ -30,7 +30,7 @@ plot_loadings(
 \item{print_plot}{when TRUE, prints the plots}
 }
 \value{
-list with \code{correlation_loadings}, the correlation heatmap beside the stacked loadings, and \code{plot_barplot}, the loadings of each factor, returned invisibly
+list with \code{correlation_loadings}, the correlation heatmap beside the absolute loadings stacked across factors (their sum is neither a loading nor a communality), and \code{plot_barplot}, the loadings of each factor, returned invisibly
 }
 \description{
 Plots the loadings of a psych EFA model as bar charts, next to a heatmap of the correlation matrix.

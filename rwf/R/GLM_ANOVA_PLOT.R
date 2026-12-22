@@ -97,7 +97,7 @@ plot_oneway <- function(df, dv, iv, base_size = 20, type = "se", order_factor = 
       }
       if (type == "ci") {
         means_plot <- means_plot + geom_errorbar(aes(ymin = tempdata[, 3] - ci, ymax = tempdata[, 3] + ci), width = .1) +
-          labs(caption = paste("Bars are confidence intervals", note))
+          labs(caption = paste("Bars are 95% confidence intervals of the mean", note))
       }
       if (type == "sd") {
         means_plot <- means_plot + geom_errorbar(aes(ymin = tempdata[, 3] - sd, ymax = tempdata[, 3] + sd), width = .1) +
@@ -152,7 +152,8 @@ plot_oneway <- function(df, dv, iv, base_size = 20, type = "se", order_factor = 
 # PLOT TWO WAY INTERACTION
 ##########################################################################################
 #' @title Plot two-way interaction graphs for all IV pairs and DV combinations
-#' @description For every unique pair of independent variables (IV1 x IV2) and
+#' @description For every ordered pair of independent variables (IV1 x IV2, so each pair is
+#'   plotted twice, once with each variable on the x-axis) and
 #'   every dependent variable (DV), produces a line-and-point interaction plot
 #'   with group means on the y-axis. IV1 levels appear on the x-axis (flipped)
 #'   and IV2 levels are represented by color and line group. Optional error
@@ -247,7 +248,7 @@ plot_interaction <- function(df, dv, iv, base_size = 20, type = "se", order_fact
       if (type == "ci") {
         interactions_plot <- interactions_plot +
           geom_errorbar(aes(ymin = tempdata[, cors] - ci, ymax = tempdata[, cors] + ci), width = .1, position = position_dodge(0.1)) +
-          labs(caption = paste("Bars are confidence intervals", note))
+          labs(caption = paste("Bars are 95% confidence intervals of the mean", note))
       }
       if (type == "sd") {
         interactions_plot <- interactions_plot +
@@ -307,6 +308,8 @@ plot_interaction <- function(df, dv, iv, base_size = 20, type = "se", order_fact
 #'   variable (DV), fits a linear model and produces a 6-panel diagnostic plot
 #'   via \code{ggfortify::autoplot}: Residuals vs Fitted, Normal Q-Q, Scale-Location,
 #'   Cook's Distance, Residuals vs Leverage, and Cook's Distance vs Leverage.
+#'   Rows with a missing value in the pair are left out, and so are groups with one
+#'   observation, whose variance cannot be estimated; the caption names those groups.
 #'   \strong{Interpretation:}
 #'   \itemize{
 #'     \item \emph{Residuals vs Fitted} — points should be randomly scattered
@@ -344,13 +347,15 @@ plot_oneway_diagnostics <- function(df, dv, iv, base_size = 10) {
     factors <- combinations$iv[i]
     cors <- combinations$dv[i]
     tempdata <- df[complete.cases(df[, c(cors, factors)]), ]
+    # groups with one observation are left out; the caption names them
+    single <- names(table(tempdata[, factors]))[table(tempdata[, factors]) == 1]
     tempdata <- tempdata[tempdata[, factors] %in% names(table(tempdata[, factors]))[table(tempdata[, factors]) > 1], ]
     tempdata[, factors] <- factor(tempdata[, factors])
     if (length(unique(tempdata[, factors])) > 1) {
       form <- stats::formula(paste0(cors, "~", factors))
       model <- stats::lm(form, data = tempdata)
       autoplot(model, which = 1:6, ncol = 2, label.size = 3) +
-        labs(caption = paste0(deparse(model$terms), "\nobservations=", nrow(model$model))) +
+        labs(caption = paste0(deparse(model$terms), "\nobservations=", nrow(model$model), if (length(single) > 0) paste0("\nleft out, one observation: ", paste(single, collapse = ", ")))) +
         theme_bw(base_size = base_size) +
         theme(axis.text.x = element_text(angle = 45, hjust = 1))
     }

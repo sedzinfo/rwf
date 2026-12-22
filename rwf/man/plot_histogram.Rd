@@ -30,7 +30,8 @@ dropped.}
 
 \item{xlims}{Length-2 numeric vector setting the x-axis limits, e.g.
 \code{c(0, 50)}. When \code{NULL} (default) limits are determined
-automatically.}
+automatically. Values outside the limits are dropped from the bars, but the
+caption still counts them.}
 
 \item{fill}{Fill color of the histogram bars. Default is \code{"gray25"}.}
 
@@ -48,7 +49,7 @@ A named list of \code{ggplot} objects, one per numeric column.
 \description{
 Produces one \code{ggplot} histogram per numeric column of
   \code{df}. Each plot caption shows the observation count, mean, SD, and
-  median of the column. A progress bar is printed to the console.
+  median of the column. A progress bar is printed to the console when \code{pb = TRUE}.
 }
 \examples{
 vector <- generate_missing(rnorm(50), missing = 10)

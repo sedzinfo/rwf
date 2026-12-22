@@ -95,11 +95,20 @@ two groups are skipped.
 The Bonferroni adjustment divides 0.05 by the number of combinations of
 \code{dv} and \code{iv}; \code{significant} compares each p-value with that
 critical value. The post hoc p-values are already adjusted for the pairs within
-each combination.
+each combination. The post hoc \code{t} is the absolute difference of the two
+means divided by its standard error, so it does not show which mean is larger.
+In Excel, p-values below 0.05 are red before the Bonferroni adjustment; the column
+\code{significant} uses the adjusted critical value.
 
-Levene's test uses the deviations from the group means. Bartlett's test is more
-powerful when the data are normal but sensitive to non-normality. A significant
-result in either suggests unequal variances.
+On the Welch sheet, \code{ss_effect} and \code{ss_error} are not sums of squares
+but the mean squares of Welch's F times their degrees of freedom, and the effect
+sizes are computed from them. The Descriptives sheet lists every group, also
+those with one observation that the tests leave out.
+
+Levene's test uses the deviations from the group means (\code{center = mean}), so
+with skewed data it finds unequal variances more often than it should. Bartlett's
+test is more powerful when the data are normal but gives even more false alarms
+when they are not. A significant result in either suggests unequal variances.
 
 Which test to read:
 \itemize{

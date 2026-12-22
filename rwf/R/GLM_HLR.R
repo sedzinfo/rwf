@@ -1,24 +1,26 @@
 ##########################################################################################
 # REPORT HLR
 ##########################################################################################
-#' @title Report HLR
+#' @title Report multilevel model comparisons
 #' @description Compares nested multilevel models of each outcome with likelihood-ratio tests: intercept only, random intercept, random intercept with the predictor and, when it can be fitted, random slope.
-#' @param df dataframe
-#' @param corlist Numeric outcome index
-#' @param factorlist Numeric predictor index
-#' @param predictor Character predictor name
-#' @param random_effect Character random effect name
-#' @param file Character file
-#' @param sheet Character sheet
+#' @param df data frame
+#' @param corlist column numbers of the outcomes
+#' @param factorlist column numbers of other columns whose missing values drop a row, such as the random effect; these columns are in no model
+#' @param predictor name of the fixed predictor, which also gets the random slope
+#' @param random_effect name of the grouping column of the random intercept and slope
+#' @param file output filename, without extension
+#' @param sheet name of the Excel sheet
 #' @return data frame with one row per model and outcome: the outcome, the model, its fixed and random formulas, and the \code{anova} comparison (AIC, BIC, log likelihood, likelihood ratio and p value)
+#' @details Each model is compared with the one above it by the likelihood-ratio test \eqn{L = 2(\ell_1 - \ell_0)}{L = 2 (logLik1 - logLik0)}, with its p value from \eqn{\chi^2}{chi2} with df the difference in the number of parameters. The rows that add the random intercept or the random slope test a variance at its boundary of 0, so their p value is too large (conservative): under the null hypothesis L follows \deqn{\frac{1}{2}\chi^2_{df-1} + \frac{1}{2}\chi^2_{df}}{0.5 chi2(df - 1) + 0.5 chi2(df)} so the right p value is half the printed one when one variance is added (Self & Liang, 1987).
+#' @references Self, S. G., & Liang, K.-Y. (1987). Asymptotic properties of maximum likelihood estimators and likelihood ratio tests under nonstandard conditions. Journal of the American Statistical Association, 82(398), 605-610.
 #' @importFrom nlme gls
 #' @importFrom nlme lme
 #' @importFrom plyr rbind.fill
 #' @export
 #' @examples
 #' report_hlr(
-#'   df = infert, corlist = 8, factorlist = 1,
-#'   predictor = "case", random_effect = "case"
+#'   df = lme4::sleepstudy, corlist = 1, factorlist = 3,
+#'   predictor = "Days", random_effect = "Subject"
 #' )
 report_hlr <- function(df, corlist, factorlist, predictor, random_effect, file = NULL, sheet = "report") {
   fbaseline <- fpredictor <- frandom_intercept <- frandom_slope <- anova <- NULL
@@ -58,6 +60,6 @@ report_hlr <- function(df, corlist, factorlist, predictor, random_effect, file =
     anova_comparisons <- plyr::rbind.fill(anova_comparisons, data.frame(dv = dv, model = row.names(aor), aor))
   }
   # close(pb)
-  report_dataframe(anova_comparisons, sheet = sheet, file = file, type = "critical_value", critical = list(p.value = "<0.05"))
+  report_dataframe(anova_comparisons, sheet = sheet, file = file, type = "critical_value", critical = list(p.value = "<0.05"), comment = list(p.value = "Likelihood-ratio test against the model above. The random intercept and random slope rows test a variance at its boundary of 0, so their p value is too large: the mixture 0.5 P(chi2(df - 1) > L.Ratio) + 0.5 P(chi2(df) > L.Ratio) is right, half the p value when one variance is added"))
   return(anova_comparisons)
 }

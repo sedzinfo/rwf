@@ -35,24 +35,29 @@ dependent-independent variable combination. Returned columns mean:
   \item level2: Second group level being compared.
   \item n1: Sample size in level1.
   \item n2: Sample size in level2.
-  \item W: Wilcoxon test statistic from wilcox.test.
+  \item W: Wilcoxon rank sum statistic from wilcox.test: the Mann-Whitney U of
+  level1, the number of pairs in which the level1 value is larger (ties count half).
   \item p: p-value from wilcox.test.
-  \item CI_l: Lower confidence interval bound from wilcox.test.
-  \item CI_u: Upper confidence interval bound from wilcox.test.
+  \item CI_l: Lower bound of the confidence interval of the Hodges-Lehmann location
+  shift from wilcox.test (the median of the differences between level1 and level2
+  values), not of a mean difference. With the exact test its level can differ from
+  conf.level, and neither the level nor the estimate is in the table.
+  \item CI_u: Upper bound of the same interval.
   \item alternative: Alternative hypothesis used by wilcox.test.
   \item method: Test label from wilcox.test.
   \item mean1: Mean of the dependent variable in level1.
   \item mean2: Mean of the dependent variable in level2.
   \item sd1: Standard deviation in level1.
   \item sd2: Standard deviation in level2.
-  \item sd_pooled: Pooled standard deviation,
-  sqrt((sd1^2 + sd2^2) / 2).
-  \item d: Cohen d effect size, abs(mean2 - mean1) / sd_pooled.
+  \item sd_pooled: Average standard deviation,
+  sqrt((sd1^2 + sd2^2) / 2); the pooled standard deviation only when n1 = n2.
+  \item d: Cohen's d_av, abs(mean2 - mean1) / sd_pooled.
   \item r: Wilcoxon effect size from compute_wilcoxon_effect_size.
   \item k_squared[bartlett]: Bartlett test statistic for equal variances.
   \item df[bartlett]: Degrees of freedom of Bartlett test.
   \item p[bartlett]: p-value of Bartlett test.
-  Small values suggest heteroscedasticity.
+  Small values suggest unequal variances, but the test assumes normal data:
+  with skewed or heavy-tailed data it is often small when the variances are equal.
   \item bonferroni_p: Bonferroni-adjusted alpha threshold computed for the
   number of tests in the output table.
   \item significant: Logical-like character flag (TRUE / FALSE) indicating

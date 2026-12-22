@@ -73,7 +73,9 @@ list with
       added with the suffix \code{[L]}, Mauchly's test with \code{[M]}, and the sphericity corrections as
       \code{GGe}, \code{p[GG]}, \code{HFe} and \code{p[HF]}}
     \item{omnibus_effect_size}{for every term, from \code{sjstats::anova_stats()}, the eta squared, partial eta
-      squared, omega squared, partial omega squared, epsilon squared, Cohen's f and power}
+      squared, omega squared, partial omega squared, epsilon squared, Cohen's f, observed power (the power at
+      the effect size found), and the F (\code{statistic}) and p value (\code{p.value}) of the sequential
+      (Type I) test without the HC3 correction}
     \item{post_hoc}{pairwise comparisons for every main effect and interaction, with the estimate, standard
       error, degrees of freedom, t ratio and p value}
     \item{object}{the output of \code{ez::ezANOVA()} for every dependent variable, with the \code{aov} model and
@@ -97,8 +99,9 @@ In simple terms, the ANOVA tests whether the means differ across the levels of s
 
   Assumption tests:
   \itemize{
-    \item Levene's test (between-subjects designs): a significant result means that the variances differ across
-      groups.
+    \item Levene's test (between-subjects designs), as \code{ez::ezANOVA()} computes it: centered on the
+      medians (the Brown-Forsythe test), one test across all cells of the between-subjects factors, repeated
+      on every row of the table. A significant result means that the variances differ across the cells.
     \item Mauchly's test (within-subjects factors with more than two levels): a significant result means that
       sphericity is violated; then use the Greenhouse-Geisser (\code{p[GG]}) or Huynh-Feldt (\code{p[HF]})
       corrected p values.

@@ -77,8 +77,10 @@
 #'       and upper limits and confidence level, RMS, CFI, TLI); unstandardized
 #'       and standardized (Model 4 loadings); unstandardized_RI,
 #'       standardized_RI, RI_u and RI_s (Model 5 loadings and random intercept
-#'       loadings); index_cfa with fit_CFA and fit_CFA_RI (CFA fit of Models 4
-#'       and 5: RMSEA with its limits, SRMR, CFI, TLI). A dimension with fewer
+#'       loadings, with RI_u fixed to 1); index_cfa with fit_CFA and fit_CFA_RI
+#'       (CFA fit of Models 4 and 5: RMSEA with the limits of its 90\% confidence
+#'       interval, SRMR, CFI, TLI). The column n numbers the rows within each
+#'       dimension: it is not a sample size. A dimension with fewer
 #'       than 7 items gets extra rows (without a variable) for the EFA fit
 #'       indices.}
 #'     \item{cfa_scores}{Factor scores of Model 4
@@ -421,8 +423,9 @@ compute_efa_cfa <- function(dimensions, df_response, filename = "efa_cfa_models.
   row.names(efa_cfa_models) <- NULL
 
   comment <- list(
-    dimension = "",
-    variable = "",
+    n = "row number of the item within its dimension, then of the extra fit rows: not a sample size",
+    dimension = "dimension of the item",
+    variable = "item",
     F1 = "Model 1: Factor Loadings for EFA One Factor Model",
     S2F1 = "Model 2: Factor Loadings\nStructure Matrix (item-factor correlations after rotation)\nfor EFA Two Factor Model 1st Factor",
     S2F2 = "Model 2: Factor Loadings\nStructure Matrix (item-factor correlations after rotation)\nfor EFA Two Factor Model 2nd Factor",
@@ -442,9 +445,9 @@ compute_efa_cfa <- function(dimensions, df_response, filename = "efa_cfa_models.
     unstandardized = "Model 4: Unstandardized Factor Loadings for CFA 1 Factor Model",
     standardized_RI = "Model 5: Standardized Factor Loadings for CFA 1 Factor Random Intercept Model",
     unstandardized_RI = "Model 5: Unstandardized Factor Loadings for CFA 1 Factor Random Intercept Model",
-    RI_u = "Model 5: Random Intercept Parameter Unstandardized",
-    RI_s = "Model 5: Random Intercept Parameter Standardized",
-    index_cfa = "Fit Index for CFA Models",
+    RI_u = "Model 5: loading of the item on the random intercept factor, unstandardized: fixed to 1",
+    RI_s = "Model 5: loading of the item on the random intercept factor, standardized. Check that the solution is proper: a negative random intercept variance (lavaan::lavInspect(model, \"post.check\") FALSE) or a standardized loading above 1 makes Model 5 invalid, however good its fit",
+    index_cfa = "Fit Index for CFA Models: RMSEA with the limits of its 90% confidence interval (lavaan's default), SRMR, CFI and TLI",
     fit_CFA = "Model 4: Fit Index Value",
     fit_CFA_RI = "Model 5: Fit Index Value"
   )
@@ -496,7 +499,7 @@ compute_efa_cfa <- function(dimensions, df_response, filename = "efa_cfa_models.
     excel_critical_value(df = df_coef_cfa_all, workbook = wb, sheet = "CFA_Coefficients", numFmt = "#0.00")
   }
   if (nrow(df_coef_cfa_all_ri) > 0) {
-    excel_critical_value(df = df_coef_cfa_all_ri, workbook = wb, sheet = "CFA_RI_Coefficients", numFmt = "#0.00")
+    excel_critical_value(df = df_coef_cfa_all_ri, workbook = wb, sheet = "CFA_RI_Coefficients", comment = list(ri.x = "loading of the item on the random intercept factor, unstandardized: fixed to 1", ri.y = "loading of the item on the random intercept factor, standardized"), numFmt = "#0.00")
   }
   excel_matrix(cor_used_items, wb, sheet = "used_items", comment = NULL, conditional_formatting = TRUE, diagonal = FALSE)
   if (nrow(mtrc) > 0) {

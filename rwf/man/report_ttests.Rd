@@ -37,22 +37,24 @@ dependent-independent variable combination. Returned columns mean:
   \item t: t statistic from t.test.
   \item df: Degrees of freedom for the t statistic.
   \item p: p-value from t.test.
-  \item CI_l: Lower confidence interval bound for the mean difference.
-  \item CI_u: Upper confidence interval bound for the mean difference.
+  \item CI_l: Lower bound of the confidence interval of mean1 - mean2 (level 1 minus
+  level 2), at conf.level (95\% unless given in ...); -Inf when alternative is "less".
+  \item CI_u: Upper bound of the same interval; Inf when alternative is "greater".
   \item alternative: Alternative hypothesis used by t.test.
   \item method: Test label from t.test (for example Welch Two Sample t-test).
   \item mean1: Mean of the dependent variable in level1.
   \item mean2: Mean of the dependent variable in level2.
   \item sd1: Standard deviation in level1.
   \item sd2: Standard deviation in level2.
-  \item sd_pooled: Pooled standard deviation,
-  sqrt((sd1^2 + sd2^2) / 2).
-  \item d: Cohen d effect size, abs(mean2 - mean1) / sd_pooled.
+  \item sd_pooled: Average standard deviation,
+  sqrt((sd1^2 + sd2^2) / 2); the pooled standard deviation only when n1 = n2.
+  \item d: Cohen's d_av, abs(mean2 - mean1) / sd_pooled.
   \item r: Effect-size r derived from d using the function formula.
   \item k_squared[bartlett]: Bartlett test statistic for equal variances.
   \item df[bartlett]: Degrees of freedom of Bartlett test.
   \item p[bartlett]: p-value of Bartlett test.
-  Small values suggest heteroscedasticity.
+  Small values suggest unequal variances, but the test assumes normal data:
+  with skewed or heavy-tailed data it is often small when the variances are equal.
   \item bonferroni_p: Bonferroni-adjusted alpha threshold computed for the
   number of tests in the output table.
   \item significant: Logical-like character flag (TRUE / FALSE) indicating
@@ -119,10 +121,10 @@ report_ttests(
   var.equal = TRUE,
   file = file.path(tempdir(), "ttest")
 )
-effectsize::cohens_d(bp_before ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
-effectsize::cohens_d(bp_after ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
-effectsize::hedges_g(bp_before ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
-effectsize::hedges_g(bp_after ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
+effectsize::cohens_d(bp_before ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
+effectsize::cohens_d(bp_after ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
+effectsize::hedges_g(bp_before ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
+effectsize::hedges_g(bp_after ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
 report_ttests(
   df = df_blood_pressure,
   dv = which("bp_before" == names(df_blood_pressure)),

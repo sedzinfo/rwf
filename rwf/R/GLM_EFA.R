@@ -10,7 +10,7 @@
 #' @param color three colors: negative values, zero and positive values
 #' @param sort when TRUE, sorts the items as \code{psych::fa.sort} does
 #' @param print_plot when TRUE, prints the plots
-#' @return list with \code{correlation_loadings}, the correlation heatmap beside the stacked loadings, and \code{plot_barplot}, the loadings of each factor, returned invisibly
+#' @return list with \code{correlation_loadings}, the correlation heatmap beside the absolute loadings stacked across factors (their sum is neither a loading nor a communality), and \code{plot_barplot}, the loadings of each factor, returned invisibly
 #' @importFrom ggplot2 ggplot aes geom_tile scale_fill_gradient2 geom_text labs theme_bw theme element_blank element_text geom_bar coord_flip facet_wrap lims xlim
 #' @importFrom reshape2 melt
 #' @importFrom ggpubr ggarrange
@@ -102,7 +102,7 @@ plot_loadings <- function(model, matrix_type = NULL, title = "", base_size = 10,
   stacked_loadings <- ggplot2::ggplot(loadings, ggplot2::aes(variable, abs(loading), fill = factor_name)) +
     ggplot2::geom_bar(stat = "identity") +
     ggplot2::coord_flip() +
-    ggplot2::labs(y = "Loading", fill = "Factor", title = paste(str_proper(x = matrix_type), "Matrix Loadings")) +
+    ggplot2::labs(y = "Loading", fill = "Factor", title = paste(str_proper(x = matrix_type), "Matrix: absolute loadings, stacked across factors")) +
     # scale_fill_manual(values=sample(palette_color_complementary,ncolours/4))+
     ggplot2::theme_bw(base_size = base_size) +
     # lims(y=c(0,1))+
@@ -469,7 +469,7 @@ compute_item_checks <- function(model, cut = NULL, residual_cut = 0.05) {
 #' With \eqn{k} items, their correlation matrix \eqn{R} after reversal, taken from the matrix the model analyzed (polychoric when the model is), and their pattern loadings \eqn{\lambda_i} on the factor,
 #' \deqn{\alpha = \frac{k}{k - 1}\left(1 - \frac{k}{\mathbf{1}'R\mathbf{1}}\right), \quad \omega = \frac{(\sum_i |\lambda_i|)^2}{\mathbf{1}'R\mathbf{1}}}
 #' where \eqn{\mathbf{1}'R\mathbf{1}} is the variance of the sum of the standardized items.
-#' Omega is the share of that variance due to the factor (McDonald, 1999); alpha equals omega only when all loadings are equal.
+#' Omega is the share of that variance due to this factor alone, from the pattern loadings of the whole model (after McDonald, 1999). It is not McDonald's omega total of the items: with correlated factors or cross-loadings, part of the variance the items share comes through the other factors, so omega can fall below alpha. \code{psych::omega(m = r, nfactors = 1)} on the correlations \code{r} of a factor's items gives their omega total.
 #' Both are NA for factors with fewer than 2 items. Values of .70 or more are usually acceptable for research (Nunnally & Bernstein, 1994).
 #' @references McDonald, R. P. (1999). Test theory: A unified treatment. Lawrence Erlbaum.
 #'
@@ -629,7 +629,7 @@ report_efa <- function(model, df, file = NULL, w = 10, h = 5, cut = 0, base_size
     ),
     loading_critical_values = list(
       sample = "sample size",
-      critical_loading = "smallest loading that is significant at alpha = .05 with power .80 for this sample size (Hair et al., 2010)"
+      critical_loading = "smallest loading that is significant at alpha = .05 with power .80 for this sample size (Hair et al., 2010). The table starts at 50 cases: for fewer, the reports use .75 as a floor, and the loading needed is higher"
     ),
     determinant = list(
       determinant = "determinant of the correlation matrix the model analyzed (observed in the r sheet). It should be above 0.00001: lower values indicate multicollinearity, and calculations on such a matrix are unstable",
@@ -672,7 +672,7 @@ report_efa <- function(model, df, file = NULL, w = 10, h = 5, cut = 0, base_size
       factor = "factor",
       items = "number of items assigned to the factor: those whose largest absolute pattern loading is on it and reaches the salient loading cut of the item checks sheet",
       alpha = "standardized Cronbach's alpha of the items, with items that load negatively reversed: k / (k - 1) * (1 - k / SUM R), with R the correlations of the items. Empty with fewer than 2 items; .70 or more is usually acceptable for research (Nunnally & Bernstein, 1994). From polychoric correlations it is ordinal alpha",
-      omega = "omega of the items: (SUM |loading|)^2 / SUM R, the share of the variance of their sum due to the factor (McDonald, 1999). Alpha falls below omega when the loadings differ",
+      omega = "omega of the items: (SUM |loading|)^2 / SUM R, the share of the variance of their sum due to this factor alone, from the pattern loadings of the model. It is not McDonald's omega total: with correlated factors or cross-loadings, part of the shared variance comes through the other factors, so it can fall below alpha. Values below .70 are flagged red, as for alpha",
       item_names = "the items assigned to the factor"
     ),
     score_adequacy = list(
@@ -698,9 +698,10 @@ report_efa <- function(model, df, file = NULL, w = 10, h = 5, cut = 0, base_size
     residual_pairs = "item pairs whose absolute residual correlation is above 0.05 (counted in the sheet residual stats), largest first",
     factor_correlations = "correlations between the factors (Phi) after the oblique rotation. Read the pattern loadings with them: the higher the correlations, the more the pattern and structure loadings differ. Correlations below .32 (less than 10% shared variance) suggest that an orthogonal rotation would do (Tabachnick & Fidell, 2013); correlations above .85 suggest that two factors may not be distinct (Kline, 2016)"
   )
-  instruction_kaiser <- "Kaiser's criterion is accurate for fewer than 30 variables and communalities greater than .7 or when the sample size exceeds 250 and average communality is greater than .6\n The eigenvalues associated with each factor represent the variance explained by that particular linear component\n Histogram of residuals may show outliers or a bad model fit it may also indicate that we may have to remove items\n"
+  instruction_kaiser <- "Eigenvalues: the variance that each principal component explains. Kaiser's criterion keeps the components above 1; it is accurate for fewer than 30 variables with communalities above .7, or when the sample size exceeds 250 and the average communality is above .6"
+  instruction_residuals <- "The histogram of the residuals (plot_residual_histogram) may show outliers or a bad model fit, and items that may have to be removed"
   instruction_loadings <- "Pattern loadings: the unique effect of each factor on the item, with the other factors held constant (regression weights). Use them to assign items to factors.\nStructure loadings: the correlation between each item and each factor (pattern loadings multiplied by the factor correlations).\nBoth come after rotation. With uncorrelated factors (e.g. varimax) they are identical."
-  instruction_communalities <- "h2: Communality, Communality is the proportion of common variance within a variable"
+  instruction_communalities <- "h2: communality, the proportion of common variance within a variable: the share of its variance that the common factors explain"
   instruction_loading_critical_values <- data.frame(
     sample = c(50, 60, 70, 85, 100, 120, 150, 200, 250, 350),
     critical_loading = c(.75, .70, .65, .60, .55, .50, .45, .40, .35, .30)
@@ -768,6 +769,8 @@ report_efa <- function(model, df, file = NULL, w = 10, h = 5, cut = 0, base_size
       " (the cut argument)"
     } else if (is.na(n)) {
       " (the sample size is unknown, so a common rule of thumb)"
+    } else if (n < 50) {
+      paste0(" (N = ", n, " is below the 50 cases where the table of Hair et al., 2010, starts: their .75, as a floor; the loading needed is higher)")
     } else {
       paste0(" (the critical loading of Hair et al., 2010, for N = ", n, ")")
     }
@@ -910,7 +913,7 @@ report_efa <- function(model, df, file = NULL, w = 10, h = 5, cut = 0, base_size
       excel_matrix(df = model$np.obs, workbook = wb, sheet = "n", title = title$n, conditional_formatting = TRUE, numFmt = "#0.00")
     }
     excel_matrix(df = sample_size, workbook = wb, sheet = "sample size", comment = comment$sample_size, conditional_formatting = FALSE)
-    excel_matrix(df = residual_stats, workbook = wb, sheet = "residual stats", comment = comment$residual_stats, conditional_formatting = FALSE)
+    excel_matrix(df = residual_stats, workbook = wb, sheet = "residual stats", title = instruction_residuals, comment = comment$residual_stats, conditional_formatting = FALSE)
     excel_critical_value(df = checks$residual_pairs, workbook = wb, sheet = "residual pairs", title = title$residual_pairs, comment = comment$residual_pairs, critical = list(residual = c(">0.1", "<-0.1")))
     excel_critical_value(df = fit_index, workbook = wb, sheet = "fit_index", comment = comment$fit_index)
 
@@ -939,8 +942,8 @@ report_efa <- function(model, df, file = NULL, w = 10, h = 5, cut = 0, base_size
     excel_critical_value(df = bartlett_test, workbook = wb, sheet = "bartlett test", comment = comment$bartlett_test)
     excel_critical_value(df = kmo_test, workbook = wb, sheet = "msa", comment = comment$msa)
 
-    excel_matrix(df = model_communality, workbook = wb, sheet = "communalities", title = instruction_kaiser, comment = comment$communalities, conditional_formatting = FALSE)
-    excel_matrix(df = eigenvalues, workbook = wb, sheet = "eigenvalues", comment = comment$eigenvalues, conditional_formatting = FALSE)
+    excel_matrix(df = model_communality, workbook = wb, sheet = "communalities", title = instruction_communalities, comment = comment$communalities, conditional_formatting = FALSE)
+    excel_matrix(df = eigenvalues, workbook = wb, sheet = "eigenvalues", title = instruction_kaiser, comment = comment$eigenvalues, conditional_formatting = FALSE)
     if (scores && !is.null(model$scores)) {
       excel_matrix(df = model$scores, workbook = wb, sheet = "scores", title = title$scores, conditional_formatting = FALSE)
     }

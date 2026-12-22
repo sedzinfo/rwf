@@ -2,20 +2,23 @@
 % Please edit documentation in R/GLM_LDA.R
 \name{report_lda}
 \alias{report_lda}
-\title{Report for MASS::lda}
+\title{Report a linear discriminant analysis}
 \usage{
 report_lda(model, file = NULL)
 }
 \arguments{
 \item{model}{object from MASS::lda}
 
-\item{file}{output filename}
+\item{file}{output filename, without extension}
 }
 \value{
-list with \code{prior_counts}, \code{means}, \code{coefficients}, \code{terms}, \code{model_description}, \code{cmatrix} (from \code{confusion_matrix_percent}) and \code{call}
+list with \code{prior_counts}, \code{means}, \code{coefficients}, \code{terms}, \code{model_description} (the number of observations and, in \code{SDV}, the singular value of each linear discriminant), \code{cmatrix} (from \code{confusion_matrix_percent}) and \code{call}
 }
 \description{
-Reports a linear discriminant analysis from \code{MASS::lda}: priors, group means, coefficients and the confusion matrix of its predictions, and writes them to an Excel file when \code{file} is given.
+Reports a linear discriminant analysis from \code{MASS::lda}: priors, group means, coefficients and the confusion matrix of its predictions on the training data (resubstitution, so its accuracy is optimistic), and writes them to an Excel file when \code{file} is given.
+}
+\details{
+\code{SDV} holds the singular values \eqn{d_j}{d_j} of \code{MASS::lda}, not standard deviations: \eqn{d_j}{d_j} is the ratio of the between-group to the within-group standard deviation on linear discriminant j. The proportion of trace that \code{print(model)} shows is \deqn{\frac{d_j^2}{\sum_k d_k^2}}{d_j^2 / sum_k d_k^2}
 }
 \examples{
 model <- MASS::lda(case ~ ., data = infert)

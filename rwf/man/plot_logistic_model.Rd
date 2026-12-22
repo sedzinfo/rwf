@@ -7,7 +7,7 @@
 plot_logistic_model(df, outcome = "outcome", title = "", base_size = 10)
 }
 \arguments{
-\item{df}{dataframe with predictor and outcome outcome should be last}
+\item{df}{dataframe with the predictors and the outcome, which is found by its name}
 
 \item{outcome}{name of outcome variable}
 
