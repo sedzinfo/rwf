@@ -944,7 +944,11 @@ report_factorial_anova <- function(df, dv, wid, within = NULL, within_full = NUL
   on.exit(options(old_options), add = TRUE)
   result <- emf <- list()
   post_hoc <- omnibus <- omnibus_effect_size <- data.frame()
-  column_design <- unique(c(wid, within, within_full, between, within_covariates, between_covariates))
+  # numeric covariates stay numbers, so that ez fits them as linear effects; the other columns of
+  # the design become factors, and the data are averaged per participant and cell
+  covariates <- c(within_covariates, between_covariates)
+  numeric_covariates <- Filter(function(name) is.numeric(df[[name]]), covariates)
+  column_design <- unique(c(wid, within, within_full, between, diff, setdiff(covariates, numeric_covariates)))
   testdata[, column_design] <- lapply(testdata[, column_design], as.factor)
 
   testdata <- plyr::ddply(testdata, column_design, plyr::numcolwise(mean, na.rm = TRUE))
@@ -1004,13 +1008,15 @@ report_factorial_anova <- function(df, dv, wid, within = NULL, within_full = NUL
     ez$effect_size <- data.frame(dv = dependent, sjstats::anova_stats(ez$aov), check.names = FALSE)
     omnibus <- plyr::rbind.fill(omnibus, result_omnibus)
     omnibus_effect_size <- plyr::rbind.fill(omnibus_effect_size, ez$effect_size)
-    iv <- unique(c(within, within_full, between))
-    for (i in 1:length(iv)) {
-      emf[[i]] <- combn(iv, i)
+    # the factors of the aov model: ez averages over the factors that are only in within_full and
+    # collapses the diff factor
+    iv <- unique(c(within, between))
+    for (i in seq_along(iv)) {
+      emf[[i]] <- utils::combn(iv, i)
     }
     for (cf in emf) {
-      for (rcf in 1:ncol(cf)) {
-        means <- emmeans::emmeans(ez$aov, formula(paste("~", paste(as.character(cf[, rcf]), collapse = "*"))))
+      for (rcf in seq_len(ncol(cf))) {
+        means <- emmeans::emmeans(ez$aov, stats::formula(paste("~", paste(as.character(cf[, rcf]), collapse = "*"))))
         paired_comparison <- data.frame(dv = dependent, graphics::pairs(means), check.names = FALSE)
         post_hoc <- plyr::rbind.fill(post_hoc, paired_comparison)
       }
@@ -1029,28 +1035,30 @@ report_factorial_anova <- function(df, dv, wid, within = NULL, within_full = NUL
     if (file.exists(filename)) file.remove(filename)
     wb <- openxlsx::createWorkbook()
     if (length(omnibus$"p[GG]") > 0) {
-      excel_critical_value(omnibus,
+      excel_critical_value(
+        df = omnibus,
         workbook = wb, sheet = "ANOVA within", numFmt = "#0.00", title = paste("Sum of Squares type:", type),
         critical = list(p = "<0.05", "p[M]" = "<0.05", "p[GG]" = "<0.05", "p[HF]" = "<0.05"),
         comment = comment
       )
     }
     if (length(omnibus$"p[L]") > 0) {
-      excel_critical_value(omnibus,
+      excel_critical_value(
+        df = omnibus,
         workbook = wb, sheet = "ANOVA between", numFmt = "#0.00", title = paste("Sum of Squares type:", type),
         critical = list(p = "<0.05", "p[L]" = "<0.05"),
         comment = comment
       )
     }
     if (length(omnibus$"p[L]") == 0 & length(omnibus$"p[GG]") == 0) {
-      excel_critical_value(omnibus, workbook = wb, sheet = "ANOVA", critical = list(p = "<0.05"), numFmt = "#0.00", title = paste("Sum of Squares type:", type), comment = comment)
+      excel_critical_value(df = omnibus, workbook = wb, sheet = "ANOVA", critical = list(p = "<0.05"), numFmt = "#0.00", title = paste("Sum of Squares type:", type), comment = comment)
     }
-    excel_critical_value(omnibus_effect_size, workbook = wb, sheet = "effect size", critical = list("p.value" = "<0.05"), comment = comment, numFmt = "#0.00")
+    excel_critical_value(df = omnibus_effect_size, workbook = wb, sheet = "effect size", critical = list("p.value" = "<0.05"), comment = comment, numFmt = "#0.00")
     if (nrow(post_hoc) > 0 & post_hoc_test) {
-      excel_critical_value(post_hoc, workbook = wb, sheet = "post hoc", critical = list("p.value" = "<0.05"), numFmt = "#0.00")
+      excel_critical_value(df = post_hoc, workbook = wb, sheet = "post hoc", critical = list("p.value" = "<0.05"), numFmt = "#0.00")
     }
-    excel_critical_value(descriptives, workbook = wb, sheet = "descriptives", numFmt = "#0.00")
-    excel_critical_value(data.frame(call = call_string), workbook = wb, sheet = "call", numFmt = "#0.00")
+    excel_critical_value(df = descriptives, workbook = wb, sheet = "descriptives", numFmt = "#0.00")
+    excel_critical_value(df = data.frame(call = call_string), workbook = wb, sheet = "call", numFmt = "#0.00")
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
   }
   return(result)
