@@ -31,9 +31,9 @@ It evaluates the proportion of correct classifications and identifies the optima
     <li><a class="dropdown-item" href="../articles/GLM_EFA.html">Exploratory factor analysis</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_FRIEDMAN.html">Friedman test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_HLR.html">Hierarchical linear regression</a></li>
+    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_T.html">Thurstonian item response theory</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_U.html">Unidimensional IRT from scratch</a></li>
-    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_KRUSKAL_WALLIS.html">Kruskal–Wallis test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LINEAR_REGRESSION.html">Linear regression</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LOGISTIC_REGRESSION.html">Logistic regression</a></li>
@@ -80,11 +80,11 @@ It evaluates the proportion of correct classifications and identifies the optima
 
 
 <dl><dt id="arg-observed">observed<a class="anchor" aria-label="anchor" href="#arg-observed"></a></dt>
-<dd><p>Vector of observed outcomes. These are the true class labels.</p></dd>
+<dd><p>vector of observed outcomes with two classes</p></dd>
 
 
 <dt id="arg-predicted">predicted<a class="anchor" aria-label="anchor" href="#arg-predicted"></a></dt>
-<dd><p>Vector of predicted outcome probabilities. These are the predicted probabilities for the positive class.</p></dd>
+<dd><p>vector of predicted probabilities of the class that comes last when the classes are sorted, such as 1 of 0 and 1, or the second level of a factor</p></dd>
 
 
 <dt id="arg-step">step<a class="anchor" aria-label="anchor" href="#arg-step"></a></dt>
@@ -92,11 +92,11 @@ It evaluates the proportion of correct classifications and identifies the optima
 
 
 <dt id="arg-base-size">base_size<a class="anchor" aria-label="anchor" href="#arg-base-size"></a></dt>
-<dd><p>Integer value representing the base font size for the plot. Defaults to 10.</p></dd>
+<dd><p>base font size of the plots</p></dd>
 
 
 <dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>
-<dd><p>String representing the title of the plot. Defaults to an empty string.</p></dd>
+<dd><p>text added after "ROC" in the titles of the plots</p></dd>
 
 </dl></div>
     <div class="section level2">

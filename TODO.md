@@ -2,24 +2,17 @@
 
 ## Package
 
-- **R-universe fails on every platform** until `generate_package.R` runs and its result is
-  pushed: 9 pushed tests of `report_normality_tests()`, `compute_alpha_diagnostics()` and
-  `plot_roc()` check the new code in `working_functions`, but `rwf/rwf/R` still has the old code
-  of EXPLORE_ASSUMPTIONS.R, GLM_RELIABILITY.R and FUNCTIONS_TRAIN_TEST.R. With those three files
-  of `working_functions` installed, their tests pass (checked 2026-12-21).
-- **Fixes of 2026-12-21 that are only in `working_functions`**: `report_normality_tests()` has
+- **Fixes of 2026-12-21, in `rwf/rwf/R` since 53661d2**: `report_normality_tests()` has
   no Kolmogorov-Smirnov row (the article
   [EXPLORE_ASSUMPTIONS.rmd](rwf/vignettes/articles/EXPLORE_ASSUMPTIONS.rmd) already describes the
   seven tests), `compute_alpha_diagnostics()` works on a two-item scale, and `report_alpha()` has
   the corrected bootstrap comments, a rewritten help page, the alpha classes of George and
   Mallery (2003) and red fill below .70 (on "if dropped": where alpha rises without the item).
-  Left: run `generate_package.R`, then rebuild the site; `r_pkgdown_all.ps1` clears the stale
-  cache of the article itself. Until then the two `report_alpha()` tests of the classes and the
-  red fill fail against `rwf/rwf/R`. Line 112 of the article
+  Left: rebuild the site (see **Site**). Line 112 of the article
   [GLM_RELIABILITY.rmd](rwf/vignettes/articles/GLM_RELIABILITY.rmd) still gives the old classes,
   "Unacceptable" (<0.60) through "Excellent" (>0.90): make it Unacceptable (below .50) through
   Excellent (.90 or more), after George and Mallery (2003).
-- **`compute_shrout()` of 2026-12-21, only in `working_functions`** (pwf follows): it stops when
+- **`compute_shrout()` of 2026-12-21, in `rwf/rwf/R` since 53661d2** (pwf follows): it stops when
   an argument is not one finite number (a component name that is not in the table of
   `extract_components()` gave `numeric(0)`, and rc's value then filled all five rows, as the
   built GLM_RELIABILITY article still shows; single brackets gave `NA`) or when m or k is below
@@ -29,14 +22,16 @@
   `psych::multilevel.reliability()`. The article
   [GLM_RELIABILITY.rmd](rwf/vignettes/articles/GLM_RELIABILITY.rmd) has the formulas, a design
   with all six effects and psych's values beside them, and no longer calls them Shrout-Fleiss
-  reliability. Left: run `generate_package.R`, then rebuild the site. Until then five
-  `compute_shrout()` tests (the descriptions and row order, the argument checks, m and k below 1,
-  integer overflow, the warning) fail against `rwf/rwf/R`.
+  reliability. Left: rebuild the site (see **Site**).
 - **Site**: rebuild it. The five functions added to GLM_EFA.R on 2026-12-20, such as
   `compute_critical_loading()`, and `compute_scaling()` (FUNCTIONS_STATISTICAL.R, 2026-12-21)
   have no help page there yet. `plot_roc()` changed on 2026-12-21 (the direction of
   `predicted`, the 95% CI in the caption): its help page and the ROC plots of the
-  FUNCTIONS_TRAIN_TEST article follow at the rebuild.
+  FUNCTIONS_TRAIN_TEST article follow at the rebuild. Build it with `r_pkgdown_all.ps1`, not
+  `generate_package.R`: its `build_site(lazy = TRUE)` rebuilds only the articles whose `.rmd` is
+  newer than their page (FUNCTIONS_TRAIN_TEST is not), and knitr keeps a cached chunk until the
+  chunk's own code changes. `r_pkgdown_all.ps1` deletes the stale caches first and builds the
+  whole site.
 - **pwf**: port the rest of the GLM_EFA.R work of 2026-12-20 to `pwf/src/pwf/glm_efa.py` (its
   five new functions were ported on 2026-12-21): help comments on every sheet, Kaiser's (1974)
   MSA labels, adequacy tests on `model$r` with the harmonic N, NA instead of "" for blank
