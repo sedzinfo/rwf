@@ -39,10 +39,10 @@ A data frame with one row per variable (three rows per variable when
     \item{variable}{Name of the column from \code{df}.}
     \item{(response columns)}{One column per value in \code{uniqueitems},
       named by the response value, containing the frequency, proportion, or
-      percent of respondents who chose that category.}
-    \item{miss}{Observations with values outside \code{uniqueitems}. For
-      proportions this is the missing rate; for percent it is the missing
-      percentage.}
+      percent of valid responses in that category.}
+    \item{miss}{Missing (\code{NA}) or out-of-range values (outside
+      \code{uniqueitems}): a count, or a share of all cases for proportion
+      and percent.}
     \item{responses}{Total number of valid (non-missing) responses.}
   }
   Returns \code{NULL} if the number of unique values exceeds \code{max}.

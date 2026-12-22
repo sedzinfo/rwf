@@ -26,7 +26,7 @@ A data frame in long format with one row per statistic per group
     \item{mean}{Arithmetic mean.}
     \item{SD}{Standard deviation.}
     \item{median}{Median.}
-    \item{mad}{Median absolute deviation.}
+    \item{mad}{Scaled median absolute deviation, 1.4826 * median(|x - median|); estimates the SD for normal data.}
     \item{trimmed mean}{50\% trimmed mean.}
     \item{N}{Number of non-missing observations.}
     \item{min}{Minimum observed value.}

@@ -6,8 +6,9 @@
 #' Handles header styling, cell borders, number formatting, column auto-widths,
 #' frozen panes, and optional comments on column headers.
 #' @param df A data frame or matrix whose structure determines column formatting.
-#'   Integer columns receive whole-number formatting; non-integer numeric columns
-#'   receive the format specified by \code{numFmt}.
+#'   Numeric columns whose values are all whole numbers (missing values ignored)
+#'   receive the format \code{"#0"}; other numeric columns receive the format
+#'   specified by \code{numFmt}.
 #' @param workbook An openxlsx workbook object created with \code{openxlsx::createWorkbook()}.
 #' @param sheet Character. Name of the worksheet to format. Must already exist in
 #'   \code{workbook}. Default is \code{"output"}.
@@ -70,17 +71,17 @@
 excel_generic_format <- function(df, workbook, sheet = "output", title = NULL, comment = NULL, numFmt = "#0.00") {
   comment <- comment[intersect(names(comment), names(df))]
   if (!is.null(title)) {
-    comment_text <- createComment(comment = title, author = Sys.getenv("USER"), style = NULL, visible = FALSE)
+    comment_text <- createComment(comment = title, author = Sys.getenv("USER"), style = NULL, visible = FALSE, width = 5, height = max(3, ceiling(sum(nchar(title)) / 45) + sum(lengths(gregexpr("\n", title, fixed = TRUE)))))
     writeComment(workbook, sheet = sheet, col = 1, row = 1, comment = comment_text)
   }
   if (!is.null(comment)) {
     for (i in names(comment)) {
-      comment_text <- createComment(comment = comment[[i]], author = Sys.getenv("USER"), style = NULL, visible = FALSE, width = 100)
+      comment_text <- createComment(comment = comment[[i]], author = Sys.getenv("USER"), style = NULL, visible = FALSE, width = 5, height = max(3, ceiling(sum(nchar(comment[[i]])) / 45) + sum(lengths(gregexpr("\n", comment[[i]], fixed = TRUE)))))
       writeComment(workbook, sheet = sheet, col = which(i == names(df)) + 1, row = 1, comment = comment_text)
     }
   }
-  integer_names <- names(which(sapply(df, function(y) all(if (is.numeric(y)) y == round(y))) == TRUE))
-  non_integer_names <- names(which(sapply(df, function(y) !all(if (is.numeric(y)) y == round(y))) == TRUE))
+  integer_names <- names(which(sapply(df, function(y) all(if (is.numeric(y)) y == round(y), na.rm = TRUE)) == TRUE))
+  non_integer_names <- names(which(sapply(df, function(y) !all(if (is.numeric(y)) y == round(y), na.rm = TRUE)) == TRUE))
   freezePane(workbook, sheet, firstActiveRow = 1, firstActiveCol = 1, firstRow = TRUE, firstCol = TRUE)
   modifyBaseFont(workbook, fontSize = 10, fontColour = "#000000", fontName = "Liberation Sans")
   content_style <- createStyle(border = "TopBottomLeftRight", borderColour = "gray", borderStyle = "thin", valign = "bottom", wrapText = FALSE, numFmt = numFmt)
@@ -405,7 +406,7 @@ excel_critical_value <- function(df, workbook, sheet = "output", title = NULL, c
 #' wb <- openxlsx::createWorkbook()
 #' excel_confusion_matrix(cm, wb)
 #' openxlsx::saveWorkbook(wb, file, TRUE)
-excel_confusion_matrix <- function(df, workbook, title = "Rows: Expected Columns: Observed") {
+excel_confusion_matrix <- function(df, workbook, title = "Rows: predicted class. Columns: observed class. p column: precision; p row: recall; bottom right: accuracy") {
   numFmt <- "#0"
   sheet <- "Confusion Matrix"
   comment <- NULL

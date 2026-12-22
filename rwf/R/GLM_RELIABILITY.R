@@ -343,7 +343,7 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
       "Guttman's Lambda 6 reliability",
       "\nsquared multiple correlation",
       "\n\nconsiders the amount of variance in each item that can be accounted for the linear regression of all of the other items",
-      "\n\nlambda 6=1-sum(e^2)/Vx = 1-sum(1-r^2(smc))/Vx",
+      "\n\nfrom the correlation matrix R: lambda 6 = 1 - sum(1 - smc) / sum(R)",
       "\n\nif equal item loadings alpha>G6",
       "\nif unequal item loadings alpha<G6",
       "\nif there is a general factor alpha<G6"
@@ -356,6 +356,11 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
       "\n\n s/n = n r/(1-r)"
     )),
     ase = "alpha standard error",
+    var_r = "variance of the interitem correlations",
+    dimension = "name of the scale",
+    items = "number of items in the scale",
+    question = "item, followed by its question when questions is given",
+    goodfit = "fit of a one-factor model to the off-diagonal correlations (psych's Goodfit; 1 is a perfect fit)",
     mean = toString(c(
       "for total statistics:",
       "\nmean of the scale formed by averaging or summing the items (depending upon the cumulative option)",
@@ -364,17 +369,16 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
     )),
     sd = toString(c(
       "for total statistics:",
-      "\nstandard deviation of the total score",
+      "\nstandard deviation of the scale scores (of the mean scores, or of the sum scores when cumulative = TRUE)",
       "\n\nfor item statistics:",
       "\nstandard deviation of each item"
     )),
     alpha_drop = "A data frame with all of the above for the case of each item being removed one by one.",
-    n = "number of complete cases for the item",
+    n = "number of answers to the item",
     raw_r = "correlation of each item with the total score, not corrected for item overlap",
     std_r = "correlation of each item with the total score (not corrected for item overlap) if the items were all standardized",
     r_cor = "item whole correlation corrected for item overlap and scale reliability",
     r_drop = "item whole correlation for this item against the scale without this item",
-    response_freq = "the frequency of each item response (if less than 20)",
     scores = toString(c(
       "scores are by default the average response for all items that a participant took",
       "\nIf cumulative=TRUE, then these are sum scores."
@@ -382,7 +386,7 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
     "boot_ci_2_5%" = "lower bound of the 95% bootstrap interval of alpha: the 2.5th percentile of the bootstrap alphas",
     "boot_ci_50%" = "median of the bootstrap alphas (the 50th percentile, not an interval bound)",
     "boot_ci_97_5%" = "upper bound of the 95% bootstrap interval of alpha: the 97.5th percentile of the bootstrap alphas",
-    miss = "proportion of non answered items",
+    miss = "proportion of respondents who skipped the item",
     # psych names this column of alpha.drop "alpha se", and ase in the total statistics
     "alpha se" = "alpha standard error",
     med_r = "median interitem correlation",
@@ -397,6 +401,7 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
   call_string <- data.frame(call = gsub(" ", "", gsub("\"", " ", gsub(", ,", ",", toString(unlist(deparse(call_arguments)))))))
   pb <- utils::txtProgressBar(min = 0, max = length(key), style = 3)
   result_total <- result_boot <- result_item_statistics <- result_dropped <- data.frame()
+  response_columns <- c()
   counter <- 1
   for (sc in names(key)) {
     counter <- counter + 1
@@ -404,7 +409,7 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
     if (length(key[[sc]]) < 2) next
     temp <- df[, key[[sc]]]
     if (!is.null(reverse)) {
-      temp <- data.frame(psych::reverse.code(keys = reverse[[sc]], items = df[, key[[sc]]], mini = rep(mini, length(reverse[[sc]])), maxi = rep(maxi, length(reverse[[sc]]))))
+      temp <- data.frame(psych::reverse.code(keys = reverse[[sc]], items = df[, key[[sc]]], mini = rep(mini, length(reverse[[sc]])), maxi = rep(maxi, length(reverse[[sc]]))), check.names = FALSE)
     }
     result <- psych::alpha(temp, ...)
     eigenvalues <- NA
@@ -455,13 +460,14 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
       data.frame(
         dimension = sc,
         question = question,
-        raw_alpha = as.numeric(result$total[1]),
+        scale_alpha = as.numeric(result$total[1]),
         result$item.stats,
         result$response.freq,
         stringsAsFactors = FALSE,
         check.names = FALSE
       )
     )
+    response_columns <- union(response_columns, setdiff(colnames(result$response.freq), "miss"))
     result_dropped <- plyr::rbind.fill(
       result_dropped,
       data.frame(
@@ -496,13 +502,28 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
     wb <- openxlsx::createWorkbook()
     excel_critical_value(df = result_total, workbook = wb, sheet = "total statistics", critical = list(raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment)
     if (!is.null(result$boot.ci)) {
-      excel_critical_value(df = result_boot, workbook = wb, sheet = "bootstrap", critical = list(raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment)
+      # psych stores Q in the ase column of the bootstrap samples, not a standard error
+      comment_boot <- comment
+      comment_boot$ase <- "Q of psych::alpha() for this bootstrap sample, not a standard error: the standard error of alpha is sqrt(Q / n)"
+      excel_critical_value(df = result_boot, workbook = wb, sheet = "bootstrap", title = "One row per bootstrap sample: the statistics of each scale in each of the n.iter bootstrap samples", critical = list(raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment_boot)
     }
-    excel_critical_value(df = result_item_statistics, workbook = wb, sheet = "item statistics", critical = list(raw_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment)
+    comment_items <- comment
+    comment_items$scale_alpha <- "alpha of the whole scale; red when below .70"
+    for (v in response_columns) {
+      comment_items[[v]] <- paste("proportion of the answers to the item that were", v)
+    }
+    excel_critical_value(df = result_item_statistics, workbook = wb, sheet = "item statistics", critical = list(scale_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment_items)
     # on the if dropped sheet raw_alpha is the alpha without the item: red when it is higher than the scale's alpha
     comment_dropped <- comment
     comment_dropped$raw_alpha <- "alpha of the scale without this item; red when it is higher than scale_alpha, so removing the item would raise alpha"
     comment_dropped$scale_alpha <- "alpha of the whole scale; red when below .70"
+    comment_dropped$std_alpha <- "standardized alpha of the scale without this item"
+    comment_dropped$"g6(smc)" <- "Guttman's lambda 6 of the scale without this item"
+    comment_dropped$average_r <- "average interitem correlation of the scale without this item"
+    comment_dropped$"s/n" <- "signal to noise ratio of the scale without this item"
+    comment_dropped$"alpha se" <- "standard error of alpha of the scale without this item"
+    comment_dropped$var_r <- "variance of the interitem correlations of the scale without this item"
+    comment_dropped$med_r <- "median interitem correlation of the scale without this item"
     excel_critical_value(df = result_dropped, workbook = wb, sheet = "if dropped", critical = list(scale_alpha = raw_alpha_critical_value), numFmt = "#0.00", comment = comment_dropped)
     # + 1: the first column holds the row names and the first row the header
     raw_alpha_column <- which(names(result_dropped) == "raw_alpha") + 1
@@ -550,7 +571,7 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
 #' design <- change_data_type(design, type = "factor")
 #' design$response <- rowSums(change_data_type(design[, 1:2], type = "numeric")) +
 #'   rnorm(90, 0, 0.1)
-#' model <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person), data = design)
+#' model <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person) + r(time) * r(item), data = design)
 #' extract_components(model)
 extract_components <- function(model, title = "") {
   vc_percent <- NULL

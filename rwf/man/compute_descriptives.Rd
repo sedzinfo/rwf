@@ -31,7 +31,7 @@ A data frame with one row per variable (and per group level when
     \item{sd}{Standard deviation.}
     \item{median}{Median.}
     \item{trimmed}{10\% trimmed mean.}
-    \item{mad}{Median absolute deviation.}
+    \item{mad}{Scaled median absolute deviation, 1.4826 * median(|x - median|); estimates the SD for normal data.}
     \item{min}{Minimum observed value.}
     \item{max}{Maximum observed value.}
     \item{range}{Difference between maximum and minimum.}

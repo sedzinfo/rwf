@@ -309,7 +309,7 @@ test_that("report_alpha comments the bootstrap percentiles and the standard erro
   expect_match(comment_of("total statistics", "boot_ci_97_5%"), "upper bound")
   # psych calls the standard error "ase" in the total statistics and "alpha se" when an item is dropped
   expect_match(comment_of("total statistics", "ase"), "alpha standard error")
-  expect_match(comment_of("if dropped", "alpha se"), "alpha standard error")
+  expect_match(comment_of("if dropped", "alpha se"), "standard error of alpha of the scale without this item")
 })
 
 test_that("report_alpha fills alphas below .70 red, and alphas that rise without the item", {
@@ -331,7 +331,7 @@ test_that("report_alpha fills alphas below .70 red, and alphas that rise without
   total <- rules_of("total statistics", "raw_alpha")
   expect_length(total, nrow(result$result_total))
   expect_equal(unname(total), paste0(names(total), "<0.70"))
-  items <- rules_of("item statistics", "raw_alpha")
+  items <- rules_of("item statistics", "scale_alpha")
   expect_length(items, nrow(result$result_item_statistics))
   expect_equal(unname(items), paste0(names(items), "<0.70"))
   scale <- rules_of("if dropped", "scale_alpha")

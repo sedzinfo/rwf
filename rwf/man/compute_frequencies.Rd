@@ -14,8 +14,8 @@ columns. All columns are processed regardless of class.}
 extension). When \code{NULL} (default) no file is written.}
 }
 \value{
-A data frame in long format with one row per observed level per
-  variable, containing the following columns:
+A data frame in long format with one row per level per variable
+  (unused factor levels too, with 0), containing the following columns:
   \describe{
     \item{variable}{Name of the column from \code{df}.}
     \item{Observation}{Observed level (category label).}

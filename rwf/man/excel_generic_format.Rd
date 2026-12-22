@@ -15,8 +15,9 @@ excel_generic_format(
 }
 \arguments{
 \item{df}{A data frame or matrix whose structure determines column formatting.
-Integer columns receive whole-number formatting; non-integer numeric columns
-receive the format specified by \code{numFmt}.}
+Numeric columns whose values are all whole numbers (missing values ignored)
+receive the format \code{"#0"}; other numeric columns receive the format
+specified by \code{numFmt}.}
 
 \item{workbook}{An openxlsx workbook object created with \code{openxlsx::createWorkbook()}.}
 
