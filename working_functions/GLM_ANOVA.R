@@ -727,113 +727,98 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
 ##########################################################################################
 # FACTORIAL ANOVA
 ##########################################################################################
-#' @title Factorial, Repeated Measures and Mixed ANOVA Report
-#' @description Runs a factorial ANOVA for one or more dependent variables with
-#' \code{ez::ezANOVA}, for between-subjects, within-subjects (repeated measures)
-#' and mixed designs, and collects in one report:
-#' \itemize{
-#'   \item the ANOVA table with the assumption tests: Levene's test for
-#'   between-subjects designs, Mauchly's test and the Greenhouse-Geisser and
-#'   Huynh-Feldt corrections for within-subjects designs
-#'   \item effect sizes for every term from \code{sjstats::anova_stats}
-#'   \item pairwise post hoc comparisons for every main effect and interaction
-#'   from \code{emmeans}
-#' }
-#' The report can also be written to an Excel workbook.
+#' @title Report a factorial, repeated measures or mixed ANOVA
+#' @description Runs a factorial ANOVA for each dependent variable with \code{ez::ezANOVA()}, for between-subjects, within-subjects (repeated measures) and mixed designs, and reports it with its assumption tests, effect sizes and post hoc comparisons, written to an Excel file unless \code{file} is \code{NULL}.
+#' @param df data frame in long format, with one row per observation
+#' @param dv names of the dependent variables, each analyzed on its own
+#' @param wid name of the column that identifies the participant
+#' @param within names of the within-subjects factors
+#' @param within_full names of all the within-subjects factors of the design, when \code{within} lists only some of them
+#' @param between names of the between-subjects factors
+#' @param within_covariates names of the within-subjects covariates, see Details
+#' @param between_covariates names of the between-subjects covariates, see Details
+#' @param observed names of the factors in \code{within} or \code{between} that are observed rather than manipulated, such as sex; they change the generalized eta squared
+#' @param diff name of a within-subjects factor with two levels, not in \code{within}, to turn into a difference score, see Details
+#' @param reverse_diff if \code{TRUE}, the difference score is the first level minus the second
+#' @param type type of sums of squares: 1, 2 or 3
+#' @param white.adjust if \code{TRUE}, heteroscedasticity-corrected (HC3) F tests when all factors are between-subjects, and no generalized eta squared in any design, see Details
+#' @param detailed if \code{TRUE}, the ANOVA table has the sums of squares and the intercept
+#' @param return_aov must be \code{TRUE}: the effect sizes and the post hoc comparisons come from the \code{aov} model of \code{ez::ezANOVA()}
+#' @param file output filename without extension, or \code{NULL} for no file
+#' @param post_hoc_test if \code{TRUE}, the Excel file has the post hoc comparisons
+#' @details In simple terms, the ANOVA tests whether the means differ across the levels of several factors and their
+#'   combinations; the report checks the assumptions of the test and shows which conditions differ from which.
 #'
-#' In simple terms, this tests whether the means differ across the levels of
-#' several factors and their combinations, checks the assumptions of the test and
-#' shows which conditions differ from which.
+#'   Before the analysis, the columns in \code{wid}, \code{within}, \code{within_full}, \code{between}, \code{diff}
+#'   and the covariates that are not numeric become factors, and the data are averaged per participant and cell: if
+#'   a participant has several observations in a cell, the ANOVA uses their mean, and the mean of each numeric
+#'   covariate. Factors that are only in \code{within_full} are averaged over, so the ANOVA and the post hoc
+#'   comparisons use the factors in \code{within} and \code{between}. The models are fitted with sum-to-zero
+#'   contrasts (\code{contr.sum}), which Type III sums of squares need; the previous \code{contrasts} option is
+#'   restored when the function returns.
 #'
-#' @param df A data frame in long format, with one row per observation.
-#' @param dv Character vector with the names of the dependent variables. Each one
-#' is analyzed separately.
-#' @param wid Name of the column that identifies the participant (subject). Each
-#' participant needs a unique value.
-#' @param within Character vector with the names of the within-subjects factors.
-#' @param within_full Character vector with the names of all the within-subjects
-#' factors of the full design, when \code{within} lists only a subset of them and
-#' the data have not been averaged per condition yet.
-#' @param between Character vector with the names of the between-subjects factors.
-#' @param within_covariates Character vector with the names of within-subjects
-#' covariates.
-#' @param between_covariates Character vector with the names of between-subjects
-#' covariates.
-#' @param observed Character vector with the names of factors, already listed in
-#' \code{within} or \code{between}, that are observed rather than manipulated
-#' (for example sex). They change the generalized eta-squared that
-#' \code{ez::ezANOVA} reports.
-#' @param diff Character vector with the names of factors to collapse into a
-#' difference score.
-#' @param reverse_diff If TRUE, reverses the direction of the difference score
-#' requested by \code{diff}.
-#' @param type Type of sums of squares, 1, 2 or 3 (default 3).
-#' @param white.adjust If TRUE (default), uses heteroscedasticity-corrected F tests
-#' (HC3). It affects only designs with between-subjects factors alone.
-#' @param detailed If TRUE (default), adds the sums of squares and the intercept to
-#' the ANOVA table.
-#' @param return_aov Must be TRUE (default): the effect sizes and the post hoc
-#' comparisons are computed from the \code{aov} object that \code{ez::ezANOVA}
-#' returns.
-#' @param file Name of the Excel file to write, without the extension. If
-#' \code{NULL} (default), nothing is written.
-#' @param post_hoc_test If TRUE (default), writes the post hoc comparisons to the
-#' Excel file.
+#'   Assumption tests:
+#'   \itemize{
+#'     \item Levene's test (between-subjects designs): a significant result means that the variances differ across
+#'       groups.
+#'     \item Mauchly's test (within-subjects factors with more than two levels): a significant result means that
+#'       sphericity is violated; then use the Greenhouse-Geisser (\code{p[GG]}) or Huynh-Feldt (\code{p[HF]})
+#'       corrected p values.
+#'   }
 #'
-#' @return A list with:
-#' \itemize{
-#'   \item \code{omnibus}: the ANOVA table of every dependent variable (\code{dv}),
-#'   with \code{DFn} and \code{DFd} (degrees of freedom of the effect and the
-#'   error), \code{SSn} and \code{SSd} (sums of squares, when reported), \code{F},
-#'   \code{p} and \code{ges} (generalized eta-squared, when reported). Levene's
-#'   test is added with the suffix \code{[L]}, Mauchly's test with \code{[M]}, and
-#'   the sphericity corrections as \code{GGe}, \code{p[GG]}, \code{HFe} and
-#'   \code{p[HF]}.
-#'   \item \code{omnibus_effect_size}: for every term, from
-#'   \code{sjstats::anova_stats}, the eta-squared, partial eta-squared,
-#'   omega-squared, partial omega-squared, epsilon-squared, Cohen's f and power
-#'   \item \code{post_hoc}: pairwise comparisons for every main effect and
-#'   interaction, with the estimate, standard error, degrees of freedom,
-#'   t ratio and p-value
-#'   \item \code{object}: the full output of \code{ez::ezANOVA} for every
-#'   dependent variable, including the \code{aov} object
-#' }
+#'   \code{ez::ezANOVA()} computes the generalized eta squared (Bakeman, 2005) of each effect as
+#'   \deqn{\eta^2_G = \frac{SS_n}{SS_n + \sum SS_d + SS_{obs}}}{ges = SSn / (SSn + sum(SSd) + SSobs)}
+#'   where \eqn{\sum SS_d}{sum(SSd)} adds up the different error sums of squares of the table and
+#'   \eqn{SS_{obs}}{SSobs} is the sum of \eqn{SS_n}{SSn} over the other effects that involve an \code{observed}
+#'   factor. It does so only with \code{white.adjust = FALSE}: with \code{TRUE}, the default, the table has no
+#'   \code{ges} in any design, \code{observed} changes nothing, and when all factors are between-subjects the table
+#'   has no sums of squares either.
 #'
-#' @details
-#' Before the analysis, the columns in \code{wid}, \code{within},
-#' \code{within_full}, \code{between} and the covariates are converted to factors,
-#' and the data are averaged per participant and condition. If a participant has
-#' several observations in a condition, the ANOVA uses their mean.
+#'   Covariates are handled as \code{ez::ezANOVA()} handles them, a method it calls experimental: the dependent
+#'   variable is adjusted for each covariate before the ANOVA. A numeric covariate \eqn{x} is fit as a straight
+#'   line,
+#'   \deqn{y_{adjusted} = y - b (x - \bar{x})}{y_adjusted = y - b (x - mean(x))}
+#'   where \eqn{b} is the slope of the regression of \eqn{y} on \eqn{x}. For a between-subjects covariate the
+#'   regression is fit across participants, on the mean \eqn{y} of each participant; for a within-subjects covariate
+#'   it is fit within each participant, on the cell means, so each participant has their own \eqn{b} and
+#'   \eqn{\bar{x}}{mean(x)}. A covariate that is not numeric is a factor: the values of each of its levels are moved
+#'   so that the level means are equal. Each covariate is fit on its own, on the data before any adjustment, and the
+#'   adjustments add up. The ANOVA of the adjusted values gives the covariates no degrees of freedom: with 40
+#'   participants in 2 groups, the F test of the groups has 38 error degrees of freedom, while the ANCOVA
+#'   \code{lm(y ~ group + x)} has 37 and a slightly different F.
 #'
-#' The models are fitted with sum-to-zero contrasts (\code{contr.sum}), which
-#' Type III sums of squares need. The previous \code{contrasts} option is restored
-#' when the function returns.
+#'   With \code{diff}, the two levels of that factor are turned into one difference score for each participant and
+#'   cell of the other factors, \eqn{d = y_2 - y_1}{d = y2 - y1}, the second level minus the first
+#'   (\eqn{y_1 - y_2}{y1 - y2} with \code{reverse_diff = TRUE}), and the ANOVA analyzes \eqn{d}. The levels are in
+#'   the order of \code{factor()}: alphabetical or numeric, unless the column is a factor already. The intercept then
+#'   tests whether the mean difference is zero, and each effect tests whether the difference changes with that
+#'   factor: its interaction with the \code{diff} factor in the full design.
 #'
-#' Assumption tests:
-#' \itemize{
-#'   \item Levene's test (between-subjects designs): a significant result means
-#'   that the variances differ across groups.
-#'   \item Mauchly's test (within-subjects factors with more than two levels): a
-#'   significant result means that sphericity is violated; then use the
-#'   Greenhouse-Geisser (\code{p[GG]}) or Huynh-Feldt (\code{p[HF]}) corrected
-#'   p-values.
-#' }
+#'   The effect sizes in \code{omnibus_effect_size} are computed by \code{sjstats::anova_stats()} from the
+#'   \code{aov} model, rounded to three decimals. They use sequential (Type I) sums of squares and no
+#'   heteroscedasticity correction, whatever \code{type} and \code{white.adjust} are, so their F values can differ
+#'   from those in \code{omnibus} when the design is unbalanced or \code{white.adjust = TRUE}.
 #'
-#' The effect sizes in \code{omnibus_effect_size} are computed by
-#' \code{sjstats::anova_stats} from the \code{aov} object, rounded to three
-#' decimals. They use sequential (Type I) sums of squares and no
-#' heteroscedasticity correction, whatever \code{type} and \code{white.adjust}
-#' are, so their F values can differ from those in \code{omnibus} when the design
-#' is unbalanced or \code{white.adjust = TRUE}.
+#'   The post hoc comparisons are the \code{emmeans} pairwise comparisons for every main effect and every
+#'   interaction of the factors in \code{within} and \code{between}, with the p values adjusted (Tukey) within each
+#'   effect.
 #'
-#' The post hoc comparisons are the \code{emmeans} pairwise comparisons for every
-#' main effect and every interaction, with the p-values adjusted (Tukey) within
-#' each effect.
-#'
-#' The Excel workbook has a sheet for the ANOVA table ("ANOVA within", "ANOVA
-#' between" or "ANOVA"), "effect size", "post hoc" (if \code{post_hoc_test = TRUE}),
-#' "descriptives" and "call".
-#'
+#'   The Excel file has a sheet for the ANOVA table ("ANOVA within", "ANOVA between" or "ANOVA"), "effect size",
+#'   "post hoc" (if \code{post_hoc_test = TRUE}), "descriptives" and "call".
+#' @return list with
+#'   \describe{
+#'     \item{omnibus}{the ANOVA table of every dependent variable (\code{dv}), with \code{DFn} and \code{DFd}
+#'       (degrees of freedom of the effect and the error), \code{SSn} and \code{SSd} (sums of squares, when
+#'       reported), \code{F}, \code{p} and \code{ges} (generalized eta squared, when reported); Levene's test is
+#'       added with the suffix \code{[L]}, Mauchly's test with \code{[M]}, and the sphericity corrections as
+#'       \code{GGe}, \code{p[GG]}, \code{HFe} and \code{p[HF]}}
+#'     \item{omnibus_effect_size}{for every term, from \code{sjstats::anova_stats()}, the eta squared, partial eta
+#'       squared, omega squared, partial omega squared, epsilon squared, Cohen's f and power}
+#'     \item{post_hoc}{pairwise comparisons for every main effect and interaction, with the estimate, standard
+#'       error, degrees of freedom, t ratio and p value}
+#'     \item{object}{the output of \code{ez::ezANOVA()} for every dependent variable, with the \code{aov} model and
+#'       the effect sizes}
+#'   }
 #' @source A wrapper around \code{ez::ezANOVA} (Lawrence, 2026), with effect
 #' sizes from \code{sjstats::anova_stats} (\enc{Lüdecke}{Ludecke}, 2025) and post
 #' hoc comparisons from \code{emmeans} (Lenth & Piaskowski, 2026).
@@ -856,6 +841,13 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
 #' Mauchly, J. W. (1940). Significance test for sphericity of a normal n-variate distribution. The Annals of Mathematical Statistics, 11(2), 204-209. \doi{10.1214/aoms/1177731915}
 #'
 #' @importFrom ez ezANOVA
+#' @importFrom plyr ddply numcolwise rbind.fill
+#' @importFrom sjstats anova_stats
+#' @importFrom emmeans emmeans
+#' @importFrom graphics pairs
+#' @importFrom openxlsx createWorkbook saveWorkbook
+#' @importFrom utils combn
+#' @importFrom stats formula
 #' @keywords ANOVA
 #' @export
 #' @examples
@@ -902,6 +894,11 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
 #'   within = c("W1", "W2"), within_full = c("W1", "W2"),
 #'   within_covariates = c("DV3", "DV4"),
 #'   file = file.path(tempdir(), "anova_within_cov")
+#' )
+#' # the difference between the levels E and D of W2, and how it changes across W1
+#' r5 <- report_factorial_anova(
+#'   df = df[df$W2 %in% c("D", "E"), ], wid = "id", dv = "DV1",
+#'   within = "W1", diff = "W2"
 #' )
 report_factorial_anova <- function(df, dv, wid, within = NULL, within_full = NULL, between = NULL, within_covariates = NULL, between_covariates = NULL,
                                    observed = NULL, diff = NULL, reverse_diff = FALSE, type = 3, white.adjust = TRUE, detailed = TRUE, return_aov = TRUE,

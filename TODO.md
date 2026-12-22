@@ -18,11 +18,6 @@
 - **vignettes**: the four copies of `code_rwf.R` in the vignettes repository (cat_irt_eap,
   example, illustration, validation) still have `proportion_accurate()`, renamed
   `compute_proportion_accurate()` on 2026-12-22. They change when you ask.
-- **working_examples**: lines 56-61 of [XGBOOST_TITANIC.R](working_examples/XGBOOST_TITANIC.R)
-  say that with xgboost 3 `report_xgboost()` takes a regression model for a classification
-  model, so the example reports the regression by hand. That is no longer so: the objective
-  comes from `xgboost::xgb.config()`, and test-ML_XGBOOST.R checks it since 2026-12-22. Your
-  call: use `report_xgboost()` for the regression too, and delete the note.
 - **gtools**: only `cdf()` uses it now, for MIN and MAX of columns that are not double
   ([FUNCTIONS_CHECK_DATAFRAME.R](working_functions/FUNCTIONS_CHECK_DATAFRAME.R), lines 104-105).
   With `sort_labels()` there too, gtools leaves Imports, and dates such as 2026-01-05 and
@@ -1471,8 +1466,8 @@ function again before changing it: the line numbers are those of 2026-12-20.
   so.
 - **Other** `report_xgboost()`, line 384: `plots$performance` and `plots$regression` are lists
   with tables as well as plots (the help says so since 2026-12-22), and `report_pdf()` prints
-  those tables to the console when `file` is given. Fix: store `perf_obj$plot_performance` and
-  keep the tables in `result`.
+  those tables to the console when `file` is given, twice: once for the PDF and once for
+  `print_plot = TRUE`. Fix: store `perf_obj$plot_performance` and keep the tables in `result`.
 - **Other** `report_xgboost()`, lines 117-118: it imports `stringr::str_replace_all`,
   `stringr::fixed` and `xgboost::xgb.ggplot.importance` but uses none of them (GLM_SEM.R imports
   the two stringr functions too). Delete them? (your call)
@@ -1785,8 +1780,9 @@ The tests run the report functions inside `quietly()`, which hides their warning
 messages, so `test()` shows none of these. To see them, run the tests on a scratch copy whose
 `helper-quietly.R` lets warnings and messages through. Found that way on 2026-12-20:
 
-- `geom_line(size = 1)` in [FUNCTIONS_TRAIN_TEST.R](working_functions/FUNCTIONS_TRAIN_TEST.R),
-  line 195: ggplot2 wants `linewidth`.
+- `geom_line(size = 1)` and `geom_vline(size = 1)` in
+  [FUNCTIONS_TRAIN_TEST.R](working_functions/FUNCTIONS_TRAIN_TEST.R), lines 195-196: ggplot2
+  wants `linewidth`.
 - `geom_rug(size = 0.1)` in `plot_scatterplot()`
   ([GLM_LINEAR_REGRESSION.R](working_functions/GLM_LINEAR_REGRESSION.R), line 100): ggplot2
   wants `linewidth`. `report_correlation()` calls it too.

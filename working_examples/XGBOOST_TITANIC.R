@@ -53,24 +53,16 @@ xgb_regression <- xgboost::xgb.train(
   nrounds = 50
 )
 
-# NOTE: report_xgboost() infers classification vs regression from model$params$objective.
-# With xgboost >= 3.x this returns NULL (objective is only reachable via attr(model,"params")),
-# so report_xgboost currently misclassifies regression models as classification and tries to
-# build a confusion matrix over the continuous `fare` values. That's a bug in
-# rwf/R/ML_XGBOOST.R (report_xgboost), not something to fix here. For the regression case we
-# report predicted-vs-observed and importance ourselves instead of relying on report_xgboost().
-test_reg    <- train_test_regression$f$test$f1
-predictors  <- train_test_regression$predictors
-observed    <- test_reg[[train_test_regression$outcome]]
-predicted   <- predict(xgb_regression, xgboost::xgb.DMatrix(data = data.matrix(test_reg[, predictors])))
+report_regression <- report_xgboost(
+  model = xgb_regression,
+  validation_data = train_test_regression$f$test$f1,
+  label = "fare",
+  file = "xgb_titanic_regression"
+)
 
-rmse <- sqrt(mean((observed - predicted)^2))
-mae  <- mean(abs(observed - predicted))
-cat("Regression (fare) test RMSE:", round(rmse, 2), " MAE:", round(mae, 2), "\n")
-
-regression_plot <- plot_scatterplot(data.frame(observed = observed, predicted = predicted))
-importance_regression <- xgboost::xgb.importance(model = xgb_regression, feature_names = predictors)
-print(importance_regression)
+cat("\n--- Regression (fare) validation metrics ---\n")
+print(report_regression$result$validation_metrics)
+print(report_regression$result$importance)
 
 cat("\n--- Classification (survived) evaluation log tail ---\n")
 print(tail(report_classification$result$evaluation_log, 3))

@@ -744,8 +744,7 @@ test_that("report_factorial_anova needs return_aov = TRUE for the effect sizes a
 })
 
 test_that("report_factorial_anova diff collapses a within factor into a difference score", {
-  skip("rwf bug: diff needs the collapsed factor in within_full, and then emmeans fails with 'No variable named W2 in the reference grid' (TODO.md: within_full with a factor not in within)")
-  set.seed(12345)
+  withr::local_seed(12345)
   design <- expand.grid(W1 = c("A", "B", "C"), W2 = c("D", "E"), id = 1:12, stringsAsFactors = FALSE)
   design$y <- stats::rnorm(nrow(design)) + match(design$W1, c("A", "B", "C")) + 0.5 * (design$W2 == "E")
   # by hand: difference E - D within each participant and level of W1, then a one-way repeated measures aov
@@ -766,10 +765,39 @@ test_that("report_factorial_anova diff collapses a within factor into a differen
   intercept <- function(x) x$object$y$aov[["(Intercept)"]]$coefficients[["(Intercept)"]]
   expect_equal(intercept(reversed), -intercept(result))
   expect_equal(intercept(result), mean(wide$d))
+  # the intercept tests the mean difference, and W1 tests W1:W2 of the full design
+  full <- quietly(report_factorial_anova(df = design, dv = "y", wid = "id", within = c("W1", "W2"), within_full = c("W1", "W2")))
+  expect_equal(result$omnibus$F[result$omnibus$Effect == "(Intercept)"], full$omnibus$F[full$omnibus$Effect == "W2"])
+  expect_equal(result$omnibus$F[result$omnibus$Effect == "W1"], full$omnibus$F[full$omnibus$Effect == "W1:W2"])
+  # the post hoc compares the mean differences of the levels of W1, and not W2
+  mean_difference <- tapply(wide$d, wide$W1, mean)
+  expect_equal(result$post_hoc$contrast, c("A - B", "A - C", "B - C"))
+  expect_equal(
+    result$post_hoc$estimate,
+    as.vector(mean_difference[c("A", "A", "B")] - mean_difference[c("B", "C", "C")])
+  )
+  # within_full is not needed
+  without_full <- quietly(report_factorial_anova(df = design, dv = "y", wid = "id", within = "W1", diff = "W2"))
+  expect_equal(without_full$omnibus, result$omnibus)
+  expect_equal(without_full$post_hoc, result$post_hoc)
+})
+
+test_that("report_factorial_anova averages over the factors that are only in within_full", {
+  withr::local_seed(12345)
+  design <- expand.grid(W1 = c("A", "B", "C"), W2 = c("D", "E"), id = 1:12, stringsAsFactors = FALSE)
+  design$y <- stats::rnorm(nrow(design)) + match(design$W1, c("A", "B", "C")) + 0.5 * (design$W2 == "E")
+  result <- quietly(report_factorial_anova(
+    df = design, dv = "y", wid = "id", within = "W1", within_full = c("W1", "W2")
+  ))
+  # the same as the one-way design on the mean of each participant and level of W1
+  means <- stats::aggregate(y ~ id + W1, data = design, FUN = mean)
+  one_way <- quietly(report_factorial_anova(df = means, dv = "y", wid = "id", within = "W1", within_full = "W1"))
+  expect_equal(result$omnibus$F, one_way$omnibus$F)
+  expect_equal(result$post_hoc$contrast, c("A - B", "A - C", "B - C"))
+  expect_equal(result$post_hoc$p.value, one_way$post_hoc$p.value)
 })
 
 test_that("report_factorial_anova adjusts a between-subjects design for a between_covariates covariate", {
-  skip("rwf bug: between_covariates is made a factor and a grouping column, so every row is its own cell and the model has no residual (error 'residual sum of squares is 0'); TODO.md: within_covariates and between_covariates have no effect")
   withr::local_seed(7)
   design <- data.frame(id = 1:40, B1 = rep(c("a", "b"), each = 20))
   design$x <- stats::rnorm(40)
@@ -777,14 +805,21 @@ test_that("report_factorial_anova adjusts a between-subjects design for a betwee
   result <- quietly(report_factorial_anova(
     df = design, dv = "y", wid = "id", between = "B1", between_covariates = "x", white.adjust = FALSE
   ))
-  withr::local_options(contrasts = c("contr.sum", "contr.poly"))
-  by_hand <- car::Anova(stats::lm(y ~ B1 + x, data = design), type = 3)
+  ez_cov <- quietly(ez::ezANOVA(
+    data = transform(design, id = factor(id), B1 = factor(B1)), dv = y, wid = id, between = B1,
+    between_covariates = x, type = 3, white.adjust = FALSE, detailed = TRUE
+  ))
+  expect_equal(result$omnibus$F[result$omnibus$Effect == "B1"], ez_cov$ANOVA$F[ez_cov$ANOVA$Effect == "B1"])
+  # by hand: y - b (x - mean(x)), with b the slope of lm(y ~ x), then a one-way ANOVA
+  slope <- stats::coef(stats::lm(y ~ x, data = design))[["x"]]
+  design$adjusted <- design$y - slope * (design$x - mean(design$x))
+  by_hand <- stats::anova(stats::lm(adjusted ~ B1, data = design))
   expect_equal(result$omnibus$F[result$omnibus$Effect == "B1"], by_hand["B1", "F value"])
-  expect_equal(result$omnibus$DFd[result$omnibus$Effect == "B1"], by_hand["Residuals", "Df"])
+  # the covariate takes no degree of freedom: 38, where the ANCOVA lm(y ~ B1 + x) has 37
+  expect_equal(result$omnibus$DFd[result$omnibus$Effect == "B1"], 38)
 })
 
 test_that("report_factorial_anova adjusts a within-subjects design for a within_covariates covariate", {
-  skip("rwf bug: within_covariates is made a factor and a grouping column, so it has no effect (the W1 F is NaN here instead of the ez value); TODO.md: within_covariates and between_covariates have no effect")
   withr::local_seed(8)
   design <- expand.grid(W1 = c("A", "B", "C"), id = 1:15)
   design$x <- stats::rnorm(nrow(design))
@@ -797,6 +832,13 @@ test_that("report_factorial_anova adjusts a within-subjects design for a within_
     data = design, dv = y, wid = id, within = W1, within_covariates = x, type = 3, detailed = TRUE
   ))
   expect_equal(result$omnibus$F[result$omnibus$Effect == "W1"], ez_cov$ANOVA$F[ez_cov$ANOVA$Effect == "W1"])
+  # by hand: within each participant, y - b (x - mean(x)), with b the slope of that participant's lm(y ~ x)
+  design$adjusted <- unsplit(lapply(split(design, design$id), function(person) {
+    slope <- stats::coef(stats::lm(y ~ x, data = person))[["x"]]
+    return(person$y - slope * (person$x - mean(person$x)))
+  }), design$id)
+  by_hand <- summary(stats::aov(adjusted ~ W1 + Error(id / W1), data = design))[["Error: id:W1"]][[1]]
+  expect_equal(result$omnibus$F[result$omnibus$Effect == "W1"], by_hand$`F value`[1])
 })
 
 ##########################################################################################
