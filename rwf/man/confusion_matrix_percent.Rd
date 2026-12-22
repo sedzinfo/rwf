@@ -7,9 +7,9 @@
 confusion_matrix_percent(observed, predicted)
 }
 \arguments{
-\item{observed}{Vector of observed variables. These are the true class labels.}
+\item{observed}{vector of observed classes, the true class labels}
 
-\item{predicted}{Vector of predicted variables. These are the predicted class labels.}
+\item{predicted}{vector of predicted classes}
 }
 \value{
 data frame with the counts, the row and column sums, the proportion correct of each row and column (\code{p}) and the overall accuracy, as text with two decimals

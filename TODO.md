@@ -2,6 +2,53 @@
 
 ## Package
 
+- **Changes of 2026-12-22, only in `working_functions`** (pwf follows). Left: run
+  `generate_package.R` before the push; until then the tests named below fail against
+  `rwf/rwf/R`.
+  - `confusion()`: a factor in one of the two vectors counts by its labels, not its codes (the
+    empty classes 1, 2, ... are gone, also from `report_lda()`), and the classes are sorted by the
+    new internal `sort_labels()` ([FUNCTIONS.R](working_functions/FUNCTIONS.R)) in place of
+    `gtools::mixedsort()`. Tests: the two that are no longer skipped (test-FUNCTIONS_TRAIN_TEST.R
+    and test-GLM_LDA.R) and the `sort_labels()` tests in test-FUNCTIONS.R.
+  - `proportion_accurate()` is now `compute_proportion_accurate()`, with a help page in the house
+    style that gives its formulas. `plot_confusion()` calls it and now uses `ggplot2::`, with a new
+    help page. The tests in test-FUNCTIONS_TRAIN_TEST.R, the article FUNCTIONS_TRAIN_TEST.rmd,
+    working_examples/MLR.R and the Compute section of `_pkgdown.yml` use the new name. The four
+    copies of `code_rwf.R` in the vignettes repository keep the old name until you ask.
+- **gtools**: only `cdf()` uses it now, for MIN and MAX of columns that are not double
+  ([FUNCTIONS_CHECK_DATAFRAME.R](working_functions/FUNCTIONS_CHECK_DATAFRAME.R), lines 104-105).
+  With `sort_labels()` there too, gtools leaves Imports, and dates such as 2026-01-05 and
+  2026-12-22 sort right (`gtools::mixedsort()` reads "-12" as minus twelve). Two tests use
+  gtools: line 118 of test-FUNCTIONS_CHECK_DATAFRAME.R checks `gtools::mixedsort()` itself, and
+  line 254 of test-GLM_IRT_T.R uses `gtools::permutations(3, 3)`.
+- **Install scripts at the root**: `dependencies.R` (new, any OS) installs the R packages from
+  DESCRIPTION plus devtools and testthat, and reinstalls those that don't load.
+  `bash_dependensies.sh` looks replaced by `bash_install_dependencies.sh`, which does more; your
+  call whether to delete it. `bash_install_dependencies.sh` names itself `install_dependencies.sh`
+  in its usage line. The README doesn't mention any of them.
+- **Names without a verb**: these 32 exports start with a noun, but AGENTS.md wants a verb first,
+  such as `compute_`. Each rename needs your OK, and pwf follows.
+  FUNCTIONS_TRAIN_TEST.R: `confusion()`, `confusion_matrix_percent()`, `k_fold()`, `k_sample()`,
+  `result_confusion_performance()`.
+  FUNCTIONS.R: `comparison_combinations()`, `min_max_index()`.
+  FUNCTIONS_CHECK_DATAFRAME.R: `cdf()`, `cdff()`.
+  FUNCTIONS_ENVIRONMENT.R: `environment_options()`.
+  FUNCTIONS_EXCEL.R: `data_frame_index()`.
+  FUNCTIONS_KEYS.R: `questions_by_keys()`, `questions_dimensions_dataframe()`.
+  FUNCTIONS_MATRIX.R: `matrix_triangle()`, `off_diagonal_index()`, `symmetric_matrix()`.
+  FUNCTIONS_RECODE.R: `dummy_arrange()`.
+  FUNCTIONS_STRINGS.R: `call_to_string()`, `fixed()`.
+  EXPLORE_ASSUMPTIONS.R: `outlier_summary()`.
+  EXPLORE_DESCRIPTIVES.R: `response_frequency()`.
+  EXPLORE_TIME_SERIES.R: `ts_smoothing()`.
+  GLM_EFA.R: `model_loadings()`.
+  GLM_IRT_T.R: `cfa_icc_index()`, `icc_cfa()`, `rank3_to_triplets()`, `rank_df_to_binary()`,
+  `rank_to_binary()`, `response_dimension()`.
+  GLM_LOGISTIC_REGRESSION.R: `output_compare_model_logistic()`.
+  GLM_RELIABILITY.R: `key_to_cfa_model()`.
+  ML_NLP.R: `stat_word_char()`.
+  Four more copy base R or a common shorthand, so they may be fine: `c_bind()` and `rbind_all()`
+  (FUNCTIONS.R), `deg2rad()` and `rad2deg()` (FUNCTIONS_MATHEMATICAL.R).
 - **Fixes of 2026-12-21, in `rwf/rwf/R` since 53661d2**: `report_normality_tests()` has
   no Kolmogorov-Smirnov row (the article
   [EXPLORE_ASSUMPTIONS.rmd](rwf/vignettes/articles/EXPLORE_ASSUMPTIONS.rmd) already describes the
@@ -31,7 +78,8 @@
   `generate_package.R`: its `build_site(lazy = TRUE)` rebuilds only the articles whose `.rmd` is
   newer than their page (FUNCTIONS_TRAIN_TEST is not), and knitr keeps a cached chunk until the
   chunk's own code changes. `r_pkgdown_all.ps1` deletes the stale caches first and builds the
-  whole site.
+  whole site. After the rebuild, `docs/reference/proportion_accurate.html` has no function behind
+  it (renamed `compute_proportion_accurate()` on 2026-12-22): delete it (needs your OK).
 - **pwf**: port the rest of the GLM_EFA.R work of 2026-12-20 to `pwf/src/pwf/glm_efa.py` (its
   five new functions were ported on 2026-12-21): help comments on every sheet, Kaiser's (1974)
   MSA labels, adequacy tests on `model$r` with the harmonic N, NA instead of "" for blank
@@ -94,9 +142,11 @@
   meant.
 - `plot_cfa()`: the "eq" plots fail for models without labels (caught, with a "Skipping"
   message).
-- 64 tests are skipped with a reason that starts "rwf bug:" (grep `rwf bug` in
-  `rwf/tests/testthat`). Each names a bug that is not fixed yet; the four above and the ones
-  below are among them, except `compute_item_checks()`.
+- **Skipped tests of bugs**: 61 tests in `rwf/tests/testthat` are switched off with
+  `skip("rwf bug: ...")`, and the reason says what the bug is (grep `rwf bug` to list them). Each
+  test checks what the function should do: once its bug is fixed, delete its `skip()` line, and
+  the test then checks the fix. Every bug in this section has such a test except
+  `compute_item_checks()`.
 - `compute_item_checks()` ([GLM_EFA.R](working_functions/GLM_EFA.R), lines 432-436): fails for
   every `psych::fa(fm = "ols")` model with "arguments imply differing number of rows: 0, 6",
   because psych leaves the factor columns of ols loadings unnamed, so
@@ -167,11 +217,11 @@ on small examples. Each one was reproduced in R.
   `report_factorial_anova()` come from it ([GLM_ANOVA.R](working_functions/GLM_ANOVA.R), line
   952).
 - Calculation errors that the tests already skip as "rwf bug:" (see Bugs):
-  `proportion_accurate()`'s weighted kappas with 10 or more categories (1-10 ratings: linear
+  `compute_proportion_accurate()`'s weighted kappas with 10 or more categories (1-10 ratings: linear
   .396 instead of .651, squared .463 instead of .884; they also show in `plot_confusion()`),
   `plot_irt_onefactor()`'s item selection, `cfa_icc_index(nfactors = 1)`,
-  `compute_residual_stats()`'s share of large residuals, `plot_mtmm()`'s pairing of rows,
-  `confusion()` and `plot_confusion_extended()`'s level order, and `report_lda()`'s extra class.
+  `compute_residual_stats()`'s share of large residuals, `plot_mtmm()`'s pairing of rows and
+  `plot_confusion_extended()`'s level order.
 - Failures rather than wrong numbers:
   - `report_regression()` ([GLM_LINEAR_REGRESSION.R](working_functions/GLM_LINEAR_REGRESSION.R),
     line 315) takes the coefficient table as `summary(model)[[4]]`. For a weighted `lm` the
@@ -326,7 +376,7 @@ on small examples. Each one was reproduced in R.
     look-alikes but `str_wrap()`.
     [FUNCTIONS_ENVIRONMENT.R](working_functions/FUNCTIONS_ENVIRONMENT.R): `write_txt()`,
     `environment_options()`, `get_fwd()`, `get_script_directory()`.
-  - [FUNCTIONS_TRAIN_TEST.R](working_functions/FUNCTIONS_TRAIN_TEST.R): `proportion_accurate()`
+  - [FUNCTIONS_TRAIN_TEST.R](working_functions/FUNCTIONS_TRAIN_TEST.R): `compute_proportion_accurate()`
     (accuracy, off-diagonal, unweighted kappa, weighted kappas with positive codes below 10),
     `confusion()`, `confusion_matrix_percent()`, `plot_confusion()`,
     `plot_confusion_extended()`, the values of `result_confusion_performance()`, `k_fold()`,
@@ -1157,80 +1207,88 @@ function again before changing it: the line numbers are those of 2026-12-20.
 
 ### FUNCTIONS_TRAIN_TEST.R
 
-- **Calculation** `proportion_accurate()`, lines 575-577: the weighted kappas are wrong on short
-  scales too, not only with 10+ categories. `irr::kappa2(sort.levels = TRUE)` sorts labels as
-  text: codes -2..2 sort as -1 -2 0 1 2. On 200 pairs, rwf gives linear .670 and squared .811;
+- **Calculation** `compute_proportion_accurate()`, lines 510-512: the weighted kappas are wrong on
+  short scales too, not only with 10+ categories. `irr::kappa2(sort.levels = TRUE)` sorts labels
+  as text: codes -2..2 sort as -1 -2 0 1 2. On 200 pairs, rwf gives linear .670 and squared .811;
   numeric order and `psych::cohen.kappa()` give .748 and .902. Ordered factor low < medium <
-  high: .412/.365 against .592/.728. Fix: code both vectors as integers in one level order and
-  use `sort.levels = FALSE`, or compute the kappas from `cmatrix`.
-- **Calculation** `result_confusion_performance()`, lines 251-252 and 262-263:
+  high: .412/.365 against .592/.728. All three kappas are also wrong when one vector is numeric and
+  the other a factor or text (found 2026-12-22): `as.matrix()` of the data frame pads the numbers
+  to one width, so " 1" and "1" are different classes. Observed `c(1, 10, 1, 10, 2, 2, 10, 1)` and
+  predicted `factor(c(1, 10, 10, 1, 2, 2, 10, 2))`: unweighted .127 instead of .442 (both numeric),
+  linear -.032 instead of .429; the accuracy (.625) is right. Fix for both:
+  code both vectors as integers in one level order and use `sort.levels = FALSE`, or compute the
+  kappas from `cmatrix`.
+- **Calculation** `result_confusion_performance()`, lines 181-182 and 192-193:
   `ifelse(predicted > i, 1, 0)` assumes the outcome is coded 0/1. Coded 1/2, `confusion()`
   builds a 3x3 table, Overall (.77) counts only label 1 and Mean_proportion is about .29;
   no/yes gives all zeros. No warning. Fix: `lv <- sort(unique(observed))`, stop unless 2 levels,
   predict `lv[2]`/`lv[1]`; document that the second level is the positive class.
-- **Calculation** `result_confusion_performance()`, lines 260-262: the cut is picked on
+- **Calculation** `result_confusion_performance()`, lines 190-192: the cut is picked on
   proportions rounded to 2 decimals, so ties are common. n = 1000, seeds 1-15: 7 seeds returned
   several cuts (seed 2: 6 cuts, a caption of 6 strings); in 5 none was the unrounded best. The
   final matrix uses `mean()` of the tied cuts (.6317 in seed 2), which is none of them. Fix:
   use unrounded proportions and one cut, `cut_points[which.max(mean_proportion)]`.
-- **Calculation** `proportion_accurate()`, line 563: "one class away" uses only the levels that
-  occur. Observed `c(1, 2, 4, 4, 2, 1)`, predicted `c(2, 4, 4, 2, 2, 1)`: no 3, so 2 and 4 count
-  as adjacent and `cm_off_diagonal` is 1.00 against .667 within one scale point. Fix: document it,
-  or add a `levels` argument passed to `confusion()` and the kappa weights.
-- **Calculation** `confusion_matrix_percent()`, lines 673-679: the loop runs over the sum row too,
-  so the p cells of the sum row and column always read 1.00. Line 679 turns NaN into 0: with
+- **Calculation** `compute_proportion_accurate()`, line 498: "one class away" uses only the
+  levels that occur. Observed `c(1, 2, 4, 4, 2, 1)`, predicted `c(2, 4, 4, 2, 2, 1)`: no 3, so 2
+  and 4 count as adjacent and `cm_off_diagonal` is 1.00 against .667 within one scale point. The
+  help page says so since 2026-12-22. Left (your call): a `levels` argument passed to
+  `confusion()` and the kappa weights.
+- **Calculation** `confusion_matrix_percent()`, lines 612-618: the loop runs over the sum row too,
+  so the p cells of the sum row and column always read 1.00. Line 618 turns NaN into 0: with
   observed `c(1, 2, 3, 3)`, predicted `c(1, 2, 2, 2)`, class 3 (never predicted) gets precision
   0.00 instead of undefined. Fix: loop to `dimensions[1] - 1`, put NA in the sum cells, keep NA.
-- **Failure** `plot_confusion_extended()`, line 748: one NA makes TP, FP, Precision, Sensitivity,
+- **Failure** `plot_confusion_extended()`, line 753: one NA makes TP, FP, Precision, Sensitivity,
   Specificity, Accuracy and Prevalence NA, and the caption reads "Observations: NA". Observed
-  `c(0, 1, 1, 0, NA, 1)`: only FN, TN and NPV get values; `proportion_accurate()` gives the
-  complete-case accuracy .80. Fix: drop incomplete pairs at the top.
-- **Failure** `k_fold()`, `k_sample()`, lines 335-336 and 432-434: a factor outcome (iris
+  `c(0, 1, 1, 0, NA, 1)`: only FN, TN and NPV get values; `compute_proportion_accurate()` gives
+  the complete-case accuracy .80. Fix: drop incomplete pairs at the top.
+- **Failure** `k_fold()`, `k_sample()`, lines 265-266 and 362-364: a factor outcome (iris
   Species) stops with "'label' must be a numeric variable"; a single factor predictor (infert
   `case ~ education`) stops with "'data' has class 'character'". One numeric predictor gives a
   vector without column names. Fix: `train[, predictors, drop = FALSE]` everywhere, and
   `label = as.numeric(outcome) - 1` for factors or a clear `stop()`.
-- **Failure** `k_fold()`, `k_sample()`, lines 326 and 413: `mpg ~ .` stops with "undefined
+- **Failure** `k_fold()`, `k_sample()`, lines 256 and 343: `mpg ~ .` stops with "undefined
   columns selected", because `all.vars(model_formula[[3]])` is ".". Fix:
   `predictors <- setdiff(names(df), outcome)` after `stats::get_all_vars()`.
-- **Failure** `confusion_matrix_percent()`, line 670: with one class
+- **Failure** `confusion_matrix_percent()`, line 609: with one class
   (`observed = predicted = c(1, 1, 1)`) it stops with "dim(X) must have a positive length", and
   so do `plot_confusion()` and `result_confusion_performance()`. Fix: `rowSums()`/`colSums()` or
   `drop = FALSE`.
-- **Description** `result_confusion_performance()`, lines 253-254: the column names are reversed.
+- **Description** `result_confusion_performance()`, lines 183-184: the column names are reversed.
   Column_Observed.* is the precision of the predicted rows (NPV, PPV) and Row_Predicted.* is the
   recall of the observed columns (specificity, sensitivity). infert, cut .4376: Column_Observed
   .80/.64 = 138/173, 48/75. Same in the plot legend and in the test's
   `reference_cut_performance()` (lines 486-489). Fix: names like `precision_<level>` and
   `recall_<level>`, add sheet comments, update the test.
-- **Description** `proportion_accurate()`, line 553: `@details` and the column name
-  `cm_off_diagonal` say "off-diagonal proportion", but the value is the share on or next to the
-  diagonal (.737 = `mean(abs(o - p) <= 1)`; the off-diagonal share is .677). `@return` (line 539)
-  is right. Fix: "proportion on the diagonal or next to it (adjacent accuracy)"; a rename such as
-  `cm_adjacent` needs your OK.
-- **Description** `result_confusion_performance()`, about line 268: the plot caption
+- **Description** `compute_proportion_accurate()`, line 516: the column name `cm_off_diagonal`
+  and the caption "Accuracy with off diagonals" of `plot_confusion()` (line 681) say
+  "off-diagonal", but the value is the share on or next to the diagonal (.737 =
+  `mean(abs(o - p) <= 1)`; the off-diagonal share is .677). The help pages say what it is since
+  2026-12-22. Fix: rename the column `cm_adjacent` and the caption "Adjacent accuracy" (needs your
+  OK; pwf follows).
+- **Description** `result_confusion_performance()`, about line 198: the plot caption
   "Observations:" is `nrow(df_cut_performance)`, the number of cut points (71 for n = 248, part of
   the known test skip at line 517). The y axis says "Proportion Correct" for lines that are
   accuracy, PPV, NPV, sensitivity and specificity. Fix: count complete pairs; label the lines by
   measure.
-- **Description** `result_confusion_performance()`, lines 259-261: the cut maximizes the mean of
+- **Description** `result_confusion_performance()`, lines 189-191: the cut maximizes the mean of
   the four class-wise precision and recall values (Mean_proportion), not the proportion correct
   that `@return` names, and that mean is not plotted (melted before it is added). Fix: say so in
   `@return` and `@details`, and plot Mean_proportion or name the criterion in the caption.
-- **Description** `confusion_matrix_percent()`, line 624: `@title` and `@description` promise row
+- **Description** `confusion_matrix_percent()`, line 563: `@title` and `@description` promise row
   and column percentages; the cells stay counts, with only a p column (precision) and p row
-  (recall). The `@note` (lines 629-640) lists 11 binary measures the function doesn't return.
+  (recall). The `@note` (lines 568-579) lists 11 binary measures the function doesn't return.
   Fix: title "Confusion matrix with sums, precision and recall"; move the `@note` to
   `plot_confusion_extended()` (your call).
-- **Description** `plot_confusion()`, line 88: `@description` promises row and column percentages,
-  but the tiles show only counts; `cmatrixp` (line 118) is computed and never used. Fix: drop the
-  claim, or show the percentages.
-- **Description** `plot_separability()`, line 193: "Observations" is `nrow(df)`, so it counts
+- **Other** `plot_confusion()`, line 653: `cmatrixp` is computed and never used, and with one
+  class it is what makes the plot stop (see `confusion_matrix_percent()`, line 609). Since
+  2026-12-22 the help page no longer promises row and column percentages. Fix: delete the line
+  (needs your OK), or show the percentages in the tiles.
+- **Description** `plot_separability()`, line 123: "Observations" is `nrow(df)`, so it counts
   rows with an NA class or prediction, which the densities leave out. Fix:
   `sum(stats::complete.cases(observed, predicted))`, as `plot_roc()` does since 2026-12-21.
-- **Description** `recode_scale_dummy()`, line 477: `@return` doesn't say that factors with
+- **Description** `recode_scale_dummy()`, line 407: `@return` doesn't say that factors with
   `categories` or more levels and logical columns are dropped, and a constant numeric column
-  becomes NaN (0/0 at line 521). Fix: document the dropped columns (or keep them) and set constant
+  becomes NaN (0/0 at line 451). Fix: document the dropped columns (or keep them) and set constant
   columns to 0 or warn.
 
 ### FUNCTIONS_EXCEL.R
@@ -1723,7 +1781,7 @@ messages, so `test()` shows none of these. To see them, run the tests on a scrat
 `helper-quietly.R` lets warnings and messages through. Found that way on 2026-12-20:
 
 - `geom_line(size = 1)` in [FUNCTIONS_TRAIN_TEST.R](working_functions/FUNCTIONS_TRAIN_TEST.R),
-  line 265: ggplot2 wants `linewidth`.
+  line 195: ggplot2 wants `linewidth`.
 - `geom_rug(size = 0.1)` in `plot_scatterplot()`
   ([GLM_LINEAR_REGRESSION.R](working_functions/GLM_LINEAR_REGRESSION.R), line 100): ggplot2
   wants `linewidth`. `report_correlation()` calls it too.
@@ -1807,10 +1865,6 @@ Problems found on 2026-12-13 in `rwf/vignettes/articles` and the built pages.
   `-d / a1`.
 - **FUNCTIONS_TRAIN_TEST**: two sections are titled "Confusion Matrix Percent" (lines 118 and
   125; the second shows `plot_confusion_extended()`), and line 63 has "matrix,and".
-- **FUNCTIONS_TRAIN_TEST** lines 24-27: the ROC chunk draws `observed` with
-  `round(abs(rnorm(100, m = 0, sd = .5)))`, which gives a third class in about 1 run in 4, and
-  `plot_roc()` then stops ("observed needs two classes, not 3"). Fix as in its help example
-  (2026-12-21): `rbinom(n = 100, size = 1, prob = 0.5)` and `runif(n = 100)`.
 - **NLP** line 60: `text4` contains `#' ` pasted from roxygen.
 - **GLM_MEANS** lines 105-168: "cohen's d", "bartlett", "bonferroni" and "wilcoxon" in
   lowercase, and "a=0.05" for alpha.

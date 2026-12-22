@@ -110,7 +110,6 @@ test_that("confusion gives the same table for factor, character and numeric labe
 })
 
 test_that("confusion with mixed numeric and factor inputs has no spurious extra level", {
-  skip("rwf bug: confusion() builds levels from c(observed, predicted), which turns a factor into its integer codes")
   rwf <- confusion(observed = c(0, 0, 1, 1, 0), predicted = factor(c(0, 1, 1, 1, 0)))
   expect_equal(rownames(rwf), c("0", "1"))
   expect_equal(colnames(rwf), c("0", "1"))
@@ -186,11 +185,11 @@ test_that("confusion_matrix_percent keeps the natural order of string labels", {
 })
 
 ##########################################################################################
-# proportion_accurate
+# compute_proportion_accurate
 ##########################################################################################
-test_that("proportion_accurate matches accuracy and Cohen's kappa computed from their definitions", {
+test_that("compute_proportion_accurate matches accuracy and Cohen's kappa computed from their definitions", {
   levels <- c("1", "2", "3")
-  rwf <- proportion_accurate(observed = observed_3, predicted = predicted_3)
+  rwf <- compute_proportion_accurate(observed = observed_3, predicted = predicted_3)
   expect_s3_class(rwf, "data.frame")
   expect_named(rwf, c("cm_diagonal", "cm_off_diagonal", "kappa_unweighted", "kappa_linear", "kappa_squared"))
   expect_equal(nrow(rwf), 1)
@@ -200,40 +199,40 @@ test_that("proportion_accurate matches accuracy and Cohen's kappa computed from 
   expect_equal(rwf$kappa_squared, reference_kappa(observed_3, predicted_3, levels, "squared"))
 })
 
-test_that("proportion_accurate off-diagonal accuracy counts predictions at most one class away", {
+test_that("compute_proportion_accurate off-diagonal accuracy counts predictions at most one class away", {
   observed <- c(1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 5)
   predicted <- c(1, 3, 3, 2, 5, 3, 2, 4, 1, 4, 5)
-  rwf <- proportion_accurate(observed = observed, predicted = predicted)
+  rwf <- compute_proportion_accurate(observed = observed, predicted = predicted)
   expect_equal(rwf$cm_off_diagonal, mean(abs(observed - predicted) <= 1))
   expect_equal(rwf$cm_diagonal, mean(observed == predicted))
 })
 
-test_that("proportion_accurate unweighted kappa matches psych::cohen.kappa", {
+test_that("compute_proportion_accurate unweighted kappa matches psych::cohen.kappa", {
   ck <- suppressWarnings(psych::cohen.kappa(cbind(observed_3, predicted_3)))
-  rwf <- proportion_accurate(observed = observed_3, predicted = predicted_3)
+  rwf <- compute_proportion_accurate(observed = observed_3, predicted = predicted_3)
   expect_equal(rwf$kappa_unweighted, ck$kappa)
 })
 
-test_that("proportion_accurate is 1 everywhere for perfect agreement", {
-  rwf <- proportion_accurate(observed = c(1, 2, 3, 1, 2, 3), predicted = c(1, 2, 3, 1, 2, 3))
+test_that("compute_proportion_accurate is 1 everywhere for perfect agreement", {
+  rwf <- compute_proportion_accurate(observed = c(1, 2, 3, 1, 2, 3), predicted = c(1, 2, 3, 1, 2, 3))
   expect_equal(unlist(rwf), c(cm_diagonal = 1, cm_off_diagonal = 1, kappa_unweighted = 1, kappa_linear = 1, kappa_squared = 1))
 })
 
-test_that("proportion_accurate ignores pairs with a missing value", {
+test_that("compute_proportion_accurate ignores pairs with a missing value", {
   observed <- c(observed_3, NA, 2)
   predicted <- c(predicted_3, 1, NA)
   expect_equal(
-    proportion_accurate(observed = observed, predicted = predicted),
-    proportion_accurate(observed = observed_3, predicted = predicted_3)
+    compute_proportion_accurate(observed = observed, predicted = predicted),
+    compute_proportion_accurate(observed = observed_3, predicted = predicted_3)
   )
 })
 
-test_that("proportion_accurate weighted kappa orders numeric labels numerically", {
+test_that("compute_proportion_accurate weighted kappa orders numeric labels numerically", {
   skip("rwf bug: irr::kappa2(sort.levels = TRUE) sorts labels as text, so 10 and 11 fall between 1 and 2 in the weights")
   observed <- c(1, 2, 10, 11)
   predicted <- c(2, 2, 10, 10)
   levels <- c("1", "2", "10", "11")
-  rwf <- proportion_accurate(observed = observed, predicted = predicted)
+  rwf <- compute_proportion_accurate(observed = observed, predicted = predicted)
   expect_equal(rwf$kappa_linear, reference_kappa(observed, predicted, levels, "linear"))
   expect_equal(rwf$kappa_squared, reference_kappa(observed, predicted, levels, "squared"))
 })
@@ -250,7 +249,7 @@ test_that("plot_confusion plots the confusion counts and reports the accuracy me
     expect_equal(cell$value, counts[as.character(cell$predicted), as.character(cell$observed)])
   }
   expect_equal(sum(rwf$data$value), length(observed_3))
-  pa <- proportion_accurate(observed = observed_3, predicted = predicted_3)
+  pa <- compute_proportion_accurate(observed = observed_3, predicted = predicted_3)
   caption <- rwf$labels$caption
   expect_match(caption, paste0("Observations:", length(observed_3)), fixed = TRUE)
   expect_match(caption, paste0("Accuracy:", round(mean(observed_3 == predicted_3), 2)), fixed = TRUE)

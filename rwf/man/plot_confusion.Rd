@@ -7,31 +7,26 @@
 plot_confusion(observed, predicted, base_size = 10, title = "")
 }
 \arguments{
-\item{observed}{Vector of observed outcomes. This can be numeric or factor values representing the true class labels.}
+\item{observed}{vector of observed classes, numbers, text or a factor}
 
-\item{predicted}{Vector of predicted outcomes. This should have the same length as the observed vector and represent the predicted class labels.}
+\item{predicted}{vector of predicted classes, as long as \code{observed}}
 
-\item{base_size}{Integer value representing the base font size for the plot. Defaults to 10.}
+\item{base_size}{base font size of the plot}
 
-\item{title}{String representing the title of the plot. Defaults to an empty string.}
+\item{title}{text added to the plot title}
 }
 \value{
 ggplot object
 }
 \description{
-This function creates a confusion matrix plot with observed and predicted outcomes,including row and column percentages,and various accuracy metrics.
+Plots the counts of a confusion matrix as tiles, with the accuracy and Cohen's kappa in the caption.
 }
 \details{
-This function generates a confusion matrix plot using ggplot2. It provides a visual representation of the
-confusion matrix with observed outcomes on the x-axis and predicted outcomes on the y-axis. The cells of the
-matrix are filled with the count of observations and annotated with the corresponding values.
-
-The plot also includes various accuracy metrics in the caption,such as:
-\itemize{
-  \item Overall Accuracy: Proportion of correctly classified observations (diagonal elements).
-  \item Off-diagonal Accuracy: Proportion of observations on the diagonal or next to it, one class away.
-  \item Cohen's Kappa (Unweighted,Linear,and Squared): Measures the agreement between observed and predicted outcomes.
-}
+The tiles hold the counts of \code{\link{confusion}}, with the observed classes along the top and the predicted
+classes along the side. The caption gives the number of pairs without a missing value and the five measures of
+\code{\link{compute_proportion_accurate}}, rounded to two decimals: the accuracy, the share of predictions at most
+one class away from the observed class ("Accuracy with off diagonals"), and Cohen's kappa unweighted, with linear
+weights and with squared weights.
 }
 \examples{
 # Example with numeric class labels

@@ -2,14 +2,14 @@
 % Please edit documentation in R/FUNCTIONS_TRAIN_TEST.R
 \name{confusion}
 \alias{confusion}
-\title{Create a confusion matrix from observed and predicted vectors}
+\title{Create a confusion matrix}
 \usage{
 confusion(observed, predicted)
 }
 \arguments{
-\item{observed}{Vector of observed variables. These are the true class labels.}
+\item{observed}{vector of observed classes, the true class labels}
 
-\item{predicted}{Vector of predicted variables. These are the predicted class labels.}
+\item{predicted}{vector of predicted classes}
 }
 \value{
 table of counts, with the predicted classes in rows and the observed classes in columns
@@ -18,20 +18,23 @@ table of counts, with the predicted classes in rows and the observed classes in 
 Generates a confusion matrix from observed and predicted values.
 }
 \details{
-This function creates a confusion matrix by comparing the observed (true) class labels with the predicted class labels.
-The confusion matrix is a table that is often used to describe the performance of a classification model.
-The function performs the following steps:
-\enumerate{
-  \item Identifies the unique class labels from both the observed and predicted vectors.
-  \item Sorts the class labels in a mixed order (if they are character variables) using \code{gtools::mixedsort}.
-  \item Constructs a table to represent the confusion matrix with the sorted class labels as levels.
-}
-The output is a confusion matrix,where rows represent the predicted class labels and columns represent the observed class labels.
+A confusion matrix shows how the predictions of a classification model meet the true classes.
+Both vectors are turned into text first, so a factor counts by its labels and not by its internal codes.
+The classes are the labels found in either vector, sorted as numbers when they all are numbers and otherwise
+as text in which a run of digits counts as a number, so 2 comes before 10. A pair with a missing value is not counted.
+
+With the classes \eqn{c_1, \ldots, c_k}, the cell in row \eqn{i} and column \eqn{j} counts the cases predicted
+as \eqn{c_i} and observed as \eqn{c_j}:
+\deqn{n_{ij} = \sum_{m=1}^{N} I(\hat{y}_m = c_i) I(y_m = c_j)}{n_ij = sum over the N cases of I(predicted = c_i) I(observed = c_j)}
+where \eqn{y_m} and \eqn{\hat{y}_m} are the observed and predicted class of case \eqn{m}, and \eqn{I()} is 1
+when its condition holds and 0 otherwise.
 }
 \examples{
 # Example with numeric observed and predicted values
 confusion(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
 # Example with repeated observed and predicted values
 confusion(observed = c(1, 2, 2, 2, 2), predicted = c(1, 1, 2, 2, 2))
+# A factor counts by its labels
+confusion(observed = c(0, 0, 1, 1, 0), predicted = factor(c(0, 1, 1, 1, 0)))
 }
 \keyword{functions}

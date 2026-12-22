@@ -335,6 +335,33 @@ test_that("min_max_index returns all tied positions as a named list", {
 })
 
 ##########################################################################################
+# sort_labels
+##########################################################################################
+test_that("sort_labels sorts labels that are all numbers by their value", {
+  expect_identical(sort_labels(x = c("10", "2", "1", "9")), c("1", "2", "9", "10"))
+  expect_identical(sort_labels(x = c("1", "-1", "-2", "0")), c("-2", "-1", "0", "1"))
+  expect_identical(sort_labels(x = c("1.5", "1.25", "10", "2")), c("1.25", "1.5", "2", "10"))
+  expect_identical(sort_labels(x = c(10, 2)), c("2", "10"))
+})
+
+test_that("sort_labels sorts other labels as text in which a run of digits counts as a number", {
+  expect_identical(sort_labels(x = c("yes", "no", "maybe")), c("maybe", "no", "yes"))
+  expect_identical(sort_labels(x = c("10", "2", "none", "1")), c("1", "2", "10", "none"))
+  expect_identical(sort_labels(x = c("item10", "item2", "item1")), c("item1", "item2", "item10"))
+  expect_identical(sort_labels(x = c("10:30", "9:15", "23:00")), c("9:15", "10:30", "23:00"))
+  expect_identical(
+    sort_labels(x = c("2026-12-22", "2026-01-05", "2025-06-30")),
+    c("2025-06-30", "2026-01-05", "2026-12-22")
+  )
+})
+
+test_that("sort_labels drops missing values", {
+  expect_identical(sort_labels(x = c("10", NA, "2")), c("2", "10"))
+  expect_identical(sort_labels(x = factor(c("b", NA, "a"))), c("a", "b"))
+  expect_identical(sort_labels(x = character()), character())
+})
+
+##########################################################################################
 # get_script_directory
 ##########################################################################################
 test_that("get_script_directory uses the active RStudio document when RStudio is available", {

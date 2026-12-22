@@ -51,7 +51,6 @@ test_that("report_lda honours user supplied priors", {
 })
 
 test_that("report_lda confusion matrix for a numeric outcome has only the observed classes", {
-  skip("rwf bug: report_lda() passes a numeric observed and a factor predicted to confusion(), which adds a spurious class")
   model <- MASS::lda(case ~ ., data = infert)
   rwf <- report_lda(model = model)
   expect_equal(rownames(rwf$cmatrix), c("0", "1", "sum", "p"))

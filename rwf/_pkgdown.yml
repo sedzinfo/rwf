@@ -81,6 +81,7 @@ reference:
       - compute_posthoc
       - compute_power_r
       - compute_power_r_matrix
+      - compute_proportion_accurate
       - compute_raw_alpha
       - compute_residual_stats
       - compute_scaling
@@ -236,7 +237,6 @@ reference:
       - outlier_summary
       - output_compare_model_logistic
       - output_separator
-      - proportion_accurate
       - questions_by_keys
       - questions_dimensions_dataframe
       - rad2deg

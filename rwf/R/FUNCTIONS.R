@@ -400,3 +400,34 @@ min_max_index <- function(vector) {
   result <- list(max_index = max_index, min_index = min_index)
   return(result)
 }
+##########################################################################################
+# SORT LABELS
+##########################################################################################
+#' @title Sort labels
+#' @description Sorts labels as numbers when they all are numbers, and otherwise as text in which a run of digits counts as a number.
+#' @param x vector of labels
+#' @return the labels without missing values, as text, sorted
+#' @details
+#' When every label reads as a number, such as \code{"-1"}, \code{"2.5"} and \code{"10"}, the labels are sorted by
+#' their value. Otherwise each run of digits is padded with zeros to the length of the longest run, and the labels are
+#' sorted as text, so \code{"item2"} comes before \code{"item10"}, \code{"9:15"} before \code{"10:30"} and
+#' \code{"2026-01-05"} before \code{"2026-12-22"}.
+#' @keywords functions
+#' @noRd
+#' @examples
+#' sort_labels(x = c("10", "2", "-1"))
+#' sort_labels(x = c("item10", "item2", "none"))
+sort_labels <- function(x) {
+  x <- as.character(x[!is.na(x)])
+  numbers <- suppressWarnings(as.numeric(x))
+  if (!anyNA(numbers)) {
+    return(x[order(numbers)])
+  }
+  runs <- regmatches(x, gregexpr("[0-9]+", x))
+  width <- max(0, nchar(unlist(runs)))
+  padded <- x
+  regmatches(padded, gregexpr("[0-9]+", padded)) <- lapply(runs, function(run) {
+    return(paste0(strrep("0", width - nchar(run)), run))
+  })
+  return(x[order(padded)])
+}

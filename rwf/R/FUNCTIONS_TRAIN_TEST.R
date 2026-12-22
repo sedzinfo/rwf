@@ -82,76 +82,6 @@ plot_roc <- function(observed, predicted, base_size = 10, title = "") {
   return(invisible(result))
 }
 ##########################################################################################
-# PLOT CONFUSION
-##########################################################################################
-#' @title Plot confusion matrix
-#' @description This function creates a confusion matrix plot with observed and predicted outcomes,including row and column percentages,and various accuracy metrics.
-#' @param observed Vector of observed outcomes. This can be numeric or factor values representing the true class labels.
-#' @param predicted Vector of predicted outcomes. This should have the same length as the observed vector and represent the predicted class labels.
-#' @param base_size Integer value representing the base font size for the plot. Defaults to 10.
-#' @param title String representing the title of the plot. Defaults to an empty string.
-#' @return ggplot object
-#' @importFrom reshape2 melt
-#' @keywords functions
-#' @export
-#' @details
-#' This function generates a confusion matrix plot using ggplot2. It provides a visual representation of the
-#' confusion matrix with observed outcomes on the x-axis and predicted outcomes on the y-axis. The cells of the
-#' matrix are filled with the count of observations and annotated with the corresponding values.
-#'
-#' The plot also includes various accuracy metrics in the caption,such as:
-#' \itemize{
-#'   \item Overall Accuracy: Proportion of correctly classified observations (diagonal elements).
-#'   \item Off-diagonal Accuracy: Proportion of observations on the diagonal or next to it, one class away.
-#'   \item Cohen's Kappa (Unweighted,Linear,and Squared): Measures the agreement between observed and predicted outcomes.
-#' }
-#' @examples
-#' # Example with numeric class labels
-#' plot_confusion(observed = c(1, 2, 3, 1, 2, 3), predicted = c(1, 2, 3, 1, 2, 3))
-#'
-#' # Example with factor class labels
-#' observed <- c(rep("male", 10), rep("female", 10), "male", "male")
-#' predicted <- c(rep("male", 10), rep("female", 10), "female", "female")
-#' plot_confusion(observed = observed, predicted = predicted)
-plot_confusion <- function(observed, predicted, base_size = 10, title = "") {
-  value <- NULL
-  cmatrixp <- confusion_matrix_percent(observed = observed, predicted = predicted)
-  cmatrix <- confusion(observed = observed, predicted = predicted)
-  pa <- proportion_accurate(observed = observed, predicted = predicted)
-  observations <- sum(cmatrix)
-  cmatrix <- reshape2::melt(cmatrix)
-  cmatrix$observed <- factor(cmatrix$observed, levels = rev(sort(unique(cmatrix$observed))))
-  cmatrix$predicted <- factor(cmatrix$predicted, levels = sort(unique(cmatrix$predicted)))
-  plot_confusion <- ggplot(cmatrix, aes(x = observed, y = predicted, fill = value)) +
-    geom_tile(color = "white") +
-    geom_text(aes(x = observed, y = predicted, label = value), color = "black", size = base_size / 2) +
-    theme_bw(base_size = base_size) +
-    theme(
-      axis.ticks.x = element_blank(),
-      axis.ticks.y = element_blank(),
-      panel.grid.major = element_blank(),
-      panel.grid.minor = element_blank(),
-      panel.border = element_blank(),
-      panel.background = element_blank(),
-      legend.position = "none"
-    ) +
-    scale_fill_continuous(low = "#fafaff") +
-    scale_x_discrete(position = "top") +
-    labs(
-      title = paste("Confusion Matrix", title),
-      caption = paste0(
-        "Observations:", observations,
-        "\nAccuracy:", round(pa$cm_diagonal, 2),
-        "\nAccuracy with off diagonals:", round(pa$cm_off_diagonal, 2),
-        "\nKappa unweighted:", round(pa$kappa_unweighted, 2),
-        "\nKappa linear:", round(pa$kappa_linear, 2),
-        "\nKappa squared:", round(pa$kappa_squared, 2)
-      )
-    ) +
-    coord_fixed()
-  return(plot_confusion)
-}
-##########################################################################################
 # PLOT SEPARABILITY
 ##########################################################################################
 #' @title Plot separability
@@ -528,10 +458,10 @@ recode_scale_dummy <- function(df, categories = 10) {
   return(result)
 }
 ##########################################################################################
-# PROPORTION ACCURATE
+# COMPUTE PROPORTION ACCURATE
 ##########################################################################################
-#' @title Proportion overall accuracy of a confusion matrix
-#' @description Calculates the overall accuracy and Cohen's kappa statistics of a confusion matrix.
+#' @title Compute accuracy and Cohen's kappa
+#' @description Computes the proportion of correct predictions, the proportion at most one class away, and Cohen's kappa with three weightings.
 #' @inheritParams confusion
 #' @return one-row data frame with
 #' \describe{
@@ -545,22 +475,27 @@ recode_scale_dummy <- function(df, categories = 10) {
 #' @keywords functions
 #' @export
 #' @details
-#' This function evaluates the performance of a confusion matrix by calculating the overall accuracy and Cohen's kappa statistics.
-#'
-#' The function performs the following steps:
-#' \enumerate{
-#'   \item Computes the confusion matrix from the observed and predicted values.
-#'   \item Calculates the diagonal proportion (overall accuracy) and the off-diagonal proportion.
-#'   \item Computes Cohen's kappa statistics (unweighted,linear,and squared weights).
-#' }
+#' The counts \eqn{n_{ij}} are those of \code{\link{confusion}}: row \eqn{i} is a predicted class and column \eqn{j}
+#' an observed class, in the order in which \code{confusion()} sorts them, and \eqn{N} is the number of pairs without
+#' a missing value. \code{cm_diagonal} is the share of the pairs on the diagonal,
+#' \deqn{\frac{1}{N} \sum_{i=1}^{k} n_{ii}}{(1 / N) sum of n_ii}
+#' and \code{cm_off_diagonal} the share on the diagonal or next to it,
+#' \deqn{\frac{1}{N} \sum_{|i - j| \le 1} n_{ij}}{(1 / N) sum of n_ij over |i - j| <= 1}
+#' Only the classes that occur have a place, so with the classes 1, 2 and 4 the classes 2 and 4 are next to each other.
+#' Cohen's kappa compares the weighted agreement \eqn{p_o} with the agreement \eqn{p_e} expected by chance:
+#' \deqn{\kappa = \frac{p_o - p_e}{1 - p_e}, \quad p_o = \frac{1}{N} \sum_{i,j} w_{ij} n_{ij}, \quad p_e = \frac{1}{N^2} \sum_{i,j} w_{ij} n_{i+} n_{+j}}{kappa = (p_o - p_e) / (1 - p_e), p_o = (1 / N) sum of w_ij n_ij, p_e = (1 / N^2) sum of w_ij n_i+ n_+j}
+#' where \eqn{n_{i+}} and \eqn{n_{+j}} are the row and column totals of the \eqn{k} classes. The weights are
+#' \eqn{w_{ij} = 1} when \eqn{i = j} and 0 otherwise for \code{kappa_unweighted}, \eqn{w_{ij} = 1 - |i - j| / (k - 1)}
+#' for \code{kappa_linear} and \eqn{w_{ij} = 1 - (i - j)^2 / (k - 1)^2} for \code{kappa_squared}. The kappas come
+#' from \code{irr::kappa2()}, which orders the classes as text, so the classes 1, 2 and 10 come in the order 1, 10, 2.
 #' @examples
 #' # Example with numeric observed and predicted values
-#' proportion_accurate(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
-proportion_accurate <- function(observed, predicted) {
+#' compute_proportion_accurate(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
+compute_proportion_accurate <- function(observed, predicted) {
   cmatrix <- confusion(observed = observed, predicted = predicted)
   train_test <- data.frame(observed = observed, predicted = predicted)
   cm_diagonal <- sum(diag(cmatrix)) / sum(matrix(cmatrix, ncol = 1))
-  index <- off_diagonal_index(nrow(cmatrix))
+  index <- off_diagonal_index(length = nrow(cmatrix))
   data <- c()
   for (i in 1:nrow(cmatrix)) {
     data <- c(data, cmatrix[index[i, 1], index[i, 2]])
@@ -587,34 +522,38 @@ proportion_accurate <- function(observed, predicted) {
 ##########################################################################################
 # CONFUSION MATRIX
 ##########################################################################################
-#' @title Create a confusion matrix from observed and predicted vectors
+#' @title Create a confusion matrix
 #' @description Generates a confusion matrix from observed and predicted values.
-#' @param observed Vector of observed variables. These are the true class labels.
-#' @param predicted Vector of predicted variables. These are the predicted class labels.
+#' @param observed vector of observed classes, the true class labels
+#' @param predicted vector of predicted classes
 #' @return table of counts, with the predicted classes in rows and the observed classes in columns
-#' @importFrom gtools mixedsort
 #' @keywords functions
 #' @export
 #' @details
-#' This function creates a confusion matrix by comparing the observed (true) class labels with the predicted class labels.
-#' The confusion matrix is a table that is often used to describe the performance of a classification model.
-#' The function performs the following steps:
-#' \enumerate{
-#'   \item Identifies the unique class labels from both the observed and predicted vectors.
-#'   \item Sorts the class labels in a mixed order (if they are character variables) using \code{gtools::mixedsort}.
-#'   \item Constructs a table to represent the confusion matrix with the sorted class labels as levels.
-#' }
-#' The output is a confusion matrix,where rows represent the predicted class labels and columns represent the observed class labels.
+#' A confusion matrix shows how the predictions of a classification model meet the true classes.
+#' Both vectors are turned into text first, so a factor counts by its labels and not by its internal codes.
+#' The classes are the labels found in either vector, sorted as numbers when they all are numbers and otherwise
+#' as text in which a run of digits counts as a number, so 2 comes before 10. A pair with a missing value is not counted.
+#'
+#' With the classes \eqn{c_1, \ldots, c_k}, the cell in row \eqn{i} and column \eqn{j} counts the cases predicted
+#' as \eqn{c_i} and observed as \eqn{c_j}:
+#' \deqn{n_{ij} = \sum_{m=1}^{N} I(\hat{y}_m = c_i) I(y_m = c_j)}{n_ij = sum over the N cases of I(predicted = c_i) I(observed = c_j)}
+#' where \eqn{y_m} and \eqn{\hat{y}_m} are the observed and predicted class of case \eqn{m}, and \eqn{I()} is 1
+#' when its condition holds and 0 otherwise.
 #' @examples
 #' # Example with numeric observed and predicted values
 #' confusion(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
 #' # Example with repeated observed and predicted values
 #' confusion(observed = c(1, 2, 2, 2, 2), predicted = c(1, 1, 2, 2, 2))
+#' # A factor counts by its labels
+#' confusion(observed = c(0, 0, 1, 1, 0), predicted = factor(c(0, 1, 1, 1, 0)))
 confusion <- function(observed, predicted) {
-  levels <- gtools::mixedsort(as.character(unique(c(observed, predicted))), decreasing = FALSE)
+  observed <- as.character(observed)
+  predicted <- as.character(predicted)
+  levels <- sort_labels(x = unique(c(observed, predicted)))
   result <- table(
-    predicted = factor(as.character(predicted), levels = levels),
-    observed = factor(as.character(observed), levels = levels)
+    predicted = factor(predicted, levels = levels),
+    observed = factor(observed, levels = levels)
   )
   return(result)
 }
@@ -680,6 +619,72 @@ confusion_matrix_percent <- function(observed, predicted) {
   result <- data.frame(cmatrix, check.names = FALSE)
   result <- format(round(result, 2), nsmall = 2)
   return(result)
+}
+##########################################################################################
+# PLOT CONFUSION
+##########################################################################################
+#' @title Plot confusion matrix
+#' @description Plots the counts of a confusion matrix as tiles, with the accuracy and Cohen's kappa in the caption.
+#' @param observed vector of observed classes, numbers, text or a factor
+#' @param predicted vector of predicted classes, as long as \code{observed}
+#' @param base_size base font size of the plot
+#' @param title text added to the plot title
+#' @return ggplot object
+#' @importFrom reshape2 melt
+#' @importFrom ggplot2 ggplot aes geom_tile geom_text theme_bw theme element_blank scale_fill_continuous scale_x_discrete labs coord_fixed
+#' @keywords functions
+#' @export
+#' @details
+#' The tiles hold the counts of \code{\link{confusion}}, with the observed classes along the top and the predicted
+#' classes along the side. The caption gives the number of pairs without a missing value and the five measures of
+#' \code{\link{compute_proportion_accurate}}, rounded to two decimals: the accuracy, the share of predictions at most
+#' one class away from the observed class ("Accuracy with off diagonals"), and Cohen's kappa unweighted, with linear
+#' weights and with squared weights.
+#' @examples
+#' # Example with numeric class labels
+#' plot_confusion(observed = c(1, 2, 3, 1, 2, 3), predicted = c(1, 2, 3, 1, 2, 3))
+#'
+#' # Example with factor class labels
+#' observed <- c(rep("male", 10), rep("female", 10), "male", "male")
+#' predicted <- c(rep("male", 10), rep("female", 10), "female", "female")
+#' plot_confusion(observed = observed, predicted = predicted)
+plot_confusion <- function(observed, predicted, base_size = 10, title = "") {
+  value <- NULL
+  cmatrixp <- confusion_matrix_percent(observed = observed, predicted = predicted)
+  cmatrix <- confusion(observed = observed, predicted = predicted)
+  pa <- compute_proportion_accurate(observed = observed, predicted = predicted)
+  observations <- sum(cmatrix)
+  cmatrix <- reshape2::melt(cmatrix)
+  cmatrix$observed <- factor(cmatrix$observed, levels = rev(sort(unique(cmatrix$observed))))
+  cmatrix$predicted <- factor(cmatrix$predicted, levels = sort(unique(cmatrix$predicted)))
+  plot_confusion <- ggplot2::ggplot(cmatrix, ggplot2::aes(x = observed, y = predicted, fill = value)) +
+    ggplot2::geom_tile(color = "white") +
+    ggplot2::geom_text(ggplot2::aes(x = observed, y = predicted, label = value), color = "black", size = base_size / 2) +
+    ggplot2::theme_bw(base_size = base_size) +
+    ggplot2::theme(
+      axis.ticks.x = ggplot2::element_blank(),
+      axis.ticks.y = ggplot2::element_blank(),
+      panel.grid.major = ggplot2::element_blank(),
+      panel.grid.minor = ggplot2::element_blank(),
+      panel.border = ggplot2::element_blank(),
+      panel.background = ggplot2::element_blank(),
+      legend.position = "none"
+    ) +
+    ggplot2::scale_fill_continuous(low = "#fafaff") +
+    ggplot2::scale_x_discrete(position = "top") +
+    ggplot2::labs(
+      title = paste("Confusion Matrix", title),
+      caption = paste0(
+        "Observations:", observations,
+        "\nAccuracy:", round(pa$cm_diagonal, 2),
+        "\nAccuracy with off diagonals:", round(pa$cm_off_diagonal, 2),
+        "\nKappa unweighted:", round(pa$kappa_unweighted, 2),
+        "\nKappa linear:", round(pa$kappa_linear, 2),
+        "\nKappa squared:", round(pa$kappa_squared, 2)
+      )
+    ) +
+    ggplot2::coord_fixed()
+  return(plot_confusion)
 }
 ##########################################################################################
 # EXTENDED CONFUSION MATRIX PLOT (binary)

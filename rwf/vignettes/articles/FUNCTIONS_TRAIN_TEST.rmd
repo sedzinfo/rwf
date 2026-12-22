@@ -21,9 +21,9 @@ The code can be found [here](https://github.com/sedzinfo/rwf/blob/main/rwf/R/FUN
 ## Plot Receiver Operating Characteristic ROC Curve
 ```{r plot_roc,echo=TRUE,message=FALSE,warning=FALSE,results='hide'}
 # Observed vector binary
-observed<-round(abs(rnorm(100,m=0,sd=.5)))
+observed <- rbinom(n = 100, size = 1, prob = 0.5)
 # Predicted vector continuous
-predicted<-abs(rnorm(100,m=0,sd=.5))
+predicted <- runif(n = 100)
 plot_roc(observed=observed,predicted=predicted)
 
 # An example with a good prediction
@@ -111,8 +111,8 @@ confusion(observed=c(1,2,2,2,2),predicted=c(1,1,2,2,2))
 ```
 
 ## Proportion Accurate
-```{r proportion_accurate}
-proportion_accurate(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
+```{r compute_proportion_accurate}
+compute_proportion_accurate(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
 ```
 
 ## Confusion Matrix Percent
