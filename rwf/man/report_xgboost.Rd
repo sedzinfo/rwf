@@ -2,7 +2,7 @@
 % Please edit documentation in R/ML_XGBOOST.R
 \name{report_xgboost}
 \alias{report_xgboost}
-\title{Report for xgboost::xgb.train}
+\title{Report an xgboost model}
 \usage{
 report_xgboost(
   model,
@@ -17,54 +17,65 @@ report_xgboost(
 )
 }
 \arguments{
-\item{model}{object from xgboost::xgb.train}
+\item{model}{booster from \code{xgboost::xgb.train()}}
 
-\item{validation_data}{validation data}
+\item{validation_data}{data frame with the outcome and the predictors to score the model on, or \code{NULL}}
 
-\item{label}{outcome variable name}
+\item{label}{name of the outcome column of \code{validation_data}}
 
-\item{file}{output filename}
+\item{file}{output filename without extension, or \code{NULL} for no files}
 
-\item{w}{width of pdf file}
+\item{w}{width of the pdf file in inches}
 
-\item{h}{height of pdf file}
+\item{h}{height of the pdf file in inches}
 
-\item{base_size}{base font size}
+\item{base_size}{base font size of the plots}
 
-\item{title}{plot title}
+\item{title}{text added to the plot titles and to the name of the pdf file}
 
-\item{fast}{if TRUE error values are not saved in output}
+\item{fast}{if \code{TRUE}, the Excel file has no Evaluation Log sheet}
 }
 \value{
-Invisibly, a list with
+list, returned invisibly, with
   \describe{
-    \item{plots}{ggplot objects: \code{regression} (observed vs predicted on
-      the validation data), \code{performance} (cut-point diagnostics, not for
-      regression objectives), \code{depth}, \code{cover}, \code{weight}
-      (tree structure), \code{error} (training log) and \code{importance}.}
-    \item{result}{tables: \code{importance} (from
-      \code{xgboost::xgb.importance}), \code{parameters} (hyperparameters),
-      \code{model_call}, \code{evaluation_log}, \code{model_summary} (objective,
-      boosting rounds, number of features, and with early stopping the best
-      iteration and score). With validation data, there is also
-      \code{validation_metrics} (regression: N, RMSE, MAE, mean error, R squared; binary
-      classification: N, AUC, log loss and accuracy at a 0.5 cut-off).}
-    \item{observed, predicted}{validation outcome and predictions
-      (\code{NULL} without \code{validation_data}).}
-    \item{feature_names}{the model's features, in the model's order.}
+    \item{plots}{\code{regression}, the list of \code{\link{plot_scatterplot}} with observed against predicted
+      on the validation data; \code{performance}, the list of \code{\link{result_confusion_performance}} (not
+      for regression objectives); and the ggplot objects \code{depth}, \code{cover}, \code{weight} (tree
+      structure), \code{error} (training log) and \code{importance}}
+    \item{result}{tables: \code{importance} (from \code{xgboost::xgb.importance()}), \code{parameters}
+      (hyperparameters), \code{model_call}, \code{evaluation_log}, \code{model_summary} (objective, boosting
+      rounds, number of features and, with early stopping, the best iteration and score) and, with validation
+      data, \code{validation_metrics} (regression: N, RMSE, MAE, mean error, R squared; binary classification:
+      N, AUC, log loss and accuracy at a 0.5 cut-off)}
+    \item{observed, predicted}{validation outcome and predictions, \code{NULL} without \code{validation_data}}
+    \item{feature_names}{the model's features, in the model's order}
   }
 }
 \description{
-Reports a model from \code{xgboost::xgb.train}: feature importance, tree structure, the training log and, with validation data, prediction accuracy, and writes them to PDF and Excel files unless \code{file} is \code{NULL}.
+Reports a model from \code{xgboost::xgb.train()}: feature importance, tree structure, the training log and, with validation data, the predictions and their accuracy, and writes them to PDF and Excel files unless \code{file} is \code{NULL}.
 }
 \details{
-Works with xgboost 3, which stores the call, parameters and
-  evaluation log as attributes of the model, and with older versions that
-  store them as list elements. Validation predictions use the model's own
-  feature order. When \code{file} is given, the plots are written to
-  \code{<file>.pdf} and the tables to \code{<file>.xlsx} (sheets: confusion
-  matrix for classification, Model Summary, Validation Metrics, Feature
-  Importance, Hyperparameters and, unless \code{fast = TRUE}, Evaluation Log).
+Works with xgboost 3, which keeps the call, the parameters and the evaluation log as attributes of the
+  model, and with older versions, which keep them as list elements. The predictors of \code{validation_data} are
+  passed to the model in its own feature order. A model trained on a matrix without column names has no feature
+  names: then the columns of \code{validation_data} other than \code{label} are its predictors, in their order,
+  and there must be as many as the model has features. Without \code{validation_data}, such a model's features
+  are named as in its tree dump.
+
+  For a regression objective, with \eqn{y_i} the observed and \eqn{\hat{y}_i} the predicted value of the \eqn{n}
+  pairs without a missing value, the validation metrics are
+  \deqn{RMSE = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2}, \quad MAE = \frac{1}{n} \sum_{i=1}^{n} |\hat{y}_i - y_i|}{RMSE = sqrt(mean((predicted - observed)^2)), MAE = mean(|predicted - observed|)}
+  the mean error \eqn{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)}, and as R squared the squared correlation of
+  \eqn{y} and \eqn{\hat{y}}. For an outcome coded 0/1 and predicted as probabilities \eqn{p_i}, kept between
+  \eqn{10^{-15}} and \eqn{1 - 10^{-15}}, they are the AUC of \code{pROC::auc()}, the log loss
+  \deqn{-\frac{1}{n} \sum_{i=1}^{n} \left[ y_i \log p_i + (1 - y_i) \log(1 - p_i) \right]}{-mean(y log(p) + (1 - y) log(1 - p))}
+  and the accuracy at a cut-off of 0.5, \eqn{\frac{1}{n} \sum_{i=1}^{n} I(c_i = y_i)}, where \eqn{c_i} is 1 when
+  \eqn{p_i \ge 0.5} and 0 otherwise.
+
+  When \code{file} is given, the plots are written to \code{<file>_<title>.pdf} (\code{<file>_.pdf} with the
+  default title) and the tables to \code{<file>.xlsx}, with the sheets Confusion Matrix (classification, at the
+  cut point that \code{\link{result_confusion_performance}} chooses), Model Summary, Validation Metrics, Feature
+  Importance, Hyperparameters and, unless \code{fast = TRUE}, Evaluation Log.
 }
 \examples{
 infert_formula <- formula(case ~ education + spontaneous + induced)

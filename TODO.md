@@ -28,7 +28,7 @@
   DESCRIPTION plus devtools and testthat, and reinstalls those that don't load.
   `bash_dependensies.sh` looks replaced by `bash_install_dependencies.sh`, which does more; your
   call whether to delete it. `bash_install_dependencies.sh` names itself `install_dependencies.sh`
-  in its usage line. The README doesn't mention any of them.
+  in its usage line. The README mentions only `dependencies.R`.
 - **Names without a verb**: these 32 exports start with a noun, but AGENTS.md wants a verb first,
   such as `compute_`. Each rename needs your OK, and pwf follows.
   FUNCTIONS_TRAIN_TEST.R: `confusion()`, `confusion_matrix_percent()`, `k_fold()`, `k_sample()`,
@@ -113,7 +113,7 @@
   `atan()` gives angles between -90 and 90 degrees.
 - **`file.remove()` before saving** (your decision): 17 functions remove an existing workbook
   before `openxlsx::saveWorkbook(overwrite = TRUE)`, which replaces it anyway, so the tests can't
-  tell whether the line is there (for example GLM_LDA.R line 31, ML_XGBOOST.R line 388).
+  tell whether the line is there (for example GLM_LDA.R line 31, ML_XGBOOST.R line 389).
   `report_efa()` needs its own (GLM_EFA.R line 899): its `saveWorkbook()` at line 948 has no
   `overwrite = TRUE`, and without the removal it stops with "File already exists!".
 - **Tests**: the colors and `base_size` of the heatmap of `plot_loadings()` are not tested: the
@@ -1449,26 +1449,26 @@ function again before changing it: the line numbers are those of 2026-12-20.
 - **Failure** `plot_trees_xgboost()`, line 63: the file is `paste0(getwd(), "/", file, ".html")`,
   so an absolute path, as in its own commented examples, fails in `saveWidget()`. Fix:
   `paste0(file, ".html")` as in `report_xgboost()`, and say "at <file>.html" in the help.
-- **Failure** `report_xgboost()`, line 233: a model from `xgboost::xgboost()` (class "xgboost",
-  "xgb.Booster") passes the check on line 163, then `predict()` fails on the DMatrix. Fix: reject
+- **Failure** `report_xgboost()`, line 234: a model from `xgboost::xgboost()` (class "xgboost",
+  "xgb.Booster") passes the check on line 164, then `predict()` fails on the DMatrix. Fix: reject
   that class in the check with a message pointing to `xgb.train()`.
-- **Description** `report_xgboost()`, line 246: "R squared" is cor(observed, predicted)^2, so
+- **Description** `report_xgboost()`, line 247: "R squared" is cor(observed, predicted)^2, so
   biased predictions keep it: Boston fold 1 .823 against 1 - SSE/SST .778; with predictions +10
   still .823 against -.88. The help says so since 2026-12-22, and gives "Mean error" as
   predicted - observed. Left (your call): compute 1 - SSE/SST, or rename the rows, such as
   "Mean error (predicted - observed)".
-- **Description** `report_xgboost()`, line 391: the Confusion Matrix sheet uses a data-driven cut
+- **Description** `report_xgboost()`, line 392: the Confusion Matrix sheet uses a data-driven cut
   (.424 on infert fold 1, accuracy .64 against .60 at 0.5) that the workbook never states (the
   help says so since 2026-12-22), and its title says "Rows: Expected" though rows are predicted
   classes. Fix: title with "Rows: Predicted (cut-off ...)", or build it at 0.5.
 - **Description** `plot_trees_xgboost()`, line 6: "keeping the 10 most important features" is
   wrong; `features_keep` keeps up to 10 features at each node position, ranked by Gain. Fix: say
   so.
-- **Other** `report_xgboost()`, line 383: `plots$performance` and `plots$regression` are lists
+- **Other** `report_xgboost()`, line 384: `plots$performance` and `plots$regression` are lists
   with tables as well as plots (the help says so since 2026-12-22), and `report_pdf()` prints
   those tables to the console when `file` is given. Fix: store `perf_obj$plot_performance` and
   keep the tables in `result`.
-- **Other** `report_xgboost()`, lines 116-117: it imports `stringr::str_replace_all`,
+- **Other** `report_xgboost()`, lines 117-118: it imports `stringr::str_replace_all`,
   `stringr::fixed` and `xgboost::xgb.ggplot.importance` but uses none of them (GLM_SEM.R imports
   the two stringr functions too). Delete them? (your call)
 

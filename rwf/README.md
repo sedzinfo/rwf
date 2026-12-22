@@ -79,6 +79,10 @@ pak::local_install("path/to/rwf/rwf")
 
 To update it later, run `git pull` in the clone, and install again.
 
+To run the tests, you also need the optional packages, such as pdftools and testthat. From the
+root of the clone, run `Rscript dependencies.R`: it installs every package that rwf and its
+tests use and reinstalls any that don't load.
+
 ## Usage
 
 ```r

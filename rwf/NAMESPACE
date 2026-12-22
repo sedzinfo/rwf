@@ -244,6 +244,7 @@ importFrom(ggplot2,
   ggplotGrob,
   labs,
   lims,
+  position_dodge,
   scale_color_manual,
   scale_fill_continuous,
   scale_fill_gradient2,
@@ -348,6 +349,7 @@ importFrom(openxlsx,
   writeData
 )
 importFrom(pROC,
+  auc,
   ggroc,
   roc
 )
@@ -445,9 +447,12 @@ importFrom(utils,
   txtProgressBar
 )
 importFrom(xgboost,
+  getinfo,
   xgb.DMatrix,
+  xgb.config,
   xgb.ggplot.importance,
   xgb.importance,
+  xgb.model.dt.tree,
   xgb.plot.deepness,
   xgb.plot.multi.trees
 )

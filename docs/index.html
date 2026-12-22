@@ -153,6 +153,7 @@
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span>   <span class="co"># once</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/local_install.html" class="external-link">local_install</a></span><span class="op">(</span><span class="st">"path/to/rwf/rwf"</span><span class="op">)</span></span></code></pre></div>
 <p>To update it later, run <code>git pull</code> in the clone, and install again.</p>
+<p>To run the tests, you also need the optional packages, such as pdftools and testthat. From the root of the clone, run <code>Rscript dependencies.R</code>: it installs every package that rwf and its tests use and reinstalls any that don’t load.</p>
 </div>
 </div>
 </div>
