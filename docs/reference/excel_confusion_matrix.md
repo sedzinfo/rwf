@@ -9,7 +9,8 @@ formatting.
 excel_confusion_matrix(
   df,
   workbook,
-  title = "Rows: Expected Columns: Observed"
+  title =
+    "Rows: predicted class. Columns: observed class. p column: precision; p row: recall; bottom right: accuracy"
 )
 ```
 

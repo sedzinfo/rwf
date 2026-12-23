@@ -78,7 +78,11 @@ total score curve, all against \theta.
 
 [`plot_irt_onefactor`](https://sedzinfo.github.io/rwf/reference/plot_irt_onefactor.md)`(``model ``=`` ``model_normal``, base_size ``=`` ``10``, title ``=`` ``"Normal Test"``)`
 
-![](GLM_IRT_files/figure-html/plot_normal-1.png)
+![Three panels against theta from -6 to 6 for the normal test: the five
+item curves, spread across the ability range; the item information
+curves, peaking from about theta = -4.5 to 4; and the low, nearly flat
+test information, with the expected total score rising steadily from 0
+to about 5.](GLM_IRT_files/figure-html/plot_normal-1.png)
 
 Items targeted across the middle of the ability range produce
 information that peaks near \theta=0 — this is where the test measures
@@ -88,7 +92,10 @@ most precisely.
 
 [`plot_irt_onefactor`](https://sedzinfo.github.io/rwf/reference/plot_irt_onefactor.md)`(``model ``=`` ``model_easy``, base_size ``=`` ``10``, title ``=`` ``"Easy Items"``)`
 
-![](GLM_IRT_files/figure-html/plot_easy-1.png)
+![The same three panels for the easy items: the item curves rise below
+theta = -3, the item and test information peak near theta = -3.5, and
+the expected total score is close to 5 for everyone above theta =
+-2.](GLM_IRT_files/figure-html/plot_easy-1.png)
 
 Information concentrates at very low \theta — the test discriminates
 well among low-ability examinees but provides almost no information for
@@ -99,7 +106,10 @@ range answers correctly.
 
 [`plot_irt_onefactor`](https://sedzinfo.github.io/rwf/reference/plot_irt_onefactor.md)`(``model ``=`` ``model_hard``, base_size ``=`` ``10``, title ``=`` ``"Difficult Items"``)`
 
-![](GLM_IRT_files/figure-html/plot_hard-1.png)
+![The same three panels for the hard items: the item curves rise above
+theta = 2, the item and test information peak near theta = 3, and the
+expected total score stays near 0 below theta =
+1.](GLM_IRT_files/figure-html/plot_hard-1.png)
 
 The mirror image of the easy case — information concentrates at high
 \theta, and the test provides little precision for low- or
@@ -109,7 +119,10 @@ average-ability examinees.
 
 [`plot_irt_onefactor`](https://sedzinfo.github.io/rwf/reference/plot_irt_onefactor.md)`(``model ``=`` ``model_lowdisc``, base_size ``=`` ``10``, title ``=`` ``"Low Discrimination"``)`
 
-![](GLM_IRT_files/figure-html/plot_lowdisc-1.png)
+![The same three panels for the low-discrimination items: the item
+curves are nearly flat, one of them falling, the information is below
+0.06 everywhere, and the expected total score stays at about
+2.5.](GLM_IRT_files/figure-html/plot_lowdisc-1.png)
 
 With discrimination near zero, information is low and nearly flat across
 the whole ability range — the items barely distinguish between high- and
@@ -119,7 +132,10 @@ low-ability examinees at all, regardless of where they’re targeted.
 
 `cormatrix_graded`` ``<-`` ``psych``::`[`sim.poly`](https://rdrr.io/pkg/psych/man/sim.irt.html)`(``nvar ``=`` ``5``, n ``=`` ``5000``, low ``=`` ``-``4``, high ``=`` ``4``, a ``=`` ``1``, c ``=`` ``0``, z ``=`` ``1``, d ``=`` ``NULL``,`` `` mu ``=`` ``0``, sd ``=`` ``1``, cat ``=`` ``5``, mod ``=`` ``"logistic"``, theta ``=`` ``NULL``)``$``items`` ``model_graded`` ``<-`` ``mirt``::`[`mirt`](https://philchalmers.github.io/mirt/reference/mirt.html)`(``cormatrix_graded``, ``1``, itemtype ``=`` ``"graded"``)`` `[`plot_irt_onefactor`](https://sedzinfo.github.io/rwf/reference/plot_irt_onefactor.md)`(``model ``=`` ``model_graded``, base_size ``=`` ``10``, title ``=`` ``"Graded Response"``)`
 
-![](GLM_IRT_files/figure-html/plot_graded-1.png)
+![The same three panels for five graded items with five categories: the
+expected item scores rise from 0 to 4 at different theta values, the
+item information curves are broad, and the expected total score rises
+from about 2 to 18.](GLM_IRT_files/figure-html/plot_graded-1.png)
 
 The same information/expected-score logic extends directly to ordinal
 (Likert-type) items scored with a graded response model.
@@ -166,8 +182,12 @@ CFI, TLI, SRMR) fit statistics into one report.
     ##          M2 df     p RMSEA RMSEA_5 RMSEA_95 SRMSR   TLI   CFI
     ## stats 5.596  5 0.348 0.005       0    0.021  0.01 0.995 0.998
 
-- **`model_coefficients`**: discrimination (`a1`), difficulty (`d`),
-  guessing (`g`), and inattentiveness (`u`) for each item.
+- **`model_coefficients`**: discrimination (`a1`), intercept (`d`),
+  guessing (`g`), and inattentiveness (`u`, the upper asymptote) for
+  each item. mirt writes the model as
+  P(\theta)=g+\frac{u-g}{1+e^{-(a_1\theta+d)}}, so `d` is not the
+  difficulty: the difficulty is b=-d/a_1, and a large positive `d` marks
+  an easy item.
 - **`q3_matrix`**: pairwise residual correlations (lower triangle) plus
   each item’s min/max residual correlation with any other item — a quick
   scan for local dependence.
@@ -206,4 +226,4 @@ scoring.
 
 ------------------------------------------------------------------------
 
-*Rendered with R 4.6.2 · mirt 1.48*
+*Rendered with R 4.6.2 · mirt 1.49*

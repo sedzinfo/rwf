@@ -1,6 +1,7 @@
 # Plot two-way interaction graphs for all IV pairs and DV combinations
 
-For every unique pair of independent variables (IV1 x IV2) and every
+For every ordered pair of independent variables (IV1 x IV2, so each pair
+is plotted twice, once with each variable on the x-axis) and every
 dependent variable (DV), produces a line-and-point interaction plot with
 group means on the y-axis. IV1 levels appear on the x-axis (flipped) and
 IV2 levels are represented by color and line group. Optional error bars

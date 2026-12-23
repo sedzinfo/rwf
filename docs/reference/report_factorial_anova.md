@@ -134,7 +134,9 @@ list with
   for every term, from
   [`sjstats::anova_stats()`](https://strengejacke.github.io/sjstats/reference/anova_stats.html),
   the eta squared, partial eta squared, omega squared, partial omega
-  squared, epsilon squared, Cohen's f and power
+  squared, epsilon squared, Cohen's f, observed power (the power at the
+  effect size found), and the F (`statistic`) and p value (`p.value`) of
+  the sequential (Type I) test without the HC3 correction
 
 - post_hoc:
 
@@ -166,8 +168,12 @@ function returns.
 
 Assumption tests:
 
-- Levene's test (between-subjects designs): a significant result means
-  that the variances differ across groups.
+- Levene's test (between-subjects designs), as
+  [`ez::ezANOVA()`](https://rdrr.io/pkg/ez/man/ezANOVA.html) computes
+  it: centered on the medians (the Brown-Forsythe test), one test across
+  all cells of the between-subjects factors, repeated on every row of
+  the table. A significant result means that the variances differ across
+  the cells.
 
 - Mauchly's test (within-subjects factors with more than two levels): a
   significant result means that sphericity is violated; then use the

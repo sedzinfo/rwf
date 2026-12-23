@@ -27,8 +27,8 @@ compute_frequencies(df, file = NULL)
 
 ## Value
 
-A data frame in long format with one row per observed level per
-variable, containing the following columns:
+A data frame in long format with one row per level per variable (unused
+factor levels too, with 0), containing the following columns:
 
 - variable:
 

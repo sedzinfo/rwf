@@ -53,8 +53,8 @@ A one-row data frame with:
 
 - `formula`: model formula used
 
-- `method`: "Assuming homoscedasticity" (Fisher) or "Assuming
-  heteroscedasticity" (Welch)
+- `method`: "Assuming homoscedasticity (Fisher)" or "Not assuming
+  homoscedasticity (Welch)"
 
 - `ss_effect`, `ss_error`: sums of squares between and within groups
 
@@ -208,9 +208,13 @@ sjstats::anova_stats(lm(form, data = df_blood_pressure), digits = 22)
 #> 0.161 |         0.161 |   0.146 |           0.146 |     0.147 |    0.438 |    agegrp |  2485.550 |   2 | 1242.775 |    11.226 |  < .001 | 0.993
 #>       |               |         |                 |           |          | Residuals | 12952.150 | 117 |  110.702 |           |         |      
 compute_one_way_test(formula = form, df = df_blood_pressure, var.equal = TRUE)
-#>              formula                    method ss_effect ss_error ms_effect ms_error     etasq partial.etasq   omegasq partial.omegasq  cohens.f     power statistic df_effect df_error            p
-#> 1 bp_before ~ agegrp Assuming homoscedasticity   2485.55 12952.15  1242.775 110.7021 0.1610052     0.1610052 0.1456192       0.1456192 0.4380668 0.9925726   11.2263         2      117 3.466707e-05
+#>              formula                             method ss_effect ss_error ms_effect ms_error     etasq partial.etasq   omegasq partial.omegasq  cohens.f     power statistic df_effect df_error
+#> 1 bp_before ~ agegrp Assuming homoscedasticity (Fisher)   2485.55 12952.15  1242.775 110.7021 0.1610052     0.1610052 0.1456192       0.1456192 0.4380668 0.9925726   11.2263         2      117
+#>              p
+#> 1 3.466707e-05
 compute_one_way_test(formula = form, df = df_blood_pressure, var.equal = FALSE)
-#>              formula                      method ss_effect ss_error ms_effect ms_error     etasq partial.etasq   omegasq partial.omegasq  cohens.f     power statistic df_effect df_error            p
-#> 1 bp_before ~ agegrp Assuming heteroscedasticity  48.00725 156.0266  24.00362 2.017238 0.2352906     0.2352906 0.2134071       0.2134071 0.5546947 0.9998626  11.89925         2 77.34665 3.121909e-05
+#>              formula                                method ss_effect ss_error ms_effect ms_error     etasq partial.etasq   omegasq partial.omegasq  cohens.f     power statistic df_effect df_error
+#> 1 bp_before ~ agegrp Not assuming homoscedasticity (Welch)  48.00725 156.0266  24.00362 2.017238 0.2352906     0.2352906 0.2134071       0.2134071 0.5546947 0.9998626  11.89925         2 77.34665
+#>              p
+#> 1 3.121909e-05
 ```

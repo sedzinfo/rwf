@@ -1,9 +1,9 @@
 # Percentage of outliers at three z-score thresholds
 
 Z-standardizes `vector` and counts the percentage of observations whose
-absolute z-score exceeds 1.96, 2.58, and 3.29, corresponding
-approximately to the 95 %, 99 %, and 99.9 % tails of the normal
-distribution. Designed to be applied across columns with `sapply`.
+absolute z-score is at least 1.96, 2.58, and 3.29, the cut-offs of the
+two-sided 5 %, 1 %, and 0.1 % tails of the normal distribution. Designed
+to be applied across columns with `sapply`.
 
 ## Usage
 

@@ -3,9 +3,9 @@
 Computes the Wilcoxon rank-sum / signed-rank effect size r = abs(Z) /
 sqrt(N), with Z derived from the p-value of stats::wilcox.test (Z =
 qnorm(p / 2, lower.tail = FALSE)). This avoids a dependency on rstatix /
-coin, using only stats::wilcox.test under the hood. The effect size
-magnitude is computed from the two-sided p-value regardless of the
-alternative used for the underlying hypothesis test.
+coin, using only stats::wilcox.test under the hood. The test is always
+two-sided (`alternative` cannot be changed), and r is computed from its
+p-value.
 
 ## Usage
 

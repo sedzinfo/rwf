@@ -21,14 +21,17 @@ The code can be found
 
 ### The item response function
 
-For a single item with discrimination a, difficulty b, and guessing g,
-the probability of a correct response at ability \theta is
+For a single item with discrimination a, difficulty b, guessing g and
+inattentiveness i, the probability of a correct response at ability
+\theta is
 
-P(\theta) = g + \frac{1-g}{1+e^{-Da(\theta-b)}}
+P(\theta) = g + \frac{i-g}{1+e^{-Da(\theta-b)}}
 
 where D is a scaling constant (1, or 1.702 to make the logistic curve
-closely approximate the normal ogive). Setting g=0 collapses this to the
-2PL model; additionally fixing a across items gives the 1PL/Rasch model.
+closely approximate the normal ogive). This is the 4PL model: g is the
+lower asymptote and i the upper one. Setting i=1 gives the 3PL model,
+setting g=0 as well collapses this to the 2PL model, and additionally
+fixing a across items gives the 1PL/Rasch model.
 
 ### Newton-Raphson Maximum Likelihood ability estimation
 
@@ -71,7 +74,10 @@ SE(\theta)=1/\sqrt{I(\theta)} — more information means a smaller
 
 `x`` ``<-`` `[`seq`](https://rdrr.io/r/base/seq.html)`(``-``3``, ``3``, by ``=`` ``0.01``)`` ``df_curves`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` theta ``=`` ``x``,`` `` a5_b0 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``5``, b ``=`` ``0``, theta ``=`` ``x``)``,`` `` a1_b0 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``1``, b ``=`` ``0``, theta ``=`` ``x``)``,`` `` a10_b0 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``10``, b ``=`` ``0``, theta ``=`` ``x``)``,`` `` a5_bm1 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``5``, b ``=`` ``-``1``, theta ``=`` ``x``)``,`` `` a5_bp1 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``5``, b ``=`` ``1``, theta ``=`` ``x``)`` ``)`` ``df_long`` ``<-`` ``reshape2``::`[`melt`](https://rdrr.io/pkg/reshape2/man/melt.html)`(``df_curves``, id.vars ``=`` ``"theta"``, variable.name ``=`` ``"curve"``, value.name ``=`` ``"P"``)`` `[`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``df_long``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``theta``, y ``=`` ``P``, color ``=`` ``curve``)``)`` ``+`` `` `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``linewidth ``=`` ``1``)`` ``+`` `` `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``title ``=`` ``"Effect of discrimination (a) and difficulty (b)"``, x ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(``theta``)``, y ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(``P``(``theta``)``)``)`` ``+`` `` `[`theme_bw`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``base_size ``=`` ``12``)`
 
-![](GLM_IRT_U_files/figure-html/theta_curves-1.png)
+![Five item response curves over theta from -3 to 3: with b = 0, a = 1
+gives a gentle slope and a = 5 and a = 10 steeper ones; with a = 5, b =
+-1 and b = 1 shift the curve to the left and
+right.](GLM_IRT_U_files/figure-html/theta_curves-1.png)
 
 Higher `a` produces a steeper curve (sharper discrimination around `b`);
 `b` shifts the curve’s midpoint left or right along the ability scale.
@@ -80,33 +86,27 @@ Higher `a` produces a steeper curve (sharper discrimination around `b`);
 
 `df_guess`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` theta ``=`` ``x``,`` `` g0.0 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``10``, b ``=`` ``0``, g ``=`` ``0``, theta ``=`` ``x``)``,`` `` g0.1 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``10``, b ``=`` ``0``, g ``=`` ``.1``, theta ``=`` ``x``)``,`` `` g0.5 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``10``, b ``=`` ``0``, g ``=`` ``.5``, theta ``=`` ``x``)`` ``)`` ``df_guess_long`` ``<-`` ``reshape2``::`[`melt`](https://rdrr.io/pkg/reshape2/man/melt.html)`(``df_guess``, id.vars ``=`` ``"theta"``, variable.name ``=`` ``"g"``, value.name ``=`` ``"P"``)`` `[`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``df_guess_long``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``theta``, y ``=`` ``P``, color ``=`` ``g``)``)`` ``+`` `` `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``linewidth ``=`` ``1``)`` ``+`` `` `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``title ``=`` ``"Effect of guessing (g): raises the lower asymptote"``, x ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(``theta``)``, y ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(``P``(``theta``)``)``)`` ``+`` `` `[`theme_bw`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``base_size ``=`` ``12``)`
 
-![](GLM_IRT_U_files/figure-html/guessing_check-1.png)
+![Three item response curves with a = 10 and b = 0, for g = 0, 0.1 and
+0.5: each is flat at its value of g below theta = 0 and rises steeply to
+1.](GLM_IRT_U_files/figure-html/guessing_check-1.png)
 
 Increasing `g` raises the curve’s lower asymptote — even at very low
 ability, the probability of a correct response never drops below `g`,
 exactly as intended for a 3PL guessing parameter.
 
-### The inattentiveness parameter `i` has no effect
+### Checking the inattentiveness parameter
 
-The function signature also accepts an inattentiveness parameter `i`
-(documented as making the function compute a “4PL score” when `i != 1`)
-— but checking the source shows the function body never actually uses
-`i` in its formula. This is verifiable directly:
+`df_inattentive`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` theta ``=`` ``x``,`` `` i1.0 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``10``, b ``=`` ``0``, g ``=`` ``0``, i ``=`` ``1``, theta ``=`` ``x``)``,`` `` i0.9 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``10``, b ``=`` ``0``, g ``=`` ``0``, i ``=`` ``.9``, theta ``=`` ``x``)``,`` `` i0.6 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``10``, b ``=`` ``0``, g ``=`` ``0``, i ``=`` ``.6``, theta ``=`` ``x``)`` ``)`` ``df_inattentive_long`` ``<-`` ``reshape2``::`[`melt`](https://rdrr.io/pkg/reshape2/man/melt.html)`(``df_inattentive``, id.vars ``=`` ``"theta"``, variable.name ``=`` ``"i"``, value.name ``=`` ``"P"``)`` `[`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``df_inattentive_long``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``theta``, y ``=`` ``P``, color ``=`` ``i``)``)`` ``+`` `` `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``linewidth ``=`` ``1``)`` ``+`` `` `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``title ``=`` ``"Effect of inattentiveness (i): lowers the upper asymptote"``, x ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(``theta``)``, y ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(``P``(``theta``)``)``)`` ``+`` `` `[`theme_bw`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``base_size ``=`` ``12``)`
 
-[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` theta ``=`` ``x``[``1``:``5``]``,`` `` i_1.0 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``10``, b ``=`` ``0``, g ``=`` ``0``, i ``=`` ``1``, theta ``=`` ``x``[``1``:``5``]``)``,`` `` i_0.9 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``10``, b ``=`` ``0``, g ``=`` ``0``, i ``=`` ``.9``, theta ``=`` ``x``[``1``:``5``]``)``,`` `` i_0.6 ``=`` `[`compute_unidimensional_theta`](https://sedzinfo.github.io/rwf/reference/compute_unidimensional_theta.md)`(``a ``=`` ``10``, b ``=`` ``0``, g ``=`` ``0``, i ``=`` ``.6``, theta ``=`` ``x``[``1``:``5``]``)`` ``)`
+![Three item response curves with a = 10 and b = 0, for i = 1, 0.9 and
+0.6: each rises steeply from 0 around theta = 0 and levels off at its
+own value of
+i.](GLM_IRT_U_files/figure-html/inattentiveness_check-1.png)
 
-    ##   theta        i_1.0        i_0.9        i_0.6
-    ## 1 -3.00 6.682266e-23 6.014039e-23 4.009360e-23
-    ## 2 -2.99 7.922106e-23 7.129896e-23 4.753264e-23
-    ## 3 -2.98 9.391989e-23 8.452790e-23 5.635194e-23
-    ## 4 -2.97 1.113460e-22 1.002114e-22 6.680758e-23
-    ## 5 -2.96 1.320053e-22 1.188048e-22 7.920319e-23
-
-All three columns are identical regardless of `i` — so despite the
-documentation, this function only ever computes a 3PL (or 2PL/1PL)
-curve, never a true 4PL curve with a lowered upper asymptote. If a
-genuine 4PL upper asymptote is needed, the numerator `renum <- 1-g`
-inside the function would need to become `renum <- i-g`.
+Lowering `i` lowers the curve’s upper asymptote: even at very high
+ability, the probability of a correct response never rises above `i`, as
+when a careless or inattentive person misses an item they know. With
+both `g` and `i`, the function computes the full 4PL curve.
 
 ## Newton-Raphson Ability Estimation
 
@@ -137,7 +137,10 @@ patterns.
 
 `theta_grid`` ``<-`` `[`seq`](https://rdrr.io/r/base/seq.html)`(``-``6``, ``6``, by ``=`` ``0.01``)`` ``df_info`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` theta ``=`` ``theta_grid``,`` ```  `1PL`  ```=`` `[`compute_info_1pl`](https://sedzinfo.github.io/rwf/reference/compute_info_1pl.md)`(``b ``=`` ``1``, theta ``=`` ``theta_grid``)``,`` ```  `2PL (a=1)`  ```=`` `[`compute_info_2pl`](https://sedzinfo.github.io/rwf/reference/compute_info_2pl.md)`(``a ``=`` ``1``, b ``=`` ``-``2``, theta ``=`` ``theta_grid``)``,`` ```  `2PL (a=2)`  ```=`` `[`compute_info_2pl`](https://sedzinfo.github.io/rwf/reference/compute_info_2pl.md)`(``a ``=`` ``2``, b ``=`` ``0``, theta ``=`` ``theta_grid``)``,`` ```  `2PL (a=3)`  ```=`` `[`compute_info_2pl`](https://sedzinfo.github.io/rwf/reference/compute_info_2pl.md)`(``a ``=`` ``3``, b ``=`` ``2``, theta ``=`` ``theta_grid``)``,`` ```  `3PL (g=0.2)`  ```=`` `[`compute_info_3pl`](https://sedzinfo.github.io/rwf/reference/compute_info_3pl.md)`(``a ``=`` ``1.5``, b ``=`` ``1``, g ``=`` ``.2``, theta ``=`` ``theta_grid``)``,`` `` check.names ``=`` ``FALSE`` ``)`` ``df_info_long`` ``<-`` ``reshape2``::`[`melt`](https://rdrr.io/pkg/reshape2/man/melt.html)`(``df_info``, id.vars ``=`` ``"theta"``, variable.name ``=`` ``"model"``, value.name ``=`` ``"information"``)`` `[`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``df_info_long``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``theta``, y ``=`` ``information``, color ``=`` ``model``)``)`` ``+`` `` `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``linewidth ``=`` ``1``)`` ``+`` `` `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``title ``=`` ``"Item information by model and parameters"``, x ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(``theta``)``, y ``=`` ``"Information"``)`` ``+`` `` `[`theme_bw`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``base_size ``=`` ``12``)`
 
-![](GLM_IRT_U_files/figure-html/info_curves-1.png)
+![Item information curves over theta from -6 to 6: the 2PL curves with a
+= 1, 2 and 3 peak at their b of -2, 0 and 2, higher and narrower as a
+grows; the 1PL curve peaks at b = 1, and the 3PL curve with g = 0.2 a
+little above its b of 1.](GLM_IRT_U_files/figure-html/info_curves-1.png)
 
 Every curve peaks near its own difficulty `b`. Higher discrimination
 (`a`) produces a taller, narrower peak — more precision at the target
@@ -150,7 +153,10 @@ less diagnostic of low ability.
 
 `info_2pl`` ``<-`` `[`compute_info_2pl`](https://sedzinfo.github.io/rwf/reference/compute_info_2pl.md)`(``a ``=`` ``1.5``, b ``=`` ``0``, theta ``=`` ``theta_grid``)`` ``df_se`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``theta ``=`` ``theta_grid``, information ``=`` ``info_2pl``, se ``=`` `[`compute_se_theta`](https://sedzinfo.github.io/rwf/reference/compute_se_theta.md)`(``info_2pl``)``)`` ``df_se_long`` ``<-`` ``reshape2``::`[`melt`](https://rdrr.io/pkg/reshape2/man/melt.html)`(``df_se``, id.vars ``=`` ``"theta"``, variable.name ``=`` ``"quantity"``, value.name ``=`` ``"value"``)`` `[`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``df_se_long``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``theta``, y ``=`` ``value``, color ``=`` ``quantity``)``)`` ``+`` `` `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``linewidth ``=`` ``1``)`` ``+`` `` `[`facet_wrap`](https://ggplot2.tidyverse.org/reference/facet_wrap.html)`(``~``quantity``, scales ``=`` ``"free_y"``, ncol ``=`` ``1``)`` ``+`` `` `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``title ``=`` ``"Information and its corresponding SE"``, x ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(``theta``)``, y ``=`` ``NULL``)`` ``+`` `` `[`theme_bw`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``base_size ``=`` ``12``)`
 
-![](GLM_IRT_U_files/figure-html/se_curve-1.png)
+![Two panels against theta from -6 to 6: the information of a 2PL item
+with a = 1.5 and b = 0 peaks at about 0.56 at theta = 0, and the
+standard error is lowest there and rises to about 60 at both
+ends.](GLM_IRT_U_files/figure-html/se_curve-1.png)
 
 As information peaks near \theta=b=0, SE simultaneously reaches its
 minimum there — precision and information are two views of the same
@@ -161,10 +167,9 @@ underlying quantity, related by SE=1/\sqrt{I}.
 ## Conclusion
 
 This file implements the two pillars of unidimensional IRT scoring
-entirely in base R: the item response function (validated to behave
-correctly for discrimination, difficulty, and guessing, though the
-documented `i`/4PL inattentiveness behavior turned out not to be
-implemented) and Newton-Raphson ML ability estimation (validated exactly
+entirely in base R: the item response function (checked for
+discrimination, difficulty, guessing and inattentiveness, up to the full
+4PL curve) and Newton-Raphson ML ability estimation (validated exactly
 against its own documented worked examples), plus the 1PL/2PL/3PL
 information formulas that convert a fitted model into a standard error
 at any ability level.

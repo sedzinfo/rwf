@@ -42,27 +42,43 @@ The examples show:
 
 `result``<-`[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=``mtcars``,title``=``""``,coord_equal``=``TRUE``,base_size``=``10``)`` `[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=``mtcars``[``,``1``:``2``]``,base_size``=``10``,coord_equal``=``TRUE``,all_orders``=``FALSE``)`
 
-![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-1.png)
+![Scatterplot of cyl against mpg with a regression line, its confidence
+band and histograms on the margins, on equal axes from 0 to 35 that
+squeeze the points into the bottom of the plot: r =
+-0.85.](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-1.png)
 
 [`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=``mtcars``[``,``1``:``2``]``,base_size``=``10``,coord_equal``=``FALSE``,all_orders``=``FALSE``)`
 
-![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-2.png)
+![The same scatterplot on free axes: cyl falls from 8 to 4 as mpg rises
+from 10 to 34, r =
+-0.85.](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-2.png)
 
 [`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=``mtcars``,base_size``=``10``,coord_equal``=``TRUE``,all_orders``=``FALSE``,`` `` combinations``=`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``x``=`[`c`](https://rdrr.io/r/base/c.html)`(``"mpg"``,``"mpg"``,``"mpg"``)``,`` `` y``=`[`c`](https://rdrr.io/r/base/c.html)`(``"cyl"``,``"hp"``,``"mpg"``)``)``)`
 
-![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-3.png)![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-4.png)
+![Scatterplot of cyl against mpg on equal axes, as in the first
+plot.](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-3.png)![Scatterplot
+of hp against mpg on equal axes from 0 to about 335, which squeeze the
+points into a narrow band on the left: r =
+-0.78.](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-4.png)
 
 [`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=``mtcars``,base_size``=``10``,coord_equal``=``TRUE``,all_orders``=``TRUE``,`` `` combinations``=`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``x``=`[`c`](https://rdrr.io/r/base/c.html)`(``"mpg"``)``,y``=`[`c`](https://rdrr.io/r/base/c.html)`(``"cyl"``)``)``)`
 
-![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-5.png)
+![Scatterplot of cyl against mpg on equal axes, again as in the first
+plot.](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-5.png)
 
 `x``<-`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``1000``)`` ``y``<-``x``+`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``x``,sd``=``.1``)`` `[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``=`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``x``,``y``)``,title``=``"Random Simulation"``,coord_equal``=``TRUE``)`
 
-![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-6.png)
+![Scatterplot of 1000 simulated y values against x, titled Random
+Simulation: the points lie tightly along a line rising at 45 degrees,
+with r close to
+1.](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-6.png)
 
 `df``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``-``.999``,ncol``=``2``,nrow``=``2``)``)`` ``correlation_matrix``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``df``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``correlation_matrix``)``<-``1`` ``df``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``correlation_matrix``,nrows``=``1000``)`` `[`plot_scatterplot`](https://sedzinfo.github.io/rwf/reference/plot_scatterplot.md)`(``df``,title``=``"Simulation of -.999 Correlation"``,coord_equal``=``TRUE``,base_size``=``10``)`
 
-![](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-7.png)
+![Scatterplot of 1000 simulated values of X2 against X1, titled
+Simulation of -.999 Correlation: the points lie on a line falling at 45
+degrees, r =
+-0.999.](GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-7.png)
 
 ## Plot Multiplot
 
@@ -73,7 +89,10 @@ quickly scanning all pairwise relationships in a dataset side by side.
 
 [`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist``=``result``[``1``:``12``]``,cols``=``4``)`
 
-![](GLM_LINEAR_REGRESSION_files/figure-html/plot_multiplot-1.png)
+![A grid of the first 12 scatterplots of mtcars in 4 columns, on equal
+axes: mpg against each of the other ten variables, then disp and hp
+against
+cyl.](GLM_LINEAR_REGRESSION_files/figure-html/plot_multiplot-1.png)
 
 ## Report Regression
 
@@ -97,7 +116,11 @@ Two models are demonstrated:
 
 `regressionmodel``<-`[`lm`](https://rdrr.io/r/stats/lm.html)`(``stats``::`[`formula`](https://rdrr.io/r/stats/formula.html)`(``mpg``~``qsec``)``,data``=``mtcars``)`` ``multipleregressionmodel``<-`[`lm`](https://rdrr.io/r/stats/lm.html)`(``mpg``~``qsec``*``hp``*``wt``*``drat``,data``=``mtcars``)`` ``res``<-`[`report_regression`](https://sedzinfo.github.io/rwf/reference/report_regression.md)`(``model``=``regressionmodel``,plot_diagnostics``=``TRUE``)`
 
-![](GLM_LINEAR_REGRESSION_files/figure-html/report_regression-1.png)
+![Six diagnostic panels for mpg ~ qsec: residuals against fitted values,
+normal Q-Q plot, scale-location, Cook's distance by observation,
+residuals against leverage, and Cook's distance against leverage, with
+the most extreme cars
+labeled.](GLM_LINEAR_REGRESSION_files/figure-html/report_regression-1.png)
 
     ## [1] "##################################################"
     ## [1] "Summary"
@@ -124,10 +147,10 @@ Two models are demonstrated:
     ## [1] "##################################################"
     ## [1] "Coefficients"
     ## [1] "##################################################"
-    ## [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                            
-    ## [2] "Standardized coefficients (for more than one predictors), indicate the change in outcome as a result of a unit change by a standard deviation of the predictor"
-    ## [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                             
-    ## [4] "Significance value for t-test"                                                                                                                                 
+    ## [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                                                
+    ## [2] "Standardized coefficients (for more than one predictor): the change in the outcome, in standard deviations of the outcome, for a change of one standard deviation in the predictor"
+    ## [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                                                 
+    ## [4] "Significance value for t-test"                                                                                                                                                     
     ## [1] "#########################"
     ##     Row.names standardized  Estimate Std. Error    t value   Pr(>|t|)       2.5 %    97.5 %
     ## 1        qsec     0.418684  1.412125  0.5592101  2.5252133 0.01708199   0.2700654  2.554184
@@ -135,9 +158,9 @@ Two models are demonstrated:
     ## [1] "##################################################"
     ## [1] "ANOVA"
     ## [1] "##################################################"
-    ## [1] "ANOVA tests for differences between the baseline model (model with no coefficient) and the predictive model (model with coefficient). A significant F shows that the predictor(s) significantly changes model predictability"
-    ## [2] "Significance value for ANOVA"                                                                                                                                                                                                
-    ## [3] "Null hypothesis: no variance explained by the predictor"                                                                                                                                                                     
+    ## [1] "Sequential (type I) F test of each term: the variance it explains beyond the terms listed before it, so the order of the terms matters. A significant F shows that the term adds to the prediction. The F test of the whole model is in summary(model)"
+    ## [2] "Significance value for the F test of the term"                                                                                                                                                                                                         
+    ## [3] "Null hypothesis: the term explains no variance beyond the terms before it"                                                                                                                                                                             
     ## [1] "#########################"
     ## Analysis of Variance Table
     ## 
@@ -163,7 +186,7 @@ Two models are demonstrated:
     ## [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
     ## [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          
     ## [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  
-    ## [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           
+    ## [4] "Significance value for Durbin-Watson Statistic, from 1000 bootstrap samples (car::durbinWatsonTest), so it changes a little from run to run"                                                                                                                                                                                                                                              
     ## [1] "#########################"
     ##        dw.r     dw.dw dw.p dw.alternative
     ## 1 0.5922771 0.8065068    0      two.sided
@@ -172,11 +195,12 @@ Two models are demonstrated:
     ## [1] "##################################################"
     ##                         call
     ## 1 lm(mpg ~ qsec,data=mtcars)
-    ## NULL
 
 `res``<-`[`report_regression`](https://sedzinfo.github.io/rwf/reference/report_regression.md)`(``model``=``multipleregressionmodel``)`
 
-![](GLM_LINEAR_REGRESSION_files/figure-html/report_regression-2.png)
+![The same six diagnostic panels for mpg ~ qsec \* hp \* wt \* drat: one
+car, the Ford Pantera L, has a Cook's distance near 15, far above all
+others.](GLM_LINEAR_REGRESSION_files/figure-html/report_regression-2.png)
 
     ## [1] "##################################################"
     ## [1] "Summary"
@@ -215,10 +239,10 @@ Two models are demonstrated:
     ## [1] "##################################################"
     ## [1] "Coefficients"
     ## [1] "##################################################"
-    ## [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                            
-    ## [2] "Standardized coefficients (for more than one predictors), indicate the change in outcome as a result of a unit change by a standard deviation of the predictor"
-    ## [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                             
-    ## [4] "Significance value for t-test"                                                                                                                                 
+    ## [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                                                
+    ## [2] "Standardized coefficients (for more than one predictor): the change in the outcome, in standard deviations of the outcome, for a change of one standard deviation in the predictor"
+    ## [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                                                 
+    ## [4] "Significance value for t-test"                                                                                                                                                     
     ## [1] "#########################"
     ##          Row.names standardized      Estimate   Std. Error   t value  Pr(>|t|)         2.5 %       97.5 %
     ## 1             qsec    -27.17754  -91.66357842 7.294035e+01 -1.256692 0.2269029 -2.462902e+02 6.296306e+01
@@ -240,9 +264,9 @@ Two models are demonstrated:
     ## [1] "##################################################"
     ## [1] "ANOVA"
     ## [1] "##################################################"
-    ## [1] "ANOVA tests for differences between the baseline model (model with no coefficient) and the predictive model (model with coefficient). A significant F shows that the predictor(s) significantly changes model predictability"
-    ## [2] "Significance value for ANOVA"                                                                                                                                                                                                
-    ## [3] "Null hypothesis: no variance explained by the predictor"                                                                                                                                                                     
+    ## [1] "Sequential (type I) F test of each term: the variance it explains beyond the terms listed before it, so the order of the terms matters. A significant F shows that the term adds to the prediction. The F test of the whole model is in summary(model)"
+    ## [2] "Significance value for the F test of the term"                                                                                                                                                                                                         
+    ## [3] "Null hypothesis: the term explains no variance beyond the terms before it"                                                                                                                                                                             
     ## [1] "#########################"
     ## Analysis of Variance Table
     ## 
@@ -282,7 +306,7 @@ Two models are demonstrated:
     ## [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
     ## [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          
     ## [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  
-    ## [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           
+    ## [4] "Significance value for Durbin-Watson Statistic, from 1000 bootstrap samples (car::durbinWatsonTest), so it changes a little from run to run"                                                                                                                                                                                                                                              
     ## [1] "#########################"
     ##        dw.r    dw.dw  dw.p dw.alternative
     ## 1 -0.190954 2.327011 0.802      two.sided
@@ -291,7 +315,6 @@ Two models are demonstrated:
     ## [1] "##################################################"
     ##                                          call
     ## 1 lm(mpg ~ qsec * hp * wt * drat,data=mtcars)
-    ## NULL
 
 `res`
 

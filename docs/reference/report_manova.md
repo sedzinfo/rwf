@@ -1,9 +1,10 @@
-# MANOVA Report
+# Report a MANOVA
 
 Reports the four multivariate test statistics (Pillai's trace, Wilks'
 lambda, the Hotelling-Lawley trace and Roy's largest root) with their
-approximate F tests for every term of a `manova` model, and the Type III
-MANOVA table from
+approximate F tests for the terms of a `manova` model, entered in
+sequence (Type I: each term adjusted only for the terms before it), and
+the Type III MANOVA table from
 [`car::Anova`](https://rdrr.io/pkg/car/man/Anova.html). The tables are
 printed and can also be written to an Excel workbook.
 
@@ -33,8 +34,9 @@ report_manova(model, file = NULL)
 Invisibly, a list with:
 
 - `multivariate`: data frame with the Pillai, Wilks, Hotelling-Lawley
-  and Roy statistics, their approximate F tests and p-values (column
-  `type` names the test)
+  and Roy statistics, their sequential (Type I) approximate F tests and
+  p-values; column `Group` names the model term ((Intercept), the terms
+  and Residuals) and column `type` the test
 
 - `type_three`: Type III MANOVA table from
   [`car::Anova`](https://rdrr.io/pkg/car/man/Anova.html)
@@ -65,6 +67,11 @@ cross-products matrix of a term:
 The four tests agree when the term has one degree of freedom. The table
 also includes the intercept.
 
+The four tests are sequential (Type I), as `summary(manova)` gives them:
+each term is adjusted only for the terms before it in the formula. With
+unbalanced data they depend on the order of the terms and differ from
+the Type III table.
+
 The Type III table tests each term adjusted for all the others, so it
 needs sum-to-zero contrasts such as `contr.sum` or `contr.helmert`. Set
 them with `options(contrasts = c("contr.sum", "contr.poly"))` before
@@ -82,8 +89,8 @@ Assumptions of MANOVA:
   each dependent variable and equal correlations between them in every
   group
 
-The Excel workbook has the sheets "critical" (the four tests) and
-"call".
+The Excel workbook has the sheets "critical" (the four sequential tests)
+and "call"; the Type III table is not written to it.
 
 ## References
 
@@ -122,7 +129,7 @@ model_between <- manova(cbind(rnorm(24), rnorm(24)) ~
   round(rnorm(24), 0) * round(rnorm(24), 0))
 report_manova(model = model_mixed)
 #> [1] "##################################################"
-#> [1] "Pillai,Wilks,Hotelling-Lawley,Roy Statistics"
+#> [1] "Pillai, Wilks, Hotelling-Lawley and Roy statistics, sequential (Type I)"
 #> [1] "##################################################"
 #>          Group Df  Statistic    approx F num Df den Df                 Pr(>F)             type
 #> 1  (Intercept)  1   0.993315 1114.376679      2     15 0.00000000000000004879           Pillai
@@ -179,7 +186,7 @@ report_manova(model = model_mixed)
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 result <- report_manova(model = model_between)
 #> [1] "##################################################"
-#> [1] "Pillai,Wilks,Hotelling-Lawley,Roy Statistics"
+#> [1] "Pillai, Wilks, Hotelling-Lawley and Roy statistics, sequential (Type I)"
 #> [1] "##################################################"
 #>                  Group Df Statistic approx F num Df den Df Pr(>F)             type
 #> 1          (Intercept)  1   0.01021   0.1083      2     21 0.8978           Pillai

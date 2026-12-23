@@ -36,8 +36,9 @@ plot_normality_diagnostics(
 
 - title:
 
-  Character string used as the outer plot title and as the PDF title.
-  Default is `""`.
+  Character string used as the outer plot title and added to the PDF
+  file name (`file_title.pdf`); it is not the title in the PDF's
+  metadata. Default is `""`.
 
 - file:
 

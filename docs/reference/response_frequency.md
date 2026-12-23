@@ -66,13 +66,13 @@ A data frame with one row per variable (three rows per variable when
 - (response columns):
 
   One column per value in `uniqueitems`, named by the response value,
-  containing the frequency, proportion, or percent of respondents who
-  chose that category.
+  containing the frequency, proportion, or percent of valid responses in
+  that category.
 
 - miss:
 
-  Observations with values outside `uniqueitems`. For proportions this
-  is the missing rate; for percent it is the missing percentage.
+  Missing (`NA`) or out-of-range values (outside `uniqueitems`): a
+  count, or a share of all cases for proportion and percent.
 
 - responses:
 

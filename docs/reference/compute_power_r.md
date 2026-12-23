@@ -46,7 +46,7 @@ compute_power_r(
 ## Value
 
 list with `plot`, the power curve, and `power_table`, the power at each
-sample size
+sample size (its column `p` holds the alpha, `sig.level`, not a p value)
 
 ## Examples
 

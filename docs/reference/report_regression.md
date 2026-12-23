@@ -56,7 +56,10 @@ and `diagnostics` (the residuals and influence measures of each case)
 
 ## Note
 
-1.  Problematic values for standardized residuals \> +-1.96\
+1.  Standardized residuals beyond +-1.96 are highlighted, but in a
+    correct model about 5% of cases lie there, so they are a concern
+    only when many more do; values beyond +-3.29 are outliers (Field et
+    al., 2012)\
     **Standardized residuals** are residuals divided by an estimated
     standard deviation and they can be interpreted as z scores in that:
 
@@ -70,24 +73,25 @@ and `diagnostics` (the residuals and influence measures of each case)
     predict that case. They follow a t distribution.
 
 3.  **DFFITS**: indicate the difference between the adjusted predicted
-    value and the original predicted value. Adjusted predicted value for
-    a case refers to the predicted value of that case, when that case is
-    excluded from model fit.
+    value and the original predicted value, in standard errors. Adjusted
+    predicted value for a case refers to the predicted value of that
+    case, when that case is excluded from model fit.
 
-4.  **Cook's distance**: indicates leverage. Problematic values for
-    cook's distance \> 1 Cook and Weisberg (1982).
+4.  **Cook's distance**: measures the influence of a case on the model
+    as a whole: its residual and leverage combined. Values \> 1 are a
+    concern (Cook and Weisberg, 1982).
 
 5.  **Hat values**: indicate leverage. Problematic values for Hat values
-    2 or 3 times the average (k+1)/n. The average leverage value is
-    defined as (k+1)/n, k=number of predictors, n=number of
-    participants. Leverage values lie between 0 (no influence) and 1
-    (complete influence over prediction).
+    2 or 3 times the average p/n. The average leverage value is p/n,
+    p=number of coefficients (the intercept included), n=number of
+    participants. With an intercept, leverage values lie between 1/n (no
+    influence) and 1 (complete influence over prediction).
 
     - Hoaglin and Welsch (1978) recommend investigating cases with
-      values greater than twice the average (2(k+1)/n)
+      values greater than twice the average (2p/n)
 
     - Stevens (2002) recommends investigating cases with values greater
-      than three times the average (3(k+1)/n)
+      than three times the average (3p/n)
 
 **T-tests**: test the hypothesis that b's are different from 0\
 **Multiple R^2**: Variance Explained\
@@ -177,10 +181,10 @@ res <- report_regression(model = regressionmodel, plot_diagnostics = TRUE)
 #> [1] "##################################################"
 #> [1] "Coefficients"
 #> [1] "##################################################"
-#> [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                            
-#> [2] "Standardized coefficients (for more than one predictors), indicate the change in outcome as a result of a unit change by a standard deviation of the predictor"
-#> [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                             
-#> [4] "Significance value for t-test"                                                                                                                                 
+#> [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                                                
+#> [2] "Standardized coefficients (for more than one predictor): the change in the outcome, in standard deviations of the outcome, for a change of one standard deviation in the predictor"
+#> [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                                                 
+#> [4] "Significance value for t-test"                                                                                                                                                     
 #> [1] "#########################"
 #>     Row.names standardized Estimate Std. Error t value Pr(>|t|)    2.5 % 97.5 %
 #> 1        qsec       0.4187    1.412     0.5592  2.5252  0.01708   0.2701  2.554
@@ -188,9 +192,9 @@ res <- report_regression(model = regressionmodel, plot_diagnostics = TRUE)
 #> [1] "##################################################"
 #> [1] "ANOVA"
 #> [1] "##################################################"
-#> [1] "ANOVA tests for differences between the baseline model (model with no coefficient) and the predictive model (model with coefficient). A significant F shows that the predictor(s) significantly changes model predictability"
-#> [2] "Significance value for ANOVA"                                                                                                                                                                                                
-#> [3] "Null hypothesis: no variance explained by the predictor"                                                                                                                                                                     
+#> [1] "Sequential (type I) F test of each term: the variance it explains beyond the terms listed before it, so the order of the terms matters. A significant F shows that the term adds to the prediction. The F test of the whole model is in summary(model)"
+#> [2] "Significance value for the F test of the term"                                                                                                                                                                                                         
+#> [3] "Null hypothesis: the term explains no variance beyond the terms before it"                                                                                                                                                                             
 #> [1] "#########################"
 #> Analysis of Variance Table
 #> 
@@ -216,7 +220,7 @@ res <- report_regression(model = regressionmodel, plot_diagnostics = TRUE)
 #> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
 #> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          
 #> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  
-#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           
+#> [4] "Significance value for Durbin-Watson Statistic, from 1000 bootstrap samples (car::durbinWatsonTest), so it changes a little from run to run"                                                                                                                                                                                                                                              
 #> [1] "#########################"
 #>     dw.r  dw.dw dw.p dw.alternative
 #> 1 0.5923 0.8065    0      two.sided
@@ -225,7 +229,6 @@ res <- report_regression(model = regressionmodel, plot_diagnostics = TRUE)
 #> [1] "##################################################"
 #>                         call
 #> 1 lm(mpg ~ qsec,data=mtcars)
-#> NULL
 res <- report_regression(model = multipleregressionmodel)
 
 #> GVIFs computed for predictors
@@ -266,10 +269,10 @@ res <- report_regression(model = multipleregressionmodel)
 #> [1] "##################################################"
 #> [1] "Coefficients"
 #> [1] "##################################################"
-#> [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                            
-#> [2] "Standardized coefficients (for more than one predictors), indicate the change in outcome as a result of a unit change by a standard deviation of the predictor"
-#> [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                             
-#> [4] "Significance value for t-test"                                                                                                                                 
+#> [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                                                
+#> [2] "Standardized coefficients (for more than one predictor): the change in the outcome, in standard deviations of the outcome, for a change of one standard deviation in the predictor"
+#> [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                                                 
+#> [4] "Significance value for t-test"                                                                                                                                                     
 #> [1] "#########################"
 #>          Row.names standardized   Estimate Std. Error t value Pr(>|t|)       2.5 %    97.5 %
 #> 1             qsec       -27.18  -91.66358   72.94035  -1.257   0.2269  -246.29022   62.9631
@@ -291,9 +294,9 @@ res <- report_regression(model = multipleregressionmodel)
 #> [1] "##################################################"
 #> [1] "ANOVA"
 #> [1] "##################################################"
-#> [1] "ANOVA tests for differences between the baseline model (model with no coefficient) and the predictive model (model with coefficient). A significant F shows that the predictor(s) significantly changes model predictability"
-#> [2] "Significance value for ANOVA"                                                                                                                                                                                                
-#> [3] "Null hypothesis: no variance explained by the predictor"                                                                                                                                                                     
+#> [1] "Sequential (type I) F test of each term: the variance it explains beyond the terms listed before it, so the order of the terms matters. A significant F shows that the term adds to the prediction. The F test of the whole model is in summary(model)"
+#> [2] "Significance value for the F test of the term"                                                                                                                                                                                                         
+#> [3] "Null hypothesis: the term explains no variance beyond the terms before it"                                                                                                                                                                             
 #> [1] "#########################"
 #> Analysis of Variance Table
 #> 
@@ -333,7 +336,7 @@ res <- report_regression(model = multipleregressionmodel)
 #> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
 #> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          
 #> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  
-#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           
+#> [4] "Significance value for Durbin-Watson Statistic, from 1000 bootstrap samples (car::durbinWatsonTest), so it changes a little from run to run"                                                                                                                                                                                                                                              
 #> [1] "#########################"
 #>     dw.r dw.dw dw.p dw.alternative
 #> 1 -0.191 2.327 0.82      two.sided
@@ -342,7 +345,6 @@ res <- report_regression(model = multipleregressionmodel)
 #> [1] "##################################################"
 #>                                          call
 #> 1 lm(mpg ~ qsec * hp * wt * drat,data=mtcars)
-#> NULL
 res <- report_regression(model = regressionmodel, file = file.path(tempdir(), "regression"))
 
 #> [1] "##################################################"
@@ -370,10 +372,10 @@ res <- report_regression(model = regressionmodel, file = file.path(tempdir(), "r
 #> [1] "##################################################"
 #> [1] "Coefficients"
 #> [1] "##################################################"
-#> [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                            
-#> [2] "Standardized coefficients (for more than one predictors), indicate the change in outcome as a result of a unit change by a standard deviation of the predictor"
-#> [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                             
-#> [4] "Significance value for t-test"                                                                                                                                 
+#> [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                                                
+#> [2] "Standardized coefficients (for more than one predictor): the change in the outcome, in standard deviations of the outcome, for a change of one standard deviation in the predictor"
+#> [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                                                 
+#> [4] "Significance value for t-test"                                                                                                                                                     
 #> [1] "#########################"
 #>     Row.names standardized Estimate Std. Error t value Pr(>|t|)    2.5 % 97.5 %
 #> 1        qsec       0.4187    1.412     0.5592  2.5252  0.01708   0.2701  2.554
@@ -381,9 +383,9 @@ res <- report_regression(model = regressionmodel, file = file.path(tempdir(), "r
 #> [1] "##################################################"
 #> [1] "ANOVA"
 #> [1] "##################################################"
-#> [1] "ANOVA tests for differences between the baseline model (model with no coefficient) and the predictive model (model with coefficient). A significant F shows that the predictor(s) significantly changes model predictability"
-#> [2] "Significance value for ANOVA"                                                                                                                                                                                                
-#> [3] "Null hypothesis: no variance explained by the predictor"                                                                                                                                                                     
+#> [1] "Sequential (type I) F test of each term: the variance it explains beyond the terms listed before it, so the order of the terms matters. A significant F shows that the term adds to the prediction. The F test of the whole model is in summary(model)"
+#> [2] "Significance value for the F test of the term"                                                                                                                                                                                                         
+#> [3] "Null hypothesis: the term explains no variance beyond the terms before it"                                                                                                                                                                             
 #> [1] "#########################"
 #> Analysis of Variance Table
 #> 
@@ -409,7 +411,7 @@ res <- report_regression(model = regressionmodel, file = file.path(tempdir(), "r
 #> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
 #> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          
 #> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  
-#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           
+#> [4] "Significance value for Durbin-Watson Statistic, from 1000 bootstrap samples (car::durbinWatsonTest), so it changes a little from run to run"                                                                                                                                                                                                                                              
 #> [1] "#########################"
 #>     dw.r  dw.dw dw.p dw.alternative
 #> 1 0.5923 0.8065    0      two.sided
@@ -418,7 +420,6 @@ res <- report_regression(model = regressionmodel, file = file.path(tempdir(), "r
 #> [1] "##################################################"
 #>                         call
 #> 1 lm(mpg ~ qsec,data=mtcars)
-#> NULL
 res <- report_regression(
   model = multipleregressionmodel,
   file = file.path(tempdir(), "regression"),
@@ -463,10 +464,10 @@ res <- report_regression(
 #> [1] "##################################################"
 #> [1] "Coefficients"
 #> [1] "##################################################"
-#> [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                            
-#> [2] "Standardized coefficients (for more than one predictors), indicate the change in outcome as a result of a unit change by a standard deviation of the predictor"
-#> [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                             
-#> [4] "Significance value for t-test"                                                                                                                                 
+#> [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                                                
+#> [2] "Standardized coefficients (for more than one predictor): the change in the outcome, in standard deviations of the outcome, for a change of one standard deviation in the predictor"
+#> [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                                                 
+#> [4] "Significance value for t-test"                                                                                                                                                     
 #> [1] "#########################"
 #>          Row.names standardized   Estimate Std. Error t value Pr(>|t|)       2.5 %    97.5 %
 #> 1             qsec       -27.18  -91.66358   72.94035  -1.257   0.2269  -246.29022   62.9631
@@ -488,9 +489,9 @@ res <- report_regression(
 #> [1] "##################################################"
 #> [1] "ANOVA"
 #> [1] "##################################################"
-#> [1] "ANOVA tests for differences between the baseline model (model with no coefficient) and the predictive model (model with coefficient). A significant F shows that the predictor(s) significantly changes model predictability"
-#> [2] "Significance value for ANOVA"                                                                                                                                                                                                
-#> [3] "Null hypothesis: no variance explained by the predictor"                                                                                                                                                                     
+#> [1] "Sequential (type I) F test of each term: the variance it explains beyond the terms listed before it, so the order of the terms matters. A significant F shows that the term adds to the prediction. The F test of the whole model is in summary(model)"
+#> [2] "Significance value for the F test of the term"                                                                                                                                                                                                         
+#> [3] "Null hypothesis: the term explains no variance beyond the terms before it"                                                                                                                                                                             
 #> [1] "#########################"
 #> Analysis of Variance Table
 #> 
@@ -530,7 +531,7 @@ res <- report_regression(
 #> [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."
 #> [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          
 #> [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  
-#> [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           
+#> [4] "Significance value for Durbin-Watson Statistic, from 1000 bootstrap samples (car::durbinWatsonTest), so it changes a little from run to run"                                                                                                                                                                                                                                              
 #> [1] "#########################"
 #>     dw.r dw.dw  dw.p dw.alternative
 #> 1 -0.191 2.327 0.838      two.sided
@@ -539,5 +540,4 @@ res <- report_regression(
 #> [1] "##################################################"
 #>                                          call
 #> 1 lm(mpg ~ qsec * hp * wt * drat,data=mtcars)
-#> NULL
 ```

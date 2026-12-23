@@ -21,7 +21,7 @@ report_choric_serial(
 
 - x:
 
-  The input may be in one of four forms:\
+  the input, in one of four forms:\
   a) a data frame or matrix of dichotomous data (e.g., the lsat6 from
   the bock data set) or discrete numerical (i.e., not too many levels,
   e.g., the big 5 data set, bfi) for polychoric, or continuous for the
@@ -57,7 +57,11 @@ report_choric_serial(
 
 - ...:
 
-  arguments passed to psych::polychoric
+  arguments passed to the psych function that `type` selects:
+  [`psych::tetrachoric()`](https://rdrr.io/pkg/psych/man/tetrachor.html),
+  [`psych::polychoric()`](https://rdrr.io/pkg/psych/man/tetrachor.html),
+  [`psych::polyserial()`](https://rdrr.io/pkg/psych/man/tetrachor.html)
+  or [`psych::biserial()`](https://rdrr.io/pkg/psych/man/tetrachor.html)
 
 ## Value
 
@@ -70,7 +74,8 @@ frame of correlations
 ## Examples
 
 ``` r
-report_choric_serial(generate_data(min = 0, max = 1, type = "uniform"),
+report_choric_serial(
+  x = generate_data(min = 0, max = 1, type = "uniform"),
   type = "tetrachoric", file = file.path(tempdir(), "tetrachoric")
 )
 #> For i = 4 j = 3  A cell entry of 0 was replaced with correct =  0.5.  Check your data!
@@ -89,7 +94,8 @@ report_choric_serial(generate_data(min = 0, max = 1, type = "uniform"),
 #>  with tau of 
 #>    X1    X2    X3    X4    X5 
 #>  0.00  0.00 -0.25  0.25 -0.52 
-report_choric_serial(generate_data(nrows = 100, min = 1, max = 5, type = "uniform"),
+report_choric_serial(
+  x = generate_data(nrows = 100, min = 1, max = 5, type = "uniform"),
   type = "polychoric"
 )
 

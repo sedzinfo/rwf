@@ -374,7 +374,7 @@ The calls below demonstrate the key options:
 | sd1 |  | standard deviation for level 1 |  |
 | sd2 |  | standard deviation for level 2 |  |
 | sd_pooled |  | pooled standard deviation combined standard deviation of both levels |  |
-| d |  | measure of effect size cohen’s d |  |
+| d |  | Cohen’s d, a measure of effect size |  |
 | d | Very small | 0.01 | Sawilowsky (2009) |
 | d | Small | 0.20 | Cohen (1988) |
 | d | Medium | 0.50 | Cohen (1988) |
@@ -382,11 +382,11 @@ The calls below demonstrate the key options:
 | d | Very large | 1.20 | Sawilowsky (2009) |
 | d | Huge | 12.0 | Sawilowsky (2009) |
 | r |  | measure of effect size correlation effect size |  |
-| k_squared bartlett |  | bartlett test for homogeneity of variances |  |
-| df bartlett |  | bartlett test for homogeneity of variances |  |
-| p bartlett |  | bartlett test for homogeneity of variances significant values indicate heteroscedasticity |  |
-| bonferroni_p |  | bonferroni adjusted critical value for a=0.05 |  |
-| significant |  | if TRUE result is significant after bonferroni adjustment |  |
+| k_squared\[bartlett\] |  | statistic of Bartlett’s test for homogeneity of variances |  |
+| df\[bartlett\] |  | degrees of freedom of Bartlett’s test |  |
+| p\[bartlett\] |  | p value of Bartlett’s test; significant values indicate heteroscedasticity |  |
+| bonferroni_p |  | Bonferroni-adjusted critical value for \alpha=0.05 |  |
+| significant |  | TRUE when the result is significant after the Bonferroni adjustment |  |
 
 ## Wilcoxon Test
 
@@ -638,8 +638,7 @@ rank-sum) in place of t.
 | level2 |  | level 2 |  |
 | n1 |  | sample size for level 1 |  |
 | n2 |  | sample size for level 2 |  |
-| W |  | wilcoxon statistic |  |
-| df |  | degrees of freedom for t statistic |  |
+| W |  | Wilcoxon rank-sum statistic |  |
 | p |  | p value |  |
 | CI_l |  | confidence interval lower bound |  |
 | CI_u |  | confidence interval upper bound |  |
@@ -650,7 +649,7 @@ rank-sum) in place of t.
 | sd1 |  | standard deviation for level 1 |  |
 | sd2 |  | standard deviation for level 2 |  |
 | sd_pooled |  | pooled standard deviation combined standard deviation of both levels |  |
-| d |  | measure of effect size cohen’s d |  |
+| d |  | Cohen’s d, a measure of effect size |  |
 | d | Very small | 0.01 | Sawilowsky (2009) |
 | d | Small | 0.20 | Cohen (1988) |
 | d | Medium | 0.50 | Cohen (1988) |
@@ -658,11 +657,11 @@ rank-sum) in place of t.
 | d | Very large | 1.20 | Sawilowsky (2009) |
 | d | Huge | 12.0 | Sawilowsky (2009) |
 | r |  | measure of effect size correlation effect size |  |
-| k_squared bartlett |  | bartlett test for homogeneity of variances |  |
-| df bartlett |  | bartlett test for homogeneity of variances |  |
-| p bartlett |  | bartlett test for homogeneity of variances significant values indicate heteroscedasticity |  |
-| bonferroni_p |  | bonferroni adjusted critical value for a=0.05 |  |
-| significant |  | if TRUE result is significant after bonferroni adjustment |  |
+| k_squared\[bartlett\] |  | statistic of Bartlett’s test for homogeneity of variances |  |
+| df\[bartlett\] |  | degrees of freedom of Bartlett’s test |  |
+| p\[bartlett\] |  | p value of Bartlett’s test; significant values indicate heteroscedasticity |  |
+| bonferroni_p |  | Bonferroni-adjusted critical value for \alpha=0.05 |  |
+| significant |  | TRUE when the result is significant after the Bonferroni adjustment |  |
 
 ## Formulas
 

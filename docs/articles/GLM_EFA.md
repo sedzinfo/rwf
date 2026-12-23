@@ -42,23 +42,48 @@ factor structures:
 
 `model``<-``psych``::`[`fa`](https://rdrr.io/pkg/psych/man/fa.html)`(``mtcars``,nfactors``=``2``,rotate``=``"oblimin"``,fm``=``"pa"``,oblique.scores``=``TRUE``)`` `[`plot_loadings`](https://sedzinfo.github.io/rwf/reference/plot_loadings.md)`(``model``=``model``,matrix_type``=``"structure"``)`
 
-![](GLM_EFA_files/figure-html/plot_loadings-1.png)![](GLM_EFA_files/figure-html/plot_loadings-2.png)
+![Heatmap of the correlations of the 11 mtcars variables next to stacked
+bars of their structure loadings on the two factors, PA1 and
+PA2.](GLM_EFA_files/figure-html/plot_loadings-1.png)![Structure loadings
+of the mtcars variables in one panel for each factor, colored from
+purple for negative to green for positive
+loadings.](GLM_EFA_files/figure-html/plot_loadings-2.png)
 
 [`plot_loadings`](https://sedzinfo.github.io/rwf/reference/plot_loadings.md)`(``model``=``model``,matrix_type``=``"pattern"``)`
 
-![](GLM_EFA_files/figure-html/plot_loadings-3.png)![](GLM_EFA_files/figure-html/plot_loadings-4.png)
+![The heatmap of the mtcars correlations next to stacked bars of their
+pattern loadings on PA1 and
+PA2.](GLM_EFA_files/figure-html/plot_loadings-3.png)![Pattern loadings
+of the mtcars variables in one panel for each factor, colored from
+purple for negative to green for positive
+loadings.](GLM_EFA_files/figure-html/plot_loadings-4.png)
 
 `cm``<-`[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``.8``,``.8``,``.1``,``.1``,``.1``,`` `` ``.8``,``1``,``.8``,``.1``,``.1``,``.1``,`` `` ``.8``,``.8``,``1``,``.1``,``.1``,``.1``,`` `` ``.1``,``.1``,``.1``,``1``,``.8``,``.8``,`` `` ``.1``,``.1``,``.1``,``.8``,``1``,``.8``,`` `` ``.1``,``.1``,``.1``,``.8``,``.8``,``1``)``,`` `` ncol``=``6``,nrow``=``6``)`` ``df1``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``cm``,nrows``=``10000``)`` ``model1``<-``psych``::`[`fa`](https://rdrr.io/pkg/psych/man/fa.html)`(``df1``,nfactors``=``2``,rotate``=``"oblimin"``,fm``=``"pa"``,oblique.scores``=``TRUE``)`` `[`plot_loadings`](https://sedzinfo.github.io/rwf/reference/plot_loadings.md)`(``model``=``model1``,matrix_type``=``"pattern"``,base_size``=``10``)`
 
-![](GLM_EFA_files/figure-html/plot_loadings-5.png)![](GLM_EFA_files/figure-html/plot_loadings-6.png)
+![Heatmap of simulated correlations with two blocks of 0.8, for X1 to X3
+and X4 to X6, next to bars showing that each block loads on its own
+factor.](GLM_EFA_files/figure-html/plot_loadings-5.png)![Pattern
+loadings in one panel for each factor: X1 to X3 load about 0.9 on one
+factor, X4 to X6 on the other, and the cross-loadings are near
+0.](GLM_EFA_files/figure-html/plot_loadings-6.png)
 
 `cm``<-`[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``.1``,``.1``,``.1``,``.1``,``.1``,`` `` ``.1``,``1``,``.1``,``.1``,``.1``,``.1``,`` `` ``.1``,``.1``,``1``,``.1``,``.1``,``.1``,`` `` ``.1``,``.1``,``.1``,``1``,``.8``,``.8``,`` `` ``.1``,``.1``,``.1``,``.8``,``1``,``.8``,`` `` ``.1``,``.1``,``.1``,``.8``,``.8``,``1``)``,`` `` ncol``=``6``,nrow``=``6``)`` ``df1``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``cm``,nrows``=``10000``)`` ``model2``<-``psych``::`[`fa`](https://rdrr.io/pkg/psych/man/fa.html)`(``df1``,nfactors``=``2``,rotate``=``"oblimin"``,fm``=``"pa"``,oblique.scores``=``TRUE``)`` `[`plot_loadings`](https://sedzinfo.github.io/rwf/reference/plot_loadings.md)`(``model``=``model2``,matrix_type``=``"pattern"``,base_size``=``10``)`
 
-![](GLM_EFA_files/figure-html/plot_loadings-7.png)![](GLM_EFA_files/figure-html/plot_loadings-8.png)
+![Heatmap of simulated correlations where only X4 to X6 correlate highly
+(0.8), next to bars: X4 to X6 load highly on one factor and X1 to X3
+weakly on the
+other.](GLM_EFA_files/figure-html/plot_loadings-7.png)![Pattern loadings
+in one panel for each factor: X4 to X6 load about 0.9 on one factor, X1
+to X3 about 0.3 on the
+other.](GLM_EFA_files/figure-html/plot_loadings-8.png)
 
 `cm``<-`[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``.01``,``.01``,``.01``,``.01``,``.01``,`` `` ``.01``,``1``,``.01``,``.01``,``.01``,``.01``,`` `` ``.01``,``.01``,``1``,``.01``,``.01``,``.01``,`` `` ``.01``,``.01``,``.01``,``1``,``.01``,``.01``,`` `` ``.01``,``.01``,``.01``,``.01``,``1``,``.01``,`` `` ``.01``,``.01``,``.01``,``.01``,``.01``,``1``)``,`` `` ncol``=``6``,nrow``=``6``)`` ``df1``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``cm``,nrows``=``10000``)`` ``model3``<-``psych``::`[`fa`](https://rdrr.io/pkg/psych/man/fa.html)`(``df1``,nfactors``=``2``,rotate``=``"oblimin"``,fm``=``"pa"``,oblique.scores``=``TRUE``)`` `[`plot_loadings`](https://sedzinfo.github.io/rwf/reference/plot_loadings.md)`(``model``=``model3``,matrix_type``=``"pattern"``,base_size``=``10``)`
 
-![](GLM_EFA_files/figure-html/plot_loadings-9.png)![](GLM_EFA_files/figure-html/plot_loadings-10.png)
+![Heatmap of simulated correlations that are all near 0, next to bars of
+loadings that are all
+small.](GLM_EFA_files/figure-html/plot_loadings-9.png)![Pattern loadings
+in one panel for each factor: all are near 0, below about
+0.25.](GLM_EFA_files/figure-html/plot_loadings-10.png)
 
 ## Plot Scree
 
@@ -68,14 +93,18 @@ retain. The conventional rule is to keep factors whose eigenvalue
 exceeds 1 (Kaiser criterion) or to look for the “elbow” — the point
 where the curve flattens out.
 
-`plot_scree` plots eigenvalues alongside parallel analysis results,
-which compares observed eigenvalues against those from random data of
-the same size. Factors with eigenvalues above the parallel analysis line
-are unlikely to be noise and should be retained.
+`plot_scree` plots the eigenvalues of the correlation matrix with two
+lines: the top one at 1 (Kaiser criterion) and the bottom one at 0.7
+(Jolliffe criterion). The note in the corner gives the number of
+eigenvalues above each line, the number of factors each criterion
+suggests. Parallel analysis, which compares the eigenvalues with those
+of random data of the same size, is part of [Report EFA](#report-efa).
 
 [`plot_scree`](https://sedzinfo.github.io/rwf/reference/plot_scree.md)`(``df``=``mtcars``,title``=``""``,base_size``=``15``)`
 
-![](GLM_EFA_files/figure-html/plot_scree-1.png)
+![Scree plot of the 11 eigenvalues of mtcars: 6.6 and 2.6, then a sharp
+drop to 0.6 and values near 0, with two above both the line at 1 and the
+line at 0.7.](GLM_EFA_files/figure-html/plot_scree-1.png)
 
 ## Model Loadings
 
@@ -87,11 +116,16 @@ the same factor appear together.
 
 Three calls demonstrate the options:
 
-- `cut = NULL`: all loadings shown, pattern matrix.
+- `cut = NULL`: pattern matrix, with the cut set to the smallest loading
+  that is significant for the sample size (Hair et al., 2010). Hair’s
+  table starts at 50 cases, with .75, and `model_loadings` uses .75 for
+  smaller samples too, such as the 32 cars of `mtcars`.
 - `cut = 0.4`: only loadings ≥ 0.4 shown, structure matrix — a common
   threshold for “meaningful” loadings in applied research.
-- `cut = 0.4, matrix_type = "all"`: both pattern and structure matrices
-  side by side, unsorted.
+- `cut = 0.4, matrix_type = "all"`: the pattern matrix and below it the
+  structure matrix, unsorted.
+
+Loadings below the cut are `NA`, so the table stays numeric.
 
 `model``<-``psych``::`[`fa`](https://rdrr.io/pkg/psych/man/fa.html)`(``mtcars``,nfactors``=``2``,rotate``=``"oblimin"``,fm``=``"pa"``,oblique.scores``=``TRUE``)`` `[`model_loadings`](https://sedzinfo.github.io/rwf/reference/model_loadings.md)`(``model``=``model``,cut``=``NULL``,matrix_type``=``"pattern"``)`
 
@@ -155,11 +189,20 @@ Residuals in EFA are the differences between the observed correlation
 matrix and the correlation matrix reproduced by the factor model. A
 good-fitting model produces small residuals.
 
-`compute_residual_stats` returns summary statistics of these residuals
-(mean, RMSR — root mean square of residuals, and the proportion of
-residuals above a given threshold). A low RMSR (typically \< 0.05) and
-few large residuals indicate that the factor model adequately reproduces
-the observed correlations.
+`compute_residual_stats` takes the m=p(p-1)/2 residuals r^\*\_{ij} above
+the diagonal, for p variables, and returns their root mean squared
+residual (RMSR), the number of absolute residuals above 0.05 and their
+proportion; the 0.05 is fixed:
+
+RMSR=\sqrt{\frac{1}{m}\sum\_{i\<j}r^{\*2}\_{ij}},\qquad
+n\_{large}=\sum\_{i\<j}\mathbf{1}\left\[\left\lvert
+r^\*\_{ij}\right\rvert\>0.05\right\],\qquad
+\text{proportion}=\frac{n\_{large}}{m}
+
+A low RMSR (typically \< 0.05) and few large residuals indicate that the
+factor model adequately reproduces the observed correlations. If more
+than half of the residuals are above 0.05 (the `critical` column), the
+model may not fit well.
 
 `model``<-``psych``::`[`fa`](https://rdrr.io/pkg/psych/man/fa.html)`(``mtcars``,nfactors``=``2``,rotate``=``"oblimin"``,fm``=``"pa"``,oblique.scores``=``TRUE``)`` `[`compute_residual_stats`](https://sedzinfo.github.io/rwf/reference/compute_residual_stats.md)`(``model``)`
 
@@ -170,114 +213,250 @@ the observed correlations.
 
 ## Report EFA
 
-`report_efa` bundles all the above steps into a single call — it fits
-the EFA model, extracts loadings, computes residual statistics, and
-produces plots. It returns a structured list suitable for inclusion in a
-report.
+`report_efa` reports a model that
+[`psych::fa()`](https://rdrr.io/pkg/psych/man/fa.html) or
+[`psych::principal()`](https://rdrr.io/pkg/psych/man/principal.html) has
+fitted: it doesn’t fit one itself. It takes the model and the data and
+brings the steps above together with tests of the data, parallel
+analysis, checks of each item, the reliability of each factor and the
+fit indices. It returns a list of tables and plots. With `file`, it also
+writes the tables to an Excel file, with help comments on every sheet,
+and the plots to a PDF file. The plots are returned in `plots` and are
+not printed.
 
-The example uses a simulated dataset with a known two-factor structure
-(the same 6×6 correlation matrix used in the Plot Loadings section), so
-the output should cleanly recover the two factors. The computation chunk
-uses `results='hide'` to suppress intermediate output; the formatted
-result is printed in the next chunk.
+The example fits two factors to simulated data with a known two-factor
+structure (the same 6×6 correlation matrix used in the Plot Loadings
+section), so the report should find the two factors cleanly. Parallel
+analysis uses random data, so
+[`set.seed()`](https://rdrr.io/r/base/Random.html) makes the results
+repeatable.
 
-`cm``<-`[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``.8``,``.8``,``.1``,``.1``,``.1``,`` `` ``.8``,``1``,``.8``,``.1``,``.1``,``.1``,`` `` ``.8``,``.8``,``1``,``.1``,``.1``,``.1``,`` `` ``.1``,``.1``,``.1``,``1``,``.8``,``.8``,`` `` ``.1``,``.1``,``.1``,``.8``,``1``,``.8``,`` `` ``.1``,``.1``,``.1``,``.8``,``.8``,``1``)``,`` `` ncol``=``6``,nrow``=``6``)`` ``df1``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``cm``,nrows``=``10000``)`` ``model``<-``psych``::`[`fa`](https://rdrr.io/pkg/psych/man/fa.html)`(``df1``,nfactors``=``2``,rotate``=``"oblimin"``,fm``=``"pa"``,oblique.scores``=``TRUE``)`` ``result``<-`[`report_efa`](https://sedzinfo.github.io/rwf/reference/report_efa.md)`(``model``=``model``,df``=``df1``)`
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``cm`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`` `` `[`c`](https://rdrr.io/r/base/c.html)`(`` `` ``1``, ``.8``, ``.8``, ``.1``, ``.1``, ``.1``,`` `` ``.8``, ``1``, ``.8``, ``.1``, ``.1``, ``.1``,`` `` ``.8``, ``.8``, ``1``, ``.1``, ``.1``, ``.1``,`` `` ``.1``, ``.1``, ``.1``, ``1``, ``.8``, ``.8``,`` `` ``.1``, ``.1``, ``.1``, ``.8``, ``1``, ``.8``,`` `` ``.1``, ``.1``, ``.1``, ``.8``, ``.8``, ``1`` `` ``)``,`` `` ncol ``=`` ``6``, nrow ``=`` ``6`` ``)`` ``df1`` ``<-`` `[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``correlation_matrix ``=`` ``cm``, nrows ``=`` ``10000``)`` ``model`` ``<-`` ``psych``::`[`fa`](https://rdrr.io/pkg/psych/man/fa.html)`(``r ``=`` ``df1``, nfactors ``=`` ``2``, rotate ``=`` ``"oblimin"``, fm ``=`` ``"pa"``, oblique.scores ``=`` ``TRUE``)`` ``result`` ``<-`` `[`report_efa`](https://sedzinfo.github.io/rwf/reference/report_efa.md)`(``model ``=`` ``model``, df ``=`` ``df1``)`` `[`names`](https://rdrr.io/r/base/names.html)`(``result``)`
 
-![](GLM_EFA_files/figure-html/report_efa-1.png)![](GLM_EFA_files/figure-html/report_efa-2.png)![](GLM_EFA_files/figure-html/report_efa-3.png)![](GLM_EFA_files/figure-html/report_efa-4.png)![](GLM_EFA_files/figure-html/report_efa-5.png)![](GLM_EFA_files/figure-html/report_efa-6.png)![](GLM_EFA_files/figure-html/report_efa-7.png)![](GLM_EFA_files/figure-html/report_efa-8.png)![](GLM_EFA_files/figure-html/report_efa-9.png)![](GLM_EFA_files/figure-html/report_efa-10.png)![](GLM_EFA_files/figure-html/report_efa-11.png)
+    ##  [1] "correlations"                        "npobs"                               "residual_stats"                      "residual_pairs"                      "determinant_test"                   
+    ##  [6] "bartlett_test"                       "kmo_test"                            "fit_index"                           "item_checks"                         "communalities"                      
+    ## [11] "eigenvalues"                         "sample_size"                         "reliability"                         "score_adequacy"                      "call"                               
+    ## [16] "plots"                               "loadings"                            "factor_correlations"                 "parallel_analysis"                   "instruction_loading_critical_values"
+    ## [21] "weights"
 
-`result`
+### Are the data fit for factor analysis?
 
-    ## $correlations
-    ##                        type            X1            X2            X3            X4            X5            X6
-    ## X1  reproduced correlations  7.980176e-01  7.975985e-01  7.991958e-01  1.118429e-01  1.076295e-01  1.016668e-01
-    ## X2  reproduced correlations  7.975985e-01  7.972255e-01  7.987964e-01  1.177913e-01  1.135650e-01  1.076289e-01
-    ## X3  reproduced correlations  7.991958e-01  7.987964e-01  8.003848e-01  1.146651e-01  1.104388e-01  1.044776e-01
-    ## X4  reproduced correlations  1.118429e-01  1.177913e-01  1.146651e-01  8.026912e-01  8.001231e-01  8.023623e-01
-    ## X5  reproduced correlations  1.076295e-01  1.135650e-01  1.104388e-01  8.001231e-01  7.975823e-01  7.998452e-01
-    ## X6  reproduced correlations  1.016668e-01  1.076289e-01  1.044776e-01  8.023623e-01  7.998452e-01  8.021647e-01
-    ## X11   observed correlations  1.000000e+00  7.976339e-01  7.992422e-01  1.109671e-01  1.089633e-01  1.012123e-01
-    ## X21   observed correlations  7.976339e-01  1.000000e+00  7.988371e-01  1.173023e-01  1.119286e-01  1.097475e-01
-    ## X31   observed correlations  7.992422e-01  7.988371e-01  1.000000e+00  1.160289e-01  1.107386e-01  1.028172e-01
-    ## X41   observed correlations  1.109671e-01  1.173023e-01  1.160289e-01  1.000000e+00  8.001456e-01  8.024353e-01
-    ## X51   observed correlations  1.089633e-01  1.119286e-01  1.107386e-01  8.001456e-01  1.000000e+00  7.998712e-01
-    ## X61   observed correlations  1.012123e-01  1.097475e-01  1.028172e-01  8.024353e-01  7.998712e-01  1.000000e+00
-    ## X12   residual correlations  2.019824e-01  3.537643e-05  4.634404e-05 -8.758042e-04  1.333786e-03 -4.544231e-04
-    ## X22   residual correlations  3.537643e-05  2.027745e-01  4.072121e-05 -4.890160e-04 -1.636389e-03  2.118636e-03
-    ## X32   residual correlations  4.634404e-05  4.072121e-05  1.996152e-01  1.363727e-03  2.998459e-04 -1.660455e-03
-    ## X42   residual correlations -8.758042e-04 -4.890160e-04  1.363727e-03  1.973088e-01  2.244427e-05  7.296284e-05
-    ## X52   residual correlations  1.333786e-03 -1.636389e-03  2.998459e-04  2.244427e-05  2.024177e-01  2.595446e-05
-    ## X62   residual correlations -4.544231e-04  2.118636e-03 -1.660455e-03  7.296284e-05  2.595446e-05  1.978353e-01
+`result``$``sample_size`
+
+    ##       n complete_cases harmonic_n items factors n_per_item missing_percent mean_communality
+    ## 1 10000          10000      10000     6       2   1666.667               0        0.7973412
+
+`result``$``determinant_test`
+
+    ##   determinant above_critical
+    ## 1  0.01119993           TRUE
+
+`result``$``bartlett_test`
+
+    ##   x_squared[bartlett] df[bartlett] p[bartlett]
+    ## 1            44901.26           15           0
+
+`result``$``kmo_test`
+
+    ##    Overall_MSA       MSA Kaiser_1974
+    ## X1   0.7680817 0.7694398    Middling
+    ## X2   0.7680817 0.7692829    Middling
+    ## X3   0.7680817 0.7653098    Middling
+    ## X4   0.7680817 0.7732105    Middling
+    ## X5   0.7680817 0.7656733    Middling
+    ## X6   0.7680817 0.7656827    Middling
+
+- **`sample_size`**: the number of cases, the cases per item and the
+  mean communality; the higher the communalities, the smaller the sample
+  a solution needs (MacCallum et al., 1999).
+- **`determinant_test`**: the determinant of the correlation matrix
+  should be above 0.00001; lower values point to multicollinearity.
+- **`bartlett_test`**: Bartlett’s test that all correlations are 0; a
+  significant result means there is something to factor.
+- **`kmo_test`**: the Kaiser-Meyer-Olkin measure of sampling adequacy
+  (MSA), overall and for each item, with Kaiser’s (1974) labels, from
+  Unacceptable (below .5) to Marvelous (.9 or more).
+
+### How many factors?
+
+`result``$``eigenvalues`
+
+    ##   number  e.values proportion cumulative        values
+    ## 1      1 2.8870686 0.48117810  0.4811781  2.6843458697
+    ## 2      2 2.3024339 0.38373898  0.8649171  2.0997012992
+    ## 3      3 0.2057256 0.03428760  0.8992047  0.0003841490
+    ## 4      4 0.2052980 0.03421633  0.9334210  0.0002072667
+    ## 5      5 0.2010499 0.03350831  0.9669293 -0.0003306415
+    ## 6      6 0.1984241 0.03307069  1.0000000 -0.0007545502
+
+`result``$``parallel_analysis`
+
+    ## $eigenvalues
+    ##   number fa_observed    fa_random pc_observed pc_random
+    ## 1      1   2.2651406  0.450840728   2.8870686 1.0393716
+    ## 2      2   1.6793897  0.027235245   2.3024339 1.0227691
+    ## 3      3  -0.4003329  0.017107928   0.2057256 1.0103771
+    ## 4      4  -0.4066925  0.005899709   0.2052980 1.0019180
+    ## 5      5  -0.4355337 -0.003129356   0.2010499 0.9864319
+    ## 6      6  -0.4369059 -0.014734099   0.1984241 0.9751688
     ## 
-    ## $npobs
-    ##       X1    X2    X3    X4    X5    X6
-    ## X1 10000 10000 10000 10000 10000 10000
-    ## X2 10000 10000 10000 10000 10000 10000
-    ## X3 10000 10000 10000 10000 10000 10000
-    ## X4 10000 10000 10000 10000 10000 10000
-    ## X5 10000 10000 10000 10000 10000 10000
-    ## X6 10000 10000 10000 10000 10000 10000
+    ## $factors
+    ## [1] 2
     ## 
-    ## $residual_stats
+    ## $components
+    ## [1] 2
+    ## 
+    ## $fm
+    ## [1] "pa"
+
+`result``$``plots``$``plot_scree`
+
+![Scree plot of the six eigenvalues of the simulated data: two are above
+2 and the other four are near 0.2, below the lines at 1 and
+0.7.](GLM_EFA_files/figure-html/report_efa_factors-1.png)
+
+`result``$``plots``$``plot_parallel_analysis`
+
+![Parallel analysis plot of the eigenvalues of the data and of random
+data, for factors and components: the first two eigenvalues of the data
+are above those of random data, the others
+below.](GLM_EFA_files/figure-html/report_efa_factors-2.png)
+
+- **`eigenvalues`**: the eigenvalues of the correlation matrix
+  (`e.values`), the share of the variance each one explains and the
+  cumulative share, and the eigenvalues of the model (`values`).
+- **`parallel_analysis`**: Horn’s (1965) parallel analysis keeps the
+  factors and components whose eigenvalue in the data is above the 95th
+  percentile of the eigenvalues of random data of the same size. Here it
+  suggests 2 factors, as do the Kaiser and Jolliffe lines of the scree
+  plot.
+
+### Loadings and items
+
+`result``$``loadings`
+
+    ##       Matrix variable       PA2       PA1               type row.names.model.Vaccounted.
+    ## 1    Pattern       X5 0.9000000 0.0000000               <NA>                        <NA>
+    ## 2    Pattern       X6 0.9000000 0.0000000               <NA>                        <NA>
+    ## 3    Pattern       X4 0.8900000 0.0000000               <NA>                        <NA>
+    ## 4    Pattern       X1 0.0000000 0.8900000               <NA>                        <NA>
+    ## 5    Pattern       X2 0.0000000 0.8900000               <NA>                        <NA>
+    ## 6    Pattern       X3 0.0000000 0.8900000               <NA>                        <NA>
+    ## 7  Structure       X5 0.9000000 0.1100000               <NA>                        <NA>
+    ## 8  Structure       X6 0.9000000 0.1100000               <NA>                        <NA>
+    ## 9  Structure       X4 0.8900000 0.1100000               <NA>                        <NA>
+    ## 10 Structure       X1 0.1100000 0.8900000               <NA>                        <NA>
+    ## 11 Structure       X2 0.1100000 0.8900000               <NA>                        <NA>
+    ## 12 Structure       X3 0.1100000 0.8900000               <NA>                        <NA>
+    ## 13      <NA>     <NA> 2.3937010 2.3903462 variance accounted                 SS loadings
+    ## 14      <NA>     <NA> 0.3989502 0.3983910 variance accounted              Proportion Var
+    ## 15      <NA>     <NA> 0.3989502 0.7973412 variance accounted              Cumulative Var
+    ## 16      <NA>     <NA> 0.5003506 0.4996494 variance accounted        Proportion Explained
+    ## 17      <NA>     <NA> 0.5003506 1.0000000 variance accounted       Cumulative Proportion
+
+`result``$``factor_correlations`
+
+    ##           PA2       PA1
+    ## PA2 1.0000000 0.1222026
+    ## PA1 0.1222026 1.0000000
+
+`result``$``plots``$``plot_loadings_pattern`
+
+![Heatmap of the correlations of the six variables next to bar charts of
+their pattern loadings: X1 to X3 load about 0.9 on one factor and X4 to
+X6 about 0.9 on the
+other.](GLM_EFA_files/figure-html/report_efa_loadings-1.png)
+
+`result``$``item_checks`
+
+    ##    primary_factor primary_loading secondary_factor secondary_loading salient_loadings cross_loading no_salient_loading communality heywood largest_residual largest_residual_with
+    ## X1            PA1       0.8914849              PA2     -2.351459e-04                1         FALSE              FALSE   0.7946941   FALSE    -0.0002647011                    X6
+    ## X2            PA1       0.8916939              PA2     -2.222655e-03                1         FALSE              FALSE   0.7946386   FALSE     0.0001970933                    X4
+    ## X3            PA1       0.8946952              PA2      2.442187e-03                1         FALSE              FALSE   0.8010196   FALSE     0.0003551711                    X6
+    ## X4            PA2       0.8892194              PA1      1.151665e-03                1         FALSE              FALSE   0.7909627   FALSE    -0.0002246705                    X3
+    ## X5            PA2       0.8952422              PA1     -2.137686e-05                1         FALSE              FALSE   0.8014539   FALSE     0.0002363479                    X1
+    ## X6            PA2       0.8952763              PA1     -1.108457e-03                1         FALSE              FALSE   0.8012783   FALSE     0.0003551711                    X3
+
+`result``$``residual_pairs`
+
+    ## [1] item_1     item_2     observed   reproduced residual  
+    ## <0 rows> (or 0-length row.names)
+
+`result``$``reliability`
+
+    ##   factor items     alpha     omega item_names
+    ## 1    PA2     3 0.9221554 0.9221109 X4, X5, X6
+    ## 2    PA1     3 0.9216603 0.9216177 X1, X2, X3
+
+- **`loadings`**: the pattern and structure loadings, and below them the
+  variance each factor accounts for. `cut` (0 by default) leaves smaller
+  loadings empty.
+- **`factor_correlations`**: the correlations between the factors of an
+  oblique rotation.
+- **`item_checks`**: for each item, its largest (primary) and second
+  largest loading, the number of salient loadings, whether it loads on
+  several factors or on none, its communality, whether it is a Heywood
+  case (communality of .995 or more) and its largest residual
+  correlation. With the default `cut = 0`, a loading is salient when it
+  reaches the critical loading for the sample size (Hair et al., 2010).
+- **`residual_pairs`**: the item pairs whose residual correlation is
+  above 0.05 in absolute value, none here.
+- **`reliability`**: the standardized alpha and the omega of the items
+  assigned to each factor.
+
+### Fit and factor scores
+
+`result``$``residual_stats`
+
     ##                       residual_statistics        value critical                              formula
-    ## 1              Root Mean Squared Residual 0.0009958705       NA              sqrt(mean(residuals^2))
+    ## 1              Root Mean Squared Residual 0.0001644781       NA              sqrt(mean(residuals^2))
     ## 2     Number of absolute residuals > 0.05 0.0000000000       NA                  abs(residuals)>0.05
     ## 3 Proportion of absolute residuals > 0.05 0.0000000000      0.5 numberLargeResiduals/nrow(residuals)
-    ## 
-    ## $determinant_test
-    ##   determinant above_critical
-    ## 1  0.01069189           TRUE
-    ## 
-    ## $bartlett_test
-    ##   x_squared[bartlett] df[bartlett] p[bartlett]
-    ## 1             45365.3           15           0
-    ## 
-    ## $kmo_test
-    ##    Overall_MSA       MSA Kaiser_1974
-    ## X1   0.7696336 0.7695213          NA
-    ## X2   0.7696336 0.7706771          NA
-    ## X3   0.7696336 0.7681331          NA
-    ## X4   0.7696336 0.7691521          NA
-    ## X5   0.7696336 0.7722382          NA
-    ## X6   0.7696336 0.7680972          NA
-    ## 
-    ## $loadings
-    ##       Matrix variable       PA1        PA2               type row.names.model.Vaccounted.
-    ## 1    Pattern       X4 0.9000000  0.0100000               <NA>                        <NA>
-    ## 2    Pattern       X6 0.9000000 -0.0100000               <NA>                        <NA>
-    ## 3    Pattern       X5 0.8900000  0.0000000               <NA>                        <NA>
-    ## 4    Pattern       X1 0.0000000  0.8900000               <NA>                        <NA>
-    ## 5    Pattern       X2 0.0000000  0.8900000               <NA>                        <NA>
-    ## 6    Pattern       X3 0.0000000  0.8900000               <NA>                        <NA>
-    ## 7  Structure       X4 0.9000000  0.1300000               <NA>                        <NA>
-    ## 8  Structure       X6 0.9000000  0.1200000               <NA>                        <NA>
-    ## 9  Structure       X5 0.8900000  0.1200000               <NA>                        <NA>
-    ## 10 Structure       X1 0.1200000  0.8900000               <NA>                        <NA>
-    ## 11 Structure       X2 0.1300000  0.8900000               <NA>                        <NA>
-    ## 12 Structure       X3 0.1200000  0.8900000               <NA>                        <NA>
-    ## 13      <NA>     <NA> 2.4023922  2.3956739 variance accounted                 SS loadings
-    ## 14      <NA>     <NA> 0.4003987  0.3992790 variance accounted              Proportion Var
-    ## 15      <NA>     <NA> 0.4003987  0.7996777 variance accounted              Cumulative Var
-    ## 16      <NA>     <NA> 0.5007001  0.4992999 variance accounted        Proportion Explained
-    ## 17      <NA>     <NA> 0.5007001  1.0000000 variance accounted       Cumulative Proportion
-    ## 
-    ## $instruction_loading_critical_values
-    ##    sample critical_loading
-    ## 1      50             0.75
-    ## 2      60             0.70
-    ## 3      70             0.65
-    ## 4      85             0.60
-    ## 5     100             0.55
-    ## 6     120             0.50
-    ## 7     150             0.45
-    ## 8     200             0.40
-    ## 9     250             0.35
-    ## 10    350             0.30
-    ## 
-    ## $weights
-    ##            PA1         PA2
-    ## X1 -0.04549781  0.34898326
-    ## X2 -0.04274961  0.34680476
-    ## X3 -0.04495219  0.35329559
-    ## X4  0.35269511 -0.04266452
-    ## X5  0.34325201 -0.04319775
-    ## X6  0.35281669 -0.04714012
+
+`result``$``fit_index`
+
+    ##       n x_squared[model] df[model]  p[model] RMSEA lower upper confidence          RMS         CRMS      TLI CFI       BIC     SABIC     EBIC    ESABIC       fit   fit.off
+    ## 1 10000       0.09699726         4 0.9988613     0     0     0        0.9 0.0001644781 0.0003185104 1.000326   1 -36.74436 -24.03295 -36.8373 -24.12589 0.9821367 0.9999999
+
+`result``$``score_adequacy`
+
+    ##   factor correlation        r2 minimum_correlation adequate
+    ## 1    PA2   0.9587798 0.9192587           0.8385173     TRUE
+    ## 2    PA1   0.9584974 0.9187172           0.8374345     TRUE
+
+- **`residual_stats`**: the output of
+  [`compute_residual_stats()`](https://sedzinfo.github.io/rwf/reference/compute_residual_stats.md).
+- **`fit_index`**: the model chi-square test, RMSEA with its confidence
+  interval, RMS, CRMS, TLI, CFI, BIC and others, as `psych` computes
+  them.
+- **`score_adequacy`**: how well factor scores can stand for each
+  factor: the correlation of the scores with the factor, its square, and
+  the minimum correlation between two sets of scores that fit equally
+  well (Guttman, 1955); a correlation of .90 or more is marked adequate.
+
+The list also holds the observed, reproduced and residual correlations
+(`correlations`), the number of cases behind each correlation (`npobs`),
+the communalities, the critical loadings for each sample size, the
+factor score weights and the call that fitted the model. The help page
+of `report_efa` gives the formulas.
+
+## References
+
+Guttman, L. (1955). The determinacy of factor score matrices with
+implications for five other basic problems of common-factor theory.
+*British Journal of Statistical Psychology, 8*(2), 65–81.
+<https://doi.org/10.1111/j.2044-8317.1955.tb00321.x>
+
+Hair, J. F., Black, W. C., Babin, B. J., & Anderson, R. E. (2010).
+*Multivariate data analysis* (7th ed.). Pearson.
+
+Horn, J. L. (1965). A rationale and test for the number of factors in
+factor analysis. *Psychometrika, 30*(2), 179–185.
+<https://doi.org/10.1007/BF02289447>
+
+Kaiser, H. F. (1974). An index of factorial simplicity. *Psychometrika,
+39*(1), 31–36. <https://doi.org/10.1007/BF02291575>
+
+MacCallum, R. C., Widaman, K. F., Zhang, S., & Hong, S. (1999). Sample
+size in factor analysis. *Psychological Methods, 4*(1), 84–99.
+<https://doi.org/10.1037/1082-989X.4.1.84>

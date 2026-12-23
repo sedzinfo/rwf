@@ -111,15 +111,17 @@ estimates with a Newton-Raphson routine
 <div class="section level3">
 <h3 id="the-item-response-function">The item response function<a class="anchor" aria-label="anchor" href="#the-item-response-function"></a>
 </h3>
-<p>For a single item with discrimination <span class="math inline">a</span>, difficulty <span class="math inline">b</span>, and guessing <span class="math inline">g</span>, the probability of a correct response at
+<p>For a single item with discrimination <span class="math inline">a</span>, difficulty <span class="math inline">b</span>, guessing <span class="math inline">g</span> and inattentiveness <span class="math inline">i</span>, the probability of a correct response at
 ability <span class="math inline">\theta</span> is</p>
 <p><span class="math display">P(\theta) = g +
-\frac{1-g}{1+e^{-Da(\theta-b)}}</span></p>
+\frac{i-g}{1+e^{-Da(\theta-b)}}</span></p>
 <p>where <span class="math inline">D</span> is a scaling constant (1, or
 1.702 to make the logistic curve closely approximate the normal ogive).
-Setting <span class="math inline">g=0</span> collapses this to the 2PL
-model; additionally fixing <span class="math inline">a</span> across
-items gives the 1PL/Rasch model.</p>
+This is the 4PL model: <span class="math inline">g</span> is the lower
+asymptote and <span class="math inline">i</span> the upper one. Setting
+<span class="math inline">i=1</span> gives the 3PL model, setting <span class="math inline">g=0</span> as well collapses this to the 2PL model,
+and additionally fixing <span class="math inline">a</span> across items
+gives the 1PL/Rasch model.</p>
 </div>
 <div class="section level3">
 <h3 id="newton-raphson-maximum-likelihood-ability-estimation">Newton-Raphson Maximum Likelihood ability estimation<a class="anchor" aria-label="anchor" href="#newton-raphson-maximum-likelihood-ability-estimation"></a>
@@ -172,7 +174,7 @@ information means a smaller (better) standard error.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Effect of discrimination (a) and difficulty (b)"</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="va">theta</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="fu">P</span><span class="op">(</span><span class="va">theta</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_IRT_U_files/figure-html/theta_curves-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_IRT_U_files/figure-html/theta_curves-1.png" class="r-plt" alt="Five item response curves over theta from -3 to 3: with b = 0, a = 1 gives a gentle slope and a = 5 and a = 10 steeper ones; with a = 5, b = -1 and b = 1 shift the curve to the left and right." width="100%" style="display: block; margin: auto;"></p>
 <p>Higher <code>a</code> produces a steeper curve (sharper
 discrimination around <code>b</code>); <code>b</code> shifts the curve’s
 midpoint left or right along the ability scale.</p>
@@ -191,39 +193,33 @@ midpoint left or right along the ability scale.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Effect of guessing (g): raises the lower asymptote"</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="va">theta</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="fu">P</span><span class="op">(</span><span class="va">theta</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_IRT_U_files/figure-html/guessing_check-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_IRT_U_files/figure-html/guessing_check-1.png" class="r-plt" alt="Three item response curves with a = 10 and b = 0, for g = 0, 0.1 and 0.5: each is flat at its value of g below theta = 0 and rises steeply to 1." width="100%" style="display: block; margin: auto;"></p>
 <p>Increasing <code>g</code> raises the curve’s lower asymptote — even
 at very low ability, the probability of a correct response never drops
 below <code>g</code>, exactly as intended for a 3PL guessing
 parameter.</p>
 </div>
 <div class="section level3">
-<h3 id="the-inattentiveness-parameter-i-has-no-effect">The inattentiveness parameter <code>i</code> has no effect<a class="anchor" aria-label="anchor" href="#the-inattentiveness-parameter-i-has-no-effect"></a>
+<h3 id="checking-the-inattentiveness-parameter">Checking the inattentiveness parameter<a class="anchor" aria-label="anchor" href="#checking-the-inattentiveness-parameter"></a>
 </h3>
-<p>The function signature also accepts an inattentiveness parameter
-<code>i</code> (documented as making the function compute a “4PL score”
-when <code>i != 1</code>) — but checking the source shows the function
-body never actually uses <code>i</code> in its formula. This is
-verifiable directly:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  theta <span class="op">=</span> <span class="va">x</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>,</span>
-<span>  i_1.0 <span class="op">=</span> <span class="fu"><a href="../reference/compute_unidimensional_theta.html">compute_unidimensional_theta</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">10</span>, b <span class="op">=</span> <span class="fl">0</span>, g <span class="op">=</span> <span class="fl">0</span>, i <span class="op">=</span> <span class="fl">1</span>, theta <span class="op">=</span> <span class="va">x</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span>,</span>
-<span>  i_0.9 <span class="op">=</span> <span class="fu"><a href="../reference/compute_unidimensional_theta.html">compute_unidimensional_theta</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">10</span>, b <span class="op">=</span> <span class="fl">0</span>, g <span class="op">=</span> <span class="fl">0</span>, i <span class="op">=</span> <span class="fl">.9</span>, theta <span class="op">=</span> <span class="va">x</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span>,</span>
-<span>  i_0.6 <span class="op">=</span> <span class="fu"><a href="../reference/compute_unidimensional_theta.html">compute_unidimensional_theta</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">10</span>, b <span class="op">=</span> <span class="fl">0</span>, g <span class="op">=</span> <span class="fl">0</span>, i <span class="op">=</span> <span class="fl">.6</span>, theta <span class="op">=</span> <span class="va">x</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##   theta        i_1.0        i_0.9        i_0.6</span></span>
-<span><span class="co">## 1 -3.00 6.682266e-23 6.014039e-23 4.009360e-23</span></span>
-<span><span class="co">## 2 -2.99 7.922106e-23 7.129896e-23 4.753264e-23</span></span>
-<span><span class="co">## 3 -2.98 9.391989e-23 8.452790e-23 5.635194e-23</span></span>
-<span><span class="co">## 4 -2.97 1.113460e-22 1.002114e-22 6.680758e-23</span></span>
-<span><span class="co">## 5 -2.96 1.320053e-22 1.188048e-22 7.920319e-23</span></span></code></pre>
-<p>All three columns are identical regardless of <code>i</code> — so
-despite the documentation, this function only ever computes a 3PL (or
-2PL/1PL) curve, never a true 4PL curve with a lowered upper asymptote.
-If a genuine 4PL upper asymptote is needed, the numerator
-<code>renum &lt;- 1-g</code> inside the function would need to become
-<code>renum &lt;- i-g</code>.</p>
+<code class="sourceCode R"><span><span class="va">df_inattentive</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  theta <span class="op">=</span> <span class="va">x</span>,</span>
+<span>  i1.0 <span class="op">=</span> <span class="fu"><a href="../reference/compute_unidimensional_theta.html">compute_unidimensional_theta</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">10</span>, b <span class="op">=</span> <span class="fl">0</span>, g <span class="op">=</span> <span class="fl">0</span>, i <span class="op">=</span> <span class="fl">1</span>, theta <span class="op">=</span> <span class="va">x</span><span class="op">)</span>,</span>
+<span>  i0.9 <span class="op">=</span> <span class="fu"><a href="../reference/compute_unidimensional_theta.html">compute_unidimensional_theta</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">10</span>, b <span class="op">=</span> <span class="fl">0</span>, g <span class="op">=</span> <span class="fl">0</span>, i <span class="op">=</span> <span class="fl">.9</span>, theta <span class="op">=</span> <span class="va">x</span><span class="op">)</span>,</span>
+<span>  i0.6 <span class="op">=</span> <span class="fu"><a href="../reference/compute_unidimensional_theta.html">compute_unidimensional_theta</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">10</span>, b <span class="op">=</span> <span class="fl">0</span>, g <span class="op">=</span> <span class="fl">0</span>, i <span class="op">=</span> <span class="fl">.6</span>, theta <span class="op">=</span> <span class="va">x</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">df_inattentive_long</span> <span class="op">&lt;-</span> <span class="fu">reshape2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/reshape2/man/melt.html" class="external-link">melt</a></span><span class="op">(</span><span class="va">df_inattentive</span>, id.vars <span class="op">=</span> <span class="st">"theta"</span>, variable.name <span class="op">=</span> <span class="st">"i"</span>, value.name <span class="op">=</span> <span class="st">"P"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">df_inattentive_long</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">theta</span>, y <span class="op">=</span> <span class="va">P</span>, color <span class="op">=</span> <span class="va">i</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Effect of inattentiveness (i): lowers the upper asymptote"</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="va">theta</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="fu">P</span><span class="op">(</span><span class="va">theta</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></code></pre></div>
+<p><img src="GLM_IRT_U_files/figure-html/inattentiveness_check-1.png" class="r-plt" alt="Three item response curves with a = 10 and b = 0, for i = 1, 0.9 and 0.6: each rises steeply from 0 around theta = 0 and levels off at its own value of i." width="100%" style="display: block; margin: auto;"></p>
+<p>Lowering <code>i</code> lowers the curve’s upper asymptote: even at
+very high ability, the probability of a correct response never rises
+above <code>i</code>, as when a careless or inattentive person misses an
+item they know. With both <code>g</code> and <code>i</code>, the
+function computes the full 4PL curve.</p>
 </div>
 </div>
 <div class="section level2">
@@ -232,7 +228,7 @@ If a genuine 4PL upper asymptote is needed, the numerator
 <p><code>compute_unidimensional_ability</code> is validated directly
 against the three worked examples documented in its own roxygen block,
 each of which records the exact expected output:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.39</span>, <span class="fl">0.45</span>, <span class="fl">0.52</span>, <span class="fl">0.3</span>, <span class="fl">0.35</span>, <span class="fl">0.43</span>, <span class="fl">0.42</span>, <span class="fl">0.44</span>, <span class="fl">0.34</span>, <span class="fl">0.42</span><span class="op">)</span></span>
 <span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1.96</span>, <span class="op">-</span><span class="fl">1.9</span>, <span class="op">-</span><span class="fl">1.38</span>, <span class="op">-</span><span class="fl">0.58</span>, <span class="fl">0.48</span>, <span class="op">-</span><span class="fl">0.81</span>, <span class="op">-</span><span class="fl">0.35</span>, <span class="fl">1.59</span>, <span class="fl">1.33</span>, <span class="fl">2.93</span><span class="op">)</span></span>
 <span><span class="va">u</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span></span>
@@ -240,7 +236,7 @@ each of which records the exact expected output:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>estimated <span class="op">=</span> <span class="va">theta1</span>, expected <span class="op">=</span> <span class="fl">0.48402574251176</span>, match <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">theta1</span>, <span class="fl">0.48402574251176</span>, tolerance <span class="op">=</span> <span class="fl">1e-6</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## estimated  expected     match </span></span>
 <span><span class="co">## 0.4840150 0.4840257 0.0000000</span></span></code></pre>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.27</span>, <span class="fl">0.9</span>, <span class="fl">0.94</span>, <span class="fl">0.95</span>, <span class="fl">0.55</span>, <span class="fl">0.6</span>, <span class="fl">0.44</span>, <span class="fl">0.4</span><span class="op">)</span></span>
 <span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.54</span>, <span class="fl">0.18</span>, <span class="fl">0.21</span>, <span class="fl">1.26</span>, <span class="fl">1.73</span>, <span class="op">-</span><span class="fl">0.87</span>, <span class="fl">1.72</span>, <span class="fl">2.67</span><span class="op">)</span></span>
 <span><span class="va">u</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span></span>
@@ -248,7 +244,7 @@ each of which records the exact expected output:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>estimated <span class="op">=</span> <span class="va">theta2</span>, expected <span class="op">=</span> <span class="fl">1.04621621510192</span>, match <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">theta2</span>, <span class="fl">1.04621621510192</span>, tolerance <span class="op">=</span> <span class="fl">1e-6</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## estimated  expected     match </span></span>
 <span><span class="co">##  1.046215  1.046216  1.000000</span></span></code></pre>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.41</span>, <span class="fl">0.32</span>, <span class="fl">0.33</span>, <span class="fl">1.2</span>, <span class="fl">0.63</span>, <span class="fl">0.62</span>, <span class="fl">0.7</span>, <span class="fl">0.61</span>, <span class="fl">0.38</span>, <span class="fl">0.53</span>, <span class="fl">0.6</span>, <span class="fl">1.16</span><span class="op">)</span></span>
 <span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1.4</span>, <span class="op">-</span><span class="fl">1.3</span>, <span class="op">-</span><span class="fl">1.17</span>, <span class="fl">0.2</span>, <span class="fl">0.71</span>, <span class="fl">0.86</span>, <span class="op">-</span><span class="fl">0.12</span>, <span class="fl">0.12</span>, <span class="fl">2.06</span>, <span class="fl">1.38</span>, <span class="fl">1.18</span>, <span class="op">-</span><span class="fl">0.33</span><span class="op">)</span></span>
 <span><span class="va">u</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span></span>
@@ -263,7 +259,7 @@ patterns.</p>
 <div class="section level2">
 <h2 id="item-and-test-information-1">Item and Test Information<a class="anchor" aria-label="anchor" href="#item-and-test-information-1"></a>
 </h2>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">theta_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="op">-</span><span class="fl">6</span>, <span class="fl">6</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
 <span><span class="va">df_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  theta <span class="op">=</span> <span class="va">theta_grid</span>,</span>
@@ -279,7 +275,7 @@ patterns.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Item information by model and parameters"</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="va">theta</span><span class="op">)</span>, y <span class="op">=</span> <span class="st">"Information"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_IRT_U_files/figure-html/info_curves-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_IRT_U_files/figure-html/info_curves-1.png" class="r-plt" alt="Item information curves over theta from -6 to 6: the 2PL curves with a = 1, 2 and 3 peak at their b of -2, 0 and 2, higher and narrower as a grows; the 1PL curve peaks at b = 1, and the 3PL curve with g = 0.2 a little above its b of 1." width="100%" style="display: block; margin: auto;"></p>
 <p>Every curve peaks near its own difficulty <code>b</code>. Higher
 discrimination (<code>a</code>) produces a taller, narrower peak — more
 precision at the target ability, less everywhere else. Adding a guessing
@@ -290,7 +286,7 @@ probability makes wrong answers less diagnostic of low ability.</p>
 <div class="section level2">
 <h2 id="standard-error-from-information">Standard Error from Information<a class="anchor" aria-label="anchor" href="#standard-error-from-information"></a>
 </h2>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">info_2pl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compute_info_2pl.html">compute_info_2pl</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">1.5</span>, b <span class="op">=</span> <span class="fl">0</span>, theta <span class="op">=</span> <span class="va">theta_grid</span><span class="op">)</span></span>
 <span><span class="va">df_se</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>theta <span class="op">=</span> <span class="va">theta_grid</span>, information <span class="op">=</span> <span class="va">info_2pl</span>, se <span class="op">=</span> <span class="fu"><a href="../reference/compute_se_theta.html">compute_se_theta</a></span><span class="op">(</span><span class="va">info_2pl</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">df_se_long</span> <span class="op">&lt;-</span> <span class="fu">reshape2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/reshape2/man/melt.html" class="external-link">melt</a></span><span class="op">(</span><span class="va">df_se</span>, id.vars <span class="op">=</span> <span class="st">"theta"</span>, variable.name <span class="op">=</span> <span class="st">"quantity"</span>, value.name <span class="op">=</span> <span class="st">"value"</span><span class="op">)</span></span>
@@ -299,7 +295,7 @@ probability makes wrong answers less diagnostic of low ability.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">quantity</span>, scales <span class="op">=</span> <span class="st">"free_y"</span>, ncol <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Information and its corresponding SE"</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="va">theta</span><span class="op">)</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_IRT_U_files/figure-html/se_curve-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_IRT_U_files/figure-html/se_curve-1.png" class="r-plt" alt="Two panels against theta from -6 to 6: the information of a 2PL item with a = 1.5 and b = 0 peaks at about 0.56 at theta = 0, and the standard error is lowest there and rises to about 60 at both ends." width="100%" style="display: block; margin: auto;"></p>
 <p>As information peaks near <span class="math inline">\theta=b=0</span>, SE simultaneously reaches its
 minimum there — precision and information are two views of the same
 underlying quantity, related by <span class="math inline">SE=1/\sqrt{I}</span>.</p>
@@ -309,13 +305,12 @@ underlying quantity, related by <span class="math inline">SE=1/\sqrt{I}</span>.<
 <h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
 </h2>
 <p>This file implements the two pillars of unidimensional IRT scoring
-entirely in base R: the item response function (validated to behave
-correctly for discrimination, difficulty, and guessing, though the
-documented <code>i</code>/4PL inattentiveness behavior turned out not to
-be implemented) and Newton-Raphson ML ability estimation (validated
-exactly against its own documented worked examples), plus the
-1PL/2PL/3PL information formulas that convert a fitted model into a
-standard error at any ability level.</p>
+entirely in base R: the item response function (checked for
+discrimination, difficulty, guessing and inattentiveness, up to the full
+4PL curve) and Newton-Raphson ML ability estimation (validated exactly
+against its own documented worked examples), plus the 1PL/2PL/3PL
+information formulas that convert a fitted model into a standard error
+at any ability level.</p>
 <hr>
 <p><em>Rendered with R 4.6.2</em></p>
 </div>

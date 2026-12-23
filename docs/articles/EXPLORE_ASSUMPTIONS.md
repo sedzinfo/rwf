@@ -84,7 +84,18 @@ means skew and an S shape means heavier or lighter tails than normal.
 
 [`plot_normality_diagnostics`](https://sedzinfo.github.io/rwf/reference/plot_normality_diagnostics.md)`(``df ``=`` ``df``, title ``=`` ``"Simulated data"``)`
 
-![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_normality_diagnostics-1.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_normality_diagnostics-2.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_normality_diagnostics-3.png)
+![Four panels for the normal variable: a bell-shaped histogram and
+density curve, a boxplot with one low and one high outlier, and Q-Q
+points that follow the reference
+line.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_normality_diagnostics-1.png)![Four
+panels for the skewed variable: the histogram and density peak near 0
+with a long right tail, the boxplot has many high outliers, and the Q-Q
+points curve above the line at the
+top.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_normality_diagnostics-2.png)![Four
+panels for the heavy-tailed variable: a narrow peaked histogram and
+density, a boxplot with outliers on both sides, and Q-Q points in an S
+shape around the
+line.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_normality_diagnostics-3.png)
 
 ## plot_histogram
 
@@ -97,13 +108,28 @@ w=\frac{x\_{(n)}-x\_{(1)}}{\text{bins}-1}
 
 [`invisible`](https://rdrr.io/r/base/invisible.html)`(`[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` `[`plot_histogram`](https://sedzinfo.github.io/rwf/reference/plot_histogram.md)`(``df ``=`` ``df``, bins ``=`` ``30``)``, cols ``=`` ``3``)``)`
 
-![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-1.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-2.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-3.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-4.png)
+![Histogram of the normal variable: roughly bell-shaped around 50, from
+about 20 to
+77.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-1.png)![Histogram
+of the skewed variable: most values lie below 20, with a long right tail
+up to about
+66.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-2.png)![Histogram
+of the heavy-tailed variable: peaked around 50, with a few values far
+out on both sides, from about 5 to
+112.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-3.png)![The
+three histograms side by side: normal, skewed and
+heavy_tails.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-4.png)
 
 `xlims` fixes the x-axis range, `fill` and `color` set the bar colors:
 
 [`plot_histogram`](https://sedzinfo.github.io/rwf/reference/plot_histogram.md)`(``df ``=`` ``df``$``skewed``, bins ``=`` ``20``, xlims ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``60``)``, fill ``=`` ``"steelblue"``, color ``=`` ``"white"``)``[[``1``]``]`
 
-![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-1.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-2.png)
+![Histogram of the skewed variable with 20 steel blue bars with white
+borders, on an x axis from 0 to 60: most values lie below
+20.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-1.png)![Histogram
+of the skewed variable with 20 steel blue bars with white borders, on an
+x axis from 0 to 60: most values lie below
+20.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-2.png)
 
 ## plot_qq
 
@@ -113,7 +139,14 @@ positions p_i and quartile reference line as in
 
 [`invisible`](https://rdrr.io/r/base/invisible.html)`(`[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` `[`plot_qq`](https://sedzinfo.github.io/rwf/reference/plot_qq.md)`(``df ``=`` ``df``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"skewed"``, ``"heavy_tails"``)``]``)``, cols ``=`` ``2``)``)`
 
-![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-1.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-2.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-3.png)
+![Normal Q-Q plot of the skewed variable: the points curve away above
+the reference line at the right
+end.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-1.png)![Normal Q-Q
+plot of the heavy-tailed variable: an S shape, with points below the
+line on the left and above it on the
+right.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-2.png)![The two
+Q-Q plots side by side: skewed and
+heavy_tails.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-3.png)
 
 The right-skewed variable bends away from the line at the top; the
 heavy-tailed variable forms an S shape, with points below the line on
@@ -129,7 +162,10 @@ extreme values inside the fences and values outside are drawn as points:
 
 [`plot_boxplot`](https://sedzinfo.github.io/rwf/reference/plot_boxplot.md)`(``df ``=`` ``df``, title ``=`` ``"Simulated data"``)`
 
-![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_boxplot-1.png)
+![Horizontal boxplots of normal, skewed and heavy_tails on one axis from
+0 to about 110: skewed lies low with many high outliers, and heavy_tails
+has outliers on both
+sides.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_boxplot-1.png)
 
 ## report_normality_tests
 
@@ -292,7 +328,19 @@ the first 100 cases of the skewed variable.
 
 `skewed`` ``<-`` ``df``$``skewed``[``1``:``100``]`` `[`invisible`](https://rdrr.io/r/base/invisible.html)`(`[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`plot_outlier`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)`(``df ``=`` ``skewed``, method ``=`` ``"mean"``, title ``=`` ``"mean"``)``,`` `` `[`plot_outlier`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)`(``df ``=`` ``skewed``, method ``=`` ``"median"``, title ``=`` ``"median"``)``,`` `` `[`plot_outlier`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)`(``df ``=`` ``skewed``, method ``=`` ``"boxplot"``, title ``=`` ``"boxplot"``)``)``,`` `` cols ``=`` ``3``)``)`
 
-![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-1.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-2.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-3.png)![](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-4.png)
+![Dot plot of the first 100 skewed values by observation ID, with dashed
+lines at the mean and 2 SD on each side: the 5 values above the upper
+line are colored and labeled as
+outliers.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-1.png)![The
+same values with the median rule: the lines lie closer together, and 14
+values above the upper line are colored and labeled as
+outliers.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-2.png)![The
+same values with the boxplot rule: the 5 values above the upper fence
+are colored and labeled as
+outliers.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-3.png)![The
+three dot plots side by side: mean (5 outliers), median (14 outliers)
+and boxplot (5
+outliers).](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-4.png)
 
 ## outlier_summary
 

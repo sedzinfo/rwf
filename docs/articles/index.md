@@ -71,9 +71,9 @@
 - [Hierarchical linear
   regression](https://sedzinfo.github.io/rwf/articles/GLM_HLR.md):
 
-  Hierarchical linear regression with rwf’s report_hlr: add predictors
-  in blocks and see how much more variance each block explains, as the
-  change in R².
+  Hierarchical linear regression of nested data with rwf’s report_hlr:
+  compare multilevel models, from intercept only to random slopes, with
+  likelihood-ratio tests.
 
 - [Item response theory
   reports](https://sedzinfo.github.io/rwf/articles/GLM_IRT.md):

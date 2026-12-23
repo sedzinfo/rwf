@@ -66,11 +66,17 @@ with loadings.
 
 [`plot_cfa_gg`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)`(``fit``, what ``=`` ``"std"``, layout ``=`` ``"tree"``)`
 
-![](GLM_SEM_files/figure-html/plot_cfa_std-1.png)
+![Path diagram in a tree layout: LATENT1 and LATENT2 at the top, each
+linked to its three observed variables below by paths labeled with
+standardized loadings of about 0.7, and a dashed curve between the two
+latents labeled with their correlation, near
+0.](GLM_SEM_files/figure-html/plot_cfa_std-1.png)
 
 [`plot_cfa_gg`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)`(``fit``, what ``=`` ``"est"``, layout ``=`` ``"circle"``)`
 
-![](GLM_SEM_files/figure-html/plot_cfa_est-1.png)
+![The same model in a circle layout, with the six observed variables
+around the two latents and the paths labeled with unstandardized
+estimates of about 1.](GLM_SEM_files/figure-html/plot_cfa_est-1.png)
 
 `what = "std"` shows standardized loadings (comparable across indicators
 regardless of their original scale); `what = "est"` shows raw,
@@ -88,7 +94,10 @@ equal (`a`), and so are those of X5 and X6 (`b`):
 
 `model_eq`` ``<-`` ``"LATENT1=~X1+a*X2+a*X3`` `` LATENT2=~X4+b*X5+b*X6"`` ``fit_eq`` ``<-`` ``lavaan``::`[`cfa`](https://rdrr.io/pkg/lavaan/man/cfa.html)`(``model_eq``, data ``=`` ``df_cfa``)`` `[`plot_cfa_gg`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)`(``fit_eq``, what ``=`` ``"eq"``, layout ``=`` ``"spring"``)`
 
-![](GLM_SEM_files/figure-html/plot_cfa_eq-1.png)
+![The model with equality constraints in a spring layout: the paths to
+X2 and X3 are labeled a, those to X5 and X6 are labeled b, and the first
+path of each latent is labeled
+1.000.](GLM_SEM_files/figure-html/plot_cfa_eq-1.png)
 
 ### Styling
 
@@ -98,7 +107,9 @@ the latent and observed nodes:
 
 [`plot_cfa_gg`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)`(``fit``, what ``=`` ``"std"``, layout ``=`` ``"tree"``,`` `` label_size ``=`` ``4``, edge_label_size ``=`` ``3.5``,`` `` color_latent ``=`` ``"#2c3e50"``, color_observed ``=`` ``"#ecf0f1"``)`
 
-![](GLM_SEM_files/figure-html/plot_cfa_style-1.png)
+![The tree diagram of standardized estimates again, with dark blue
+latent nodes, light gray observed nodes and larger
+labels.](GLM_SEM_files/figure-html/plot_cfa_style-1.png)
 
 ### All layouts at once
 
@@ -124,7 +135,9 @@ Any diagram can be taken from the list by name:
 
 `all_plots``$``spring_standard_estimates`
 
-![](GLM_SEM_files/figure-html/plot_cfa_batch_one-1.png)
+![The diagram of standardized estimates in a spring layout, taken from
+the list that plot_cfa
+returns.](GLM_SEM_files/figure-html/plot_cfa_batch_one-1.png)
 
 ## Full CFA Report
 
@@ -135,7 +148,19 @@ one structured report.
 
 `result`` ``<-`` `[`report_cfa`](https://sedzinfo.github.io/rwf/reference/report_cfa.md)`(``model ``=`` ``fit``)`
 
-![](GLM_SEM_files/figure-html/report_cfa-1.png)![](GLM_SEM_files/figure-html/report_cfa-2.png)![](GLM_SEM_files/figure-html/report_cfa-3.png)![](GLM_SEM_files/figure-html/report_cfa-4.png)![](GLM_SEM_files/figure-html/report_cfa-5.png)![](GLM_SEM_files/figure-html/report_cfa-6.png)
+![Path diagram of the unstandardized estimates in a circle layout, the
+first of the six diagrams report_cfa
+draws.](GLM_SEM_files/figure-html/report_cfa-1.png)![Path diagram of the
+standardized estimates in a circle
+layout.](GLM_SEM_files/figure-html/report_cfa-2.png)![Path diagram of
+the unstandardized estimates in a tree
+layout.](GLM_SEM_files/figure-html/report_cfa-3.png)![Path diagram of
+the standardized estimates in a tree
+layout.](GLM_SEM_files/figure-html/report_cfa-4.png)![Path diagram of
+the unstandardized estimates in a spring
+layout.](GLM_SEM_files/figure-html/report_cfa-5.png)![Path diagram of
+the standardized estimates in a spring
+layout.](GLM_SEM_files/figure-html/report_cfa-6.png)
 
 `result``$``fit_indices`
 
@@ -399,7 +424,178 @@ resampling from an observed dataset’s correlation structure (`df`).
 
 `model_sim`` ``<-`` ``"LATENT =~ 1*X1 + 0.5*X2 + 1.5*X3 + 1.5*X4 + X5"`` ``model_est`` ``<-`` ``"LATENT =~ X1 + X2 + X3 + X4 + X5"`` ``result_sim`` ``<-`` `[`simulate_cfa_fit`](https://sedzinfo.github.io/rwf/reference/simulate_cfa_fit.md)`(``model_sim ``=`` ``model_sim``, model ``=`` ``model_est``, minnobs ``=`` ``50``, maxnobs ``=`` ``10000``, stepping ``=`` ``100``)`
 
-![](GLM_SEM_files/figure-html/simulate_cfa_fit-1.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-2.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-3.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-4.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-5.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-6.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-7.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-8.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-9.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-10.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-11.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-12.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-13.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-14.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-15.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-16.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-17.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-18.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-19.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-20.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-21.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-22.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-23.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-24.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-25.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-26.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-27.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-28.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-29.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-30.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-31.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-32.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-33.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-34.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-35.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-36.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-37.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-38.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-39.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-40.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-41.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-42.png)![](GLM_SEM_files/figure-html/simulate_cfa_fit-43.png)
+![Scatterplot of one fit measure against sample size, from 50 to about
+10,000, with a regression line and histograms on the margins;
+simulate_cfa_fit draws one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-1.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-2.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-3.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-4.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-5.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-6.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-7.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-8.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-9.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-10.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-11.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-12.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-13.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-14.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-15.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-16.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-17.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-18.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-19.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-20.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-21.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-22.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-23.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-24.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-25.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-26.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-27.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-28.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-29.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-30.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-31.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-32.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-33.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-34.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-35.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-36.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-37.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-38.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-39.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-40.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-41.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-42.png)![Scatterplot
+of one fit measure against sample size, from 50 to about 10,000, with a
+regression line and histograms on the margins; simulate_cfa_fit draws
+one such plot for each fit measure lavaan
+reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-43.png)
 
 The first element is a table with one row per sample size and one column
 per fit index; the second is a named list of plots, one per fit index:
@@ -416,7 +612,10 @@ per fit index; the second is a named list of plots, one per fit index:
 
 [`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` ``result_sim``[[``2``]``]``[`[`c`](https://rdrr.io/r/base/c.html)`(``"observations_cfi"``, ``"observations_tli"``,`` `` ``"observations_rmsea"``, ``"observations_srmr"``)``]``,`` `` cols ``=`` ``2``)`
 
-![](GLM_SEM_files/figure-html/simulate_cfa_fit_plots-1.png)
+![Four scatterplots of fit indices against sample size from 50 to
+10,000: CFI and TLI stay close to 1, and RMSEA and SRMR fall toward 0
+and vary less as the sample
+grows.](GLM_SEM_files/figure-html/simulate_cfa_fit_plots-1.png)
 
 Each panel tracks one fit index against sample size. Indices like RMSEA
 and SRMR typically stabilize and tighten (less sample-to-sample

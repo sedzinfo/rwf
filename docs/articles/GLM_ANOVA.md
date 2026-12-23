@@ -19,45 +19,22 @@ The code can be found
 The built-in `mtcars` dataset is used throughout the non-parametric and
 one-way sections. The formula `qsec ~ cyl` models quarter-mile time
 (`qsec`) as a function of number of cylinders (`cyl`), treating
-cylinders as a grouping factor.
+cylinders as a grouping factor. `cyl` is a number in `mtcars`, so a copy
+of the data, `df_cars`, turns it into a factor with three groups: 4, 6
+and 8 cylinders. As a number,
+[`aov()`](https://rdrr.io/r/stats/aov.html) and
+[`lm()`](https://rdrr.io/r/stats/lm.html) would fit a slope with 1
+degree of freedom instead of comparing the three groups with 2.
 
-`mtcars`
+`df_cars`` ``<-`` ``mtcars`` ``df_cars``$``cyl`` ``<-`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``df_cars``$``cyl``)`` ``form`` ``<-`` `[`formula`](https://rdrr.io/r/stats/formula.html)`(``qsec`` ``~`` ``cyl``)`` `[`head`](https://rdrr.io/r/utils/head.html)`(``df_cars``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"qsec"``, ``"cyl"``)``]``)`
 
-    ##                      mpg cyl  disp  hp drat    wt  qsec vs am gear carb
-    ## Mazda RX4           21.0   6 160.0 110 3.90 2.620 16.46  0  1    4    4
-    ## Mazda RX4 Wag       21.0   6 160.0 110 3.90 2.875 17.02  0  1    4    4
-    ## Datsun 710          22.8   4 108.0  93 3.85 2.320 18.61  1  1    4    1
-    ## Hornet 4 Drive      21.4   6 258.0 110 3.08 3.215 19.44  1  0    3    1
-    ## Hornet Sportabout   18.7   8 360.0 175 3.15 3.440 17.02  0  0    3    2
-    ## Valiant             18.1   6 225.0 105 2.76 3.460 20.22  1  0    3    1
-    ## Duster 360          14.3   8 360.0 245 3.21 3.570 15.84  0  0    3    4
-    ## Merc 240D           24.4   4 146.7  62 3.69 3.190 20.00  1  0    4    2
-    ## Merc 230            22.8   4 140.8  95 3.92 3.150 22.90  1  0    4    2
-    ## Merc 280            19.2   6 167.6 123 3.92 3.440 18.30  1  0    4    4
-    ## Merc 280C           17.8   6 167.6 123 3.92 3.440 18.90  1  0    4    4
-    ## Merc 450SE          16.4   8 275.8 180 3.07 4.070 17.40  0  0    3    3
-    ## Merc 450SL          17.3   8 275.8 180 3.07 3.730 17.60  0  0    3    3
-    ## Merc 450SLC         15.2   8 275.8 180 3.07 3.780 18.00  0  0    3    3
-    ## Cadillac Fleetwood  10.4   8 472.0 205 2.93 5.250 17.98  0  0    3    4
-    ## Lincoln Continental 10.4   8 460.0 215 3.00 5.424 17.82  0  0    3    4
-    ## Chrysler Imperial   14.7   8 440.0 230 3.23 5.345 17.42  0  0    3    4
-    ## Fiat 128            32.4   4  78.7  66 4.08 2.200 19.47  1  1    4    1
-    ## Honda Civic         30.4   4  75.7  52 4.93 1.615 18.52  1  1    4    2
-    ## Toyota Corolla      33.9   4  71.1  65 4.22 1.835 19.90  1  1    4    1
-    ## Toyota Corona       21.5   4 120.1  97 3.70 2.465 20.01  1  0    3    1
-    ## Dodge Challenger    15.5   8 318.0 150 2.76 3.520 16.87  0  0    3    2
-    ## AMC Javelin         15.2   8 304.0 150 3.15 3.435 17.30  0  0    3    2
-    ## Camaro Z28          13.3   8 350.0 245 3.73 3.840 15.41  0  0    3    4
-    ## Pontiac Firebird    19.2   8 400.0 175 3.08 3.845 17.05  0  0    3    2
-    ## Fiat X1-9           27.3   4  79.0  66 4.08 1.935 18.90  1  1    4    1
-    ## Porsche 914-2       26.0   4 120.3  91 4.43 2.140 16.70  0  1    5    2
-    ## Lotus Europa        30.4   4  95.1 113 3.77 1.513 16.90  1  1    5    2
-    ## Ford Pantera L      15.8   8 351.0 264 4.22 3.170 14.50  0  1    5    4
-    ## Ferrari Dino        19.7   6 145.0 175 3.62 2.770 15.50  0  1    5    6
-    ## Maserati Bora       15.0   8 301.0 335 3.54 3.570 14.60  0  1    5    8
-    ## Volvo 142E          21.4   4 121.0 109 4.11 2.780 18.60  1  1    4    2
-
-`form``<-`[`formula`](https://rdrr.io/r/stats/formula.html)`(``qsec``~``cyl``)`
+    ##                    qsec cyl
+    ## Mazda RX4         16.46   6
+    ## Mazda RX4 Wag     17.02   6
+    ## Datsun 710        18.61   4
+    ## Hornet 4 Drive    19.44   6
+    ## Hornet Sportabout 17.02   8
+    ## Valiant           20.22   6
 
 ## Kruskal-Wallis Test
 
@@ -66,9 +43,10 @@ ANOVA. It tests whether the distributions of two or more independent
 groups differ, without assuming normality. Use it when your data violate
 the normality assumption or when you have ordinal outcomes.
 
-The effect size reported here is **epsilon-squared (ε²)**, the
-rank-based analogue of eta-squared. Values close to 0 indicate no
-effect; values close to 1 indicate a strong effect.
+The effect sizes reported here are **epsilon-squared (ε²)** and
+**eta-squared based on H (η²\[H\])**, two rank-based analogues of
+eta-squared. Values close to 0 indicate no effect; values close to 1
+indicate a strong effect.
 
 `compute_kruskal_wallis_test` is verified against
 [`stats::kruskal.test`](https://rdrr.io/r/stats/kruskal.test.html) (test
@@ -76,10 +54,13 @@ statistic and p-value),
 [`rcompanion::epsilonSquared`](https://rdrr.io/pkg/rcompanion/man/epsilonSquared.html)
 (effect size with confidence intervals), and
 [`rstatix::kruskal_effsize`](https://rpkgs.datanovia.com/rstatix/reference/kruskal_effsize.html)
-(effect size via bootstrap CI). All four should produce equivalent
-results.
+(effect size via bootstrap CI). Its H, df and p should equal those of
+[`stats::kruskal.test`](https://rdrr.io/r/stats/kruskal.test.html). Its
+`epsilonsq` should equal the ε² of `rcompanion`, \varepsilon^2=H/(n-1),
+and its `etasq` the η²\[H\] of `rstatix`, \eta^2_H=(H-k+1)/(n-k) for k
+groups: a different measure, which comes out smaller.
 
-`stats``::`[`kruskal.test`](https://rdrr.io/r/stats/kruskal.test.html)`(``formula``=``form``,data``=``mtcars``)`
+`stats``::`[`kruskal.test`](https://rdrr.io/r/stats/kruskal.test.html)`(``formula``=``form``,data``=``df_cars``)`
 
     ## 
     ##  Kruskal-Wallis rank sum test
@@ -87,19 +68,19 @@ results.
     ## data:  qsec by cyl
     ## Kruskal-Wallis chi-squared = 10.155, df = 2, p-value = 0.006235
 
-`rcompanion``::`[`epsilonSquared`](https://rdrr.io/pkg/rcompanion/man/epsilonSquared.html)`(``x``=``mtcars``$``qsec``,g``=``mtcars``$``cyl``,group``=``"row"``,ci``=``TRUE``,conf``=``0.95``,type``=``"perc"``,R``=``1000``,digits``=``3``)`
+`rcompanion``::`[`epsilonSquared`](https://rdrr.io/pkg/rcompanion/man/epsilonSquared.html)`(``x``=``df_cars``$``qsec``,g``=``df_cars``$``cyl``,group``=``"row"``,ci``=``TRUE``,conf``=``0.95``,type``=``"perc"``,R``=``1000``,digits``=``3``)`
 
     ##   epsilon.squared lower.ci upper.ci
     ## 1           0.328    0.105    0.653
 
-`rstatix``::`[`kruskal_effsize`](https://rpkgs.datanovia.com/rstatix/reference/kruskal_effsize.html)`(``mtcars``,``form``,ci``=``TRUE``,conf.level``=``0.95``,ci.type``=``"perc"``,nboot``=``100``)`
+`rstatix``::`[`kruskal_effsize`](https://rpkgs.datanovia.com/rstatix/reference/kruskal_effsize.html)`(``df_cars``,``form``,ci``=``TRUE``,conf.level``=``0.95``,ci.type``=``"perc"``,nboot``=``100``)`
 
     ## # A tibble: 1 × 7
     ##   .y.       n effsize conf.low conf.high method  magnitude
     ## * <chr> <int>   <dbl>    <dbl>     <dbl> <chr>   <ord>    
     ## 1 qsec     32   0.281     0.03      0.65 eta2[H] large
 
-[`compute_kruskal_wallis_test`](https://sedzinfo.github.io/rwf/reference/compute_kruskal_wallis_test.md)`(``formula``=``form``,df``=``mtcars``)`
+[`compute_kruskal_wallis_test`](https://sedzinfo.github.io/rwf/reference/compute_kruskal_wallis_test.md)`(``formula``=``form``,df``=``df_cars``)`
 
     ##      formula                       method     etasq epsilonsq        H df           p
     ## 1 qsec ~ cyl Kruskal-Wallis rank sum test 0.2812123 0.3275857 10.15516  2 0.006234986
@@ -119,17 +100,17 @@ Results are verified against `oneway.test` (F and p),
 [`sjstats::anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)
 (full table). All should agree.
 
-[`compute_one_way_test`](https://sedzinfo.github.io/rwf/reference/compute_one_way_test.md)`(``formula``=``form``,df``=``mtcars``,var.equal``=``TRUE``)`
+[`compute_one_way_test`](https://sedzinfo.github.io/rwf/reference/compute_one_way_test.md)`(``formula``=``form``,df``=``df_cars``,var.equal``=``TRUE``)`
 
-    ##      formula                    method ss_effect ss_error ms_effect ms_error     etasq partial.etasq   omegasq partial.omegasq  cohens.f     power statistic df_effect df_error           p
-    ## 1 qsec ~ cyl Assuming homoscedasticity  34.60575  64.3824  17.30288 2.220083 0.3495949     0.3495949 0.2980547       0.2980547 0.7331462 0.9502718  7.793798         2       29 0.001955091
+    ##      formula                             method ss_effect ss_error ms_effect ms_error     etasq partial.etasq   omegasq partial.omegasq  cohens.f     power statistic df_effect df_error           p
+    ## 1 qsec ~ cyl Assuming homoscedasticity (Fisher)  34.60575  64.3824  17.30288 2.220083 0.3495949     0.3495949 0.2980547       0.2980547 0.7331462 0.9502718  7.793798         2       29 0.001955091
 
-[`compute_one_way_test`](https://sedzinfo.github.io/rwf/reference/compute_one_way_test.md)`(``formula``=``form``,df``=``mtcars``,var.equal``=``FALSE``)`
+[`compute_one_way_test`](https://sedzinfo.github.io/rwf/reference/compute_one_way_test.md)`(``formula``=``form``,df``=``df_cars``,var.equal``=``FALSE``)`
 
-    ##      formula                      method ss_effect ss_error ms_effect ms_error     etasq partial.etasq   omegasq partial.omegasq cohens.f     power statistic df_effect df_error           p
-    ## 1 qsec ~ cyl Assuming heteroscedasticity  32.28002  29.4274  16.14001 2.094919 0.5231141     0.5231141 0.4402688       0.4402688 1.047348 0.9984608  7.704359         2 14.04703 0.005512376
+    ##      formula                                method ss_effect ss_error ms_effect ms_error     etasq partial.etasq   omegasq partial.omegasq cohens.f     power statistic df_effect df_error           p
+    ## 1 qsec ~ cyl Not assuming homoscedasticity (Welch)  32.28002  29.4274  16.14001 2.094919 0.5231141     0.5231141 0.4402688       0.4402688 1.047348 0.9984608  7.704359         2 14.04703 0.005512376
 
-[`oneway.test`](https://rdrr.io/r/stats/oneway.test.html)`(``formula``=``form``,data``=``mtcars``,var.equal``=``TRUE``)`
+[`oneway.test`](https://rdrr.io/r/stats/oneway.test.html)`(``formula``=``form``,data``=``df_cars``,var.equal``=``TRUE``)`
 
     ## 
     ##  One-way analysis of means
@@ -137,7 +118,7 @@ Results are verified against `oneway.test` (F and p),
     ## data:  qsec and cyl
     ## F = 7.7938, num df = 2, denom df = 29, p-value = 0.001955
 
-[`oneway.test`](https://rdrr.io/r/stats/oneway.test.html)`(``formula``=``form``,data``=``mtcars``,var.equal``=``FALSE``)`
+[`oneway.test`](https://rdrr.io/r/stats/oneway.test.html)`(``formula``=``form``,data``=``df_cars``,var.equal``=``FALSE``)`
 
     ## 
     ##  One-way analysis of means (not assuming equal variances)
@@ -145,29 +126,29 @@ Results are verified against `oneway.test` (F and p),
     ## data:  qsec and cyl
     ## F = 7.7044, num df = 2.000, denom df = 14.047, p-value = 0.005512
 
-`car``::`[`Anova`](https://rdrr.io/pkg/car/man/Anova.html)`(`[`aov`](https://rdrr.io/r/stats/aov.html)`(``form``,data``=``mtcars``)``,type``=``2``)`
+`car``::`[`Anova`](https://rdrr.io/pkg/car/man/Anova.html)`(`[`aov`](https://rdrr.io/r/stats/aov.html)`(``form``,data``=``df_cars``)``,type``=``2``)`
 
     ## Anova Table (Type II tests)
     ## 
     ## Response: qsec
-    ##           Sum Sq Df F value    Pr(>F)    
-    ## cyl       34.603  1  16.123 0.0003661 ***
-    ## Residuals 64.385 30                      
+    ##           Sum Sq Df F value   Pr(>F)   
+    ## cyl       34.606  2  7.7938 0.001955 **
+    ## Residuals 64.382 29                    
     ## ---
     ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-`model``<-`[`lm`](https://rdrr.io/r/stats/lm.html)`(``form``,data``=``mtcars``)`` ``lsr``::`[`etaSquared`](https://lsr.djnavarro.net/reference/etaSquared.html)`(`[`aov`](https://rdrr.io/r/stats/aov.html)`(``form``,data``=``mtcars``)``,type``=``3``,anova``=``TRUE``)`
+`model``<-`[`lm`](https://rdrr.io/r/stats/lm.html)`(``form``,data``=``df_cars``)`` ``lsr``::`[`etaSquared`](https://lsr.djnavarro.net/reference/etaSquared.html)`(`[`aov`](https://rdrr.io/r/stats/aov.html)`(``form``,data``=``df_cars``)``,type``=``3``,anova``=``TRUE``)`
 
-    ##              eta.sq eta.sq.part       SS df        MS        F            p
-    ## cyl       0.3495672   0.3495672 34.60301  1 34.603009 16.12313 0.0003660533
-    ## Residuals 0.6504328          NA 64.38514 30  2.146171       NA           NA
+    ##              eta.sq eta.sq.part       SS df        MS        F           p
+    ## cyl       0.3495949   0.3495949 34.60575  2 17.302877 7.793798 0.001955091
+    ## Residuals 0.6504051          NA 64.38240 29  2.220083       NA          NA
 
 `sjstats``::`[`anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)`(``model``,digits``=``22``)`
 
     ## etasq | partial.etasq | omegasq | partial.omegasq | epsilonsq | cohens.f |      term |  sumsq | df | meansq | statistic | p.value | power
     ## -----------------------------------------------------------------------------------------------------------------------------------------
-    ## 0.350 |         0.350 |   0.321 |           0.321 |     0.328 |    0.733 |       cyl | 34.603 |  1 | 34.603 |    16.123 |  < .001 | 0.980
-    ##       |               |         |                 |           |          | Residuals | 64.385 | 30 |  2.146 |           |         |
+    ## 0.350 |         0.350 |   0.298 |           0.298 |     0.305 |    0.733 |       cyl | 34.606 |  2 | 17.303 |     7.794 |   0.002 | 0.950
+    ##       |               |         |                 |           |          | Residuals | 64.382 | 29 |  2.220 |           |         |
 
 ## Report One-Way ANOVA
 
@@ -186,7 +167,36 @@ computation; the formatted results are printed in the next chunk.
 
 `result0``<-`[`report_oneway`](https://sedzinfo.github.io/rwf/reference/report_oneway.md)`(``df``=``mtcars``,dv``=``2``:``4``,iv``=``9``:``10``,plot_diagnostics``=``FALSE``,plot_means``=``FALSE``)`` ``result1``<-`[`report_oneway`](https://sedzinfo.github.io/rwf/reference/report_oneway.md)`(``df``=``mtcars``,dv``=``2``:``4``,iv``=``9``:``10``,plot_diagnostics``=``TRUE``,plot_means``=``TRUE``)`
 
-![](GLM_ANOVA_files/figure-html/report_one-way-1.png)![](GLM_ANOVA_files/figure-html/report_one-way-2.png)![](GLM_ANOVA_files/figure-html/report_one-way-3.png)![](GLM_ANOVA_files/figure-html/report_one-way-4.png)![](GLM_ANOVA_files/figure-html/report_one-way-5.png)![](GLM_ANOVA_files/figure-html/report_one-way-6.png)![](GLM_ANOVA_files/figure-html/report_one-way-7.png)![](GLM_ANOVA_files/figure-html/report_one-way-8.png)![](GLM_ANOVA_files/figure-html/report_one-way-9.png)![](GLM_ANOVA_files/figure-html/report_one-way-10.png)![](GLM_ANOVA_files/figure-html/report_one-way-11.png)![](GLM_ANOVA_files/figure-html/report_one-way-12.png)
+![Six diagnostic panels for the ANOVA of cyl by am: residuals against
+fitted values, normal Q-Q plot, scale-location, Cook's distance by
+observation, residuals against leverage, and Cook's distance against
+leverage.](GLM_ANOVA_files/figure-html/report_one-way-1.png)![The same
+six diagnostic panels for the ANOVA of cyl by
+gear.](GLM_ANOVA_files/figure-html/report_one-way-2.png)![The same six
+diagnostic panels for the ANOVA of disp by
+am.](GLM_ANOVA_files/figure-html/report_one-way-3.png)![The same six
+diagnostic panels for the ANOVA of disp by
+gear.](GLM_ANOVA_files/figure-html/report_one-way-4.png)![The same six
+diagnostic panels for the ANOVA of hp by
+am.](GLM_ANOVA_files/figure-html/report_one-way-5.png)![The same six
+diagnostic panels for the ANOVA of hp by
+gear.](GLM_ANOVA_files/figure-html/report_one-way-6.png)![Means of cyl
+with confidence intervals for am = 0 and am = 1: about 6.9 and 5.1
+cylinders.](GLM_ANOVA_files/figure-html/report_one-way-7.png)![Means of
+cyl with confidence intervals for 3, 4 and 5 gears: about 7.5, 4.7 and
+6, with a wide interval for the 5 cars with 5
+gears.](GLM_ANOVA_files/figure-html/report_one-way-8.png)![Means of disp
+with confidence intervals for am = 0 and am = 1: about 290 and
+143.](GLM_ANOVA_files/figure-html/report_one-way-9.png)![Means of disp
+with confidence intervals for 3, 4 and 5 gears: about 326, 123 and 202,
+with a wide interval for 5
+gears.](GLM_ANOVA_files/figure-html/report_one-way-10.png)![Means of hp
+with confidence intervals for am = 0 and am = 1: about 160 and 127, with
+overlapping
+intervals.](GLM_ANOVA_files/figure-html/report_one-way-11.png)![Means of
+hp with confidence intervals for 3, 4 and 5 gears: about 176, 89 and
+196, with a wide interval for 5
+gears.](GLM_ANOVA_files/figure-html/report_one-way-12.png)
 
     ## $instructions
     ## $instructions$fisher
@@ -404,8 +414,13 @@ computation; the formatted results are printed in the next chunk.
 
 `report_factorial_anova` handles designs with multiple factors, both
 within-subjects (repeated measures) and between-subjects, including
-mixed designs and ANCOVA (with covariates). It returns effect sizes and
-optionally post hoc comparisons.
+mixed designs, and can adjust for covariates. It returns effect sizes
+and optionally post hoc comparisons. Covariates are handled as
+[`ez::ezANOVA()`](https://rdrr.io/pkg/ez/man/ezANOVA.html) handles them:
+the dependent variable is adjusted for each covariate before the ANOVA,
+y\_{adjusted}=y-b(x-\bar{x}) with b the slope of y on the covariate x.
+Unlike an ANCOVA, the covariates then take no degrees of freedom; the
+help page of `report_factorial_anova` explains this.
 
 ### Define models
 
@@ -420,8 +435,8 @@ detect.
   hocs)
 - **r2**: Fully between-subjects design (IV1 × IV2, with post hocs)
 - **r3**: Between-subjects design without post hocs
-- **r4**: Within-subjects design with covariates (DV3, DV4 as
-  within-covariates)
+- **r4**: The within-subjects design of r1, adjusted for the
+  within-subjects covariates DV3 and DV4
 
 [`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``df``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``id``=`[`rep`](https://rdrr.io/r/base/rep.html)`(`[`seq`](https://rdrr.io/r/base/seq.html)`(``1``,``80``)``,each``=``81``,``1``)``,`` `` IV1``=`[`rep`](https://rdrr.io/r/base/rep.html)`(``LETTERS``[``1``:``3``]``,each``=``1``,``2160``)``,`` `` IV2``=`[`rep`](https://rdrr.io/r/base/rep.html)`(``LETTERS``[``4``:``6``]``,each``=``3``,``720``)``,`` `` IV3``=`[`rep`](https://rdrr.io/r/base/rep.html)`(``LETTERS``[``7``:``9``]``,each``=``9``,``240``)``,`` `` IV4``=`[`rep`](https://rdrr.io/r/base/rep.html)`(``LETTERS``[``10``:``12``]``,each``=``27``,``80``)``,`` `` stringsAsFactors``=``FALSE``)`` ``ctdf``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``.01``,ncol``=``4``,nrow``=``4``)``)`` ``correlation_matrix``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``ctdf``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``correlation_matrix``)``<-``1`` ``ctdf``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``correlation_matrix``,nrows``=`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``df``)``)``+``10`` `[`names`](https://rdrr.io/r/base/names.html)`(``ctdf``)``<-`[`paste0`](https://rdrr.io/r/base/paste.html)`(``"DV"``,``1``:``4``)`` ``df``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``df``,``ctdf``)`` ``df``$``DV2``<-``df``$``DV2``+``10`` ``df``$``DV3``<-``df``$``DV3``+``20`` ``df``$``DV4``<-``df``$``DV4``+``30`` ``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"A"``,``]``$``DV1``<-``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"A"``,``]``$``DV1``+``1`` ``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"B"``,``]``$``DV1``<-``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"B"``,``]``$``DV1``+``2`` ``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"C"``,``]``$``DV1``<-``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"C"``,``]``$``DV1``+``3`` `[`cdf`](https://sedzinfo.github.io/rwf/reference/cdf.md)`(``df``)`
 
@@ -441,7 +456,7 @@ detect.
     ## 8   DV3     0    0  0   6480   0   0 6480  6480 30.01  30.00  0.98 26.1265203294059 33.1419727424988   numeric    double   numeric  FALSE
     ## 9   DV4     0    0  0   6480   0   0 6480  6480 40.00  39.99  1.01  36.482400155701 43.7443144516511   numeric    double   numeric  FALSE
 
-`r1``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` within``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_full``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` between``=``NULL``,`` `` within_covariates``=``NULL``,`` `` between_covariates``=``NULL``,`` `` post_hoc``=``TRUE``)`` ``r2``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` within``=``NULL``,`` `` within_full``=``NULL``,`` `` between``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_covariates``=``NULL``,`` `` between_covariates``=``NULL``,`` `` post_hoc``=``TRUE``)`` ``r3``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` ``# within=c("IV3","IV4"),`` `` ``# within_full=c("IV3","IV4"),`` `` between``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_covariates``=``NULL``,`` `` between_covariates``=``NULL``,`` `` post_hoc``=``FALSE``)`` ``r4``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` within``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_full``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` between``=``NULL``,`` `` within_covariates``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV3"``,``"DV4"``)``,`` `` between_covariates``=``NULL``,`` `` post_hoc``=``TRUE``)`
+`r1``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` within``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_full``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` between``=``NULL``,`` `` within_covariates``=``NULL``,`` `` between_covariates``=``NULL``,`` `` post_hoc_test``=``TRUE``)`` ``r2``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` within``=``NULL``,`` `` within_full``=``NULL``,`` `` between``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_covariates``=``NULL``,`` `` between_covariates``=``NULL``,`` `` post_hoc_test``=``TRUE``)`` ``r3``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` ``# within=c("IV3","IV4"),`` `` ``# within_full=c("IV3","IV4"),`` `` between``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_covariates``=``NULL``,`` `` between_covariates``=``NULL``,`` `` post_hoc_test``=``FALSE``)`` ``r4``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` within``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_full``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` between``=``NULL``,`` `` within_covariates``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV3"``,``"DV4"``)``,`` `` between_covariates``=``NULL``,`` `` post_hoc_test``=``TRUE``)`
 
 ### Within-subjects with post hocs
 
@@ -1369,16 +1384,17 @@ greatest root) along with approximate F-values and p-values.
 
 Two models are demonstrated:
 
-- `model_mixed`: a within-subjects mixed design using the `npk` dataset
-  (nitrogen/phosphate/potassium effects on crop yield) with an added
-  random noise variable `foo`.
+- `model_factorial`: a 2 × 2 × 2 between-subjects factorial design on
+  the `npk` dataset (nitrogen, phosphate and potassium, each applied or
+  not, and their effects on crop yield), with two dependent variables:
+  the yield and `foo`, an added column of random noise.
 - `model_between`: a fully between-subjects design with randomly
   generated variables, serving as a baseline showing near-null results.
 
-`## Set orthogonal contrasts.`` ``op``<-`[`options`](https://rdrr.io/r/base/options.html)`(``contrasts``=`[`c`](https://rdrr.io/r/base/c.html)`(``"contr.helmert"``,``"contr.poly"``)``)`` ``model_mixed``<-`[`manova`](https://rdrr.io/r/stats/manova.html)`(`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``yield``,``foo``)``~``N``*``P``*``K``,`[`within`](https://rdrr.io/r/base/with.html)`(``npk``,``foo``<-`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``)``)`` ``model_between``<-`[`manova`](https://rdrr.io/r/stats/manova.html)`(`[`cbind`](https://rdrr.io/r/base/cbind.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``,`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``)``~`[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``,``0``)``*`[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``,``0``)``)`` `[`report_manova`](https://sedzinfo.github.io/rwf/reference/report_manova.md)`(``model``=``model_mixed``)`
+`## Set orthogonal contrasts.`` ``op``<-`[`options`](https://rdrr.io/r/base/options.html)`(``contrasts``=`[`c`](https://rdrr.io/r/base/c.html)`(``"contr.helmert"``,``"contr.poly"``)``)`` ``model_factorial``<-`[`manova`](https://rdrr.io/r/stats/manova.html)`(`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``yield``,``foo``)``~``N``*``P``*``K``,`[`within`](https://rdrr.io/r/base/with.html)`(``npk``,``foo``<-`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``)``)`` ``model_between``<-`[`manova`](https://rdrr.io/r/stats/manova.html)`(`[`cbind`](https://rdrr.io/r/base/cbind.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``,`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``)``~`[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``,``0``)``*`[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``,``0``)``)`` `[`report_manova`](https://sedzinfo.github.io/rwf/reference/report_manova.md)`(``model``=``model_factorial``)`
 
     ## [1] "##################################################"
-    ## [1] "Pillai,Wilks,Hotelling-Lawley,Roy Statistics"
+    ## [1] "Pillai, Wilks, Hotelling-Lawley and Roy statistics, sequential (Type I)"
     ## [1] "##################################################"
     ##          Group Df    Statistic     approx F num Df den Df       Pr(>F)             type
     ## 1  (Intercept)  1 9.934657e-01 1.140290e+03      2     15 4.111407e-17           Pillai
@@ -1437,7 +1453,7 @@ Two models are demonstrated:
 [`report_manova`](https://sedzinfo.github.io/rwf/reference/report_manova.md)`(``model``=``model_between``)`
 
     ## [1] "##################################################"
-    ## [1] "Pillai,Wilks,Hotelling-Lawley,Roy Statistics"
+    ## [1] "Pillai, Wilks, Hotelling-Lawley and Roy statistics, sequential (Type I)"
     ## [1] "##################################################"
     ##                  Group Df  Statistic  approx F num Df den Df    Pr(>F)             type
     ## 1          (Intercept)  1 0.07701860 0.8761772      2     21 0.4310483           Pillai
@@ -1481,7 +1497,14 @@ unbalanced or correlated.
 Results are compared against
 [`sjstats::anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)
 using the `CO2` dataset, with `uptake` as the outcome. Both one-way
-(`Treatment`) and factorial (`Treatment × Type`) models are shown.
+(`Treatment`) and factorial (`Treatment × Type`) models are shown. For
+Type III,
+[`sjstats::anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)
+takes the table of `car::Anova(type = 3)`, which needs contrasts that
+sum to zero: the Helmert contrasts set in the MANOVA section above.
+`CO2` is balanced, with 21 rows in each Treatment × Type cell, so the
+three types give the same sums of squares here; they differ when the
+cells have different numbers of rows.
 
 `form``<-`[`formula`](https://rdrr.io/r/stats/formula.html)`(``uptake``~``Treatment``)`` ``one_way_between``<-`[`aov`](https://rdrr.io/r/stats/aov.html)`(``form``,``CO2``)`` ``factorial_between``<-`[`aov`](https://rdrr.io/r/stats/aov.html)`(``uptake``~``Treatment``*``Type``,``CO2``)`` `[`compute_aov_es`](https://sedzinfo.github.io/rwf/reference/compute_aov_es.md)`(``model``=``one_way_between``,ss``=``"I"``)`
 
@@ -1566,7 +1589,7 @@ using the `CO2` dataset, with `uptake` as the outcome. Both one-way
     ## 4 uptake ~ Treatment * Type III    (Intercept)  1 62206.4144 62206.41440 970.53513 1.709930e-46         NA            NA         NA              NA         NA        NA
     ## 5 uptake ~ Treatment * Type III      Residuals 80  5127.5971    64.09496        NA           NA         NA            NA         NA              NA         NA        NA
 
-`sjstats``::`[`anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)`(``car``::`[`Anova`](https://rdrr.io/pkg/car/man/Anova.html)`(``factorial_between``,Type``=``3``)``,digits``=``10``)`
+`sjstats``::`[`anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)`(``car``::`[`Anova`](https://rdrr.io/pkg/car/man/Anova.html)`(``factorial_between``,type``=``3``)``,digits``=``10``)`
 
     ## etasq | partial.etasq | omegasq | partial.omegasq | epsilonsq | cohens.f |           term |    sumsq | df |   meansq | statistic | p.value | power
     ## --------------------------------------------------------------------------------------------------------------------------------------------------

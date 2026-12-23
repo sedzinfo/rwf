@@ -51,7 +51,8 @@ plot_loadings(
 ## Value
 
 list with `correlation_loadings`, the correlation heatmap beside the
-stacked loadings, and `plot_barplot`, the loadings of each factor,
+absolute loadings stacked across factors (their sum is neither a loading
+nor a communality), and `plot_barplot`, the loadings of each factor,
 returned invisibly
 
 ## Examples

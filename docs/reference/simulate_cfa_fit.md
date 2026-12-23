@@ -1,19 +1,7 @@
 # Simulate CFA model fit across sample sizes
 
-Runs a confirmatory factor analysis (CFA) repeatedly across a range of
-sample sizes and returns fit indices for each. Useful for power analysis
-and sample size planning in SEM.
-
-Two workflows are supported:
-
-- **Coefficient-based**: supply `model_sim` with fixed loadings - data
-  are generated from those population parameters at each sample size.
-
-- **Correlation-based**: supply `df` - data are bootstrapped from the
-  observed correlation structure of `df` at each sample size.
-
-Iterations run in parallel via `future.apply`. Results are written to a
-PDF (scatter plots of fit indices vs. sample size) and an Excel file.
+Fits a confirmatory factor analysis (CFA) model to one simulated data
+set for each sample size and returns the fit indices of each fit.
 
 ## Usage
 
@@ -35,55 +23,71 @@ simulate_cfa_fit(
 
 - model_sim:
 
-  A `lavaan` model string with fixed coefficients (e.g.
-  `"F =~ 1*x1 + 0.8*x2"`). Used to generate population data. Mutually
-  exclusive with `df`; supply one or the other.
+  lavaan model string with fixed coefficients, such as
+  `"F =~ 1*x1 + 0.8*x2"`, from which the data are generated; give it or
+  `df`
 
 - model:
 
-  A `lavaan` model string with free coefficients specifying the CFA
-  structure to be estimated at each sample size (e.g. `"F =~ x1 + x2"`).
+  lavaan model string with free coefficients, such as `"F =~ x1 + x2"`:
+  the CFA model fitted at each sample size
 
 - df:
 
-  A data frame of observed data. When supplied, each iteration simulates
-  data by sampling from the observed correlation structure. Mutually
-  exclusive with `model_sim`.
+  data frame of observed data, from whose means and covariance matrix
+  the data are simulated; give it or `model_sim`
 
 - minnobs:
 
-  Integer. Smallest sample size to evaluate. Default `50`.
+  smallest sample size
 
 - maxnobs:
 
-  Integer. Largest sample size to evaluate. Default `1000`.
+  largest sample size
 
 - stepping:
 
-  Integer. Increment between sample sizes. Default `10`.
+  step between sample sizes
 
 - file:
 
-  Character. Base name (without extension) for the output PDF and Excel
-  files. If `NULL` no files are written.
+  output filename, without extension, for the PDF of the plots and the
+  Excel file of the fit indices; when NULL, no files are written
 
 - w:
 
-  Numeric. Width of the output PDF in inches. Default `10`.
+  width of the PDF in inches
 
 - h:
 
-  Numeric. Height of the output PDF in inches. Default `10`.
+  height of the PDF in inches
 
 ## Value
 
-A list of two elements:
+list of two elements: a data frame with one row per sample size and one
+column per lavaan fit index (`[[1]]`), and a list of ggplot scatter
+plots of each fit index against the sample size (`[[2]]`)
 
-- `[[1]]` - a data frame with one row per sample size and one column per
-  lavaan fit index (CFI, RMSEA, SRMR, etc.).
+## Details
 
-- `[[2]]` - a named list of ggplot scatter plots, one per fit index,
-  showing how the index changes with sample size.
+Each sample size gets one simulated data set and one fit, so the curve
+of an index against the sample size also shows sampling noise: it is not
+an average over replications, and no power is computed. The data are
+generated in one of two ways:
+
+- from `model_sim`:
+  [`lavaan::simulateData()`](https://rdrr.io/pkg/lavaan/man/simulateData.html)
+  draws multivariate normal data from its population parameters, with
+  uncorrelated factors unless `model_sim` gives their covariances;
+
+- from `df`:
+  [`simulate_correlation_from_sample`](https://sedzinfo.github.io/rwf/reference/simulate_correlation_from_sample.md)
+  draws multivariate normal data with the means and the pairwise
+  covariance matrix of `df`. No rows of `df` are resampled, so its
+  non-normality is lost.
+
+The fits run in parallel through `future.apply`, with as many workers as
+the machine has cores.
 
 ## Examples
 
@@ -91,7 +95,7 @@ A list of two elements:
 file <- file.path(tempdir(), "report")
 model_sim <- "LATENT =~ 1*X1 + 0.5*X2 + 1.5*X3 + 1.5*X4 + X5"
 model <- "LATENT =~ X1 + X2 + X3 + X4 + X5"
-# Coefficient-based: generate data from known population parameters
+# from known population parameters
 result <- simulate_cfa_fit(
   model_sim = model_sim, model = model,
   minnobs = 50, maxnobs = 1000, stepping = 100, file = file
@@ -141,9 +145,60 @@ result <- simulate_cfa_fit(
 
 plot_multiplot(plotlist = result[[2]][1:2], cols = 2)
 
-# Correlation-based: resample from observed data
+# from the means and covariance matrix of observed data
 df <- lavaan::simulateData(
   model = model_sim, model.type = "cfa",
   return.type = "data.frame", sample.nobs = 1000
 )
+result <- simulate_cfa_fit(
+  model = model, df = df,
+  minnobs = 50, maxnobs = 500, stepping = 150
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+result[[1]][, c("observations", "cfi", "rmsea")]
+#>   observations    cfi   rmsea
+#> 1           50 0.9905 0.05677
+#> 2          200 0.9914 0.05766
+#> 3          350 0.9940 0.04200
+#> 4          500 0.9983 0.02532
 ```

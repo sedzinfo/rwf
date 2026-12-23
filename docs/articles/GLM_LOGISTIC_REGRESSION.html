@@ -174,7 +174,7 @@ residuals.</p>
 <span>     xlab <span class="op">=</span> <span class="st">"x"</span>, ylab <span class="op">=</span> <span class="st">"P(y=1)"</span>, main <span class="op">=</span> <span class="st">"Logistic function (intercept=0, coefficient=1)"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/grid.html" class="external-link">grid</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">.5</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/compute_y_logistic-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/compute_y_logistic-1.png" class="r-plt" alt="S-shaped logistic curve of P(y=1) against x from -10 to 10: it crosses the dashed line at 0.5 at x = 0." width="100%" style="display: block; margin: auto;"></p>
 <p>The curve crosses <span class="math inline">P=0.5</span> exactly at
 <span class="math inline">x=-\text{intercept}/\text{coefficient}</span>
 (here, <span class="math inline">x=0</span>); larger
@@ -197,7 +197,7 @@ classes.</p>
 <span>  pc2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">10</span>, mean <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">10</span>, mean <span class="op">=</span> <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_logistic_model.html">plot_logistic_model</a></span><span class="op">(</span>df <span class="op">=</span> <span class="va">df</span>, base_size <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/plot_logistic_model-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/plot_logistic_model-1.png" class="r-plt" alt="Fitted logistic curves of the outcome against each of the four predictors, with the observations as points sized by count: the curves of the binary predictors pd1 and pd2 jump between 0 and 1, and those of pc1 and pc2 fall steeply from 1 to 0 at about 7.5 and 12.5." width="100%" style="display: block; margin: auto;"></p>
 <p><code>pc2</code> separates the two outcome groups far more sharply
 than <code>pc1</code> (means 5 vs. 20, rather than 5 vs. 10) — its
 fitted curve accordingly rises more steeply, visually previewing that it
@@ -208,38 +208,52 @@ will be the stronger predictor once modeled formally.</p>
 </h2>
 <p><code>output_compare_model_logistic</code> runs the likelihood-ratio
 test described above between two fitted <code>glm</code> models.</p>
+<p>The models from here on use the built-in <code>infert</code> data.
+They predict <code>case</code> (1 for the 83 women with infertility, 0
+for the 165 controls) from their number of earlier spontaneous and
+induced abortions. In <code>infert</code>, each case was matched with
+two controls of the same age, parity and education, so these three
+variables can’t predict <code>case</code>, and <code>stratum</code> only
+numbers the matched sets. Matched data are best analyzed with
+conditional logistic regression (<code><a href="https://rdrr.io/pkg/survival/man/clogit.html" class="external-link">survival::clogit()</a></code>); the
+models here show the functions.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">modelcategoricalpredictor</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">education</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
-<span><span class="va">modelcontinuouspredictor</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">age</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
-<span><span class="va">modeltwopredictors</span>        <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">education</span> <span class="op">*</span> <span class="va">age</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">model_spontaneous</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">spontaneous</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
+<span><span class="va">model_induced</span>     <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">induced</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
+<span><span class="va">model_both</span>        <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">spontaneous</span> <span class="op">+</span> <span class="va">induced</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova</a></span><span class="op">(</span><span class="va">modelcategoricalpredictor</span>, <span class="va">modelcontinuouspredictor</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova</a></span><span class="op">(</span><span class="va">model_spontaneous</span>, <span class="va">model_both</span>, test <span class="op">=</span> <span class="st">"Chisq"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Analysis of Deviance Table</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## Model 1: case ~ education</span></span>
-<span><span class="co">## Model 2: case ~ age</span></span>
-<span><span class="co">##   Resid. Df Resid. Dev Df   Deviance Pr(&gt;Chi)</span></span>
-<span><span class="co">## 1       245     316.17                       </span></span>
-<span><span class="co">## 2       246     316.17 -1 0.00080113</span></span></code></pre>
+<span><span class="co">## Model 1: case ~ spontaneous</span></span>
+<span><span class="co">## Model 2: case ~ spontaneous + induced</span></span>
+<span><span class="co">##   Resid. Df Resid. Dev Df Deviance Pr(&gt;Chi)  </span></span>
+<span><span class="co">## 1       246     283.76                       </span></span>
+<span><span class="co">## 2       245     279.61  1   4.1497  0.04164 *</span></span>
+<span><span class="co">## ---</span></span>
+<span><span class="co">## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span></code></pre>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/output_compare_model_logistic.html">output_compare_model_logistic</a></span><span class="op">(</span>model1 <span class="op">=</span> <span class="va">modelcategoricalpredictor</span>, model2 <span class="op">=</span> <span class="va">modeltwopredictors</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##          X^2 df         p</span></span>
-<span><span class="co">## 1 0.01543896  3 0.9994922</span></span></code></pre>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/output_compare_model_logistic.html">output_compare_model_logistic</a></span><span class="op">(</span>model1 <span class="op">=</span> <span class="va">model_spontaneous</span>, model2 <span class="op">=</span> <span class="va">model_both</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##        X^2 df          p</span></span>
+<span><span class="co">## 1 4.149652  1 0.04164309</span></span></code></pre>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/output_compare_model_logistic.html">output_compare_model_logistic</a></span><span class="op">(</span>model1 <span class="op">=</span> <span class="va">modelcontinuouspredictor</span>, model2 <span class="op">=</span> <span class="va">modeltwopredictors</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##          X^2 df         p</span></span>
-<span><span class="co">## 1 0.01463783  4 0.9999733</span></span></code></pre>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/output_compare_model_logistic.html">output_compare_model_logistic</a></span><span class="op">(</span>model1 <span class="op">=</span> <span class="va">model_induced</span>, model2 <span class="op">=</span> <span class="va">model_both</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##        X^2 df            p</span></span>
+<span><span class="co">## 1 36.48675  1 1.537073e-09</span></span></code></pre>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/output_compare_model_logistic.html">output_compare_model_logistic</a></span><span class="op">(</span>model1 <span class="op">=</span> <span class="va">modelcontinuouspredictor</span>, model2 <span class="op">=</span> <span class="va">modelcategoricalpredictor</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##             X^2 df p</span></span>
-<span><span class="co">## 1 -0.0008011253  1 1</span></span></code></pre>
-<p>Note the last comparison: <code>model1</code> and <code>model2</code>
-here are <strong>not nested</strong> (<code>education</code> and
-<code>age</code> are different, non-overlapping predictor sets) — the
-likelihood-ratio test’s <span class="math inline">\chi^2</span>
-approximation is only valid for nested models, so a non-nested
-comparison like this one should not be interpreted as a formal
-significance test, only as a raw deviance difference.</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/output_compare_model_logistic.html">output_compare_model_logistic</a></span><span class="op">(</span>model1 <span class="op">=</span> <span class="va">model_induced</span>, model2 <span class="op">=</span> <span class="va">model_spontaneous</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##       X^2 df p</span></span>
+<span><span class="co">## 1 32.3371  0 0</span></span></code></pre>
+<p><code><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova()</a></code> gives the same test as the first comparison:
+adding <code>induced</code> to <code>spontaneous</code> improves the
+model. Note the last comparison: <code>model1</code> and
+<code>model2</code> here are <strong>not nested</strong>
+(<code>induced</code> and <code>spontaneous</code> are different,
+non-overlapping predictor sets) — the likelihood-ratio test’s <span class="math inline">\chi^2</span> approximation is only valid for nested
+models, so a non-nested comparison like this one should not be
+interpreted as a formal significance test, only as a raw deviance
+difference. Here both models have the same number of parameters, so df
+is 0 and the p value means nothing.</p>
 </div>
 <div class="section level2">
 <h2 id="full-model-report">Full Model Report<a class="anchor" aria-label="anchor" href="#full-model-report"></a>
@@ -249,14 +263,18 @@ diagnostic pipeline: pseudo-<span class="math inline">R^2</span>,
 coefficient table, residual/influence diagnostics, VIF, and
 confusion-matrix-based classification performance (with an optimal
 cut-point search).</p>
+<p>The models predict <code>case</code> from the number of earlier
+spontaneous abortions, and from the numbers of spontaneous and induced
+abortions together, as in <a href="#comparing-nested-models">Comparing
+Nested Models</a>.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">model_simple</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">education</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
-<span><span class="va">model_two</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">education</span> <span class="op">+</span> <span class="va">stratum</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">model_simple</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">spontaneous</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
+<span><span class="va">model_two</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">spontaneous</span> <span class="op">+</span> <span class="va">induced</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
 <span><span class="va">result_simple</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_logistic.html">report_logistic</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">model_simple</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-2.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-3.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-1.png" class="r-plt" alt="Four diagnostic panels for case ~ spontaneous: residuals against predicted values, normal Q-Q plot of the standardized deviance residuals, scale-location, and standardized Pearson residuals against leverage." width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-2.png" class="r-plt" alt="Proportion correct against cut point for case ~ spontaneous: the overall rate is 0.68 up to a cut of about 0.43 and 0.71 above it; vertical lines mark the cut points the report picks, from 0.20 to 0.42." width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-3.png" class="r-plt" alt="Density curves of the predicted probabilities of case ~ spontaneous for controls (0) and cases (1): they overlap heavily, and the controls gather near 0.2." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_two</span>    <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_logistic.html">report_logistic</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">model_two</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-4.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-5.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-6.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-4.png" class="r-plt" alt="The same four diagnostic panels for case ~ spontaneous + induced." width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-5.png" class="r-plt" alt="Proportion correct against cut point for case ~ spontaneous + induced: the overall rate rises from 0.55 to about 0.71; vertical lines mark the cut points the report picks, about 0.30 to 0.37." width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-6.png" class="r-plt" alt="Density curves of the predicted probabilities of case ~ spontaneous + induced: the controls peak near 0.2 and the cases spread further to the right, with much overlap." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_simple</span><span class="op">$</span><span class="va">result_X2_logistic</span></span></code></pre></div>
 <pre><code><span><span class="co">##   Chi.Squared df         p           R2                                                                                  Note</span></span>
@@ -292,7 +310,9 @@ pseudo-<span class="math inline">R^2</span> measures side by side.</li>
 <li>
 <strong><code>VIF</code></strong>: only populated when the model has
 more than one predictor — flags multicollinearity among predictors
-(values above 10 are conventionally considered problematic).</li>
+(values above 10 are conventionally considered problematic). Here both
+are about 1.1: the numbers of spontaneous and induced abortions are only
+weakly related.</li>
 </ul>
 <div class="section level3">
 <h3 id="validation-on-held-out-data">Validation on held-out data<a class="anchor" aria-label="anchor" href="#validation-on-held-out-data"></a>
@@ -300,10 +320,23 @@ more than one predictor — flags multicollinearity among predictors
 <p><code>report_logistic</code> accepts a <code>validation_data</code>
 argument to evaluate classification performance on data the model wasn’t
 fit to, rather than on its own training data (which otherwise gives an
-optimistic, resubstitution estimate of accuracy):</p>
+optimistic, resubstitution estimate of accuracy). Here the model is
+fitted to a random two thirds of <code>infert</code> (165 rows) and
+validated on the other 83 rows:</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result_validated</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_logistic.html">report_logistic</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">model_simple</span>, validation_data <span class="op">=</span> <span class="va">infert</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/validation-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/validation-2.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/validation-3.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">12345</span><span class="op">)</span></span>
+<span><span class="va">rows</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">infert</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">165</span><span class="op">)</span></span>
+<span><span class="va">infert_train</span> <span class="op">&lt;-</span> <span class="va">infert</span><span class="op">[</span><span class="va">rows</span>, <span class="op">]</span></span>
+<span><span class="va">infert_validation</span> <span class="op">&lt;-</span> <span class="va">infert</span><span class="op">[</span><span class="op">-</span><span class="va">rows</span>, <span class="op">]</span></span>
+<span><span class="va">model_train</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">spontaneous</span> <span class="op">+</span> <span class="va">induced</span>, data <span class="op">=</span> <span class="va">infert_train</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
+<span><span class="va">result_validated</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_logistic.html">report_logistic</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">model_train</span>, validation_data <span class="op">=</span> <span class="va">infert_validation</span><span class="op">)</span></span></code></pre></div>
+<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/validation-1.png" class="r-plt" alt="The four diagnostic panels for case ~ spontaneous + induced, fitted to the 165 training rows." width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/validation-2.png" class="r-plt" alt="Proportion correct against cut point on the 83 held-out rows: the overall rate rises from about 0.53 to 0.72; vertical lines mark the cut points the report picks, about 0.73 to 0.78." width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/validation-3.png" class="r-plt" alt="Density curves of the predicted probabilities on the 83 held-out rows: the controls peak near 0.2 and the cases spread evenly from 0.2 to 0.8, with much overlap." width="100%" style="display: block; margin: auto;"></p>
+<p>With <code>validation_data</code>, the classification plots above
+(performance at each cut-off, and separability) come from the 83
+held-out rows, and so do the confusion matrices the report prints
+(hidden here). The coefficients, pseudo-<span class="math inline">R^2</span> and residual statistics still describe
+the model on its 165 training rows, as <code>score_descriptives</code>
+shows:</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_validated</span><span class="op">$</span><span class="va">score_descriptives</span></span></code></pre></div>
 <pre><code><span><span class="co">##                   variable   n          mean           sd        median       trimmed          mad          min         max        range       skew   kurtosis           se          IQR          Q0.1</span></span>
@@ -347,13 +380,13 @@ though pseudo-<span class="math inline">R^2</span> and the
 confusion-matrix performance metrics are only meaningful for binary
 outcomes:</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">model_gaussian</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">education</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">gaussian</span><span class="op">)</span></span>
-<span><span class="va">model_poisson</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">education</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">poisson</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">model_gaussian</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">spontaneous</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">gaussian</span><span class="op">)</span></span>
+<span><span class="va">model_poisson</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">case</span> <span class="op">~</span> <span class="va">spontaneous</span>, data <span class="op">=</span> <span class="va">infert</span>, family <span class="op">=</span> <span class="va">poisson</span><span class="op">)</span></span>
 <span><span class="va">result_gaussian</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_logistic.html">report_logistic</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">model_gaussian</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-2.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-3.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-1.png" class="r-plt" alt="Four diagnostic panels for the gaussian model of case ~ spontaneous: residuals against predicted values, normal Q-Q plot, scale-location, and standardized Pearson residuals against leverage." width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-2.png" class="r-plt" alt="Proportion correct against cut point for the gaussian model: the overall rate is 0.68 up to a cut of about 0.43 and 0.71 above it; vertical lines mark the cut points the report picks." width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-3.png" class="r-plt" alt="Density curves of the fitted values of the gaussian model for controls (0) and cases (1): they overlap heavily, and the controls gather near 0.2." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_poisson</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_logistic.html">report_logistic</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">model_poisson</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-4.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-5.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-6.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-4.png" class="r-plt" alt="The same four diagnostic panels for the poisson model, whose predicted values are on the log scale, from -1.6 to -0.4." width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-5.png" class="r-plt" alt="Proportion correct against cut point for the poisson model: the same pattern, with the step at a cut of about 0.39." width="100%" style="display: block; margin: auto;"><img src="GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-6.png" class="r-plt" alt="Density curves of the fitted values of the poisson model for controls and cases: they overlap heavily, and the controls gather near 0.2." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_gaussian</span><span class="op">$</span><span class="va">logistic_output</span></span></code></pre></div>
 <pre><code><span><span class="co">##        AIC df.residual df.null deviance null.deviance epsilon   tol qr.rank rank maxit iteration  method converged boundary trace</span></span>

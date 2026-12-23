@@ -1,4 +1,4 @@
-# Report
+# Report a CFA model
 
 Reports a lavaan CFA model: fit indices, R squared, parameters,
 modification indices and factor scores, with the path diagrams, printed
@@ -18,22 +18,26 @@ report_cfa(model, file = NULL, w = 10, h = 10)
 
 - file:
 
-  output filename
+  output filename, without extension
 
 - w:
 
-  width of pdf file
+  width of the PDF in inches
 
 - h:
 
-  height of pdf file
+  height of the PDF in inches
 
 ## Value
 
 list with `r_squared`, `fit_indices`, `parameters`,
-`modification_indices`, `sample_covariance`, `unstandardized_estimates`,
+`modification_indices`, `sample_covariance` (the sample covariance
+matrix lavaan stores, with columns X1, X2, ... in the order of the
+observed variables and the groups side by side; with `missing = "ML"` it
+is not the matrix lavaan fits), `unstandardized_estimates`,
 `standardized_estimates`, `group`, `predict` (the data with the factor
-scores) and `call`
+scores, only for the cases lavaan used, with the items named X1, X2, ...
+and the rows numbered 1 to n, grouped by group) and `call`
 
 ## Examples
 
@@ -388,7 +392,6 @@ report_cfa(fit)
 #> [1] "lavaan::lavaan(model=model,data=df,missing=\"ML\",model.type=\"cfa\"," "cmd=\"cfa\",int.ov.free=TRUE,int.lv.free=FALSE,auto.fix.first=TRUE,"  
 #> [3] "auto.fix.single=TRUE,auto.var=TRUE,auto.cov.lv.x=TRUE,"                "auto.cov.y=TRUE,auto.cov.rv=TRUE,auto.th=TRUE,auto.delta=TRUE,"       
 #> [5] "auto.efa=TRUE)"                                                       
-#> NULL
 #> $r_squared
 #>       r_squared
 #> ITEM1    0.4960
@@ -1047,7 +1050,6 @@ report_cfa(fit, file = file)
 #> [1] "lavaan::lavaan(model=model,data=df,missing=\"ML\",model.type=\"cfa\"," "cmd=\"cfa\",int.ov.free=TRUE,int.lv.free=FALSE,auto.fix.first=TRUE,"  
 #> [3] "auto.fix.single=TRUE,auto.var=TRUE,auto.cov.lv.x=TRUE,"                "auto.cov.y=TRUE,auto.cov.rv=TRUE,auto.th=TRUE,auto.delta=TRUE,"       
 #> [5] "auto.efa=TRUE)"                                                       
-#> NULL
 #> $r_squared
 #>       r_squared
 #> ITEM1    0.4960

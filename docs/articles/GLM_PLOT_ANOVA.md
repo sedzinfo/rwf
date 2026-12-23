@@ -49,24 +49,47 @@ The four calls demonstrate the key combinations:
   default) — shows how the function handles a fully crossed design.
 
 The `df_blood_pressure` data is first reshaped from wide to long format
-using `melt`, so that each treatment condition becomes a level of a
-single `treatment` factor rather than separate columns.
+using [`reshape2::melt`](https://rdrr.io/pkg/reshape2/man/melt.html), so
+that the two measurements, `bp_before` and `bp_after` the treatment,
+become the levels of a single `treatment` factor, and their values a
+single `blood_pressure` column, rather than separate columns.
 
-`df_blood_pressure_melt``<-``melt``(``df_blood_pressure``,`` `` variable.name``=``"treatment"``,`` `` value.name``=``"blood_pressure"``,`` `` id.vars``=`[`c`](https://rdrr.io/r/base/c.html)`(``"patient"``,``"sex"``,``"agegrp"``)``)`` `[`plot_oneway`](https://sedzinfo.github.io/rwf/reference/plot_oneway.md)`(``df``=``df_blood_pressure_melt``,dv``=``5``,iv``=``3``:``4``,type``=``"se"``)`
+`df_blood_pressure_melt``<-``reshape2``::`[`melt`](https://rdrr.io/pkg/reshape2/man/melt.html)`(``df_blood_pressure``,`` `` variable.name``=``"treatment"``,`` `` value.name``=``"blood_pressure"``,`` `` id.vars``=`[`c`](https://rdrr.io/r/base/c.html)`(``"patient"``,``"sex"``,``"agegrp"``)``)`` `[`plot_oneway`](https://sedzinfo.github.io/rwf/reference/plot_oneway.md)`(``df``=``df_blood_pressure_melt``,dv``=``5``,iv``=``3``:``4``,type``=``"se"``)`
 
-![](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-1.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-2.png)
+![Mean blood pressure with standard error bars by age group: about 148
+for 30-45, 153 for 46-59 and 161 for
+60+.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-1.png)![Mean blood
+pressure with standard error bars by treatment: about 156.5 before and
+151.4 after.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-2.png)
 
 [`plot_oneway`](https://sedzinfo.github.io/rwf/reference/plot_oneway.md)`(``df``=``df_blood_pressure``,dv``=``5``,iv``=``2``,type``=``"ci"``)`
 
-![](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-3.png)
+![Mean bp_after with confidence intervals by sex: about 147 for females
+and 155.5 for
+males.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-3.png)
 
 [`plot_oneway`](https://sedzinfo.github.io/rwf/reference/plot_oneway.md)`(``df``=``df_blood_pressure``,dv``=``4``:``5``,iv``=``2``,type``=``"sd"``)`
 
-![](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-4.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-5.png)
+![Mean bp_before with standard deviation bars by sex: about 154 for
+females and 159 for males, with wide, overlapping
+bars.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-4.png)![Mean
+bp_after with standard deviation bars by sex: about 147 for females and
+155.5 for males, with wide, overlapping
+bars.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-5.png)
 
 [`plot_oneway`](https://sedzinfo.github.io/rwf/reference/plot_oneway.md)`(``df``=``df_blood_pressure``,dv``=``4``:``5``,iv``=``2``:``3``)`
 
-![](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-6.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-7.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-8.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-9.png)
+![Mean bp_before with standard error bars by sex: about 154 for females
+and 159 for
+males.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-6.png)![Mean
+bp_before with standard error bars by age group: about 152 for 30-45,
+155 for 46-59 and 163 for
+60+.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-7.png)![Mean bp_after
+with standard error bars by sex: about 147 for females and 155.5 for
+males.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-8.png)![Mean
+bp_after with standard error bars by age group: about 144 for 30-45, 151
+for 46-59 and 159 for
+60+.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-9.png)
 
 ## Plot Interactions
 
@@ -94,11 +117,35 @@ The two calls demonstrate different contexts:
 
 [`plot_interaction`](https://sedzinfo.github.io/rwf/reference/plot_interaction.md)`(``df``=``df_blood_pressure_melt``,`` `` dv``=``5``,iv``=``2``:``4``,base_size``=``20``,title``=``""``,type``=``"se"``)`
 
-![](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-1.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-2.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-3.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-4.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-5.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-6.png)
+![Interaction plot of mean blood pressure with standard error bars by
+age group, one line for each sex: the means rise with age for both, and
+males are higher in every age
+group.](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-1.png)![Mean
+blood pressure by treatment, one line for each sex: lower after than
+before for both sexes, and higher for
+males.](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-2.png)![Mean
+blood pressure by sex, one line for each age group: males are higher in
+every age group, most of all in the 46-59
+group.](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-3.png)![Mean
+blood pressure by treatment, one line for each age group: lower after
+than before in every age group, and higher in the older
+groups.](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-4.png)![Mean
+blood pressure by sex, one line for each treatment: males are higher,
+and before is higher than after for both
+sexes.](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-5.png)![Mean
+blood pressure by age group, one line for each treatment: the means rise
+with age, and before is above after in every age
+group.](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-6.png)
 
 [`plot_interaction`](https://sedzinfo.github.io/rwf/reference/plot_interaction.md)`(``df``=``df_crop_yield``,dv``=``3``,iv``=``1``:``2``,type``=``"se"``,order_factor``=``TRUE``)`
 
-![](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-7.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-8.png)
+![Mean crop yield by water, one line for each fertilizer: with
+fertilizer B the yield rises from about 24.5 with low water to 30 with
+high water, with A only from 30 to 32, so the lines are not
+parallel.](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-7.png)![The
+same interaction by fertilizer, one line for each water level: low water
+lowers the yield much more with fertilizer B than with
+A.](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-8.png)
 
 ## Plot ANOVA Diagnostics
 
@@ -127,4 +174,11 @@ to be assessed across all three grouping factors simultaneously.
 
 [`plot_oneway_diagnostics`](https://sedzinfo.github.io/rwf/reference/plot_oneway_diagnostics.md)`(``df``=``df_blood_pressure_melt``,dv``=``5``,iv``=``2``:``4``,base_size``=``15``)`
 
-![](GLM_PLOT_ANOVA_files/figure-html/plot_anova_diagnostics-1.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_anova_diagnostics-2.png)![](GLM_PLOT_ANOVA_files/figure-html/plot_anova_diagnostics-3.png)
+![Six diagnostic panels for blood pressure by sex: residuals against
+fitted values, normal Q-Q plot, scale-location, Cook's distance by
+observation, residuals by factor level, and Cook's distance against
+leverage.](GLM_PLOT_ANOVA_files/figure-html/plot_anova_diagnostics-1.png)![The
+same six diagnostic panels for blood pressure by age
+group.](GLM_PLOT_ANOVA_files/figure-html/plot_anova_diagnostics-2.png)![The
+same six diagnostic panels for blood pressure by
+treatment.](GLM_PLOT_ANOVA_files/figure-html/plot_anova_diagnostics-3.png)

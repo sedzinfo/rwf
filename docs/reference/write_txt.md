@@ -1,10 +1,7 @@
 # Print an object and optionally save output to a log file
 
-Prints `input` to the console. When `file` is supplied, the printed
-output is also captured to a `.log` file using
-[`sink()`](https://rdrr.io/r/base/sink.html), and the file contents are
-echoed back to the console after writing, so the output is visible in
-both places.
+Prints `input` to the console and, when `file` is given, appends the
+printed output to a `.log` file and echoes the whole file.
 
 ## Usage
 
@@ -16,23 +13,28 @@ write_txt(input, file = NULL)
 
 - input:
 
-  Any R object to print.
+  object to print, or a block of code in braces that prints as it runs,
+  as the report functions pass; a `NULL` value is not printed
 
 - file:
 
-  Character string naming the output log file without extension. A
-  `.log` extension is appended automatically. When `NULL` (default)
-  output is printed to the console only and no file is written.
+  name of the log file without the `.log` extension; when NULL, nothing
+  is written
 
 ## Value
 
-Invisibly returns `NULL`. Called for its side effects of printing and
-optionally writing to a log file.
+NULL, invisibly
+
+## Details
+
+The output and the messages go to the log file through
+[`sink()`](https://rdrr.io/r/base/sink.html), appended, so each call
+adds to the file and the echo shows everything written to it so far.
 
 ## Examples
 
 ``` r
-write_txt(mtcars)
+write_txt(input = mtcars)
 #>                      mpg cyl  disp  hp drat    wt  qsec vs am gear carb
 #> Mazda RX4           21.0   6 160.0 110 3.90 2.620 16.46  0  1    4    4
 #> Mazda RX4 Wag       21.0   6 160.0 110 3.90 2.875 17.02  0  1    4    4
@@ -66,7 +68,7 @@ write_txt(mtcars)
 #> Ferrari Dino        19.7   6 145.0 175 3.62 2.770 15.50  0  1    5    6
 #> Maserati Bora       15.0   8 301.0 335 3.54 3.570 14.60  0  1    5    8
 #> Volvo 142E          21.4   4 121.0 109 4.11 2.780 18.60  1  1    4    2
-write_txt(mtcars, file = file.path(tempdir(), "mtcars"))
+write_txt(input = mtcars, file = file.path(tempdir(), "mtcars"))
 #>                      mpg cyl  disp  hp drat    wt  qsec vs am gear carb
 #> Mazda RX4           21.0   6 160.0 110 3.90 2.620 16.46  0  1    4    4
 #> Mazda RX4 Wag       21.0   6 160.0 110 3.90 2.875 17.02  0  1    4    4

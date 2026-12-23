@@ -62,13 +62,19 @@ dependent-independent variable combination. Returned columns mean:
 
 - n2: Sample size in level2.
 
-- W: Wilcoxon test statistic from wilcox.test.
+- W: Wilcoxon rank sum statistic from wilcox.test: the Mann-Whitney U of
+  level1, the number of pairs in which the level1 value is larger (ties
+  count half).
 
 - p: p-value from wilcox.test.
 
-- CI_l: Lower confidence interval bound from wilcox.test.
+- CI_l: Lower bound of the confidence interval of the Hodges-Lehmann
+  location shift from wilcox.test (the median of the differences between
+  level1 and level2 values), not of a mean difference. With the exact
+  test its level can differ from conf.level, and neither the level nor
+  the estimate is in the table.
 
-- CI_u: Upper confidence interval bound from wilcox.test.
+- CI_u: Upper bound of the same interval.
 
 - alternative: Alternative hypothesis used by wilcox.test.
 
@@ -82,9 +88,10 @@ dependent-independent variable combination. Returned columns mean:
 
 - sd2: Standard deviation in level2.
 
-- sd_pooled: Pooled standard deviation, sqrt((sd1^2 + sd2^2) / 2).
+- sd_pooled: Average standard deviation, sqrt((sd1^2 + sd2^2) / 2); the
+  pooled standard deviation only when n1 = n2.
 
-- d: Cohen d effect size, abs(mean2 - mean1) / sd_pooled.
+- d: Cohen's d_av, abs(mean2 - mean1) / sd_pooled.
 
 - r: Wilcoxon effect size from compute_wilcoxon_effect_size.
 
@@ -92,8 +99,9 @@ dependent-independent variable combination. Returned columns mean:
 
 - df\[bartlett\]: Degrees of freedom of Bartlett test.
 
-- p\[bartlett\]: p-value of Bartlett test. Small values suggest
-  heteroscedasticity.
+- p\[bartlett\]: p-value of Bartlett test. Small values suggest unequal
+  variances, but the test assumes normal data: with skewed or
+  heavy-tailed data it is often small when the variances are equal.
 
 - bonferroni_p: Bonferroni-adjusted alpha threshold computed for the
   number of tests in the output table.

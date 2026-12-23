@@ -119,7 +119,7 @@
 - [`plot_boxplot()`](https://sedzinfo.github.io/rwf/reference/plot_boxplot.md)
   : Side-by-side boxplots for all numeric columns
 - [`plot_cfa()`](https://sedzinfo.github.io/rwf/reference/plot_cfa.md) :
-  Batch-plot CFA across layouts and display modes
+  Plot a CFA model in several layouts
 - [`plot_cfa_gg()`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)
   : Plot CFA model (semPlot-free)
 - [`plot_confusion()`](https://sedzinfo.github.io/rwf/reference/plot_confusion.md)
@@ -182,7 +182,7 @@
 - [`report_alpha()`](https://sedzinfo.github.io/rwf/reference/report_alpha.md)
   : Report Cronbach's alpha for one or more scales
 - [`report_cfa()`](https://sedzinfo.github.io/rwf/reference/report_cfa.md)
-  : Report
+  : Report a CFA model
 - [`report_choric_serial()`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)
   : Report polychoric tetrachoric polyserial biserial correlation
 - [`report_correlation()`](https://sedzinfo.github.io/rwf/reference/report_correlation.md)
@@ -194,15 +194,15 @@
 - [`report_factorial_anova()`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)
   : Report a factorial, repeated measures or mixed ANOVA
 - [`report_hlr()`](https://sedzinfo.github.io/rwf/reference/report_hlr.md)
-  : Report HLR
+  : Report multilevel model comparisons
 - [`report_irt()`](https://sedzinfo.github.io/rwf/reference/report_irt.md)
   : Output for irt model
 - [`report_lda()`](https://sedzinfo.github.io/rwf/reference/report_lda.md)
-  : Report for MASS::lda
+  : Report a linear discriminant analysis
 - [`report_logistic()`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)
   : Report logistic regression
 - [`report_manova()`](https://sedzinfo.github.io/rwf/reference/report_manova.md)
-  : MANOVA Report
+  : Report a MANOVA
 - [`report_normality_tests()`](https://sedzinfo.github.io/rwf/reference/report_normality_tests.md)
   : Run a battery of normality tests
 - [`report_oneway()`](https://sedzinfo.github.io/rwf/reference/report_oneway.md)

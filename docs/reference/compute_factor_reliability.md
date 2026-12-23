@@ -39,10 +39,15 @@ analyzed (polychoric when the model is), and their pattern loadings
 \frac{k}{\mathbf{1}'R\mathbf{1}}\right), \quad \omega = \frac{(\sum_i
 \|\lambda_i\|)^2}{\mathbf{1}'R\mathbf{1}}\$\$ where
 \\\mathbf{1}'R\mathbf{1}\\ is the variance of the sum of the
-standardized items. Omega is the share of that variance due to the
-factor (McDonald, 1999); alpha equals omega only when all loadings are
-equal. Both are NA for factors with fewer than 2 items. Values of .70 or
-more are usually acceptable for research (Nunnally & Bernstein, 1994).
+standardized items. Omega is the share of that variance due to this
+factor alone, from the pattern loadings of the whole model (after
+McDonald, 1999). It is not McDonald's omega total of the items: with
+correlated factors or cross-loadings, part of the variance the items
+share comes through the other factors, so omega can fall below alpha.
+`psych::omega(m = r, nfactors = 1)` on the correlations `r` of a
+factor's items gives their omega total. Both are NA for factors with
+fewer than 2 items. Values of .70 or more are usually acceptable for
+research (Nunnally & Bernstein, 1994).
 
 ## References
 

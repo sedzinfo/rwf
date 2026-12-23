@@ -1,7 +1,8 @@
-# Batch-plot CFA across layouts and display modes
+# Plot a CFA model in several layouts
 
-Drop-in replacement for `plot_cfa()` - same signature, returns a named
-list of ggplot objects instead of base-graphics recordings.
+Draws the path diagram of a lavaan model in circle, tree and spring
+layouts, each with the unstandardized estimates, the standardized
+estimates and the parameter labels.
 
 ## Usage
 
@@ -13,16 +14,18 @@ plot_cfa(model, ...)
 
 - model:
 
-  A fitted lavaan object
+  fitted lavaan model
 
 - ...:
 
-  Extra arguments forwarded to
-  [`plot_cfa_gg()`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)
+  other arguments passed to
+  [`plot_cfa_gg`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)
 
 ## Value
 
-Named list of ggplot objects (same keys as the original `plot_cfa`)
+named list of ggplot objects, keyed
+`<layout>_<estimates|standard_estimates|parameters_with_equality_constraints>`,
+such as `tree_standard_estimates`; plots that fail are left out
 
 ## Examples
 

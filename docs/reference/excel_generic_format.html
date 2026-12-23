@@ -85,8 +85,9 @@ frozen panes, and optional comments on column headers.</p>
 
 <dl><dt id="arg-df">df<a class="anchor" aria-label="anchor" href="#arg-df"></a></dt>
 <dd><p>A data frame or matrix whose structure determines column formatting.
-Integer columns receive whole-number formatting; non-integer numeric columns
-receive the format specified by <code>numFmt</code>.</p></dd>
+Numeric columns whose values are all whole numbers (missing values ignored)
+receive the format <code>"#0"</code>; other numeric columns receive the format
+specified by <code>numFmt</code>.</p></dd>
 
 
 <dt id="arg-workbook">workbook<a class="anchor" aria-label="anchor" href="#arg-workbook"></a></dt>

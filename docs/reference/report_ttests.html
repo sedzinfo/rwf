@@ -127,22 +127,24 @@ dependent-independent variable combination. Returned columns mean:</p>
 <li><p>t: t statistic from t.test.</p></li>
 <li><p>df: Degrees of freedom for the t statistic.</p></li>
 <li><p>p: p-value from t.test.</p></li>
-<li><p>CI_l: Lower confidence interval bound for the mean difference.</p></li>
-<li><p>CI_u: Upper confidence interval bound for the mean difference.</p></li>
+<li><p>CI_l: Lower bound of the confidence interval of mean1 - mean2 (level 1 minus
+  level 2), at conf.level (95% unless given in ...); -Inf when alternative is "less".</p></li>
+<li><p>CI_u: Upper bound of the same interval; Inf when alternative is "greater".</p></li>
 <li><p>alternative: Alternative hypothesis used by t.test.</p></li>
 <li><p>method: Test label from t.test (for example Welch Two Sample t-test).</p></li>
 <li><p>mean1: Mean of the dependent variable in level1.</p></li>
 <li><p>mean2: Mean of the dependent variable in level2.</p></li>
 <li><p>sd1: Standard deviation in level1.</p></li>
 <li><p>sd2: Standard deviation in level2.</p></li>
-<li><p>sd_pooled: Pooled standard deviation,
-  sqrt((sd1^2 + sd2^2) / 2).</p></li>
-<li><p>d: Cohen d effect size, abs(mean2 - mean1) / sd_pooled.</p></li>
+<li><p>sd_pooled: Average standard deviation,
+  sqrt((sd1^2 + sd2^2) / 2); the pooled standard deviation only when n1 = n2.</p></li>
+<li><p>d: Cohen's d_av, abs(mean2 - mean1) / sd_pooled.</p></li>
 <li><p>r: Effect-size r derived from d using the function formula.</p></li>
 <li><p>k_squared[bartlett]: Bartlett test statistic for equal variances.</p></li>
 <li><p>df[bartlett]: Degrees of freedom of Bartlett test.</p></li>
 <li><p>p[bartlett]: p-value of Bartlett test.
-  Small values suggest heteroscedasticity.</p></li>
+  Small values suggest unequal variances, but the test assumes normal data:
+  with skewed or heavy-tailed data it is often small when the variances are equal.</p></li>
 <li><p>bonferroni_p: Bonferroni-adjusted alpha threshold computed for the
   number of tests in the output table.</p></li>
 <li><p>significant: Logical-like character flag (TRUE / FALSE) indicating
@@ -287,30 +289,30 @@ using utils::combn.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2      0.1872       0.0125       FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3      0.3616       0.0125        TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4      0.6820       0.0125        TRUE</span>
-<span class="r-in"><span><span class="fu">effectsize</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/effectsize/reference/cohens_d.html" class="external-link">cohens_d</a></span><span class="op">(</span><span class="va">bp_before</span> <span class="op">~</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">df_blood_pressure</span>, pooled_sd <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">effectsize</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/effectsize/reference/cohens_d.html" class="external-link">cohens_d</a></span><span class="op">(</span><span class="va">bp_before</span> <span class="op">~</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">df_blood_pressure</span>, pooled_sd <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Cohen's d |         95% CI</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> --------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -0.51     | [-0.87, -0.14]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - Estimated using pooled SD.</span>
-<span class="r-in"><span><span class="fu">effectsize</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/effectsize/reference/cohens_d.html" class="external-link">cohens_d</a></span><span class="op">(</span><span class="va">bp_after</span> <span class="op">~</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">df_blood_pressure</span>, pooled_sd <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - Estimated using un-pooled SD.</span>
+<span class="r-in"><span><span class="fu">effectsize</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/effectsize/reference/cohens_d.html" class="external-link">cohens_d</a></span><span class="op">(</span><span class="va">bp_after</span> <span class="op">~</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">df_blood_pressure</span>, pooled_sd <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Cohen's d |         95% CI</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> --------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -0.61     | [-0.98, -0.24]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - Estimated using pooled SD.</span>
-<span class="r-in"><span><span class="fu">effectsize</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/effectsize/reference/cohens_d.html" class="external-link">hedges_g</a></span><span class="op">(</span><span class="va">bp_before</span> <span class="op">~</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">df_blood_pressure</span>, pooled_sd <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - Estimated using un-pooled SD.</span>
+<span class="r-in"><span><span class="fu">effectsize</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/effectsize/reference/cohens_d.html" class="external-link">hedges_g</a></span><span class="op">(</span><span class="va">bp_before</span> <span class="op">~</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">df_blood_pressure</span>, pooled_sd <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Hedges' g |         95% CI</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> --------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -0.51     | [-0.87, -0.14]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - Estimated using pooled SD.</span>
-<span class="r-in"><span><span class="fu">effectsize</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/effectsize/reference/cohens_d.html" class="external-link">hedges_g</a></span><span class="op">(</span><span class="va">bp_after</span> <span class="op">~</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">df_blood_pressure</span>, pooled_sd <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - Estimated using un-pooled SD.</span>
+<span class="r-in"><span><span class="fu">effectsize</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/effectsize/reference/cohens_d.html" class="external-link">hedges_g</a></span><span class="op">(</span><span class="va">bp_after</span> <span class="op">~</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">df_blood_pressure</span>, pooled_sd <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Hedges' g |         95% CI</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> --------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -0.61     | [-0.97, -0.24]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - Estimated using pooled SD.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - Estimated using un-pooled SD.</span>
 <span class="r-in"><span><span class="fu">report_ttests</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  df <span class="op">=</span> <span class="va">df_blood_pressure</span>,</span></span>
 <span class="r-in"><span>  dv <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="st">"bp_before"</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">df_blood_pressure</span><span class="op">)</span><span class="op">)</span>,</span></span>

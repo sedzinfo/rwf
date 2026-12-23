@@ -79,7 +79,7 @@
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>The input may be in one of four forms:<br>
+<dd><p>the input, in one of four forms:<br>
 a) a data frame or matrix of dichotomous data (e.g., the lsat6 from the bock data set) or discrete numerical (i.e., not too many levels, e.g., the big 5 data set, bfi) for polychoric, or continuous for the case of biserial and polyserial<br>
 b) a 2 x 2 table of cell counts or cell frequencies (for tetrachoric) or an n x m table of cell counts (for both tetrachoric and polychoric)<br>
 c) a vector with elements corresponding to the four cell frequencies (for tetrachoric)<br>
@@ -107,7 +107,7 @@ d) a vector with elements of the two marginal frequencies (row and column) and t
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>arguments passed to psych::polychoric</p></dd>
+<dd><p>arguments passed to the psych function that <code>type</code> selects: <code><a href="https://rdrr.io/pkg/psych/man/tetrachor.html" class="external-link">psych::tetrachoric()</a></code>, <code><a href="https://rdrr.io/pkg/psych/man/tetrachor.html" class="external-link">psych::polychoric()</a></code>, <code><a href="https://rdrr.io/pkg/psych/man/tetrachor.html" class="external-link">psych::polyserial()</a></code> or <code><a href="https://rdrr.io/pkg/psych/man/tetrachor.html" class="external-link">psych::biserial()</a></code></p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -117,7 +117,8 @@ d) a vector with elements of the two marginal frequencies (row and column) and t
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">report_choric_serial</span><span class="op">(</span><span class="fu"><a href="generate_data.html">generate_data</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">1</span>, type <span class="op">=</span> <span class="st">"uniform"</span><span class="op">)</span>,</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">report_choric_serial</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  x <span class="op">=</span> <span class="fu"><a href="generate_data.html">generate_data</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">1</span>, type <span class="op">=</span> <span class="st">"uniform"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  type <span class="op">=</span> <span class="st">"tetrachoric"</span>, file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"tetrachoric"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> For i = 4 j = 3  A cell entry of 0 was replaced with correct =  0.5.  Check your data!</span>
@@ -136,7 +137,8 @@ d) a vector with elements of the two marginal frequencies (row and column) and t
 <span class="r-out co"><span class="r-pr">#&gt;</span>  with tau of </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    X1    X2    X3    X4    X5 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.00  0.00 -0.25  0.25 -0.52 </span>
-<span class="r-in"><span><span class="fu">report_choric_serial</span><span class="op">(</span><span class="fu"><a href="generate_data.html">generate_data</a></span><span class="op">(</span>nrows <span class="op">=</span> <span class="fl">100</span>, min <span class="op">=</span> <span class="fl">1</span>, max <span class="op">=</span> <span class="fl">5</span>, type <span class="op">=</span> <span class="st">"uniform"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span><span class="fu">report_choric_serial</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  x <span class="op">=</span> <span class="fu"><a href="generate_data.html">generate_data</a></span><span class="op">(</span>nrows <span class="op">=</span> <span class="fl">100</span>, min <span class="op">=</span> <span class="fl">1</span>, max <span class="op">=</span> <span class="fl">5</span>, type <span class="op">=</span> <span class="st">"uniform"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  type <span class="op">=</span> <span class="st">"polychoric"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="report_choric_serial-2.png" alt="" width="700" height="433"></span>

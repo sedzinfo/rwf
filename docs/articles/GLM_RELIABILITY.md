@@ -189,7 +189,11 @@ with the same trait items repeated under each method.
 
 [`plot_mtmm`](https://sedzinfo.github.io/rwf/reference/plot_mtmm.md)`(``df ``=`` ``model_data``, key ``=`` ``key_mtmm``, method ``=`` ``"method"``, subject ``=`` ``"id"``)`
 
-![](GLM_RELIABILITY_files/figure-html/mtmm_plot-1.png)
+![MTMM matrix of three traits under three methods, in one triangle of
+blocks: the reliabilities are about .75, the validities between methods
+are 1 because the methods are copies of the same data, and the
+correlations between different traits are near
+0.](GLM_RELIABILITY_files/figure-html/mtmm_plot-1.png)
 
 Here, the same three latent traits were simply duplicated across three
 “methods” (`m1`–`m3` are actually identical copies of the same data), so
@@ -233,7 +237,10 @@ coefficients.
 
 `result_vc``$``plot`
 
-![](GLM_RELIABILITY_files/figure-html/variance_components-1.png)
+![Bar chart of the percentage of variance of each component: person 34%,
+time by person 26%, time 16%, residuals 9%, person by item 6%, item 5%
+and time by item
+2%.](GLM_RELIABILITY_files/figure-html/variance_components-1.png)
 
 `compute_shrout` then converts these variance components into the five
 reliability coefficients of the formulas above, with m = 3 items and k =

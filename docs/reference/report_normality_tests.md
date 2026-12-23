@@ -53,7 +53,7 @@ report_normality_tests(df = df)
 #> [1] "##################################################"
 #> [1] "NORMALITY TESTS"
 #> [1] "##################################################"
-#> [1] ""
+#> [1] "Significant values indicate deviation from normality,p values depend on sample size"
 #> [1] "#########################"
 #>    variable  n statistic df            p                                         method alternative n.classes
 #> 1       mpg 22   0.94351 NA 0.2336273805                    Shapiro-Wilk normality test          NA        NA
@@ -85,12 +85,11 @@ report_normality_tests(df = df)
 #> 12                                                      Jarque-Bera Composite null hypothesis: any normal distribution
 #> 13       Lilliefors (Kolmogorov-Smirnov with estimated mean and SD) Composite null hypothesis: any normal distribution
 #> 14 Pearson X2 Tests weaker null hypothesis: any distribution with the same probabilities for the given class intervals
-#> NULL
 report_normality_tests(df = vector, file = file)
 #> [1] "##################################################"
 #> [1] "NORMALITY TESTS"
 #> [1] "##################################################"
-#> [1] ""
+#> [1] "Significant values indicate deviation from normality,p values depend on sample size"
 #> [1] "#########################"
 #>   variable  n statistic df      p                                         method alternative n.classes
 #> 1       df 40   0.97618 NA 0.5503                    Shapiro-Wilk normality test          NA        NA
@@ -108,5 +107,4 @@ report_normality_tests(df = vector, file = file)
 #> 5                                                      Jarque-Bera Composite null hypothesis: any normal distribution
 #> 6       Lilliefors (Kolmogorov-Smirnov with estimated mean and SD) Composite null hypothesis: any normal distribution
 #> 7 Pearson X2 Tests weaker null hypothesis: any distribution with the same probabilities for the given class intervals
-#> NULL
 ```

@@ -3,7 +3,9 @@
 Reports a model from `glm`: pseudo R squared, the chi-square test of the
 model, coefficients with odds ratios, residual diagnostics and
 classification performance, printed and written to text, PDF and Excel
-files when `file` is given.
+files when `file` is given. It is meant for binomial models with the
+logit link: the odds ratios, the pseudo R squared and the classification
+assume them.
 
 ## Usage
 
@@ -64,13 +66,13 @@ list with
 
 - result_R2_logistic:
 
-  data frame of the Hosmer and Lemeshow, Cox and Snell, and Nagelkerke
-  pseudo R squared
+  data frame of the McFadden (likelihood ratio), Cox and Snell, and
+  Nagelkerke pseudo R squared
 
 - result_X2_logistic:
 
-  chi-square test of the model against the intercept-only model, with
-  df, p value and R squared
+  likelihood-ratio chi-square test of the model against the
+  intercept-only model, with df, p value and McFadden's R squared
 
 - coefficients:
 
@@ -83,8 +85,10 @@ list with
 
 - scores:
 
-  model data with weights, linear predictors, fitted values, residuals,
-  dfbeta, dffits and hat values for each case
+  model data with weights, linear predictors, fitted values, the working
+  residuals (`residuals`), dfbeta (unstandardized), dffits and hat
+  values for each case; `effects` is Q'y from the QR decomposition of
+  the model, not a value of the case
 
 - score_descriptives:
 
@@ -106,22 +110,24 @@ deviation and they can be interpreted as z scores in that:\
 95% of z-scores should lie between -1.96 and +1.96\
 99% of z-scores should lie between -2.58 and +2.58\
 99.9% of z-scores should lie between -3.29 and +3.29\
-(2) Problematic values for dfBeta \>=1\
-dfBeta estimates coefficients if the respective case is removed from the
-dataset\
+(2) dfBeta is the change in each coefficient when the respective case is
+removed from the dataset, in the units of the coefficient.\
+The cut-off of 1 is for the standardized DFBETAS, which the scores do
+not have\
 (3) Problematic values for Hat values (leverage) 2 or 3 times the
-average (k+1)/n\
+average p/n\
 Hat values (leverage) gauge the influence of the observed value of the
 outcome variable over the predicted values\
-The average leverage value is defined as (k+1)/n, k=number of
-predictors, n=number of participants. Leverage values lie between 0 (no
-influence) and 1 (complete influence over prediction)\
+The average leverage value is p/n, p=number of coefficients (the
+intercept included, so factors count once per dummy), n=number of
+participants. Leverage values lie between 0 (no influence) and 1
+(complete influence over prediction)\
 If no cases exert undue influence over the model then all leverage
-values should be close to (k+1)/n\
+values should be close to p/n\
 Hoaglin and Welsch (1978) recommend investigating cases with values
-greater than twice the average (2(k+1)/n)\
+greater than twice the average (2p/n)\
 Stevens (2002) recommends investigating cases with values greater than
-three times the average (3(k+1)/n)\
+three times the average (3p/n)\
 (4) Problematic values for VIFs \> 10\
 ASSUMPTIONS\
 (1) Linearity between continuous predictors and the logit (test whether
@@ -202,15 +208,17 @@ report_logistic(model = modelcategoricalpredictor0)
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000007241                                             
-#> 2       Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000012812                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000007241                                             
+#> 2                                                 Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000012812                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1    0.002289  2 0.9989 0.000007241 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1    0.002289  2 0.9989 0.000007241
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -218,9 +226,9 @@ report_logistic(model = modelcategoricalpredictor0)
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                   variable   n                   mean        sd                  median                  trimmed                    mad       min      max     range    skew kurtosis         se
 #> 1            variable.case 248  0.3346774193548386900 0.4728318  0.00000000000000000000  0.294999999999999984457 0.00000000000000000000  0.000000  1.00000 1.0000000  0.6965  -1.5210 0.03002485
@@ -257,7 +265,6 @@ report_logistic(model = modelcategoricalpredictor0)
 #> [1] "##################################################"
 #>                                                      call
 #> 1 glm(formula=case~education,family=binomial,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -279,14 +286,16 @@ report_logistic(model = modelcategoricalpredictor0)
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000007241                                             
-#> 2       Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000012812                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000007241                                             
+#> 2                                                 Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000012812                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1    0.002289  2 0.9989 0.000007241 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1    0.002289  2 0.9989 0.000007241
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>                              Estimate Std. Error               z value Pr(>|z|) Odds Ratio
@@ -891,15 +900,17 @@ report_logistic(model = modelcategoricalpredictor1)
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000009232                                             
-#> 2       Cox and Snell R^2 0.000002056 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000010298                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000009232                                             
+#> 2                                                 Cox and Snell R^2 0.000002056 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000010298                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1   0.0005098  2 0.9997 0.000009232 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1   0.0005098  2 0.9997 0.000009232
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -907,9 +918,9 @@ report_logistic(model = modelcategoricalpredictor1)
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                   variable   n                      mean       sd                   median                  trimmed                     mad       min     max    range    skew kurtosis         se
 #> 1            variable.case 248  0.3346774193548386899799 0.472832  0.000000000000000000000  0.294999999999999984457 0.000000000000000000000  0.000000 1.00000 1.000000  0.6965   -1.521 0.03002485
@@ -946,7 +957,6 @@ report_logistic(model = modelcategoricalpredictor1)
 #> [1] "##################################################"
 #>                                                      call
 #> 1 glm(formula=case~education,family=gaussian,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -970,14 +980,16 @@ report_logistic(model = modelcategoricalpredictor1)
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000009232                                             
-#> 2       Cox and Snell R^2 0.000002056 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000010298                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000009232                                             
+#> 2                                                 Cox and Snell R^2 0.000002056 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000010298                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1   0.0005098  2 0.9997 0.000009232 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1   0.0005098  2 0.9997 0.000009232
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>                               Estimate Std. Error               t value Pr(>|t|) Odds Ratio
@@ -1584,15 +1596,17 @@ report_logistic(model = modelcategoricalpredictor4)
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000008382                                             
-#> 2       Cox and Snell R^2 0.000006141 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000011824                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000008382                                             
+#> 2                                                 Cox and Snell R^2 0.000006141 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000011824                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1    0.001523  2 0.9992 0.000008382 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1    0.001523  2 0.9992 0.000008382
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -1600,9 +1614,9 @@ report_logistic(model = modelcategoricalpredictor4)
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                   variable   n                mean       sd                  median                  trimmed                    mad       min      max     range    skew kurtosis         se
 #> 1            variable.case 248  0.3346774193548387 0.472832  0.00000000000000000000  0.294999999999999984457 0.00000000000000000000  0.000000  1.00000  1.000000  0.6965   -1.521 0.03002485
@@ -1639,7 +1653,6 @@ report_logistic(model = modelcategoricalpredictor4)
 #> [1] "##################################################"
 #>                                                     call
 #> 1 glm(formula=case~education,family=poisson,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -1663,14 +1676,16 @@ report_logistic(model = modelcategoricalpredictor4)
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000008382                                             
-#> 2       Cox and Snell R^2 0.000006141 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000011824                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000008382                                             
+#> 2                                                 Cox and Snell R^2 0.000006141 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000011824                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1    0.001523  2 0.9992 0.000008382 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1    0.001523  2 0.9992 0.000008382
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>                              Estimate Std. Error              z value Pr(>|z|) Odds Ratio
@@ -2275,15 +2290,17 @@ report_logistic(model = modelcategoricalpredictor5)
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000009232                                             
-#> 2       Cox and Snell R^2 0.000002056 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000010298                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000009232                                             
+#> 2                                                 Cox and Snell R^2 0.000002056 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000010298                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1   0.0005098  2 0.9997 0.000009232 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1   0.0005098  2 0.9997 0.000009232
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -2291,9 +2308,9 @@ report_logistic(model = modelcategoricalpredictor5)
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                   variable   n                      mean       sd                   median                  trimmed                     mad       min     max    range    skew kurtosis         se
 #> 1            variable.case 248  0.3346774193548386899799 0.472832  0.000000000000000000000  0.294999999999999984457 0.000000000000000000000  0.000000 1.00000 1.000000  0.6965   -1.521 0.03002485
@@ -2330,7 +2347,6 @@ report_logistic(model = modelcategoricalpredictor5)
 #> [1] "##################################################"
 #>                                                   call
 #> 1 glm(formula=case~education,family=quasi,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -2354,14 +2370,16 @@ report_logistic(model = modelcategoricalpredictor5)
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000009232                                             
-#> 2       Cox and Snell R^2 0.000002056 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000010298                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000009232                                             
+#> 2                                                 Cox and Snell R^2 0.000002056 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000010298                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1   0.0005098  2 0.9997 0.000009232 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1   0.0005098  2 0.9997 0.000009232
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>                               Estimate Std. Error               t value Pr(>|t|) Odds Ratio
@@ -2964,15 +2982,17 @@ report_logistic(model = modelcategoricalpredictor6)
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000007241                                             
-#> 2       Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000012812                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000007241                                             
+#> 2                                                 Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000012812                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1    0.002289  2 0.9989 0.000007241 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1    0.002289  2 0.9989 0.000007241
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -2980,9 +3000,9 @@ report_logistic(model = modelcategoricalpredictor6)
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                   variable   n                   mean        sd                  median                  trimmed                    mad       min      max     range    skew kurtosis         se
 #> 1            variable.case 248  0.3346774193548386900 0.4728318  0.00000000000000000000  0.294999999999999984457 0.00000000000000000000  0.000000  1.00000 1.0000000  0.6965  -1.5210 0.03002485
@@ -3019,7 +3039,6 @@ report_logistic(model = modelcategoricalpredictor6)
 #> [1] "##################################################"
 #>                                                           call
 #> 1 glm(formula=case~education,family=quasibinomial,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -3041,14 +3060,16 @@ report_logistic(model = modelcategoricalpredictor6)
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000007241                                             
-#> 2       Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000012812                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000007241                                             
+#> 2                                                 Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000012812                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1    0.002289  2 0.9989 0.000007241 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1    0.002289  2 0.9989 0.000007241
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>                              Estimate Std. Error               t value Pr(>|t|) Odds Ratio
@@ -3653,15 +3674,17 @@ report_logistic(model = modelcategoricalpredictor7)
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000008382                                             
-#> 2       Cox and Snell R^2 0.000006141 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000011824                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000008382                                             
+#> 2                                                 Cox and Snell R^2 0.000006141 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000011824                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1    0.001523  2 0.9992 0.000008382 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1    0.001523  2 0.9992 0.000008382
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -3669,9 +3692,9 @@ report_logistic(model = modelcategoricalpredictor7)
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                   variable   n                mean       sd                  median                  trimmed                    mad       min      max     range    skew kurtosis         se
 #> 1            variable.case 248  0.3346774193548387 0.472832  0.00000000000000000000  0.294999999999999984457 0.00000000000000000000  0.000000  1.00000  1.000000  0.6965   -1.521 0.03002485
@@ -3708,7 +3731,6 @@ report_logistic(model = modelcategoricalpredictor7)
 #> [1] "##################################################"
 #>                                                          call
 #> 1 glm(formula=case~education,family=quasipoisson,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -3732,14 +3754,16 @@ report_logistic(model = modelcategoricalpredictor7)
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000008382                                             
-#> 2       Cox and Snell R^2 0.000006141 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000011824                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000008382                                             
+#> 2                                                 Cox and Snell R^2 0.000006141 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000011824                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1    0.001523  2 0.9992 0.000008382 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1    0.001523  2 0.9992 0.000008382
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>                              Estimate Std. Error              t value Pr(>|t|) Odds Ratio
@@ -4343,15 +4367,17 @@ report_logistic(model = modelcontinuouspredictor0)
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test  Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.00001148                                             
-#> 2       Cox and Snell R^2 0.00001464 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.00002031                                             
+#>                                                                Test  Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.00001148                                             
+#> 2                                                 Cox and Snell R^2 0.00001464 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.00002031                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df     p         R2                                                                                  Note
-#> 1     0.00363  1 0.952 0.00001148 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df     p         R2
+#> 1     0.00363  1 0.952 0.00001148
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -4359,9 +4385,9 @@ report_logistic(model = modelcontinuouspredictor0)
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                  variable   n              mean         sd       median       trimmed        mad        min        max     range      skew kurtosis         se       IQR       Q0.1      Q0.25
 #> 1           variable.case 248  0.33467741935484  0.4728318  0.000000000  0.2950000000  0.0000000  0.0000000  1.0000000  1.000000  0.696467  -1.5210 0.03002485  1.000000  0.0000000  0.0000000
@@ -4398,7 +4424,6 @@ report_logistic(model = modelcontinuouspredictor0)
 #> [1] "##################################################"
 #>                                                    call
 #> 1 glm(formula=case~stratum,family=binomial,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -4421,14 +4446,16 @@ report_logistic(model = modelcontinuouspredictor0)
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test  Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.00001148                                             
-#> 2       Cox and Snell R^2 0.00001464 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.00002031                                             
+#>                                                                Test  Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.00001148                                             
+#> 2                                                 Cox and Snell R^2 0.00001464 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.00002031                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df     p         R2                                                                                  Note
-#> 1     0.00363  1 0.952 0.00001148 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df     p         R2
+#> 1     0.00363  1 0.952 0.00001148
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>              Estimate Std. Error  z value Pr(>|z|) Odds Ratio
@@ -4783,15 +4810,17 @@ report_logistic(model = modeltwopredictors0)
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test  Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.00001247                                             
-#> 2       Cox and Snell R^2 0.00001589 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.00002206                                             
+#>                                                                Test  Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.00001247                                             
+#> 2                                                 Cox and Snell R^2 0.00001589 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.00002206                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df      p         R2                                                                                  Note
-#> 1    0.003942  3 0.9999 0.00001247 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p         R2
+#> 1    0.003942  3 0.9999 0.00001247
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -4801,9 +4830,9 @@ report_logistic(model = modeltwopredictors0)
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                   variable   n            mean         sd       median       trimmed        mad       min       max     range      skew kurtosis         se       IQR       Q0.1      Q0.25
 #> 1            variable.case 248  0.334677419355  0.4728318  0.000000000  0.2950000000  0.0000000  0.000000  1.000000  1.000000  0.696467  -1.5210 0.03002485  1.000000  0.0000000  0.0000000
@@ -4844,7 +4873,6 @@ report_logistic(model = modeltwopredictors0)
 #> [1] "##################################################"
 #>                                                               call
 #> 1 glm(formula=case~education+stratum,family=binomial,,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -4868,14 +4896,16 @@ report_logistic(model = modeltwopredictors0)
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test  Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.00001247                                             
-#> 2       Cox and Snell R^2 0.00001589 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.00002206                                             
+#>                                                                Test  Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.00001247                                             
+#> 2                                                 Cox and Snell R^2 0.00001589 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.00002206                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df      p         R2                                                                                  Note
-#> 1    0.003942  3 0.9999 0.00001247 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p         R2
+#> 1    0.003942  3 0.9999 0.00001247
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>                    Estimate Std. Error  z value Pr(>|z|) Odds Ratio
@@ -5491,15 +5521,17 @@ report_logistic(
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000007241                                             
-#> 2       Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000012812                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000007241                                             
+#> 2                                                 Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000012812                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1    0.002289  2 0.9989 0.000007241 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1    0.002289  2 0.9989 0.000007241
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -5507,9 +5539,9 @@ report_logistic(
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                   variable   n                   mean        sd                  median                  trimmed                    mad       min      max     range    skew kurtosis         se
 #> 1            variable.case 248  0.3346774193548386900 0.4728318  0.00000000000000000000  0.294999999999999984457 0.00000000000000000000  0.000000  1.00000 1.0000000  0.6965  -1.5210 0.03002485
@@ -5546,7 +5578,6 @@ report_logistic(
 #> [1] "##################################################"
 #>                                                      call
 #> 1 glm(formula=case~education,family=binomial,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -5568,14 +5599,16 @@ report_logistic(
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test   Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.000007241                                             
-#> 2       Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.000012812                                             
+#>                                                                Test   Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.000007241                                             
+#> 2                                                 Cox and Snell R^2 0.000009231 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.000012812                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df      p          R2                                                                                  Note
-#> 1    0.002289  2 0.9989 0.000007241 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p          R2
+#> 1    0.002289  2 0.9989 0.000007241
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>                              Estimate Std. Error               z value Pr(>|z|) Odds Ratio
@@ -6185,15 +6218,17 @@ report_logistic(
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test  Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.00001148                                             
-#> 2       Cox and Snell R^2 0.00001464 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.00002031                                             
+#>                                                                Test  Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.00001148                                             
+#> 2                                                 Cox and Snell R^2 0.00001464 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.00002031                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df     p         R2                                                                                  Note
-#> 1     0.00363  1 0.952 0.00001148 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df     p         R2
+#> 1     0.00363  1 0.952 0.00001148
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -6201,9 +6236,9 @@ report_logistic(
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                  variable   n              mean         sd       median       trimmed        mad        min        max     range      skew kurtosis         se       IQR       Q0.1      Q0.25
 #> 1           variable.case 248  0.33467741935484  0.4728318  0.000000000  0.2950000000  0.0000000  0.0000000  1.0000000  1.000000  0.696467  -1.5210 0.03002485  1.000000  0.0000000  0.0000000
@@ -6240,7 +6275,6 @@ report_logistic(
 #> [1] "##################################################"
 #>                                                    call
 #> 1 glm(formula=case~stratum,family=binomial,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -6263,14 +6297,16 @@ report_logistic(
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test  Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.00001148                                             
-#> 2       Cox and Snell R^2 0.00001464 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.00002031                                             
+#>                                                                Test  Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.00001148                                             
+#> 2                                                 Cox and Snell R^2 0.00001464 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.00002031                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df     p         R2                                                                                  Note
-#> 1     0.00363  1 0.952 0.00001148 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df     p         R2
+#> 1     0.00363  1 0.952 0.00001148
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>              Estimate Std. Error  z value Pr(>|z|) Odds Ratio
@@ -6631,15 +6667,17 @@ report_logistic(
 #> [1] "##################################################"
 #> [1] "Pseudo R^2"
 #> [1] "##################################################"
-#>                      Test  Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.00001247                                             
-#> 2       Cox and Snell R^2 0.00001589 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.00002206                                             
+#>                                                                Test  Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.00001247                                             
+#> 2                                                 Cox and Snell R^2 0.00001589 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.00002206                                             
 #> [1] "##################################################"
 #> [1] "X^2"
 #> [1] "##################################################"
-#>   Chi.Squared df      p         R2                                                                                  Note
-#> 1    0.003942  3 0.9999 0.00001247 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p         R2
+#> 1    0.003942  3 0.9999 0.00001247
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> [1] "##################################################"
 #> [1] "Variance Inflation Factor"
 #> [1] "##################################################"
@@ -6649,9 +6687,9 @@ report_logistic(
 #> [1] "##################################################"
 #> [1] "Outlier Descriptives"
 #> [1] "##################################################"
-#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                            
-#> [2] "Problematic values for dfbeta >= 1"                                                                                                 
-#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average (k+1)/n where k=number of predictors n=number of participants"
+#> [1] "Problematic values for standardized residuals > +- 1.96"                                                                                                                            
+#> [2] "dfbeta: the change in each coefficient when the case is left out, in the units of the coefficient; the cut-off of 1 is for the standardized DFBETAS, which this table does not have"
+#> [3] "Problematic values for Hat values (leverage) 2 or 3 times the average p/n where p=number of coefficients (the intercept included) n=number of participants"                         
 #> [1] "#########################"
 #>                   variable   n            mean         sd       median       trimmed        mad       min       max     range      skew kurtosis         se       IQR       Q0.1      Q0.25
 #> 1            variable.case 248  0.334677419355  0.4728318  0.000000000  0.2950000000  0.0000000  0.000000  1.000000  1.000000  0.696467  -1.5210 0.03002485  1.000000  0.0000000  0.0000000
@@ -6692,7 +6730,6 @@ report_logistic(
 #> [1] "##################################################"
 #>                                                               call
 #> 1 glm(formula=case~education+stratum,family=binomial,,data=infert)
-#> NULL
 #> $model_summary
 #> 
 #> Call:
@@ -6716,14 +6753,16 @@ report_logistic(
 #> 
 #> 
 #> $result_R2_logistic
-#>                      Test  Statistic                                        Notes
-#> 1 Hosmer and Lemeshow R^2 0.00001247                                             
-#> 2       Cox and Snell R^2 0.00001589 Cox and Snell R^2 never reaches maximum of 1
-#> 3          Nagelkerke R^2 0.00002206                                             
+#>                                                                Test  Statistic                                        Notes
+#> 1 McFadden R^2 (likelihood ratio R^2: 1 - deviance / null deviance) 0.00001247                                             
+#> 2                                                 Cox and Snell R^2 0.00001589 Cox and Snell R^2 never reaches maximum of 1
+#> 3                                                    Nagelkerke R^2 0.00002206                                             
 #> 
 #> $result_X2_logistic
-#>   Chi.Squared df      p         R2                                                                                  Note
-#> 1    0.003942  3 0.9999 0.00001247 Significance indicates that the model is better than chance at predicting the outcome
+#>   Chi.Squared df      p         R2
+#> 1    0.003942  3 0.9999 0.00001247
+#>                                                                                                                                                                                               Note
+#> 1 Likelihood-ratio chi-square test of the model against the intercept-only model: significance indicates that the model predicts the outcome better than the intercept alone. R2 is McFadden's R^2
 #> 
 #> $coefficients
 #>                    Estimate Std. Error  z value Pr(>|z|) Odds Ratio

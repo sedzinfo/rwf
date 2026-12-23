@@ -73,7 +73,8 @@ supplied) containing the following columns:
 
 - mad:
 
-  Median absolute deviation.
+  Scaled median absolute deviation, 1.4826 \* median(\|x - median\|);
+  estimates the SD for normal data.
 
 - min:
 

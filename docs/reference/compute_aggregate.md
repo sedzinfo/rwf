@@ -53,7 +53,8 @@ in `df`. The `statistic` column takes the following values:
 
 - mad:
 
-  Median absolute deviation.
+  Scaled median absolute deviation, 1.4826 \* median(\|x - median\|);
+  estimates the SD for normal data.
 
 - trimmed mean:
 

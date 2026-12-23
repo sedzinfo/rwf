@@ -2,7 +2,7 @@
 
 Produces one `ggplot` histogram per numeric column of `df`. Each plot
 caption shows the observation count, mean, SD, and median of the column.
-A progress bar is printed to the console.
+A progress bar is printed to the console when `pb = TRUE`.
 
 ## Usage
 
@@ -46,7 +46,9 @@ plot_histogram(
 - xlims:
 
   Length-2 numeric vector setting the x-axis limits, e.g. `c(0, 50)`.
-  When `NULL` (default) limits are determined automatically.
+  When `NULL` (default) limits are determined automatically. Values
+  outside the limits are dropped from the bars, but the caption still
+  counts them.
 
 - fill:
 

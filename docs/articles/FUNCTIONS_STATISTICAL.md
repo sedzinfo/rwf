@@ -132,7 +132,10 @@ i}f(x_j)\\\Delta x:
 
 `grid`` ``<-`` `[`seq`](https://rdrr.io/r/base/seq.html)`(``-``4``, ``4``, ``0.01``)`` ``density`` ``<-`` `[`compute_standard`](https://sedzinfo.github.io/rwf/reference/compute_standard.md)`(``grid``, mean ``=`` ``0``, sd ``=`` ``1``, type ``=`` ``"normal_density"``)`` ``cumulative`` ``<-`` `[`compute_standard`](https://sedzinfo.github.io/rwf/reference/compute_standard.md)`(``density``, type ``=`` ``"cumulative_density"``)`` `[`par`](https://rdrr.io/r/graphics/par.html)`(``mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``)``)`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``grid``, ``density``, type ``=`` ``"l"``, xlab ``=`` ``"x"``, ylab ``=`` ``"density"``, main ``=`` ``"normal_density"``)`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``grid``, ``cumulative`` ``*`` ``0.01``, type ``=`` ``"l"``, xlab ``=`` ``"x"``, ylab ``=`` ``"cumulative"``, main ``=`` ``"cumulative_density x step"``)`
 
-![](FUNCTIONS_STATISTICAL_files/figure-html/compute_standard_density-1.png)
+![Two line plots over x from -4 to 4: the bell-shaped standard normal
+density, peaking at 0.4 at x = 0, and the S-shaped cumulative curve that
+rises from 0 to
+1.](FUNCTIONS_STATISTICAL_files/figure-html/compute_standard_density-1.png)
 
 ## compute_disattenuation
 

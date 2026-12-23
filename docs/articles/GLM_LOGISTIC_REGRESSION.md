@@ -73,7 +73,9 @@ deviance/Pearson residual scale rather than raw residuals.
 
 `x`` ``<-`` ``-``10``:``10`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``x``, `[`compute_y_logistic`](https://sedzinfo.github.io/rwf/reference/compute_y_logistic.md)`(``intercept ``=`` ``0``, coefficient ``=`` ``1``, x ``=`` ``x``)``, type ``=`` ``"l"``,`` `` xlab ``=`` ``"x"``, ylab ``=`` ``"P(y=1)"``, main ``=`` ``"Logistic function (intercept=0, coefficient=1)"``)`` `[`grid`](https://rdrr.io/r/graphics/grid.html)`(``)`` `[`abline`](https://rdrr.io/r/graphics/abline.html)`(``h ``=`` ``.5``, lty ``=`` ``2``)`
 
-![](GLM_LOGISTIC_REGRESSION_files/figure-html/compute_y_logistic-1.png)
+![S-shaped logistic curve of P(y=1) against x from -10 to 10: it crosses
+the dashed line at 0.5 at x =
+0.](GLM_LOGISTIC_REGRESSION_files/figure-html/compute_y_logistic-1.png)
 
 The curve crosses P=0.5 exactly at
 x=-\text{intercept}/\text{coefficient} (here, x=0); larger `coefficient`
@@ -87,7 +89,11 @@ compare how strongly each predictor separates the two outcome classes.
 
 [`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``df`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` outcome ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``1``, ``10``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``0``, ``10``)``)``,`` `` pd1 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``1``, ``11``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``0``, ``9``)``)``,`` `` pd2 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``1``, ``9``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``0``, ``11``)``)``,`` `` pc1 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``10``, mean ``=`` ``5``)``, `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``10``, mean ``=`` ``10``)``)``,`` `` pc2 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``10``, mean ``=`` ``5``)``, `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``10``, mean ``=`` ``20``)``)`` ``)`` `[`plot_logistic_model`](https://sedzinfo.github.io/rwf/reference/plot_logistic_model.md)`(``df ``=`` ``df``, base_size ``=`` ``15``)`
 
-![](GLM_LOGISTIC_REGRESSION_files/figure-html/plot_logistic_model-1.png)
+![Fitted logistic curves of the outcome against each of the four
+predictors, with the observations as points sized by count: the curves
+of the binary predictors pd1 and pd2 jump between 0 and 1, and those of
+pc1 and pc2 fall steeply from 1 to 0 at about 7.5 and
+12.5.](GLM_LOGISTIC_REGRESSION_files/figure-html/plot_logistic_model-1.png)
 
 `pc2` separates the two outcome groups far more sharply than `pc1`
 (means 5 vs. 20, rather than 5 vs. 10) — its fitted curve accordingly
@@ -99,37 +105,52 @@ predictor once modeled formally.
 `output_compare_model_logistic` runs the likelihood-ratio test described
 above between two fitted `glm` models.
 
-`modelcategoricalpredictor`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``modelcontinuouspredictor`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``age``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``modeltwopredictors`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education`` ``*`` ``age``, data ``=`` ``infert``, family ``=`` ``binomial``)`` `` `[`anova`](https://rdrr.io/r/stats/anova.html)`(``modelcategoricalpredictor``, ``modelcontinuouspredictor``)`
+The models from here on use the built-in `infert` data. They predict
+`case` (1 for the 83 women with infertility, 0 for the 165 controls)
+from their number of earlier spontaneous and induced abortions. In
+`infert`, each case was matched with two controls of the same age,
+parity and education, so these three variables can’t predict `case`, and
+`stratum` only numbers the matched sets. Matched data are best analyzed
+with conditional logistic regression
+([`survival::clogit()`](https://rdrr.io/pkg/survival/man/clogit.html));
+the models here show the functions.
+
+`model_spontaneous`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``spontaneous``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``model_induced`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``induced``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``model_both`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``spontaneous`` ``+`` ``induced``, data ``=`` ``infert``, family ``=`` ``binomial``)`` `` `[`anova`](https://rdrr.io/r/stats/anova.html)`(``model_spontaneous``, ``model_both``, test ``=`` ``"Chisq"``)`
 
     ## Analysis of Deviance Table
     ## 
-    ## Model 1: case ~ education
-    ## Model 2: case ~ age
-    ##   Resid. Df Resid. Dev Df   Deviance Pr(>Chi)
-    ## 1       245     316.17                       
-    ## 2       246     316.17 -1 0.00080113
+    ## Model 1: case ~ spontaneous
+    ## Model 2: case ~ spontaneous + induced
+    ##   Resid. Df Resid. Dev Df Deviance Pr(>Chi)  
+    ## 1       246     283.76                       
+    ## 2       245     279.61  1   4.1497  0.04164 *
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-[`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``modelcategoricalpredictor``, model2 ``=`` ``modeltwopredictors``)`
+[`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``model_spontaneous``, model2 ``=`` ``model_both``)`
 
-    ##          X^2 df         p
-    ## 1 0.01543896  3 0.9994922
+    ##        X^2 df          p
+    ## 1 4.149652  1 0.04164309
 
-[`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``modelcontinuouspredictor``, model2 ``=`` ``modeltwopredictors``)`
+[`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``model_induced``, model2 ``=`` ``model_both``)`
 
-    ##          X^2 df         p
-    ## 1 0.01463783  4 0.9999733
+    ##        X^2 df            p
+    ## 1 36.48675  1 1.537073e-09
 
-[`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``modelcontinuouspredictor``, model2 ``=`` ``modelcategoricalpredictor``)`
+[`output_compare_model_logistic`](https://sedzinfo.github.io/rwf/reference/output_compare_model_logistic.md)`(``model1 ``=`` ``model_induced``, model2 ``=`` ``model_spontaneous``)`
 
-    ##             X^2 df p
-    ## 1 -0.0008011253  1 1
+    ##       X^2 df p
+    ## 1 32.3371  0 0
 
-Note the last comparison: `model1` and `model2` here are **not nested**
-(`education` and `age` are different, non-overlapping predictor sets) —
-the likelihood-ratio test’s \chi^2 approximation is only valid for
-nested models, so a non-nested comparison like this one should not be
-interpreted as a formal significance test, only as a raw deviance
-difference.
+[`anova()`](https://rdrr.io/r/stats/anova.html) gives the same test as
+the first comparison: adding `induced` to `spontaneous` improves the
+model. Note the last comparison: `model1` and `model2` here are **not
+nested** (`induced` and `spontaneous` are different, non-overlapping
+predictor sets) — the likelihood-ratio test’s \chi^2 approximation is
+only valid for nested models, so a non-nested comparison like this one
+should not be interpreted as a formal significance test, only as a raw
+deviance difference. Here both models have the same number of
+parameters, so df is 0 and the p value means nothing.
 
 ## Full Model Report
 
@@ -138,13 +159,36 @@ pipeline: pseudo-R^2, coefficient table, residual/influence diagnostics,
 VIF, and confusion-matrix-based classification performance (with an
 optimal cut-point search).
 
-`model_simple`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``model_two`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education`` ``+`` ``stratum``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``result_simple`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_simple``)`
+The models predict `case` from the number of earlier spontaneous
+abortions, and from the numbers of spontaneous and induced abortions
+together, as in [Comparing Nested Models](#comparing-nested-models).
 
-![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-1.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-2.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-3.png)
+`model_simple`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``spontaneous``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``model_two`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``spontaneous`` ``+`` ``induced``, data ``=`` ``infert``, family ``=`` ``binomial``)`` ``result_simple`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_simple``)`
+
+![Four diagnostic panels for case ~ spontaneous: residuals against
+predicted values, normal Q-Q plot of the standardized deviance
+residuals, scale-location, and standardized Pearson residuals against
+leverage.](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-1.png)![Proportion
+correct against cut point for case ~ spontaneous: the overall rate is
+0.68 up to a cut of about 0.43 and 0.71 above it; vertical lines mark
+the cut points the report picks, from 0.20 to
+0.42.](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-2.png)![Density
+curves of the predicted probabilities of case ~ spontaneous for controls
+(0) and cases (1): they overlap heavily, and the controls gather near
+0.2.](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-3.png)
 
 `result_two`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_two``)`
 
-![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-4.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-5.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-6.png)
+![The same four diagnostic panels for case ~ spontaneous +
+induced.](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-4.png)![Proportion
+correct against cut point for case ~ spontaneous + induced: the overall
+rate rises from 0.55 to about 0.71; vertical lines mark the cut points
+the report picks, about 0.30 to
+0.37.](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-5.png)![Density
+curves of the predicted probabilities of case ~ spontaneous + induced:
+the controls peak near 0.2 and the cases spread further to the right,
+with much
+overlap.](GLM_LOGISTIC_REGRESSION_files/figure-html/report_logistic-6.png)
 
 `result_simple``$``result_X2_logistic`
 
@@ -179,18 +223,37 @@ optimal cut-point search).
   p).
 - **`VIF`**: only populated when the model has more than one predictor —
   flags multicollinearity among predictors (values above 10 are
-  conventionally considered problematic).
+  conventionally considered problematic). Here both are about 1.1: the
+  numbers of spontaneous and induced abortions are only weakly related.
 
 ### Validation on held-out data
 
 `report_logistic` accepts a `validation_data` argument to evaluate
 classification performance on data the model wasn’t fit to, rather than
 on its own training data (which otherwise gives an optimistic,
-resubstitution estimate of accuracy):
+resubstitution estimate of accuracy). Here the model is fitted to a
+random two thirds of `infert` (165 rows) and validated on the other 83
+rows:
 
-`result_validated`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_simple``, validation_data ``=`` ``infert``)`
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``rows`` ``<-`` `[`sample`](https://rdrr.io/r/base/sample.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``infert``)``, size ``=`` ``165``)`` ``infert_train`` ``<-`` ``infert``[``rows``, ``]`` ``infert_validation`` ``<-`` ``infert``[``-``rows``, ``]`` ``model_train`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``spontaneous`` ``+`` ``induced``, data ``=`` ``infert_train``, family ``=`` ``binomial``)`` ``result_validated`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_train``, validation_data ``=`` ``infert_validation``)`
 
-![](GLM_LOGISTIC_REGRESSION_files/figure-html/validation-1.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/validation-2.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/validation-3.png)
+![The four diagnostic panels for case ~ spontaneous + induced, fitted to
+the 165 training
+rows.](GLM_LOGISTIC_REGRESSION_files/figure-html/validation-1.png)![Proportion
+correct against cut point on the 83 held-out rows: the overall rate
+rises from about 0.53 to 0.72; vertical lines mark the cut points the
+report picks, about 0.73 to
+0.78.](GLM_LOGISTIC_REGRESSION_files/figure-html/validation-2.png)![Density
+curves of the predicted probabilities on the 83 held-out rows: the
+controls peak near 0.2 and the cases spread evenly from 0.2 to 0.8, with
+much
+overlap.](GLM_LOGISTIC_REGRESSION_files/figure-html/validation-3.png)
+
+With `validation_data`, the classification plots above (performance at
+each cut-off, and separability) come from the 83 held-out rows, and so
+do the confusion matrices the report prints (hidden here). The
+coefficients, pseudo-R^2 and residual statistics still describe the
+model on its 165 training rows, as `score_descriptives` shows:
 
 `result_validated``$``score_descriptives`
 
@@ -232,13 +295,31 @@ across GLM families beyond binomial — though pseudo-R^2 and the
 confusion-matrix performance metrics are only meaningful for binary
 outcomes:
 
-`model_gaussian`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education``, data ``=`` ``infert``, family ``=`` ``gaussian``)`` ``model_poisson`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``education``, data ``=`` ``infert``, family ``=`` ``poisson``)`` ``result_gaussian`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_gaussian``)`
+`model_gaussian`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``spontaneous``, data ``=`` ``infert``, family ``=`` ``gaussian``)`` ``model_poisson`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``case`` ``~`` ``spontaneous``, data ``=`` ``infert``, family ``=`` ``poisson``)`` ``result_gaussian`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_gaussian``)`
 
-![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-1.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-2.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-3.png)
+![Four diagnostic panels for the gaussian model of case ~ spontaneous:
+residuals against predicted values, normal Q-Q plot, scale-location, and
+standardized Pearson residuals against
+leverage.](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-1.png)![Proportion
+correct against cut point for the gaussian model: the overall rate is
+0.68 up to a cut of about 0.43 and 0.71 above it; vertical lines mark
+the cut points the report
+picks.](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-2.png)![Density
+curves of the fitted values of the gaussian model for controls (0) and
+cases (1): they overlap heavily, and the controls gather near
+0.2.](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-3.png)
 
 `result_poisson`` ``<-`` `[`report_logistic`](https://sedzinfo.github.io/rwf/reference/report_logistic.md)`(``model ``=`` ``model_poisson``)`
 
-![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-4.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-5.png)![](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-6.png)
+![The same four diagnostic panels for the poisson model, whose predicted
+values are on the log scale, from -1.6 to
+-0.4.](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-4.png)![Proportion
+correct against cut point for the poisson model: the same pattern, with
+the step at a cut of about
+0.39.](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-5.png)![Density
+curves of the fitted values of the poisson model for controls and cases:
+they overlap heavily, and the controls gather near
+0.2.](GLM_LOGISTIC_REGRESSION_files/figure-html/other_families-6.png)
 
 `result_gaussian``$``logistic_output`
 

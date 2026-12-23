@@ -65,9 +65,12 @@ dependent-independent variable combination. Returned columns mean:
 
 - p: p-value from t.test.
 
-- CI_l: Lower confidence interval bound for the mean difference.
+- CI_l: Lower bound of the confidence interval of mean1 - mean2 (level 1
+  minus level 2), at conf.level (95% unless given in ...); -Inf when
+  alternative is "less".
 
-- CI_u: Upper confidence interval bound for the mean difference.
+- CI_u: Upper bound of the same interval; Inf when alternative is
+  "greater".
 
 - alternative: Alternative hypothesis used by t.test.
 
@@ -81,9 +84,10 @@ dependent-independent variable combination. Returned columns mean:
 
 - sd2: Standard deviation in level2.
 
-- sd_pooled: Pooled standard deviation, sqrt((sd1^2 + sd2^2) / 2).
+- sd_pooled: Average standard deviation, sqrt((sd1^2 + sd2^2) / 2); the
+  pooled standard deviation only when n1 = n2.
 
-- d: Cohen d effect size, abs(mean2 - mean1) / sd_pooled.
+- d: Cohen's d_av, abs(mean2 - mean1) / sd_pooled.
 
 - r: Effect-size r derived from d using the function formula.
 
@@ -91,8 +95,9 @@ dependent-independent variable combination. Returned columns mean:
 
 - df\[bartlett\]: Degrees of freedom of Bartlett test.
 
-- p\[bartlett\]: p-value of Bartlett test. Small values suggest
-  heteroscedasticity.
+- p\[bartlett\]: p-value of Bartlett test. Small values suggest unequal
+  variances, but the test assumes normal data: with skewed or
+  heavy-tailed data it is often small when the variances are equal.
 
 - bonferroni_p: Bonferroni-adjusted alpha threshold computed for the
   number of tests in the output table.
@@ -241,30 +246,30 @@ report_ttests(
 #> 2      0.1872       0.0125       FALSE
 #> 3      0.3616       0.0125        TRUE
 #> 4      0.6820       0.0125        TRUE
-effectsize::cohens_d(bp_before ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
+effectsize::cohens_d(bp_before ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
 #> Cohen's d |         95% CI
 #> --------------------------
 #> -0.51     | [-0.87, -0.14]
 #> 
-#> - Estimated using pooled SD.
-effectsize::cohens_d(bp_after ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
+#> - Estimated using un-pooled SD.
+effectsize::cohens_d(bp_after ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
 #> Cohen's d |         95% CI
 #> --------------------------
 #> -0.61     | [-0.98, -0.24]
 #> 
-#> - Estimated using pooled SD.
-effectsize::hedges_g(bp_before ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
+#> - Estimated using un-pooled SD.
+effectsize::hedges_g(bp_before ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
 #> Hedges' g |         95% CI
 #> --------------------------
 #> -0.51     | [-0.87, -0.14]
 #> 
-#> - Estimated using pooled SD.
-effectsize::hedges_g(bp_after ~ sex, data = df_blood_pressure, pooled_sd = TRUE)
+#> - Estimated using un-pooled SD.
+effectsize::hedges_g(bp_after ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
 #> Hedges' g |         95% CI
 #> --------------------------
 #> -0.61     | [-0.97, -0.24]
 #> 
-#> - Estimated using pooled SD.
+#> - Estimated using un-pooled SD.
 report_ttests(
   df = df_blood_pressure,
   dv = which("bp_before" == names(df_blood_pressure)),

@@ -1,8 +1,8 @@
 # Decompose datetime objects to dataframe columns
 
 Splits dates and times into columns for the year, month, day, hour,
-minute and second, and with `extended=TRUE` adds the quarter, month
-name, Julian day, weekday and part of the day.
+minute and second, and with `extended = TRUE` adds the quarter, month
+name, day of the year, weekday and part of the day.
 
 ## Usage
 
@@ -13,7 +13,7 @@ decompose_datetime(
   origin = "1970-01-01",
   tz = "GMT",
   extended = FALSE,
-  breaks = c(-1, 5, 13, 16, 20, 23),
+  breaks = c(-1, 5, 11, 13, 17, 23),
   ...
 )
 ```
@@ -30,22 +30,25 @@ decompose_datetime(
 
 - origin:
 
-  Starting date. The default is the unix time origin "1970-01-01"
+  starting date of numeric input; the default is the Unix time origin
+  "1970-01-01"
 
 - tz:
 
-  Timezone
+  time zone in which the parts are given; other date-times are converted
+  to it (default GMT)
 
 - extended:
 
-  if TRUE it will display additional day time categories\
-  WEEKDAY MONTH JULIAN QUARTER DAY_PERIOD
+  if TRUE, adds the columns QUARTER, MONTH, JULIAN, WEEKDAY and
+  DAY_PERIOD
 
 - breaks:
 
-  Numeric vector Breaks define hour of day for classifying into\
-  "Night", "Morning", "Noon", "Afternoon", "Evening".\
-  This argument is used if extended=TRUE
+  six break points, in hours, that bound the parts of the day in
+  DAY_PERIOD (Night, Morning, Noon, Afternoon and Evening), used when
+  `extended = TRUE`; the default gives Night 0-5, Morning 6-11, Noon
+  12-13, Afternoon 14-17 and Evening 18-23
 
 - ...:
 
@@ -55,8 +58,17 @@ decompose_datetime(
 
 data frame with YEAR, MONTH_NUMERIC and DAY_NUMERIC, HOUR, MINUTE and
 SECOND when the input has a time, FULL_DATE and, with a time, FULL_TIME;
-with `extended=TRUE`, QUARTER, MONTH, JULIAN, WEEKDAY and DAY_PERIOD
-come first
+with `extended = TRUE`, QUARTER, MONTH, JULIAN (the day of the year,
+"001" to "366"), WEEKDAY and DAY_PERIOD come first
+
+## Details
+
+With `extended = TRUE`, hour \\h\\ gets part of the day \\k\\ when \\b_k
+\< h \le b\_{k+1}\\, where \\b_1, \ldots, b_6\\ are the `breaks`, as in
+[`cut()`](https://rdrr.io/r/base/cut.html). JULIAN is the day of the
+year, `format(x, "%j")`, not R's
+[`julian()`](https://rdrr.io/r/base/weekday.POSIXt.html), which counts
+days since 1970-01-01.
 
 ## Examples
 
@@ -74,17 +86,17 @@ decompose_datetime(x = d2)
 #>   YEAR MONTH_NUMERIC DAY_NUMERIC HOUR MINUTE SECOND  FULL_DATE FULL_TIME
 #> 1 2026            01          15   14     30     00 2026-01-15     14:30
 decompose_datetime(x = d1, extended = TRUE)
-#>   QUARTER   MONTH     JULIAN  WEEKDAY DAY_PERIOD YEAR MONTH_NUMERIC DAY_NUMERIC  FULL_DATE
-#> 1      Q1 January 20468 days Thursday       <NA> 2026            01          15 2026-01-15
+#>   QUARTER   MONTH JULIAN  WEEKDAY DAY_PERIOD YEAR MONTH_NUMERIC DAY_NUMERIC  FULL_DATE
+#> 1      Q1 January    015 Thursday       <NA> 2026            01          15 2026-01-15
 decompose_datetime(x = d2, extended = TRUE)
-#>   QUARTER   MONTH       JULIAN  WEEKDAY DAY_PERIOD YEAR MONTH_NUMERIC DAY_NUMERIC HOUR MINUTE SECOND  FULL_DATE FULL_TIME
-#> 1      Q1 January 20468.6 days Thursday       Noon 2026            01          15   14     30     00 2026-01-15     14:30
+#>   QUARTER   MONTH JULIAN  WEEKDAY DAY_PERIOD YEAR MONTH_NUMERIC DAY_NUMERIC HOUR MINUTE SECOND  FULL_DATE FULL_TIME
+#> 1      Q1 January    015 Thursday  Afternoon 2026            01          15   14     30     00 2026-01-15     14:30
 decompose_datetime(x = "01/15/1900", format = "%m/%e/%Y")
 #>   YEAR MONTH_NUMERIC DAY_NUMERIC  FULL_DATE
 #> 1 1900            01          15 1900-01-15
 decompose_datetime(x = "01/15/1900", format = "%m/%e/%Y", extended = TRUE)
-#>   QUARTER   MONTH      JULIAN WEEKDAY DAY_PERIOD YEAR MONTH_NUMERIC DAY_NUMERIC  FULL_DATE
-#> 1      Q1 January -25553 days  Monday       <NA> 1900            01          15 1900-01-15
+#>   QUARTER   MONTH JULIAN WEEKDAY DAY_PERIOD YEAR MONTH_NUMERIC DAY_NUMERIC  FULL_DATE
+#> 1      Q1 January    015  Monday       <NA> 1900            01          15 1900-01-15
 decompose_datetime(x = as.Date(as.POSIXct(10000, origin = "1970-01-01")))
 #>   YEAR MONTH_NUMERIC DAY_NUMERIC  FULL_DATE
 #> 1 1970            01          01 1970-01-01

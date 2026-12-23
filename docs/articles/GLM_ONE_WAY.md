@@ -155,7 +155,10 @@ normality and equal variances:
 
 `model`` ``<-`` ``stats``::`[`aov`](https://rdrr.io/r/stats/aov.html)`(``bp_before`` ``~`` ``agegrp``, data ``=`` ``df_blood_pressure``)`` `[`par`](https://rdrr.io/r/graphics/par.html)`(``mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``)``)`` `[`boxplot`](https://rdrr.io/r/graphics/boxplot.html)`(``bp_before`` ``~`` ``agegrp``, data ``=`` ``df_blood_pressure``, xlab ``=`` ``"age group"``, ylab ``=`` ``"blood pressure before"``)`` ``stats``::`[`qqnorm`](https://rdrr.io/r/stats/qqnorm.html)`(``stats``::`[`residuals`](https://rdrr.io/r/stats/residuals.html)`(``model``)``)`` ``stats``::`[`qqline`](https://rdrr.io/r/stats/qqnorm.html)`(``stats``::`[`residuals`](https://rdrr.io/r/stats/residuals.html)`(``model``)``)`
 
-![](GLM_ONE_WAY_files/figure-html/assumptions-1.png)
+![Two panels: boxplots of blood pressure before treatment by age group,
+with medians rising from about 150 to 162, and a normal Q-Q plot of the
+ANOVA residuals that follows the line, with a slight curve at the
+top.](GLM_ONE_WAY_files/figure-html/assumptions-1.png)
 
 `stats``::`[`shapiro.test`](https://rdrr.io/r/stats/shapiro.test.html)`(``stats``::`[`residuals`](https://rdrr.io/r/stats/residuals.html)`(``model``)``)`
 
@@ -301,7 +304,10 @@ power”. Each point below is one simulated study:
 
 [`set.seed`](https://rdrr.io/r/base/Random.html)`(``1``)`` ``studies`` ``<-`` `[`do.call`](https://rdrr.io/r/base/do.call.html)`(``rbind``, `[`lapply`](https://rdrr.io/r/base/lapply.html)`(``1``:``500``, ``function``(``i``)`` ``{`` `` ``sim`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``group ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"a"``, ``"b"``, ``"c"``)``, each ``=`` ``20``)``,`` `` score ``=`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``60``, mean ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``, `[`runif`](https://rdrr.io/r/stats/Uniform.html)`(``1``, ``0``, ``1``)``)``, each ``=`` ``20``)``)``)`` `` `[`compute_one_way_test`](https://sedzinfo.github.io/rwf/reference/compute_one_way_test.md)`(``formula ``=`` ``score`` ``~`` ``group``, df ``=`` ``sim``)``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"p"``, ``"power"``)``]`` ``}``)``)`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``studies``$``p``, ``studies``$``power``, xlab ``=`` ``"p value"``, ylab ``=`` ``"observed power"``, pch ``=`` ``16``, col ``=`` ``"grey40"``)`` `[`abline`](https://rdrr.io/r/graphics/abline.html)`(``v ``=`` ``0.05``, h ``=`` ``0.5``, lty ``=`` ``2``)`
 
-![](GLM_ONE_WAY_files/figure-html/observed_power-1.png)
+![Observed power against p value for 500 simulated studies: the points
+lie on one falling curve, from 1 at p = 0 through about 0.6 at p = 0.05
+to below 0.1 at p = 1, with dashed lines at p = 0.05 and at power
+0.5.](GLM_ONE_WAY_files/figure-html/observed_power-1.png)
 
 Power is useful **before** a study, with an effect size chosen from
 theory or earlier studies rather than from the data. For example, the

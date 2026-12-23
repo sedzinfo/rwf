@@ -134,12 +134,12 @@ extension). When <code>NULL</code> (default) no file is written.</p></dd>
     <dt>(response columns)</dt>
 <dd><p>One column per value in <code>uniqueitems</code>,
       named by the response value, containing the frequency, proportion, or
-      percent of respondents who chose that category.</p></dd>
+      percent of valid responses in that category.</p></dd>
 
     <dt>miss</dt>
-<dd><p>Observations with values outside <code>uniqueitems</code>. For
-      proportions this is the missing rate; for percent it is the missing
-      percentage.</p></dd>
+<dd><p>Missing (<code>NA</code>) or out-of-range values (outside
+      <code>uniqueitems</code>): a count, or a share of all cases for proportion
+      and percent.</p></dd>
 
     <dt>responses</dt>
 <dd><p>Total number of valid (non-missing) responses.</p></dd>

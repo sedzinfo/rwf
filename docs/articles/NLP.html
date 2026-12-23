@@ -161,7 +161,7 @@ documents, and calculate word and character statistics.</p>
 <code class="sourceCode R"><span><span class="va">text1</span><span class="op">&lt;-</span><span class="st">"word_one word_two word_three"</span></span>
 <span><span class="va">text2</span><span class="op">&lt;-</span><span class="st">"word_three word_four word_six"</span></span>
 <span><span class="va">text3</span><span class="op">&lt;-</span><span class="st">"All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet."</span></span>
-<span><span class="va">text4</span><span class="op">&lt;-</span><span class="st">"It uses a dictionary of over 200 Latin words, combined with a handful of #' model sentence structures, to generate Lorem Ipsum which looks reasonable."</span></span>
+<span><span class="va">text4</span><span class="op">&lt;-</span><span class="st">"It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable."</span></span>
 <span><span class="va">text5</span><span class="op">&lt;-</span><span class="st">"The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc."</span></span>
 <span><span class="va">text</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">text1</span>,<span class="va">text2</span>,<span class="va">text3</span>,<span class="va">text4</span>,<span class="va">text5</span><span class="op">)</span></span>
 <span><span class="va">text</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/strsplit.html" class="external-link">strsplit</a></span><span class="op">(</span><span class="va">text</span>,split<span class="op">=</span><span class="st">" "</span><span class="op">)</span><span class="op">)</span></span>
@@ -184,7 +184,7 @@ documents, and calculate word and character statistics.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/compute_text_similarity.html">compute_text_similarity</a></span><span class="op">(</span><span class="va">text1</span>,<span class="va">text4</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   tversky intersect intersect_weight setdiff1 setdiff2 lengtht1 lengtht2</span></span>
-<span><span class="co">## 1       0         0                0        3       23        3       25</span></span></code></pre>
+<span><span class="co">## 1       0         0                0        3       22        3       24</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="text-statistics">Text Statistics<a class="anchor" aria-label="anchor" href="#text-statistics"></a>

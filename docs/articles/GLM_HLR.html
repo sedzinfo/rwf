@@ -13,8 +13,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Hierarchical linear regression">
-<meta name="description" content="Hierarchical linear regression with rwf's report_hlr: add predictors in blocks and see how much more variance each block explains, as the change in R².">
-<meta property="og:description" content="Hierarchical linear regression with rwf's report_hlr: add predictors in blocks and see how much more variance each block explains, as the change in R².">
+<meta name="description" content="Hierarchical linear regression of nested data with rwf's report_hlr: compare multilevel models, from intercept only to random slopes, with likelihood-ratio tests.">
+<meta property="og:description" content="Hierarchical linear regression of nested data with rwf's report_hlr: compare multilevel models, from intercept only to random slopes, with likelihood-ratio tests.">
 <meta property="og:image" content="https://sedzinfo.github.io/rwf/card.png">
 <meta property="og:image:alt" content="rwf: Statistical reporting and visualization for common methods, with the expected score and item information curves of a graded response model">
 </head>
@@ -94,56 +94,132 @@
 <h2 id="description">Description<a class="anchor" aria-label="anchor" href="#description"></a>
 </h2>
 <p>This shows the output of the Hierarchical Linear Regression (HLR)
-function <code>report_hlr</code> from the package rwf. HLR builds
-regression models in sequential steps (blocks), adding predictors at
-each step. This shows how much additional variance each new set of
-predictors explains beyond the earlier ones, measured as the change in
-R² (ΔR²).</p>
+function <code>report_hlr</code> from the package rwf. It is for nested
+data, in which the observations come in groups, such as repeated
+measurements of the same people or students in schools. For each outcome
+it fits a series of nested multilevel models, from an intercept only to
+a random slope for each group, and compares them with likelihood-ratio
+tests. Hierarchical refers to the nesting of the data, not to entering
+predictors in blocks: <code>report_hlr</code> gives no R² or change in
+R².</p>
 <p>Installation instructions for rwf can be found <a href="https://github.com/sedzinfo/rwf" class="external-link">here</a></p>
 <p>The code can be found <a href="https://github.com/sedzinfo/rwf/blob/main/rwf/R/GLM_HLR.R" class="external-link">here</a></p>
 </div>
 <div class="section level2">
-<h2 id="report-hlr">Report HLR<a class="anchor" aria-label="anchor" href="#report-hlr"></a>
+<h2 id="the-models">The models<a class="anchor" aria-label="anchor" href="#the-models"></a>
 </h2>
-<p><code>report_hlr</code> fits a series of hierarchical regression
-models and returns a structured report with model fit statistics (R²,
-adjusted R², F-change, ΔR²), standardized and unstandardized regression
-coefficients, and significance tests at each step.</p>
-<p>The example uses the built-in <code>infert</code> dataset, which
-records infertility after induced and spontaneous abortions. The
-arguments specify:</p>
+<p>For an outcome <span class="math inline">y</span> and a predictor
+<span class="math inline">x</span>, with observation <span class="math inline">i</span> in group <span class="math inline">j</span>, <code>report_hlr</code> fits four models
+by maximum likelihood, the first with <code><a href="https://rdrr.io/pkg/nlme/man/gls.html" class="external-link">nlme::gls()</a></code> and the
+others with <code><a href="https://rdrr.io/pkg/nlme/man/lme.html" class="external-link">nlme::lme()</a></code>:</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Model</th>
+<th>Formula</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>base</code></td>
+<td><span class="math inline">y_{ij}=\beta_0+e_{ij}</span></td>
+</tr>
+<tr class="even">
+<td><code>random_intercept</code></td>
+<td><span class="math inline">y_{ij}=\beta_0+u_{0j}+e_{ij}</span></td>
+</tr>
+<tr class="odd">
+<td><code>random_intercept_predictor</code></td>
+<td><span class="math inline">y_{ij}=\beta_0+\beta_1x_{ij}+u_{0j}+e_{ij}</span></td>
+</tr>
+<tr class="even">
+<td><code>random_intercept_slope</code></td>
+<td><span class="math inline">y_{ij}=\beta_0+\beta_1x_{ij}+u_{0j}+u_{1j}x_{ij}+e_{ij}</span></td>
+</tr>
+</tbody>
+</table>
+<p>The residuals <span class="math inline">e_{ij}</span> are normal with
+variance <span class="math inline">\sigma^2</span>, and the group
+effects <span class="math inline">u_{0j}</span> (the intercept of each
+group) and <span class="math inline">u_{1j}</span> (the slope of each
+group) are normal with mean 0 and variances and a covariance of their
+own. The last model is left out when it can’t be fitted.</p>
+<p><code><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova()</a></code> compares each model with the one above it. With
+<span class="math inline">\ell</span> the log likelihood of a model,
+<span class="math inline">k</span> its number of parameters and <span class="math inline">N</span> the number of observations:</p>
+<p><span class="math display">LR=2\left(\ell_m-\ell_{m-1}\right),\qquad
+df=k_m-k_{m-1},\qquad AIC=-2\ell+2k,\qquad BIC=-2\ell+k\log N</span></p>
+<p>and the p value is <span class="math inline">P\left(\chi^2_{df}\geq
+LR\right)</span>. A small p value means the larger model fits better,
+and so do smaller AIC and BIC. The tests of a random effect
+(<code>random_intercept</code> against <code>base</code>, and
+<code>random_intercept_slope</code> against the model above it) put a
+variance at its lower limit of 0, where the <span class="math inline">\chi^2</span> distribution gives p values that are
+too large, so these tests are conservative (Pinheiro &amp; Bates,
+2000).</p>
+</div>
+<div class="section level2">
+<h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a>
+</h2>
 <ul>
 <li>
-<code>df = infert</code>: the dataset.</li>
+<code>df</code>: the data, one row per observation.</li>
 <li>
-<code>corlist = 8</code>: column index of the continuous
-predictor(s) to include.</li>
+<code>corlist</code>: the column numbers of the outcomes; each
+outcome gets its own models.</li>
 <li>
-<code>factorlist = 1</code>: column index of categorical
-predictor(s) treated as factors.</li>
+<code>predictor</code>: the name of the predictor column.</li>
 <li>
-<code>predictor = "case"</code>: the outcome variable (case/control
-status).</li>
+<code>random_effect</code>: the name of the column that holds the
+groups.</li>
 <li>
-<code>random_effect = "case"</code>: the variable used as a random
-effect in the mixed model comparison.</li>
+<code>factorlist</code>: the column numbers of further columns to
+keep. They are in no model: rows with a missing value in them, in the
+outcome or in the predictor are dropped first. The models find their
+variables only in these columns, so the group column has to be one of
+them, unless it is the predictor.</li>
+<li>
+<code>file</code> and <code>sheet</code>: with <code>file</code>,
+the table is also written to an Excel file, with p values below .05
+marked.</li>
 </ul>
-<p>The ΔR² column in the output tells you whether each block of
-predictors significantly improved model fit — a key quantity when
-building theoretically motivated regression models step by step.</p>
+</div>
+<div class="section level2">
+<h2 id="report-hlr">Report HLR<a class="anchor" aria-label="anchor" href="#report-hlr"></a>
+</h2>
+<p>The built-in <code>ChickWeight</code> data hold the weight in grams
+of 50 chicks, weighed up to 12 times from hatching to day 21: 578
+weighings, nested in chicks. The outcome is <code>weight</code> (column
+1), the predictor is <code>Time</code> in days, and the chicks are the
+groups, so <code>Chick</code> (column 3) is the random effect and is
+given in <code>factorlist</code> too.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/report_hlr.html">report_hlr</a></span><span class="op">(</span>df<span class="op">=</span><span class="va">infert</span>,corlist<span class="op">=</span><span class="fl">8</span>,factorlist<span class="op">=</span><span class="fl">1</span>,predictor<span class="op">=</span><span class="st">"case"</span>,random_effect<span class="op">=</span><span class="st">"case"</span><span class="op">)</span></span>
-<span><span class="va">result</span></span></code></pre></div>
-<pre><code><span><span class="co">##               dv                      model                 fixed       random                                                                                                call Model df      AIC</span></span>
-<span><span class="co">## 1 pooled.stratum                       base    pooled.stratum ~ 1         &lt;NA&gt;                                   nlme::gls(model = formula(fbaseline), data = temp, method = "ML")     1  2 2119.941</span></span>
-<span><span class="co">## 2 pooled.stratum           random_intercept    pooled.stratum ~ 1    ~1 | case lme.formula(fixed = formula(fbaseline), data = temp, random = frandom_intercept,     method = "ML")     2  3 2121.941</span></span>
-<span><span class="co">## 3 pooled.stratum random_intercept_predictor pooled.stratum ~ case    ~1 | case         lme.formula(fixed = fpredictor, data = temp, random = frandom_intercept,     method = "ML")     3  4 2123.936</span></span>
-<span><span class="co">## 4 pooled.stratum     random_intercept_slope pooled.stratum ~ case ~case | case             lme.formula(fixed = fpredictor, data = temp, random = frandom_slope,     method = "ML")     4  6 2127.936</span></span>
-<span><span class="co">##        BIC    logLik   Test      L.Ratio   p.value</span></span>
-<span><span class="co">## 1 2126.968 -1057.971                  NA        NA</span></span>
-<span><span class="co">## 2 2132.482 -1057.971 1 vs 2 3.073201e-07 0.9995577</span></span>
-<span><span class="co">## 3 2137.989 -1057.968 2 vs 3 5.861155e-03 0.9389750</span></span>
-<span><span class="co">## 4 2149.016 -1057.968 3 vs 4 4.050480e-08 1.0000000</span></span></code></pre>
+<code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_hlr.html">report_hlr</a></span><span class="op">(</span></span>
+<span>  df <span class="op">=</span> <span class="va">ChickWeight</span>, corlist <span class="op">=</span> <span class="fl">1</span>, factorlist <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>  predictor <span class="op">=</span> <span class="st">"Time"</span>, random_effect <span class="op">=</span> <span class="st">"Chick"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">result</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span> <span class="op">!=</span> <span class="st">"call"</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">##       dv                      model         fixed        random Model df      AIC      BIC    logLik   Test  L.Ratio       p.value</span></span>
+<span><span class="co">## 1 weight                       base    weight ~ 1          &lt;NA&gt;     1  2 6572.121 6580.840 -3284.061              NA            NA</span></span>
+<span><span class="co">## 2 weight           random_intercept    weight ~ 1    ~1 | Chick     2  3 6554.811 6567.889 -3274.405 1 vs 2  19.3103  1.111052e-05</span></span>
+<span><span class="co">## 3 weight random_intercept_predictor weight ~ Time    ~1 | Chick     3  4 5630.344 5647.782 -2811.172 2 vs 3 926.4667 1.731269e-203</span></span>
+<span><span class="co">## 4 weight     random_intercept_slope weight ~ Time ~Time | Chick     4  6 4841.845 4868.003 -2414.923 3 vs 4 792.4986 8.149253e-173</span></span></code></pre>
+<p>The table has one row per model. It also has a <code>call</code>
+column with the <code>nlme</code> call of each model, left out here to
+fit the page. Each likelihood-ratio test (<code>L.Ratio</code>) compares
+a model with the one above it. All three are significant: the chicks
+differ in weight (<code>random_intercept</code>), weight rises with time
+(<code>random_intercept_predictor</code>), and the chicks grow at
+different rates (<code>random_intercept_slope</code>). AIC and BIC fall
+at every step, so the random slope model fits best.</p>
+</div>
+<div class="section level2">
+<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<p>Pinheiro, J. C., &amp; Bates, D. M. (2000). <em>Mixed-effects models
+in S and S-PLUS</em>. Springer.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

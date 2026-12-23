@@ -23,8 +23,9 @@ excel_generic_format(
 - df:
 
   A data frame or matrix whose structure determines column formatting.
-  Integer columns receive whole-number formatting; non-integer numeric
-  columns receive the format specified by `numFmt`.
+  Numeric columns whose values are all whole numbers (missing values
+  ignored) receive the format `"#0"`; other numeric columns receive the
+  format specified by `numFmt`.
 
 - workbook:
 

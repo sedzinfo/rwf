@@ -147,7 +147,10 @@ similar shape and spread:
 
 [`boxplot`](https://rdrr.io/r/graphics/boxplot.html)`(``bp_before`` ``~`` ``agegrp``, data ``=`` ``df_blood_pressure``, xlab ``=`` ``"age group"``, ylab ``=`` ``"blood pressure before"``)`
 
-![](GLM_KRUSKAL_WALLIS_files/figure-html/assumptions-1.png)
+![Boxplots of blood pressure before treatment by age group: the medians
+rise from about 150 for 30-45 to 154 for 46-59 and 162 for 60+, with
+similar
+spreads.](GLM_KRUSKAL_WALLIS_files/figure-html/assumptions-1.png)
 
 [`table`](https://rdrr.io/r/base/table.html)`(``df_blood_pressure``$``agegrp``)`
 

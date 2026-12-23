@@ -135,10 +135,10 @@ real factor structure; loadings should be near zero.</li>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span><span class="op">&lt;-</span><span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html" class="external-link">fa</a></span><span class="op">(</span><span class="va">mtcars</span>,nfactors<span class="op">=</span><span class="fl">2</span>,rotate<span class="op">=</span><span class="st">"oblimin"</span>,fm<span class="op">=</span><span class="st">"pa"</span>,oblique.scores<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_loadings.html">plot_loadings</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model</span>,matrix_type<span class="op">=</span><span class="st">"structure"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_EFA_files/figure-html/plot_loadings-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/plot_loadings-2.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_EFA_files/figure-html/plot_loadings-1.png" class="r-plt" alt="Heatmap of the correlations of the 11 mtcars variables next to stacked bars of their structure loadings on the two factors, PA1 and PA2." width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/plot_loadings-2.png" class="r-plt" alt="Structure loadings of the mtcars variables in one panel for each factor, colored from purple for negative to green for positive loadings." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_loadings.html">plot_loadings</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model</span>,matrix_type<span class="op">=</span><span class="st">"pattern"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_EFA_files/figure-html/plot_loadings-3.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/plot_loadings-4.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_EFA_files/figure-html/plot_loadings-3.png" class="r-plt" alt="The heatmap of the mtcars correlations next to stacked bars of their pattern loadings on PA1 and PA2." width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/plot_loadings-4.png" class="r-plt" alt="Pattern loadings of the mtcars variables in one panel for each factor, colored from purple for negative to green for positive loadings." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cm</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">.8</span>,<span class="fl">.8</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,</span>
 <span>             <span class="fl">.8</span>,<span class="fl">1</span>,<span class="fl">.8</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,</span>
@@ -150,7 +150,7 @@ real factor structure; loadings should be near zero.</li>
 <span><span class="va">df1</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/generate_correlation_matrix.html">generate_correlation_matrix</a></span><span class="op">(</span><span class="va">cm</span>,nrows<span class="op">=</span><span class="fl">10000</span><span class="op">)</span></span>
 <span><span class="va">model1</span><span class="op">&lt;-</span><span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html" class="external-link">fa</a></span><span class="op">(</span><span class="va">df1</span>,nfactors<span class="op">=</span><span class="fl">2</span>,rotate<span class="op">=</span><span class="st">"oblimin"</span>,fm<span class="op">=</span><span class="st">"pa"</span>,oblique.scores<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_loadings.html">plot_loadings</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model1</span>,matrix_type<span class="op">=</span><span class="st">"pattern"</span>,base_size<span class="op">=</span><span class="fl">10</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_EFA_files/figure-html/plot_loadings-5.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/plot_loadings-6.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_EFA_files/figure-html/plot_loadings-5.png" class="r-plt" alt="Heatmap of simulated correlations with two blocks of 0.8, for X1 to X3 and X4 to X6, next to bars showing that each block loads on its own factor." width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/plot_loadings-6.png" class="r-plt" alt="Pattern loadings in one panel for each factor: X1 to X3 load about 0.9 on one factor, X4 to X6 on the other, and the cross-loadings are near 0." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cm</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,</span>
 <span>             <span class="fl">.1</span>,<span class="fl">1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,</span>
@@ -162,7 +162,7 @@ real factor structure; loadings should be near zero.</li>
 <span><span class="va">df1</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/generate_correlation_matrix.html">generate_correlation_matrix</a></span><span class="op">(</span><span class="va">cm</span>,nrows<span class="op">=</span><span class="fl">10000</span><span class="op">)</span></span>
 <span><span class="va">model2</span><span class="op">&lt;-</span><span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html" class="external-link">fa</a></span><span class="op">(</span><span class="va">df1</span>,nfactors<span class="op">=</span><span class="fl">2</span>,rotate<span class="op">=</span><span class="st">"oblimin"</span>,fm<span class="op">=</span><span class="st">"pa"</span>,oblique.scores<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_loadings.html">plot_loadings</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model2</span>,matrix_type<span class="op">=</span><span class="st">"pattern"</span>,base_size<span class="op">=</span><span class="fl">10</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_EFA_files/figure-html/plot_loadings-7.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/plot_loadings-8.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_EFA_files/figure-html/plot_loadings-7.png" class="r-plt" alt="Heatmap of simulated correlations where only X4 to X6 correlate highly (0.8), next to bars: X4 to X6 load highly on one factor and X1 to X3 weakly on the other." width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/plot_loadings-8.png" class="r-plt" alt="Pattern loadings in one panel for each factor: X4 to X6 load about 0.9 on one factor, X1 to X3 about 0.3 on the other." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cm</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">.01</span>,<span class="fl">.01</span>,<span class="fl">.01</span>,<span class="fl">.01</span>,<span class="fl">.01</span>,</span>
 <span>             <span class="fl">.01</span>,<span class="fl">1</span>,<span class="fl">.01</span>,<span class="fl">.01</span>,<span class="fl">.01</span>,<span class="fl">.01</span>,</span>
@@ -174,7 +174,7 @@ real factor structure; loadings should be near zero.</li>
 <span><span class="va">df1</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/generate_correlation_matrix.html">generate_correlation_matrix</a></span><span class="op">(</span><span class="va">cm</span>,nrows<span class="op">=</span><span class="fl">10000</span><span class="op">)</span></span>
 <span><span class="va">model3</span><span class="op">&lt;-</span><span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html" class="external-link">fa</a></span><span class="op">(</span><span class="va">df1</span>,nfactors<span class="op">=</span><span class="fl">2</span>,rotate<span class="op">=</span><span class="st">"oblimin"</span>,fm<span class="op">=</span><span class="st">"pa"</span>,oblique.scores<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_loadings.html">plot_loadings</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model3</span>,matrix_type<span class="op">=</span><span class="st">"pattern"</span>,base_size<span class="op">=</span><span class="fl">10</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_EFA_files/figure-html/plot_loadings-9.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/plot_loadings-10.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_EFA_files/figure-html/plot_loadings-9.png" class="r-plt" alt="Heatmap of simulated correlations that are all near 0, next to bars of loadings that are all small." width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/plot_loadings-10.png" class="r-plt" alt="Pattern loadings in one panel for each factor: all are near 0, below about 0.25." width="100%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="plot-scree">Plot Scree<a class="anchor" aria-label="anchor" href="#plot-scree"></a>
@@ -184,13 +184,15 @@ explains) in descending order. It is used to decide how many factors to
 retain. The conventional rule is to keep factors whose eigenvalue
 exceeds 1 (Kaiser criterion) or to look for the “elbow” — the point
 where the curve flattens out.</p>
-<p><code>plot_scree</code> plots eigenvalues alongside parallel analysis
-results, which compares observed eigenvalues against those from random
-data of the same size. Factors with eigenvalues above the parallel
-analysis line are unlikely to be noise and should be retained.</p>
+<p><code>plot_scree</code> plots the eigenvalues of the correlation
+matrix with two lines: the top one at 1 (Kaiser criterion) and the
+bottom one at 0.7 (Jolliffe criterion). The note in the corner gives the
+number of eigenvalues above each line, the number of factors each
+criterion suggests. Parallel analysis, which compares the eigenvalues
+with those of random data of the same size, is part of <a href="#report-efa">Report EFA</a>.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_scree.html">plot_scree</a></span><span class="op">(</span>df<span class="op">=</span><span class="va">mtcars</span>,title<span class="op">=</span><span class="st">""</span>,base_size<span class="op">=</span><span class="fl">15</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_EFA_files/figure-html/plot_scree-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_EFA_files/figure-html/plot_scree-1.png" class="r-plt" alt="Scree plot of the 11 eigenvalues of mtcars: 6.6 and 2.6, then a sharp drop to 0.6 and values near 0, with two above both the line at 1 and the line at 0.7." width="100%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="model-loadings">Model Loadings<a class="anchor" aria-label="anchor" href="#model-loadings"></a>
@@ -203,14 +205,20 @@ variables so that items loading on the same factor appear together.</p>
 <p>Three calls demonstrate the options:</p>
 <ul>
 <li>
-<code>cut = NULL</code>: all loadings shown, pattern matrix.</li>
+<code>cut = NULL</code>: pattern matrix, with the cut set to the
+smallest loading that is significant for the sample size (Hair et al.,
+2010). Hair’s table starts at 50 cases, with .75, and
+<code>model_loadings</code> uses .75 for smaller samples too, such as
+the 32 cars of <code>mtcars</code>.</li>
 <li>
 <code>cut = 0.4</code>: only loadings ≥ 0.4 shown, structure matrix
 — a common threshold for “meaningful” loadings in applied research.</li>
 <li>
-<code>cut = 0.4, matrix_type = "all"</code>: both pattern and
-structure matrices side by side, unsorted.</li>
+<code>cut = 0.4, matrix_type = "all"</code>: the pattern matrix and
+below it the structure matrix, unsorted.</li>
 </ul>
+<p>Loadings below the cut are <code>NA</code>, so the table stays
+numeric.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span><span class="op">&lt;-</span><span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html" class="external-link">fa</a></span><span class="op">(</span><span class="va">mtcars</span>,nfactors<span class="op">=</span><span class="fl">2</span>,rotate<span class="op">=</span><span class="st">"oblimin"</span>,fm<span class="op">=</span><span class="st">"pa"</span>,oblique.scores<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/model_loadings.html">model_loadings</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model</span>,cut<span class="op">=</span><span class="cn">NULL</span>,matrix_type<span class="op">=</span><span class="st">"pattern"</span><span class="op">)</span></span></code></pre></div>
@@ -272,11 +280,17 @@ structure matrices side by side, unsorted.</li>
 <p>Residuals in EFA are the differences between the observed correlation
 matrix and the correlation matrix reproduced by the factor model. A
 good-fitting model produces small residuals.</p>
-<p><code>compute_residual_stats</code> returns summary statistics of
-these residuals (mean, RMSR — root mean square of residuals, and the
-proportion of residuals above a given threshold). A low RMSR (typically
-&lt; 0.05) and few large residuals indicate that the factor model
-adequately reproduces the observed correlations.</p>
+<p><code>compute_residual_stats</code> takes the <span class="math inline">m=p(p-1)/2</span> residuals <span class="math inline">r^*_{ij}</span> above the diagonal, for <span class="math inline">p</span> variables, and returns their root mean
+squared residual (RMSR), the number of absolute residuals above 0.05 and
+their proportion; the 0.05 is fixed:</p>
+<p><span class="math display">RMSR=\sqrt{\frac{1}{m}\sum_{i&lt;j}r^{*2}_{ij}},\qquad
+n_{large}=\sum_{i&lt;j}\mathbf{1}\left[\left\lvert
+r^*_{ij}\right\rvert&gt;0.05\right],\qquad
+\text{proportion}=\frac{n_{large}}{m}</span></p>
+<p>A low RMSR (typically &lt; 0.05) and few large residuals indicate
+that the factor model adequately reproduces the observed correlations.
+If more than half of the residuals are above 0.05 (the
+<code>critical</code> column), the model may not fit well.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span><span class="op">&lt;-</span><span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html" class="external-link">fa</a></span><span class="op">(</span><span class="va">mtcars</span>,nfactors<span class="op">=</span><span class="fl">2</span>,rotate<span class="op">=</span><span class="st">"oblimin"</span>,fm<span class="op">=</span><span class="st">"pa"</span>,oblique.scores<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/compute_residual_stats.html">compute_residual_stats</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></code></pre></div>
@@ -288,124 +302,266 @@ adequately reproduces the observed correlations.</p>
 <div class="section level2">
 <h2 id="report-efa">Report EFA<a class="anchor" aria-label="anchor" href="#report-efa"></a>
 </h2>
-<p><code>report_efa</code> bundles all the above steps into a single
-call — it fits the EFA model, extracts loadings, computes residual
-statistics, and produces plots. It returns a structured list suitable
-for inclusion in a report.</p>
-<p>The example uses a simulated dataset with a known two-factor
-structure (the same 6×6 correlation matrix used in the Plot Loadings
-section), so the output should cleanly recover the two factors. The
-computation chunk uses <code>results='hide'</code> to suppress
-intermediate output; the formatted result is printed in the next
-chunk.</p>
+<p><code>report_efa</code> reports a model that <code><a href="https://rdrr.io/pkg/psych/man/fa.html" class="external-link">psych::fa()</a></code>
+or <code><a href="https://rdrr.io/pkg/psych/man/principal.html" class="external-link">psych::principal()</a></code> has fitted: it doesn’t fit one
+itself. It takes the model and the data and brings the steps above
+together with tests of the data, parallel analysis, checks of each item,
+the reliability of each factor and the fit indices. It returns a list of
+tables and plots. With <code>file</code>, it also writes the tables to
+an Excel file, with help comments on every sheet, and the plots to a PDF
+file. The plots are returned in <code>plots</code> and are not
+printed.</p>
+<p>The example fits two factors to simulated data with a known
+two-factor structure (the same 6×6 correlation matrix used in the Plot
+Loadings section), so the report should find the two factors cleanly.
+Parallel analysis uses random data, so <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> makes the
+results repeatable.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">cm</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">.8</span>,<span class="fl">.8</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,</span>
-<span>             <span class="fl">.8</span>,<span class="fl">1</span>,<span class="fl">.8</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,</span>
-<span>             <span class="fl">.8</span>,<span class="fl">.8</span>,<span class="fl">1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,</span>
-<span>             <span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">1</span>,<span class="fl">.8</span>,<span class="fl">.8</span>,</span>
-<span>             <span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.8</span>,<span class="fl">1</span>,<span class="fl">.8</span>,</span>
-<span>             <span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.1</span>,<span class="fl">.8</span>,<span class="fl">.8</span>,<span class="fl">1</span><span class="op">)</span>,</span>
-<span>           ncol<span class="op">=</span><span class="fl">6</span>,nrow<span class="op">=</span><span class="fl">6</span><span class="op">)</span></span>
-<span><span class="va">df1</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/generate_correlation_matrix.html">generate_correlation_matrix</a></span><span class="op">(</span><span class="va">cm</span>,nrows<span class="op">=</span><span class="fl">10000</span><span class="op">)</span></span>
-<span><span class="va">model</span><span class="op">&lt;-</span><span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html" class="external-link">fa</a></span><span class="op">(</span><span class="va">df1</span>,nfactors<span class="op">=</span><span class="fl">2</span>,rotate<span class="op">=</span><span class="st">"oblimin"</span>,fm<span class="op">=</span><span class="st">"pa"</span>,oblique.scores<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">result</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/report_efa.html">report_efa</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model</span>,df<span class="op">=</span><span class="va">df1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_EFA_files/figure-html/report_efa-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/report_efa-2.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/report_efa-3.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/report_efa-4.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/report_efa-5.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/report_efa-6.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/report_efa-7.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/report_efa-8.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/report_efa-9.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/report_efa-10.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_EFA_files/figure-html/report_efa-11.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span></span></code></pre></div>
-<pre><code><span><span class="co">## $correlations</span></span>
-<span><span class="co">##                        type            X1            X2            X3            X4            X5            X6</span></span>
-<span><span class="co">## X1  reproduced correlations  7.980176e-01  7.975985e-01  7.991958e-01  1.118429e-01  1.076295e-01  1.016668e-01</span></span>
-<span><span class="co">## X2  reproduced correlations  7.975985e-01  7.972255e-01  7.987964e-01  1.177913e-01  1.135650e-01  1.076289e-01</span></span>
-<span><span class="co">## X3  reproduced correlations  7.991958e-01  7.987964e-01  8.003848e-01  1.146651e-01  1.104388e-01  1.044776e-01</span></span>
-<span><span class="co">## X4  reproduced correlations  1.118429e-01  1.177913e-01  1.146651e-01  8.026912e-01  8.001231e-01  8.023623e-01</span></span>
-<span><span class="co">## X5  reproduced correlations  1.076295e-01  1.135650e-01  1.104388e-01  8.001231e-01  7.975823e-01  7.998452e-01</span></span>
-<span><span class="co">## X6  reproduced correlations  1.016668e-01  1.076289e-01  1.044776e-01  8.023623e-01  7.998452e-01  8.021647e-01</span></span>
-<span><span class="co">## X11   observed correlations  1.000000e+00  7.976339e-01  7.992422e-01  1.109671e-01  1.089633e-01  1.012123e-01</span></span>
-<span><span class="co">## X21   observed correlations  7.976339e-01  1.000000e+00  7.988371e-01  1.173023e-01  1.119286e-01  1.097475e-01</span></span>
-<span><span class="co">## X31   observed correlations  7.992422e-01  7.988371e-01  1.000000e+00  1.160289e-01  1.107386e-01  1.028172e-01</span></span>
-<span><span class="co">## X41   observed correlations  1.109671e-01  1.173023e-01  1.160289e-01  1.000000e+00  8.001456e-01  8.024353e-01</span></span>
-<span><span class="co">## X51   observed correlations  1.089633e-01  1.119286e-01  1.107386e-01  8.001456e-01  1.000000e+00  7.998712e-01</span></span>
-<span><span class="co">## X61   observed correlations  1.012123e-01  1.097475e-01  1.028172e-01  8.024353e-01  7.998712e-01  1.000000e+00</span></span>
-<span><span class="co">## X12   residual correlations  2.019824e-01  3.537643e-05  4.634404e-05 -8.758042e-04  1.333786e-03 -4.544231e-04</span></span>
-<span><span class="co">## X22   residual correlations  3.537643e-05  2.027745e-01  4.072121e-05 -4.890160e-04 -1.636389e-03  2.118636e-03</span></span>
-<span><span class="co">## X32   residual correlations  4.634404e-05  4.072121e-05  1.996152e-01  1.363727e-03  2.998459e-04 -1.660455e-03</span></span>
-<span><span class="co">## X42   residual correlations -8.758042e-04 -4.890160e-04  1.363727e-03  1.973088e-01  2.244427e-05  7.296284e-05</span></span>
-<span><span class="co">## X52   residual correlations  1.333786e-03 -1.636389e-03  2.998459e-04  2.244427e-05  2.024177e-01  2.595446e-05</span></span>
-<span><span class="co">## X62   residual correlations -4.544231e-04  2.118636e-03 -1.660455e-03  7.296284e-05  2.595446e-05  1.978353e-01</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">12345</span><span class="op">)</span></span>
+<span><span class="va">cm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="fl">1</span>, <span class="fl">.8</span>, <span class="fl">.8</span>, <span class="fl">.1</span>, <span class="fl">.1</span>, <span class="fl">.1</span>,</span>
+<span>    <span class="fl">.8</span>, <span class="fl">1</span>, <span class="fl">.8</span>, <span class="fl">.1</span>, <span class="fl">.1</span>, <span class="fl">.1</span>,</span>
+<span>    <span class="fl">.8</span>, <span class="fl">.8</span>, <span class="fl">1</span>, <span class="fl">.1</span>, <span class="fl">.1</span>, <span class="fl">.1</span>,</span>
+<span>    <span class="fl">.1</span>, <span class="fl">.1</span>, <span class="fl">.1</span>, <span class="fl">1</span>, <span class="fl">.8</span>, <span class="fl">.8</span>,</span>
+<span>    <span class="fl">.1</span>, <span class="fl">.1</span>, <span class="fl">.1</span>, <span class="fl">.8</span>, <span class="fl">1</span>, <span class="fl">.8</span>,</span>
+<span>    <span class="fl">.1</span>, <span class="fl">.1</span>, <span class="fl">.1</span>, <span class="fl">.8</span>, <span class="fl">.8</span>, <span class="fl">1</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="fl">6</span>, nrow <span class="op">=</span> <span class="fl">6</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">df1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/generate_correlation_matrix.html">generate_correlation_matrix</a></span><span class="op">(</span>correlation_matrix <span class="op">=</span> <span class="va">cm</span>, nrows <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span></span>
+<span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html" class="external-link">fa</a></span><span class="op">(</span>r <span class="op">=</span> <span class="va">df1</span>, nfactors <span class="op">=</span> <span class="fl">2</span>, rotate <span class="op">=</span> <span class="st">"oblimin"</span>, fm <span class="op">=</span> <span class="st">"pa"</span>, oblique.scores <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_efa.html">report_efa</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">model</span>, df <span class="op">=</span> <span class="va">df1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##  [1] "correlations"                        "npobs"                               "residual_stats"                      "residual_pairs"                      "determinant_test"                   </span></span>
+<span><span class="co">##  [6] "bartlett_test"                       "kmo_test"                            "fit_index"                           "item_checks"                         "communalities"                      </span></span>
+<span><span class="co">## [11] "eigenvalues"                         "sample_size"                         "reliability"                         "score_adequacy"                      "call"                               </span></span>
+<span><span class="co">## [16] "plots"                               "loadings"                            "factor_correlations"                 "parallel_analysis"                   "instruction_loading_critical_values"</span></span>
+<span><span class="co">## [21] "weights"</span></span></code></pre>
+<div class="section level3">
+<h3 id="are-the-data-fit-for-factor-analysis">Are the data fit for factor analysis?<a class="anchor" aria-label="anchor" href="#are-the-data-fit-for-factor-analysis"></a>
+</h3>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">sample_size</span></span></code></pre></div>
+<pre><code><span><span class="co">##       n complete_cases harmonic_n items factors n_per_item missing_percent mean_communality</span></span>
+<span><span class="co">## 1 10000          10000      10000     6       2   1666.667               0        0.7973412</span></span></code></pre>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">determinant_test</span></span></code></pre></div>
+<pre><code><span><span class="co">##   determinant above_critical</span></span>
+<span><span class="co">## 1  0.01119993           TRUE</span></span></code></pre>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">bartlett_test</span></span></code></pre></div>
+<pre><code><span><span class="co">##   x_squared[bartlett] df[bartlett] p[bartlett]</span></span>
+<span><span class="co">## 1            44901.26           15           0</span></span></code></pre>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">kmo_test</span></span></code></pre></div>
+<pre><code><span><span class="co">##    Overall_MSA       MSA Kaiser_1974</span></span>
+<span><span class="co">## X1   0.7680817 0.7694398    Middling</span></span>
+<span><span class="co">## X2   0.7680817 0.7692829    Middling</span></span>
+<span><span class="co">## X3   0.7680817 0.7653098    Middling</span></span>
+<span><span class="co">## X4   0.7680817 0.7732105    Middling</span></span>
+<span><span class="co">## X5   0.7680817 0.7656733    Middling</span></span>
+<span><span class="co">## X6   0.7680817 0.7656827    Middling</span></span></code></pre>
+<ul>
+<li>
+<strong><code>sample_size</code></strong>: the number of cases, the
+cases per item and the mean communality; the higher the communalities,
+the smaller the sample a solution needs (MacCallum et al., 1999).</li>
+<li>
+<strong><code>determinant_test</code></strong>: the determinant of
+the correlation matrix should be above 0.00001; lower values point to
+multicollinearity.</li>
+<li>
+<strong><code>bartlett_test</code></strong>: Bartlett’s test that
+all correlations are 0; a significant result means there is something to
+factor.</li>
+<li>
+<strong><code>kmo_test</code></strong>: the Kaiser-Meyer-Olkin
+measure of sampling adequacy (MSA), overall and for each item, with
+Kaiser’s (1974) labels, from Unacceptable (below .5) to Marvelous (.9 or
+more).</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="how-many-factors">How many factors?<a class="anchor" aria-label="anchor" href="#how-many-factors"></a>
+</h3>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">eigenvalues</span></span></code></pre></div>
+<pre><code><span><span class="co">##   number  e.values proportion cumulative        values</span></span>
+<span><span class="co">## 1      1 2.8870686 0.48117810  0.4811781  2.6843458697</span></span>
+<span><span class="co">## 2      2 2.3024339 0.38373898  0.8649171  2.0997012992</span></span>
+<span><span class="co">## 3      3 0.2057256 0.03428760  0.8992047  0.0003841490</span></span>
+<span><span class="co">## 4      4 0.2052980 0.03421633  0.9334210  0.0002072667</span></span>
+<span><span class="co">## 5      5 0.2010499 0.03350831  0.9669293 -0.0003306415</span></span>
+<span><span class="co">## 6      6 0.1984241 0.03307069  1.0000000 -0.0007545502</span></span></code></pre>
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">parallel_analysis</span></span></code></pre></div>
+<pre><code><span><span class="co">## $eigenvalues</span></span>
+<span><span class="co">##   number fa_observed    fa_random pc_observed pc_random</span></span>
+<span><span class="co">## 1      1   2.2651406  0.450840728   2.8870686 1.0393716</span></span>
+<span><span class="co">## 2      2   1.6793897  0.027235245   2.3024339 1.0227691</span></span>
+<span><span class="co">## 3      3  -0.4003329  0.017107928   0.2057256 1.0103771</span></span>
+<span><span class="co">## 4      4  -0.4066925  0.005899709   0.2052980 1.0019180</span></span>
+<span><span class="co">## 5      5  -0.4355337 -0.003129356   0.2010499 0.9864319</span></span>
+<span><span class="co">## 6      6  -0.4369059 -0.014734099   0.1984241 0.9751688</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## $npobs</span></span>
-<span><span class="co">##       X1    X2    X3    X4    X5    X6</span></span>
-<span><span class="co">## X1 10000 10000 10000 10000 10000 10000</span></span>
-<span><span class="co">## X2 10000 10000 10000 10000 10000 10000</span></span>
-<span><span class="co">## X3 10000 10000 10000 10000 10000 10000</span></span>
-<span><span class="co">## X4 10000 10000 10000 10000 10000 10000</span></span>
-<span><span class="co">## X5 10000 10000 10000 10000 10000 10000</span></span>
-<span><span class="co">## X6 10000 10000 10000 10000 10000 10000</span></span>
+<span><span class="co">## $factors</span></span>
+<span><span class="co">## [1] 2</span></span>
 <span><span class="co">## </span></span>
-<span><span class="co">## $residual_stats</span></span>
-<span><span class="co">##                       residual_statistics        value critical                              formula</span></span>
-<span><span class="co">## 1              Root Mean Squared Residual 0.0009958705       NA              sqrt(mean(residuals^2))</span></span>
+<span><span class="co">## $components</span></span>
+<span><span class="co">## [1] 2</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## $fm</span></span>
+<span><span class="co">## [1] "pa"</span></span></code></pre>
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">plots</span><span class="op">$</span><span class="va">plot_scree</span></span></code></pre></div>
+<p><img src="GLM_EFA_files/figure-html/report_efa_factors-1.png" class="r-plt" alt="Scree plot of the six eigenvalues of the simulated data: two are above 2 and the other four are near 0.2, below the lines at 1 and 0.7." width="100%" style="display: block; margin: auto;"></p>
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">plots</span><span class="op">$</span><span class="va">plot_parallel_analysis</span></span></code></pre></div>
+<p><img src="GLM_EFA_files/figure-html/report_efa_factors-2.png" class="r-plt" alt="Parallel analysis plot of the eigenvalues of the data and of random data, for factors and components: the first two eigenvalues of the data are above those of random data, the others below." width="100%" style="display: block; margin: auto;"></p>
+<ul>
+<li>
+<strong><code>eigenvalues</code></strong>: the eigenvalues of the
+correlation matrix (<code>e.values</code>), the share of the variance
+each one explains and the cumulative share, and the eigenvalues of the
+model (<code>values</code>).</li>
+<li>
+<strong><code>parallel_analysis</code></strong>: Horn’s (1965)
+parallel analysis keeps the factors and components whose eigenvalue in
+the data is above the 95th percentile of the eigenvalues of random data
+of the same size. Here it suggests 2 factors, as do the Kaiser and
+Jolliffe lines of the scree plot.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="loadings-and-items">Loadings and items<a class="anchor" aria-label="anchor" href="#loadings-and-items"></a>
+</h3>
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">loadings</span></span></code></pre></div>
+<pre><code><span><span class="co">##       Matrix variable       PA2       PA1               type row.names.model.Vaccounted.</span></span>
+<span><span class="co">## 1    Pattern       X5 0.9000000 0.0000000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 2    Pattern       X6 0.9000000 0.0000000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 3    Pattern       X4 0.8900000 0.0000000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 4    Pattern       X1 0.0000000 0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 5    Pattern       X2 0.0000000 0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 6    Pattern       X3 0.0000000 0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 7  Structure       X5 0.9000000 0.1100000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 8  Structure       X6 0.9000000 0.1100000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 9  Structure       X4 0.8900000 0.1100000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 10 Structure       X1 0.1100000 0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 11 Structure       X2 0.1100000 0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 12 Structure       X3 0.1100000 0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
+<span><span class="co">## 13      &lt;NA&gt;     &lt;NA&gt; 2.3937010 2.3903462 variance accounted                 SS loadings</span></span>
+<span><span class="co">## 14      &lt;NA&gt;     &lt;NA&gt; 0.3989502 0.3983910 variance accounted              Proportion Var</span></span>
+<span><span class="co">## 15      &lt;NA&gt;     &lt;NA&gt; 0.3989502 0.7973412 variance accounted              Cumulative Var</span></span>
+<span><span class="co">## 16      &lt;NA&gt;     &lt;NA&gt; 0.5003506 0.4996494 variance accounted        Proportion Explained</span></span>
+<span><span class="co">## 17      &lt;NA&gt;     &lt;NA&gt; 0.5003506 1.0000000 variance accounted       Cumulative Proportion</span></span></code></pre>
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">factor_correlations</span></span></code></pre></div>
+<pre><code><span><span class="co">##           PA2       PA1</span></span>
+<span><span class="co">## PA2 1.0000000 0.1222026</span></span>
+<span><span class="co">## PA1 0.1222026 1.0000000</span></span></code></pre>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">plots</span><span class="op">$</span><span class="va">plot_loadings_pattern</span></span></code></pre></div>
+<p><img src="GLM_EFA_files/figure-html/report_efa_loadings-1.png" class="r-plt" alt="Heatmap of the correlations of the six variables next to bar charts of their pattern loadings: X1 to X3 load about 0.9 on one factor and X4 to X6 about 0.9 on the other." width="100%" style="display: block; margin: auto;"></p>
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">item_checks</span></span></code></pre></div>
+<pre><code><span><span class="co">##    primary_factor primary_loading secondary_factor secondary_loading salient_loadings cross_loading no_salient_loading communality heywood largest_residual largest_residual_with</span></span>
+<span><span class="co">## X1            PA1       0.8914849              PA2     -2.351459e-04                1         FALSE              FALSE   0.7946941   FALSE    -0.0002647011                    X6</span></span>
+<span><span class="co">## X2            PA1       0.8916939              PA2     -2.222655e-03                1         FALSE              FALSE   0.7946386   FALSE     0.0001970933                    X4</span></span>
+<span><span class="co">## X3            PA1       0.8946952              PA2      2.442187e-03                1         FALSE              FALSE   0.8010196   FALSE     0.0003551711                    X6</span></span>
+<span><span class="co">## X4            PA2       0.8892194              PA1      1.151665e-03                1         FALSE              FALSE   0.7909627   FALSE    -0.0002246705                    X3</span></span>
+<span><span class="co">## X5            PA2       0.8952422              PA1     -2.137686e-05                1         FALSE              FALSE   0.8014539   FALSE     0.0002363479                    X1</span></span>
+<span><span class="co">## X6            PA2       0.8952763              PA1     -1.108457e-03                1         FALSE              FALSE   0.8012783   FALSE     0.0003551711                    X3</span></span></code></pre>
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">residual_pairs</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] item_1     item_2     observed   reproduced residual  </span></span>
+<span><span class="co">## &lt;0 rows&gt; (or 0-length row.names)</span></span></code></pre>
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">reliability</span></span></code></pre></div>
+<pre><code><span><span class="co">##   factor items     alpha     omega item_names</span></span>
+<span><span class="co">## 1    PA2     3 0.9221554 0.9221109 X4, X5, X6</span></span>
+<span><span class="co">## 2    PA1     3 0.9216603 0.9216177 X1, X2, X3</span></span></code></pre>
+<ul>
+<li>
+<strong><code>loadings</code></strong>: the pattern and structure
+loadings, and below them the variance each factor accounts for.
+<code>cut</code> (0 by default) leaves smaller loadings empty.</li>
+<li>
+<strong><code>factor_correlations</code></strong>: the correlations
+between the factors of an oblique rotation.</li>
+<li>
+<strong><code>item_checks</code></strong>: for each item, its
+largest (primary) and second largest loading, the number of salient
+loadings, whether it loads on several factors or on none, its
+communality, whether it is a Heywood case (communality of .995 or more)
+and its largest residual correlation. With the default
+<code>cut = 0</code>, a loading is salient when it reaches the critical
+loading for the sample size (Hair et al., 2010).</li>
+<li>
+<strong><code>residual_pairs</code></strong>: the item pairs whose
+residual correlation is above 0.05 in absolute value, none here.</li>
+<li>
+<strong><code>reliability</code></strong>: the standardized alpha
+and the omega of the items assigned to each factor.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="fit-and-factor-scores">Fit and factor scores<a class="anchor" aria-label="anchor" href="#fit-and-factor-scores"></a>
+</h3>
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">residual_stats</span></span></code></pre></div>
+<pre><code><span><span class="co">##                       residual_statistics        value critical                              formula</span></span>
+<span><span class="co">## 1              Root Mean Squared Residual 0.0001644781       NA              sqrt(mean(residuals^2))</span></span>
 <span><span class="co">## 2     Number of absolute residuals &gt; 0.05 0.0000000000       NA                  abs(residuals)&gt;0.05</span></span>
-<span><span class="co">## 3 Proportion of absolute residuals &gt; 0.05 0.0000000000      0.5 numberLargeResiduals/nrow(residuals)</span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## $determinant_test</span></span>
-<span><span class="co">##   determinant above_critical</span></span>
-<span><span class="co">## 1  0.01069189           TRUE</span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## $bartlett_test</span></span>
-<span><span class="co">##   x_squared[bartlett] df[bartlett] p[bartlett]</span></span>
-<span><span class="co">## 1             45365.3           15           0</span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## $kmo_test</span></span>
-<span><span class="co">##    Overall_MSA       MSA Kaiser_1974</span></span>
-<span><span class="co">## X1   0.7696336 0.7695213          NA</span></span>
-<span><span class="co">## X2   0.7696336 0.7706771          NA</span></span>
-<span><span class="co">## X3   0.7696336 0.7681331          NA</span></span>
-<span><span class="co">## X4   0.7696336 0.7691521          NA</span></span>
-<span><span class="co">## X5   0.7696336 0.7722382          NA</span></span>
-<span><span class="co">## X6   0.7696336 0.7680972          NA</span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## $loadings</span></span>
-<span><span class="co">##       Matrix variable       PA1        PA2               type row.names.model.Vaccounted.</span></span>
-<span><span class="co">## 1    Pattern       X4 0.9000000  0.0100000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 2    Pattern       X6 0.9000000 -0.0100000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 3    Pattern       X5 0.8900000  0.0000000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 4    Pattern       X1 0.0000000  0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 5    Pattern       X2 0.0000000  0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 6    Pattern       X3 0.0000000  0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 7  Structure       X4 0.9000000  0.1300000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 8  Structure       X6 0.9000000  0.1200000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 9  Structure       X5 0.8900000  0.1200000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 10 Structure       X1 0.1200000  0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 11 Structure       X2 0.1300000  0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 12 Structure       X3 0.1200000  0.8900000               &lt;NA&gt;                        &lt;NA&gt;</span></span>
-<span><span class="co">## 13      &lt;NA&gt;     &lt;NA&gt; 2.4023922  2.3956739 variance accounted                 SS loadings</span></span>
-<span><span class="co">## 14      &lt;NA&gt;     &lt;NA&gt; 0.4003987  0.3992790 variance accounted              Proportion Var</span></span>
-<span><span class="co">## 15      &lt;NA&gt;     &lt;NA&gt; 0.4003987  0.7996777 variance accounted              Cumulative Var</span></span>
-<span><span class="co">## 16      &lt;NA&gt;     &lt;NA&gt; 0.5007001  0.4992999 variance accounted        Proportion Explained</span></span>
-<span><span class="co">## 17      &lt;NA&gt;     &lt;NA&gt; 0.5007001  1.0000000 variance accounted       Cumulative Proportion</span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## $instruction_loading_critical_values</span></span>
-<span><span class="co">##    sample critical_loading</span></span>
-<span><span class="co">## 1      50             0.75</span></span>
-<span><span class="co">## 2      60             0.70</span></span>
-<span><span class="co">## 3      70             0.65</span></span>
-<span><span class="co">## 4      85             0.60</span></span>
-<span><span class="co">## 5     100             0.55</span></span>
-<span><span class="co">## 6     120             0.50</span></span>
-<span><span class="co">## 7     150             0.45</span></span>
-<span><span class="co">## 8     200             0.40</span></span>
-<span><span class="co">## 9     250             0.35</span></span>
-<span><span class="co">## 10    350             0.30</span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## $weights</span></span>
-<span><span class="co">##            PA1         PA2</span></span>
-<span><span class="co">## X1 -0.04549781  0.34898326</span></span>
-<span><span class="co">## X2 -0.04274961  0.34680476</span></span>
-<span><span class="co">## X3 -0.04495219  0.35329559</span></span>
-<span><span class="co">## X4  0.35269511 -0.04266452</span></span>
-<span><span class="co">## X5  0.34325201 -0.04319775</span></span>
-<span><span class="co">## X6  0.35281669 -0.04714012</span></span></code></pre>
+<span><span class="co">## 3 Proportion of absolute residuals &gt; 0.05 0.0000000000      0.5 numberLargeResiduals/nrow(residuals)</span></span></code></pre>
+<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">fit_index</span></span></code></pre></div>
+<pre><code><span><span class="co">##       n x_squared[model] df[model]  p[model] RMSEA lower upper confidence          RMS         CRMS      TLI CFI       BIC     SABIC     EBIC    ESABIC       fit   fit.off</span></span>
+<span><span class="co">## 1 10000       0.09699726         4 0.9988613     0     0     0        0.9 0.0001644781 0.0003185104 1.000326   1 -36.74436 -24.03295 -36.8373 -24.12589 0.9821367 0.9999999</span></span></code></pre>
+<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">score_adequacy</span></span></code></pre></div>
+<pre><code><span><span class="co">##   factor correlation        r2 minimum_correlation adequate</span></span>
+<span><span class="co">## 1    PA2   0.9587798 0.9192587           0.8385173     TRUE</span></span>
+<span><span class="co">## 2    PA1   0.9584974 0.9187172           0.8374345     TRUE</span></span></code></pre>
+<ul>
+<li>
+<strong><code>residual_stats</code></strong>: the output of
+<code><a href="../reference/compute_residual_stats.html">compute_residual_stats()</a></code>.</li>
+<li>
+<strong><code>fit_index</code></strong>: the model chi-square test,
+RMSEA with its confidence interval, RMS, CRMS, TLI, CFI, BIC and others,
+as <code>psych</code> computes them.</li>
+<li>
+<strong><code>score_adequacy</code></strong>: how well factor scores
+can stand for each factor: the correlation of the scores with the
+factor, its square, and the minimum correlation between two sets of
+scores that fit equally well (Guttman, 1955); a correlation of .90 or
+more is marked adequate.</li>
+</ul>
+<p>The list also holds the observed, reproduced and residual
+correlations (<code>correlations</code>), the number of cases behind
+each correlation (<code>npobs</code>), the communalities, the critical
+loadings for each sample size, the factor score weights and the call
+that fitted the model. The help page of <code>report_efa</code> gives
+the formulas.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<p>Guttman, L. (1955). The determinacy of factor score matrices with
+implications for five other basic problems of common-factor theory.
+<em>British Journal of Statistical Psychology, 8</em>(2), 65–81. <a href="https://doi.org/10.1111/j.2044-8317.1955.tb00321.x" class="external-link uri">https://doi.org/10.1111/j.2044-8317.1955.tb00321.x</a></p>
+<p>Hair, J. F., Black, W. C., Babin, B. J., &amp; Anderson, R. E.
+(2010). <em>Multivariate data analysis</em> (7th ed.). Pearson.</p>
+<p>Horn, J. L. (1965). A rationale and test for the number of factors in
+factor analysis. <em>Psychometrika, 30</em>(2), 179–185. <a href="https://doi.org/10.1007/BF02289447" class="external-link uri">https://doi.org/10.1007/BF02289447</a></p>
+<p>Kaiser, H. F. (1974). An index of factorial simplicity.
+<em>Psychometrika, 39</em>(1), 31–36. <a href="https://doi.org/10.1007/BF02291575" class="external-link uri">https://doi.org/10.1007/BF02291575</a></p>
+<p>MacCallum, R. C., Widaman, K. F., Zhang, S., &amp; Hong, S. (1999).
+Sample size in factor analysis. <em>Psychological Methods, 4</em>(1),
+84–99. <a href="https://doi.org/10.1037/1082-989X.4.1.84" class="external-link uri">https://doi.org/10.1037/1082-989X.4.1.84</a></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

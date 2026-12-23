@@ -60,10 +60,12 @@ A list with
   (EFA fit of Models 1 to 3: RMSEA with its lower and upper limits and
   confidence level, RMS, CFI, TLI); unstandardized and standardized
   (Model 4 loadings); unstandardized_RI, standardized_RI, RI_u and RI_s
-  (Model 5 loadings and random intercept loadings); index_cfa with
-  fit_CFA and fit_CFA_RI (CFA fit of Models 4 and 5: RMSEA with its
-  limits, SRMR, CFI, TLI). A dimension with fewer than 7 items gets
-  extra rows (without a variable) for the EFA fit indices.
+  (Model 5 loadings and random intercept loadings, with RI_u fixed to
+  1); index_cfa with fit_CFA and fit_CFA_RI (CFA fit of Models 4 and 5:
+  RMSEA with the limits of its 90% confidence interval, SRMR, CFI, TLI).
+  The column n numbers the rows within each dimension: it is not a
+  sample size. A dimension with fewer than 7 items gets extra rows
+  (without a variable) for the EFA fit indices.
 
 - cfa_scores:
 

@@ -139,31 +139,31 @@ linear relationships.</li>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/plot_scatterplot.html">plot_scatterplot</a></span><span class="op">(</span>df<span class="op">=</span><span class="va">mtcars</span>,title<span class="op">=</span><span class="st">""</span>,coord_equal<span class="op">=</span><span class="cn">TRUE</span>,base_size<span class="op">=</span><span class="fl">10</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_scatterplot.html">plot_scatterplot</a></span><span class="op">(</span>df<span class="op">=</span><span class="va">mtcars</span><span class="op">[</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,base_size<span class="op">=</span><span class="fl">10</span>,coord_equal<span class="op">=</span><span class="cn">TRUE</span>,all_orders<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-1.png" class="r-plt" alt="Scatterplot of cyl against mpg with a regression line, its confidence band and histograms on the margins, on equal axes from 0 to 35 that squeeze the points into the bottom of the plot: r = -0.85." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_scatterplot.html">plot_scatterplot</a></span><span class="op">(</span>df<span class="op">=</span><span class="va">mtcars</span><span class="op">[</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,base_size<span class="op">=</span><span class="fl">10</span>,coord_equal<span class="op">=</span><span class="cn">FALSE</span>,all_orders<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-2.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-2.png" class="r-plt" alt="The same scatterplot on free axes: cyl falls from 8 to 4 as mpg rises from 10 to 34, r = -0.85." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_scatterplot.html">plot_scatterplot</a></span><span class="op">(</span>df<span class="op">=</span><span class="va">mtcars</span>,base_size<span class="op">=</span><span class="fl">10</span>,coord_equal<span class="op">=</span><span class="cn">TRUE</span>,all_orders<span class="op">=</span><span class="cn">FALSE</span>,</span>
 <span>                 combinations<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mpg"</span>,<span class="st">"mpg"</span>,<span class="st">"mpg"</span><span class="op">)</span>,</span>
 <span>                                         y<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyl"</span>,<span class="st">"hp"</span>,<span class="st">"mpg"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-3.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-4.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-3.png" class="r-plt" alt="Scatterplot of cyl against mpg on equal axes, as in the first plot." width="100%" style="display: block; margin: auto;"><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-4.png" class="r-plt" alt="Scatterplot of hp against mpg on equal axes from 0 to about 335, which squeeze the points into a narrow band on the left: r = -0.78." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_scatterplot.html">plot_scatterplot</a></span><span class="op">(</span>df<span class="op">=</span><span class="va">mtcars</span>,base_size<span class="op">=</span><span class="fl">10</span>,coord_equal<span class="op">=</span><span class="cn">TRUE</span>,all_orders<span class="op">=</span><span class="cn">TRUE</span>,</span>
 <span>                 combinations<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mpg"</span><span class="op">)</span>,y<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyl"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-5.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-5.png" class="r-plt" alt="Scatterplot of cyl against mpg on equal axes, again as in the first plot." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">1000</span><span class="op">)</span></span>
 <span><span class="va">y</span><span class="op">&lt;-</span><span class="va">x</span><span class="op">+</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">x</span>,sd<span class="op">=</span><span class="fl">.1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_scatterplot.html">plot_scatterplot</a></span><span class="op">(</span>df<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="va">x</span>,<span class="va">y</span><span class="op">)</span>,title<span class="op">=</span><span class="st">"Random Simulation"</span>,coord_equal<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-6.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-6.png" class="r-plt" alt="Scatterplot of 1000 simulated y values against x, titled Random Simulation: the points lie tightly along a line rising at 45 degrees, with r close to 1." width="100%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="op">-</span><span class="fl">.999</span>,ncol<span class="op">=</span><span class="fl">2</span>,nrow<span class="op">=</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">correlation_matrix</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="va">correlation_matrix</span><span class="op">)</span><span class="op">&lt;-</span><span class="fl">1</span></span>
 <span><span class="va">df</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/generate_correlation_matrix.html">generate_correlation_matrix</a></span><span class="op">(</span><span class="va">correlation_matrix</span>,nrows<span class="op">=</span><span class="fl">1000</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_scatterplot.html">plot_scatterplot</a></span><span class="op">(</span><span class="va">df</span>,title<span class="op">=</span><span class="st">"Simulation of -.999 Correlation"</span>,coord_equal<span class="op">=</span><span class="cn">TRUE</span>,base_size<span class="op">=</span><span class="fl">10</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-7.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_scatterplot-7.png" class="r-plt" alt="Scatterplot of 1000 simulated values of X2 against X1, titled Simulation of -.999 Correlation: the points lie on a line falling at 45 degrees, r = -0.999." width="100%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="plot-multiplot">Plot Multiplot<a class="anchor" aria-label="anchor" href="#plot-multiplot"></a>
@@ -175,7 +175,7 @@ is useful for quickly scanning all pairwise relationships in a dataset
 side by side.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_multiplot.html">plot_multiplot</a></span><span class="op">(</span>plotlist<span class="op">=</span><span class="va">result</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">12</span><span class="op">]</span>,cols<span class="op">=</span><span class="fl">4</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_multiplot-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/plot_multiplot-1.png" class="r-plt" alt="A grid of the first 12 scatterplots of mtcars in 4 columns, on equal axes: mpg against each of the other ten variables, then disp and hp against cyl." width="100%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="report-regression">Report Regression<a class="anchor" aria-label="anchor" href="#report-regression"></a>
@@ -203,7 +203,7 @@ interaction terms is flagged in the VIF output.</li>
 <code class="sourceCode R"><span><span class="va">regressionmodel</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/formula.html" class="external-link">formula</a></span><span class="op">(</span><span class="va">mpg</span><span class="op">~</span><span class="va">qsec</span><span class="op">)</span>,data<span class="op">=</span><span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="va">multipleregressionmodel</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span><span class="op">~</span><span class="va">qsec</span><span class="op">*</span><span class="va">hp</span><span class="op">*</span><span class="va">wt</span><span class="op">*</span><span class="va">drat</span>,data<span class="op">=</span><span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="va">res</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/report_regression.html">report_regression</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">regressionmodel</span>,plot_diagnostics<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/report_regression-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/report_regression-1.png" class="r-plt" alt="Six diagnostic panels for mpg ~ qsec: residuals against fitted values, normal Q-Q plot, scale-location, Cook's distance by observation, residuals against leverage, and Cook's distance against leverage, with the most extreme cars labeled." width="100%" style="display: block; margin: auto;"></p>
 <pre><code><span><span class="co">## [1] "##################################################"</span></span>
 <span><span class="co">## [1] "Summary"</span></span>
 <span><span class="co">## [1] "##################################################"</span></span>
@@ -229,10 +229,10 @@ interaction terms is flagged in the VIF output.</li>
 <span><span class="co">## [1] "##################################################"</span></span>
 <span><span class="co">## [1] "Coefficients"</span></span>
 <span><span class="co">## [1] "##################################################"</span></span>
-<span><span class="co">## [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                            </span></span>
-<span><span class="co">## [2] "Standardized coefficients (for more than one predictors), indicate the change in outcome as a result of a unit change by a standard deviation of the predictor"</span></span>
-<span><span class="co">## [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                             </span></span>
-<span><span class="co">## [4] "Significance value for t-test"                                                                                                                                 </span></span>
+<span><span class="co">## [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                                                </span></span>
+<span><span class="co">## [2] "Standardized coefficients (for more than one predictor): the change in the outcome, in standard deviations of the outcome, for a change of one standard deviation in the predictor"</span></span>
+<span><span class="co">## [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                                                 </span></span>
+<span><span class="co">## [4] "Significance value for t-test"                                                                                                                                                     </span></span>
 <span><span class="co">## [1] "#########################"</span></span>
 <span><span class="co">##     Row.names standardized  Estimate Std. Error    t value   Pr(&gt;|t|)       2.5 %    97.5 %</span></span>
 <span><span class="co">## 1        qsec     0.418684  1.412125  0.5592101  2.5252133 0.01708199   0.2700654  2.554184</span></span>
@@ -240,9 +240,9 @@ interaction terms is flagged in the VIF output.</li>
 <span><span class="co">## [1] "##################################################"</span></span>
 <span><span class="co">## [1] "ANOVA"</span></span>
 <span><span class="co">## [1] "##################################################"</span></span>
-<span><span class="co">## [1] "ANOVA tests for differences between the baseline model (model with no coefficient) and the predictive model (model with coefficient). A significant F shows that the predictor(s) significantly changes model predictability"</span></span>
-<span><span class="co">## [2] "Significance value for ANOVA"                                                                                                                                                                                                </span></span>
-<span><span class="co">## [3] "Null hypothesis: no variance explained by the predictor"                                                                                                                                                                     </span></span>
+<span><span class="co">## [1] "Sequential (type I) F test of each term: the variance it explains beyond the terms listed before it, so the order of the terms matters. A significant F shows that the term adds to the prediction. The F test of the whole model is in summary(model)"</span></span>
+<span><span class="co">## [2] "Significance value for the F test of the term"                                                                                                                                                                                                         </span></span>
+<span><span class="co">## [3] "Null hypothesis: the term explains no variance beyond the terms before it"                                                                                                                                                                             </span></span>
 <span><span class="co">## [1] "#########################"</span></span>
 <span><span class="co">## Analysis of Variance Table</span></span>
 <span><span class="co">## </span></span>
@@ -268,7 +268,7 @@ interaction terms is flagged in the VIF output.</li>
 <span><span class="co">## [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."</span></span>
 <span><span class="co">## [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          </span></span>
 <span><span class="co">## [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  </span></span>
-<span><span class="co">## [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           </span></span>
+<span><span class="co">## [4] "Significance value for Durbin-Watson Statistic, from 1000 bootstrap samples (car::durbinWatsonTest), so it changes a little from run to run"                                                                                                                                                                                                                                              </span></span>
 <span><span class="co">## [1] "#########################"</span></span>
 <span><span class="co">##        dw.r     dw.dw dw.p dw.alternative</span></span>
 <span><span class="co">## 1 0.5922771 0.8065068    0      two.sided</span></span>
@@ -276,11 +276,10 @@ interaction terms is flagged in the VIF output.</li>
 <span><span class="co">## [1] "CALL"</span></span>
 <span><span class="co">## [1] "##################################################"</span></span>
 <span><span class="co">##                         call</span></span>
-<span><span class="co">## 1 lm(mpg ~ qsec,data=mtcars)</span></span>
-<span><span class="co">## NULL</span></span></code></pre>
+<span><span class="co">## 1 lm(mpg ~ qsec,data=mtcars)</span></span></code></pre>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/report_regression.html">report_regression</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">multipleregressionmodel</span><span class="op">)</span></span></code></pre></div>
-<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/report_regression-2.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p><img src="GLM_LINEAR_REGRESSION_files/figure-html/report_regression-2.png" class="r-plt" alt="The same six diagnostic panels for mpg ~ qsec * hp * wt * drat: one car, the Ford Pantera L, has a Cook's distance near 15, far above all others." width="100%" style="display: block; margin: auto;"></p>
 <pre><code><span><span class="co">## [1] "##################################################"</span></span>
 <span><span class="co">## [1] "Summary"</span></span>
 <span><span class="co">## [1] "##################################################"</span></span>
@@ -318,10 +317,10 @@ interaction terms is flagged in the VIF output.</li>
 <span><span class="co">## [1] "##################################################"</span></span>
 <span><span class="co">## [1] "Coefficients"</span></span>
 <span><span class="co">## [1] "##################################################"</span></span>
-<span><span class="co">## [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                            </span></span>
-<span><span class="co">## [2] "Standardized coefficients (for more than one predictors), indicate the change in outcome as a result of a unit change by a standard deviation of the predictor"</span></span>
-<span><span class="co">## [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                             </span></span>
-<span><span class="co">## [4] "Significance value for t-test"                                                                                                                                 </span></span>
+<span><span class="co">## [1] "Unstandardized coefficients (b's) indicate the change in the outcome resulting from a unit change in the predictor"                                                                </span></span>
+<span><span class="co">## [2] "Standardized coefficients (for more than one predictor): the change in the outcome, in standard deviations of the outcome, for a change of one standard deviation in the predictor"</span></span>
+<span><span class="co">## [3] "t-test checks if coefficients are significantly different from 0. Coefficients of 0 indicate no predictor effects"                                                                 </span></span>
+<span><span class="co">## [4] "Significance value for t-test"                                                                                                                                                     </span></span>
 <span><span class="co">## [1] "#########################"</span></span>
 <span><span class="co">##          Row.names standardized      Estimate   Std. Error   t value  Pr(&gt;|t|)         2.5 %       97.5 %</span></span>
 <span><span class="co">## 1             qsec    -27.17754  -91.66357842 7.294035e+01 -1.256692 0.2269029 -2.462902e+02 6.296306e+01</span></span>
@@ -343,9 +342,9 @@ interaction terms is flagged in the VIF output.</li>
 <span><span class="co">## [1] "##################################################"</span></span>
 <span><span class="co">## [1] "ANOVA"</span></span>
 <span><span class="co">## [1] "##################################################"</span></span>
-<span><span class="co">## [1] "ANOVA tests for differences between the baseline model (model with no coefficient) and the predictive model (model with coefficient). A significant F shows that the predictor(s) significantly changes model predictability"</span></span>
-<span><span class="co">## [2] "Significance value for ANOVA"                                                                                                                                                                                                </span></span>
-<span><span class="co">## [3] "Null hypothesis: no variance explained by the predictor"                                                                                                                                                                     </span></span>
+<span><span class="co">## [1] "Sequential (type I) F test of each term: the variance it explains beyond the terms listed before it, so the order of the terms matters. A significant F shows that the term adds to the prediction. The F test of the whole model is in summary(model)"</span></span>
+<span><span class="co">## [2] "Significance value for the F test of the term"                                                                                                                                                                                                         </span></span>
+<span><span class="co">## [3] "Null hypothesis: the term explains no variance beyond the terms before it"                                                                                                                                                                             </span></span>
 <span><span class="co">## [1] "#########################"</span></span>
 <span><span class="co">## Analysis of Variance Table</span></span>
 <span><span class="co">## </span></span>
@@ -385,7 +384,7 @@ interaction terms is flagged in the VIF output.</li>
 <span><span class="co">## [1] "Test the assumption of independent errors.\nTest values may vary between 0 and 4.\nValues above 3 and below 1 are problematic.\nValues of 2 are ideal indicating uncorrelated residuals.\n                        \nA value greater than 2 indicates a negative correlation between adjacent residuals.\nA value less than 2 indicates a positive correlation between adjacent residuals."</span></span>
 <span><span class="co">## [2] "Autocorrelation"                                                                                                                                                                                                                                                                                                                                                                          </span></span>
 <span><span class="co">## [3] "Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                                                  </span></span>
-<span><span class="co">## [4] "Significance value for Durbin-Watson Statistic"                                                                                                                                                                                                                                                                                                                                           </span></span>
+<span><span class="co">## [4] "Significance value for Durbin-Watson Statistic, from 1000 bootstrap samples (car::durbinWatsonTest), so it changes a little from run to run"                                                                                                                                                                                                                                              </span></span>
 <span><span class="co">## [1] "#########################"</span></span>
 <span><span class="co">##        dw.r    dw.dw  dw.p dw.alternative</span></span>
 <span><span class="co">## 1 -0.190954 2.327011 0.802      two.sided</span></span>
@@ -393,8 +392,7 @@ interaction terms is flagged in the VIF output.</li>
 <span><span class="co">## [1] "CALL"</span></span>
 <span><span class="co">## [1] "##################################################"</span></span>
 <span><span class="co">##                                          call</span></span>
-<span><span class="co">## 1 lm(mpg ~ qsec * hp * wt * drat,data=mtcars)</span></span>
-<span><span class="co">## NULL</span></span></code></pre>
+<span><span class="co">## 1 lm(mpg ~ qsec * hp * wt * drat,data=mtcars)</span></span></code></pre>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span></span></code></pre></div>
 <pre><code><span><span class="co">## $r</span></span>

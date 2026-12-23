@@ -274,7 +274,10 @@ plant, even though the plants differ a lot in their overall level:
 
 [`interaction.plot`](https://rdrr.io/r/stats/interaction.plot.html)`(``df_co2``$``conc``, ``df_co2``$``Plant``, ``df_co2``$``uptake``, legend ``=`` ``FALSE``,`` `` xlab ``=`` ``"CO2 concentration"``, ylab ``=`` ``"uptake"``, col ``=`` ``"grey40"``, lty ``=`` ``1``)`
 
-![](GLM_FRIEDMAN_files/figure-html/data_plot-1.png)
+![Interaction plot of CO2 uptake against CO2 concentration from 95 to
+1000, one gray line for each of the 12 plants: uptake rises steeply up
+to 250 and then levels off, at levels from about 14 to
+45.](GLM_FRIEDMAN_files/figure-html/data_plot-1.png)
 
 ## compute_friedman_test
 

@@ -229,7 +229,10 @@ of comparisons and (optionally) plots the resulting curves via
 
 `gamma`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.556``, ``-``1.253``, ``-``1.729``, ``0.618``, ``0.937``, ``0.295``, ``-``0.672``, ``-``1.127``, ``-``0.446``, ``0.632``, ``1.147``, ``0.498``)`` ``psi`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.172``, ``1.883``, ``2.055``, ``1.869``, ``2.231``, ``2.100``, ``1.762``, ``1.803``, ``1.565``, ``1.892``, ``1.794``, ``1.686``)`` ``lambda`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1.082``, ``1.082``, ``-``1.297``, ``-``1.297``, ``0.802``, ``0.802``, ``1.083``, ``1.083``)`` ``gamma_d1`` ``<-`` ``gamma``[`[`response_dimension`](https://sedzinfo.github.io/rwf/reference/response_dimension.md)`(``1``:``12``, ``3``, `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``)``)``]`` ``psi_d1`` ``<-`` ``psi``[`[`response_dimension`](https://sedzinfo.github.io/rwf/reference/response_dimension.md)`(``1``:``12``, ``3``, `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``)``)``]`` ``eta`` ``<-`` `[`seq`](https://rdrr.io/r/base/seq.html)`(``-``6``, ``6``, by ``=`` ``0.1``)`` ``result_icc`` ``<-`` `[`compute_icc_thurstonian`](https://sedzinfo.github.io/rwf/reference/compute_icc_thurstonian.md)`(``eta ``=`` ``eta``, gamma ``=`` ``gamma_d1``, lambda ``=`` ``lambda``, psi ``=`` ``psi_d1``, plot ``=`` ``TRUE``)`` ``result_icc``$``plot`
 
-![](GLM_IRT_T_files/figure-html/icc-1.png)
+![Item characteristic curves of the eight comparisons over eta from -6
+to 6: six rise from 0 to 1 and two, with negative loadings, fall from 1
+to 0; all cross 0.5 between about -1 and
+1.2.](GLM_IRT_T_files/figure-html/icc-1.png)
 
 Each curve is one comparison’s probability of resolving in the
 “positive” direction as trait level rises — comparisons with steeper
@@ -243,7 +246,10 @@ described below, useful for a single dimension and small enough grids.
 
 `map_prior`` ``<-`` `[`compute_map`](https://sedzinfo.github.io/rwf/reference/compute_map.md)`(``eta ``=`` ``eta``, mean ``=`` ``0``, sd ``=`` ``1``)`` ``response_all_wrong`` ``<-`` `[`rep`](https://rdrr.io/r/base/rep.html)`(``0``, ``8``)`` ``response_all_right`` ``<-`` `[`rep`](https://rdrr.io/r/base/rep.html)`(``1``, ``8``)`` ``response_alternating`` ``<-`` `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``0``)``, ``4``)`` `` ``r1`` ``<-`` `[`compute_ability`](https://sedzinfo.github.io/rwf/reference/compute_ability.md)`(``response_all_wrong``, ``eta``, ``gamma_d1``, ``lambda``, ``psi_d1``, map ``=`` ``map_prior``, plot ``=`` ``FALSE``)`` ``r2`` ``<-`` `[`compute_ability`](https://sedzinfo.github.io/rwf/reference/compute_ability.md)`(``response_all_right``, ``eta``, ``gamma_d1``, ``lambda``, ``psi_d1``, map ``=`` ``map_prior``, plot ``=`` ``FALSE``)`` ``r3`` ``<-`` `[`compute_ability`](https://sedzinfo.github.io/rwf/reference/compute_ability.md)`(``response_alternating``, ``eta``, ``gamma_d1``, ``lambda``, ``psi_d1``, map ``=`` ``map_prior``, plot ``=`` ``TRUE``)`
 
-![](GLM_IRT_T_files/figure-html/compute_ability-1.png)
+![The eight item curves for the alternating response pattern, with the
+likelihood of the pattern (product) and its posterior (map) as peaked
+curves near eta = -0.3; the title gives the ML estimate, -0.3, and the
+MAP estimate, -0.2.](GLM_IRT_T_files/figure-html/compute_ability-1.png)
 
 [`c`](https://rdrr.io/r/base/c.html)`(``all_wrong ``=`` ``r1``$``ability_map``, all_right ``=`` ``r2``$``ability_map``, alternating ``=`` ``r3``$``ability_map``)`
 
