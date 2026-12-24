@@ -1,7 +1,7 @@
 ##########################################################################################
 # SUPPORT VECTOR MACHINE
 ##########################################################################################
-#' @title Report for e1071::svm
+#' @title Report a support vector machine
 #' @description Reports a support vector machine from \code{e1071::svm}: its summary, terms and, for classification, the confusion matrix of its predictions for the validation data, and writes the confusion matrix to an Excel file when \code{file} is given and the model is a classification.
 #' @param model object from e1071::svm
 #' @param validation_data data frame to predict, with the columns of the training data
@@ -10,7 +10,7 @@
 #' @param h height of pdf file
 #' @param base_size base font size
 #' @return list of the model summary (\code{model_summary}), the confusion matrix of the predictions for \code{validation_data} (\code{confusion_matrix}, \code{NULL} for regression) and the model terms (\code{terms})
-#' @importFrom stringr str_replace_all fixed
+#' @importFrom stats formula predict
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords ML
 #' @export
@@ -19,12 +19,14 @@
 #' boston_formula <- as.formula(paste("medv ~", paste(names(MASS::Boston)[1:13], collapse = " + ")))
 #' train_test_classification <- rwf::k_fold(df = infert, model_formula = infert_formula)
 #' train_test_regression <- rwf::k_fold(df = MASS::Boston, model_formula = boston_formula)
-#' svm_tune_classification <- e1071::tune(e1071::svm,
-#'   infert_formula,
+#' svm_tune_classification <- e1071::tune(
+#'   METHOD = e1071::svm,
+#'   train.x = infert_formula,
 #'   data = train_test_classification$f$train$f1,
 #'   ranges = list(cost = c(seq(0.01, 1, 0.01), 1:100))
 #' )
-#' svm_classification <- e1071::svm(infert_formula,
+#' svm_classification <- e1071::svm(
+#'   formula = infert_formula,
 #'   data = train_test_classification$f$train$f1
 #' )
 #' report_svm(
@@ -33,9 +35,9 @@
 #'   file = file.path(tempdir(), "Classification")
 #' )
 report_svm <- function(model, validation_data, file = "support_vector_machine", w = 10, h = 10, base_size = 10) {
-  variable_names <- all.vars(formula(model$call))
+  variable_names <- all.vars(stats::formula(model$call))
   observed <- validation_data[, variable_names[1]]
-  predicted <- predict(model, newdata = validation_data)
+  predicted <- stats::predict(model, newdata = validation_data)
   confusion_matrix <- NULL
   # classification only: numeric predictions come from a regression
   if (is.factor(predicted)) {
@@ -43,7 +45,7 @@ report_svm <- function(model, validation_data, file = "support_vector_machine", 
     confusion_matrix <- confusion_matrix_percent(observed = observed, predicted = predicted)
   }
   model_summary <- summary(model)
-  model_call <- data.frame(call = stringr::str_replace_all(toString(deparse(model$call)), stringr::fixed(" "), ""))
+  model_call <- data.frame(call = str_replace_all(string = toString(deparse(model$call)), pattern = fixed(pattern = " "), replacement = ""))
   terms <- model$terms
   result <- list(model_summary = model_summary, confusion_matrix = confusion_matrix, terms = terms)
   # the workbook holds only the confusion matrix, so regression writes none

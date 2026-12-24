@@ -98,6 +98,7 @@ test_that("str_split_df splits a column chosen by index", {
 # str_sub
 ##########################################################################################
 test_that("str_sub matches stringr::str_sub for left and right extraction", {
+  skip_if_not_installed("stringr")
   x <- c("12345", "abcdef", "Καλημέρα", "a", "", NA)
   for (n in 1:4) {
     expect_identical(str_sub(x, n = n, type = "left"), stringr::str_sub(x, 1, n))
@@ -117,6 +118,7 @@ test_that("str_sub returns the whole string when n exceeds its length", {
 # str_proper
 ##########################################################################################
 test_that("str_proper capitalises the first character and lowercases the rest", {
+  skip_if_not_installed("stringr")
   x <- c("hELLO wORLD", "ABC", "a", "", "1abc", "καλημέρα ΚΟΣΜΕ", "ΩΜΕΓΑ")
   expected <- c("Hello world", "Abc", "A", "", "1abc", "Καλημέρα κοσμε", "Ωμεγα")
   expect_identical(str_proper(x), expected)
@@ -271,6 +273,7 @@ test_that("fixed marks a pattern as literal without changing its value", {
 # str_replace_all
 ##########################################################################################
 test_that("str_replace_all matches stringr::str_replace_all", {
+  skip_if_not_installed("stringr")
   x <- c("hello world", "a.b.c", "2024-01-31", "Καλημέρα κόσμε", "", NA)
   cases <- list(
     list("o", "0"),
@@ -288,6 +291,7 @@ test_that("str_replace_all matches stringr::str_replace_all", {
 })
 
 test_that("str_replace_all applies a named vector of replacements in order", {
+  skip_if_not_installed("stringr")
   replacements <- c("a" = "X", "b" = "Y", "X" = "Z")
   x <- c("aabbcc", "abc", "ccc")
   expect_identical(str_replace_all(x, replacements), stringr::str_replace_all(x, replacements))
@@ -296,6 +300,7 @@ test_that("str_replace_all applies a named vector of replacements in order", {
 })
 
 test_that("str_replace_all accepts a single named replacement", {
+  skip_if_not_installed("stringr")
   skip("rwf bug: a named pattern of length 1 skips the named-vector branch and fails because replacement is missing")
   expect_identical(str_replace_all("aabb", c("a" = "X")), stringr::str_replace_all("aabb", c("a" = "X")))
 })
@@ -304,6 +309,7 @@ test_that("str_replace_all accepts a single named replacement", {
 # str_replace
 ##########################################################################################
 test_that("str_replace matches stringr::str_replace", {
+  skip_if_not_installed("stringr")
   x <- c("hello world", "007 bond", "a.b.c", "Καλημέρα κόσμε", "", NA)
   cases <- list(
     list("o", "0"),
@@ -321,6 +327,7 @@ test_that("str_replace matches stringr::str_replace", {
 })
 
 test_that("str_replace, str_replace_all and str_count treat Greek letters as word characters", {
+  skip_if_not_installed("stringr")
   skip("rwf bug: the regex branches use perl = TRUE without (*UCP), so \\w and \\b only match ASCII letters, unlike stringr")
   x <- "Καλημέρα κόσμε"
   expect_identical(str_replace(x, "(\\w+) (\\w+)", "\\2 \\1"), "κόσμε Καλημέρα")
@@ -370,6 +377,7 @@ test_that("str_wrap keeps NA as NA", {
 # str_split_fixed
 ##########################################################################################
 test_that("str_split_fixed matches stringr::str_split_fixed when no string has more than n pieces", {
+  skip_if_not_installed("stringr")
   x <- c("speed.run", "height.jump", "weight.lift", "Αθήνα.Πάτρα")
   expect_identical(str_split_fixed(x, fixed("."), 2), stringr::str_split_fixed(x, stringr::fixed("."), 2))
   y <- c("a1b", "c2d", "e3f")
@@ -383,21 +391,45 @@ test_that("str_split_fixed matches stringr::str_split_fixed when no string has m
 })
 
 test_that("str_split_fixed keeps the remainder in the last column when there are more than n pieces", {
-  skip("rwf bug: str_split_fixed truncates pieces beyond n instead of keeping the remainder in the last column like stringr")
+  skip_if_not_installed("stringr")
   x <- c("a.b.c", "x")
   expect_identical(str_split_fixed(x, fixed("."), 2), stringr::str_split_fixed(x, stringr::fixed("."), 2))
+  # the rest keeps a separator at the end of the string, and regular expressions work too
+  y <- c("b,c,", ",,", "a", "t1.self.report")
+  expect_identical(str_split_fixed(y, ",", 2), stringr::str_split_fixed(y, ",", 2))
+  expect_identical(str_split_fixed(y, "[.,]", 2), stringr::str_split_fixed(y, "[.,]", 2))
+  expect_identical(str_split_fixed("Αθήνα.Πάτρα.Χανιά", fixed("."), 2), rbind(c("Αθήνα", "Πάτρα.Χανιά")))
 })
 
 test_that("str_split_fixed returns one row per string when n is 1", {
-  skip("rwf bug: str_split_fixed with n = 1 returns a 1 x length(string) matrix because vapply returns a vector")
   result <- str_split_fixed(c("a.b", "x.y", "z"), fixed("."), 1)
   expect_identical(dim(result), c(3L, 1L))
+  expect_identical(result[, 1], c("a.b", "x.y", "z"))
+})
+
+test_that("str_split_fixed gives as many columns as the longest split when n is Inf", {
+  skip_if_not_installed("stringr")
+  x <- c("Agree,Hi", "All", "Hi,All,Agree", "")
+  expect_identical(str_split_fixed(x, ",", Inf), stringr::str_split_fixed(x, ",", Inf))
+  expect_identical(dim(str_split_fixed(x, ",", Inf)), c(4L, 3L))
+  # a separator at the end of a string adds no column, unlike stringr
+  expect_identical(str_split_fixed(c("a,b,", "c"), ",", Inf), rbind(c("a", "b"), c("c", "")))
+})
+
+test_that("str_split_fixed splits numbers and factors as their text, and NA gives a row of empty strings", {
+  skip_if_not_installed("stringr")
+  expect_identical(str_split_fixed(c(1.5, 22), fixed("."), 2), stringr::str_split_fixed(c(1.5, 22), stringr::fixed("."), 2))
+  x <- factor(c("t1.m1", "t2.self.report"))
+  expect_identical(str_split_fixed(x, "\\.", 2), stringr::str_split_fixed(x, "\\.", 2))
+  expect_identical(str_split_fixed(c("a,b", NA), ",", 2), rbind(c("a", "b"), c("", "")))
+  expect_identical(rownames(str_split_fixed(c(p = "a.b", q = "c"), fixed("."), 2)), c("p", "q"))
 })
 
 ##########################################################################################
 # str_count
 ##########################################################################################
 test_that("str_count matches stringr::str_count", {
+  skip_if_not_installed("stringr")
   x <- c("banana", "apple", "cherry", "", "Καλημέρα", "a;b;c")
   for (pattern in c("[aeiou]", "a", "an", "[0-9]", "[αε]", ";")) {
     result <- str_count(x, pattern)
@@ -412,14 +444,20 @@ test_that("str_count matches stringr::str_count", {
 })
 
 test_that("str_count returns NA for NA input", {
-  skip("rwf bug: str_count errors on NA strings because if (x[1] == -1L) is evaluated on NA")
   expect_identical(str_count(c("aa", NA), "a"), c(2L, NA))
+  expect_identical(str_count(c("a;b", NA), fixed(";")), c(1L, NA))
+})
+
+test_that("str_count counts in numbers and factors as their text", {
+  expect_identical(str_count(c(1101, 22), "1"), c(3L, 0L))
+  expect_identical(str_count(factor(c("a;b", "c")), fixed(";")), c(1L, 0L))
 })
 
 ##########################################################################################
 # str_pad
 ##########################################################################################
 test_that("str_pad matches stringr::str_pad", {
+  skip_if_not_installed("stringr")
   x <- c("1", "10", "100", "abcd", "", "αβ")
   for (side in c("left", "right", "both")) {
     for (width in c(0, 3, 6)) {
@@ -448,6 +486,7 @@ test_that("str_pad returns NA for NA input", {
 # str_squish
 ##########################################################################################
 test_that("str_squish matches stringr::str_squish", {
+  skip_if_not_installed("stringr")
   x <- c("  hello   world  ", "line1\n\nline2\t\tword", "  first  name ", " α  β\t\nγ ", "", "   ", NA, "clean")
   expect_identical(str_squish(x), stringr::str_squish(x))
   expect_identical(str_squish(x), c("hello world", "line1 line2 word", "first name", "α β γ", "", "", NA, "clean"))

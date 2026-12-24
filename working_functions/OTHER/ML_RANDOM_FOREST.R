@@ -1,7 +1,7 @@
 ##########################################################################################
 # RANDOM FOREST
 ##########################################################################################
-#' @title Report for randomForest::randomForest
+#' @title Report a random forest
 #' @description Reports a random forest from \code{randomForest::randomForest}: its settings, errors and variable importance, and for classification forests the confusion matrices, margins and outliers, and writes plots to a PDF file and tables to an Excel file when \code{file} is given.
 #' @param model object from randomForest::randomForest
 #' @param validation_data data frame to predict, with the columns of the training data
@@ -14,7 +14,7 @@
 #' @importFrom randomForest margin outlier
 #' @importFrom reshape2 melt
 #' @importFrom plyr rbind.fill
-#' @importFrom stringr str_replace_all fixed
+#' @importFrom stats formula predict
 #' @importFrom ggplot2 ggplot aes geom_col geom_line geom_point facet_wrap labs theme_bw
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords ML
@@ -24,7 +24,8 @@
 #' boston_formula <- as.formula(paste("medv ~", paste(names(MASS::Boston)[1:13], collapse = " + ")))
 #' train_test_classification <- rwf::k_fold(df = infert, model_formula = infert_formula)
 #' train_test_regression <- rwf::k_fold(df = MASS::Boston, model_formula = boston_formula)
-#' rf_classification <- randomForest::randomForest(infert_formula,
+#' rf_classification <- randomForest::randomForest(
+#'   formula = infert_formula,
 #'   data = train_test_classification$f$train$f1,
 #'   xtest = train_test_classification$f$x_test$f1,
 #'   ytest = factor(train_test_classification$f$y_test$f1),
@@ -38,7 +39,8 @@
 #'   keep.forest = TRUE,
 #'   keep.inbag = TRUE
 #' )
-#' rf_regression <- randomForest::randomForest(boston_formula,
+#' rf_regression <- randomForest::randomForest(
+#'   formula = boston_formula,
 #'   data = train_test_regression$f$train$f1,
 #'   xtest = data.frame(train_test_regression$f$x_test$f1),
 #'   ytest = train_test_regression$f$y_test$f1,
@@ -65,9 +67,9 @@
 report_random_forest <- function(model, validation_data, file = NULL, w = 10, h = 10, base_size = 10, fast = TRUE) {
   value <- Factor <- Tree <- Measure <- Names <- NULL
   margin_plot <- list()
-  variable_names <- all.vars(formula(model$call))
+  variable_names <- all.vars(stats::formula(model$call))
   observed <- validation_data[, variable_names[1]]
-  predicted <- predict(model, validation_data)
+  predicted <- stats::predict(model, validation_data)
   confusion_matrix <- NULL
   # classification only: a regression forest has no confusion matrix
   if (model$type == "classification") {
@@ -109,7 +111,7 @@ report_random_forest <- function(model, validation_data, file = NULL, w = 10, h 
     importance <- importance[order(importance$MeanDecreaseGini), ]
     outliers <- randomForest::outlier(model)
     error <- data.frame(Error.Rate = model$err.rate)
-    model_description <- data.frame(Model = t(data.frame(type = model$type, Tree_Number = model$ntree, M_Try = model$mtry, Max_Categories = model$forest$maxcat, Nodes = model$forest$nrnodes, Forest_Tree_Number = model$forest$ntree, Forest_Class_Number = model$forest$nclass, Call = stringr::str_replace_all(toString(deparse(model$call)), stringr::fixed(" "), ""), stringsAsFactors = FALSE)))
+    model_description <- data.frame(Model = t(data.frame(type = model$type, Tree_Number = model$ntree, M_Try = model$mtry, Max_Categories = model$forest$maxcat, Nodes = model$forest$nrnodes, Forest_Tree_Number = model$forest$ntree, Forest_Class_Number = model$forest$nclass, Call = str_replace_all(string = toString(deparse(model$call)), pattern = fixed(pattern = " "), replacement = ""), stringsAsFactors = FALSE)))
   }
   if (model$type == "regression") {
     error <- data.frame(Tree = factor(1:length(model$mse)), Mean.Square.Error = model$mse, Pseudo.R.Squared = model$rsq)
@@ -124,7 +126,7 @@ report_random_forest <- function(model, validation_data, file = NULL, w = 10, h 
     ##########################################################################################
     outliers <- confusion_matrix_model <- data.frame()
     error <- data.frame(MSE = model$mse, RSQ = model$rsq)
-    model_description <- data.frame(Model = t(data.frame(type = model$type, Tree_Number = model$ntree, M_Try = model$mtry, Nodes = model$forest$nrnodes, Forest_Tree_Number = model$forest$ntree, Call = stringr::str_replace_all(toString(deparse(model$call)), stringr::fixed(" "), ""), stringsAsFactors = FALSE)))
+    model_description <- data.frame(Model = t(data.frame(type = model$type, Tree_Number = model$ntree, M_Try = model$mtry, Nodes = model$forest$nrnodes, Forest_Tree_Number = model$forest$ntree, Call = str_replace_all(string = toString(deparse(model$call)), pattern = fixed(pattern = " "), replacement = ""), stringsAsFactors = FALSE)))
   }
   result <- list(model_description = model_description, confusion_matrix = confusion_matrix, confusion_matrix_model = confusion_matrix_model, importance = importance, outliers = outliers, error = error)
   report_pdf(plotlist = list(error_plot, importance_plot, margin_plot), file = file, print_plot = TRUE)

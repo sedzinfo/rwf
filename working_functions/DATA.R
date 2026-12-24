@@ -1,6 +1,7 @@
 #' @title Admission Data
-#' @description This data set contains information about graduate admission,
-#' including GRE scores, GPA, and the ranking of the undergraduate institution.
+#' @description This data set contains hypothetical information about graduate admission,
+#' including GRE scores, GPA, and the ranking of the undergraduate institution. The UCLA
+#' Statistical Consulting Group made it up for its example of logistic regression.
 #'
 #' @format A data frame with 400 rows and 4 variables:
 #' \describe{
@@ -9,7 +10,11 @@
 #'   \item{gpa}{Grade Point Average}
 #'   \item{rank}{Ranking of the undergraduate institution (1=highest, 4=lowest)}
 #' }
-#' @source researchpy repo
+#' @source UCLA Statistical Consulting Group, Logit Regression: R Data Analysis Examples, file
+#' binary.csv, \url{https://stats.oarc.ucla.edu/r/dae/logit-regression/}. rwf downloaded
+#' it from Corey Bryant's
+#' \href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository} (researchpy).
+#' License: none; UCLA allows copying and redistribution for nonprofit purposes, with credit.
 #' @examples
 #' data(df_admission)
 #' head(df_admission)
@@ -20,10 +25,12 @@
 #' engine location, dimensions, weight, engine type, number of cylinders,
 #' and other specifications.
 #'
-#' @format A data frame with 205 rows and 26 variables:
+#' @format A data frame with 205 rows and 26 variables. Missing values (? in the source)
+#'   are NA: normalized-losses (41 rows), bore, stroke and price (4 each), and num-of-doors,
+#'   horsepower and peak-rpm (2 each).
 #' \describe{
-#'   \item{symboling}{Symboling code for the vehicle}
-#'   \item{normalized-losses}{Normalized losses in the vehicle}
+#'   \item{symboling}{Insurance risk rating, from -3 (probably pretty safe) to +3 (risky)}
+#'   \item{normalized-losses}{Relative average loss payment per insured vehicle year, normalized within the size class of the car (65-256)}
 #'   \item{make}{Make of the vehicle}
 #'   \item{fuel-type}{Type of fuel used (e.g., gas, diesel)}
 #'   \item{aspiration}{Aspiration type (e.g., std, turbo)}
@@ -49,25 +56,32 @@
 #'   \item{highway-mpg}{Miles per gallon on the highway}
 #'   \item{price}{Price of the vehicle}
 #'   }
-#' @source Downloaded from Kaggle.com by the user Ramakrishnan Srinivasan.
-#' see \url{https://www.kaggle.com/toramky/automobile-dataset}
+#' @source Schlimmer, J. (1985). Automobile [Data set]. UCI Machine Learning Repository.
+#' \url{https://doi.org/10.24432/C5B01C}. License: CC BY 4.0. rwf downloaded it from Corey
+#' Bryant's \href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository}
+#' (researchpy), which took it from the copy of Ramakrishnan Srinivasan on
+#' \href{https://www.kaggle.com/toramky/automobile-dataset}{Kaggle}.
 #' @examples
 #' data(df_automotive_data)
 #' head(df_automotive_data)
 "df_automotive_data"
 
 #' @title Blood Pressure Data
-#' @description This data set contains blood pressure readings for patients before and after a certain treatment or intervention.
+#' @description This data set contains fictional blood pressure readings for patients before and after a certain treatment or intervention.
 #'
 #' @format A data frame with 120 rows and 5 variables:
 #' \describe{
 #'   \item{patient}{Unique identifier for each patient}
 #'   \item{sex}{Sex of the patient (e.g., Male, Female)}
-#'   \item{agegrp}{Age group of the patient (e.g., 30-45, 46-59)}
+#'   \item{agegrp}{Age group of the patient (30-45, 46-59, 60+)}
 #'   \item{bp_before}{Blood pressure reading before the intervention}
 #'   \item{bp_after}{Blood pressure reading after the intervention}
 #' }
-#' @source researchpy repo
+#' @source StataCorp, bpwide.dta ("fictional blood-pressure data"), an example data set of
+#' the Stata manuals, \url{https://www.stata-press.com/data/r15/bpwide.dta}. rwf downloaded it
+#' from Corey Bryant's \href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository}
+#' (researchpy). License: none; the terms of StataCorp's site allow use, copying and
+#' distribution for informational purposes only, with its copyright notice.
 #' @examples
 #' data(df_blood_pressure)
 #' head(df_blood_pressure)
@@ -82,30 +96,38 @@
 #'   \item{Water}{Watering condition (High or Low)}
 #'   \item{Yield}{Crop yield (in unspecified units)}
 #' }
-#' @source researchpy repo (simulated data, not real)
+#' @source Simulated data (not real), made by Corey Bryant, the author of researchpy, in his
+#' Data-sets repository, \url{https://github.com/Corey-Bryant/Data-sets}. License: none
+#' stated.
 #' @examples
 #' data(df_crop_yield)
 #' head(df_crop_yield)
 "df_crop_yield"
 
 #' @title Difficile Data
-#' @description This data set contains information about the impact of different doses on libido.
+#' @description This data set contains fictional information about the impact of different
+#' doses of Viagra on libido: the example of one-way ANOVA in Field, Miles and Field (2012).
 #'
 #' @format A data frame with 15 rows and 3 variables:
 #' \describe{
 #'   \item{person}{Unique identifier for each person}
-#'   \item{dose}{Dose received (e.g., 1, 2, 3)}
+#'   \item{dose}{Dose received (1=placebo, 2=low dose, 3=high dose)}
 #'   \item{libido}{Libido level of the person}
 #' }
-#' @source researchpy repo
+#' @source Field, A., Miles, J., & Field, Z. (2012). \emph{Discovering statistics using R}.
+#' Sage. Chapter 10, file Viagra.dat. Andy Field also publishes these values under GPL-3, as
+#' \code{puppies} in his R package discovr (\url{https://github.com/profandyfield/discovr}).
+#' rwf downloaded them from Corey Bryant's
+#' \href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository} (researchpy).
+#' License: GPL-3 (discovr).
 #' @examples
 #' data(df_difficile)
 #' head(df_difficile)
 "df_difficile"
 
 #' @title Insurance Data
-#' @description This data set contains information about insurance charges based on various factors
-#' such as age, sex, BMI, number of children, smoking status, and region.
+#' @description This data set contains simulated medical costs billed by health insurance,
+#' with various factors such as age, sex, BMI, number of children, smoking status, and region.
 #'
 #' @format A data frame with 1338 rows and 7 variables:
 #' \describe{
@@ -115,9 +137,13 @@
 #'   \item{children}{Number of children covered by the insurance}
 #'   \item{smoker}{Smoking status (yes or no)}
 #'   \item{region}{Region where the individual resides (e.g., southwest, southeast, northwest, northeast)}
-#'   \item{charges}{Insurance charges}
+#'   \item{charges}{Individual medical costs billed by health insurance}
 #' }
-#' @source researchpy repo
+#' @source Lantz, B. (2013). \emph{Machine learning with R}. Packt. Chapter 6, file
+#' insurance.csv, \url{https://github.com/dataspelunking/MLwR}. Miri Choi put a copy on
+#' \href{https://www.kaggle.com/datasets/mirichoi0218/insurance}{Kaggle}, and rwf downloaded it
+#' from Corey Bryant's \href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository}
+#' (researchpy). License: none stated by the author (Kaggle shows ODbL, set by the uploader).
 #' @examples
 #' data(df_insurance)
 #' head(df_insurance)
@@ -131,38 +157,49 @@
 #'   \item{Participant Number}{Unique identifier for each participant}
 #'   \item{State}{State code where the participant resides (e.g., MI, OH, CO, CA, MA, WA)}
 #' }
-#' @source researchpy repo (simulated data, not real)
+#' @source Simulated data (not real), made by Corey Bryant, the author of researchpy, to pair
+#' with the responses data in examples of merging, in his Data-sets repository,
+#' \url{https://github.com/Corey-Bryant/Data-sets}. License: none stated.
 #' @examples
 #' data(df_responses_state)
 #' head(df_responses_state)
 "df_responses_state"
 
-#' @title Sexual Compatibility Data
-#' @description Responses from 3,376 participants to a 10-item sexual compatibility
-#' questionnaire. The dataset is used as a teaching example in the researchpy
-#' Python statistics tutorials. The exact item wording is not publicly
-#' documented by the original source.
+#' @title Sexual Compulsivity Scale Data
+#' @description Responses from 3,376 participants to the Sexual Compulsivity Scale of
+#' Kalichman and Rompa (1995), a 10-item questionnaire, in its online version on
+#' openpsychometrics.org. Only the takers who said their answers were accurate and could be
+#' used for research were kept (79\%). The wording of the items is in the codebook of the
+#' original data (see Source).
 #'
-#' @format A data frame with 3376 rows and 13 variables. Each of Q1-Q10 is
-#'   rated on a 0-4 scale; \code{score} is the unweighted sum (range 0-40).
-#'   Note: age value 999 is a missing-data code; gender codes 0 and 3 are
-#'   rare and likely represent missing or other responses.
+#' @format A data frame with 3376 rows and 13 variables. Q1-Q10 are rated from 1 (not at
+#'   all like me) to 4 (very much like me). The codebook has no 0, but the data have 195
+#'   zeros (in 133 rows), most likely unanswered items. \code{score} is the sum of Q1-Q10,
+#'   zeros included (10-40 when all ten items are answered). Age was entered as text, and
+#'   ages under 14 were removed; 999, 123 and 100 are not plausible ages.
 #' \describe{
-#'   \item{Q1}{Sexual compatibility item 1 (0-4)}
-#'   \item{Q2}{Sexual compatibility item 2 (0-4)}
-#'   \item{Q3}{Sexual compatibility item 3 (0-4)}
-#'   \item{Q4}{Sexual compatibility item 4 (0-4)}
-#'   \item{Q5}{Sexual compatibility item 5 (0-4)}
-#'   \item{Q6}{Sexual compatibility item 6 (0-4)}
-#'   \item{Q7}{Sexual compatibility item 7 (0-4)}
-#'   \item{Q8}{Sexual compatibility item 8 (0-4)}
-#'   \item{Q9}{Sexual compatibility item 9 (0-4)}
-#'   \item{Q10}{Sexual compatibility item 10 (0-4)}
-#'   \item{score}{Total scale score (sum of Q1-Q10, range 0-40)}
-#'   \item{gender}{Gender (1=Male, 2=Female; 0 and 3 = missing / other)}
-#'   \item{age}{Age in years (999 = missing)}
+#'   \item{Q1}{Sexual compulsivity item 1 (1-4; 0 most likely not answered)}
+#'   \item{Q2}{Sexual compulsivity item 2 (1-4; 0 most likely not answered)}
+#'   \item{Q3}{Sexual compulsivity item 3 (1-4; 0 most likely not answered)}
+#'   \item{Q4}{Sexual compulsivity item 4 (1-4; 0 most likely not answered)}
+#'   \item{Q5}{Sexual compulsivity item 5 (1-4; 0 most likely not answered)}
+#'   \item{Q6}{Sexual compulsivity item 6 (1-4; 0 most likely not answered)}
+#'   \item{Q7}{Sexual compulsivity item 7 (1-4; 0 most likely not answered)}
+#'   \item{Q8}{Sexual compulsivity item 8 (1-4; 0 most likely not answered)}
+#'   \item{Q9}{Sexual compulsivity item 9 (1-4; 0 most likely not answered)}
+#'   \item{Q10}{Sexual compulsivity item 10 (1-4; 0 most likely not answered)}
+#'   \item{score}{Total scale score (sum of Q1-Q10)}
+#'   \item{gender}{Gender (1=Male, 2=Female, 3=Other, 0=Not answered)}
+#'   \item{age}{Age in years (999, 123 and 100 are not plausible)}
 #' }
-#' @source researchpy Data-sets repository (\url{https://github.com/researchpy/Data-sets})
+#' @source Open-Source Psychometrics Project, Answers to the Sexual Compulsivity Scale
+#' (updated 2012), \url{https://openpsychometrics.org/_rawdata/}, file SCS.zip with the data
+#' and the codebook. rwf downloaded it from Corey Bryant's
+#' \href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository} (researchpy).
+#' License: none stated.
+#' @references Kalichman, S. C., & Rompa, D. (1995). Sexual sensation seeking and Sexual
+#' Compulsivity Scales: Validity, and predicting HIV risk behavior. \emph{Journal of
+#' Personality Assessment}, 65(3), 586-601. \url{https://doi.org/10.1207/s15327752jpa6503_16}
 #' @examples
 #' data(df_sexual_comp)
 #' head(df_sexual_comp)
@@ -172,10 +209,10 @@
 #' @description Responses from 433 participants to the Big Five Inventory (BFI-44), a
 #' widely used measure of the five major dimensions of personality: Extraversion
 #' (E), Agreeableness (A), Conscientiousness (C), Neuroticism (N), and Openness
-#' to Experience (O). Items are rated on a 1-6 Likert scale. Reverse-scored
-#' items are marked with (R).
+#' to Experience (O). Items are rated on a 1-5 Likert scale; pers03 holds one 6, outside the
+#' scale. Reverse-scored items are marked with (R): reverse them with 6 - x.
 #'
-#' @format A data frame with 433 rows and 44 variables:
+#' @format A data frame with 433 rows and 44 variables (the complete cases of 459 respondents):
 #' \describe{
 #'   \item{pers01}{[E] Is talkative}
 #'   \item{pers02}{[A-R] Tends to find fault with others}
@@ -222,36 +259,61 @@
 #'   \item{pers43}{[C-R] Is easily distracted}
 #'   \item{pers44}{[O] Is sophisticated in art, music, or literature}
 #' }
+#' @source Ken Butler, data file personality.txt of his course book Problems and Solutions in
+#'   Applied Statistics (University of Toronto Scarborough),
+#'   \url{https://ritsokiguess.site/datafiles/personality.txt},
+#'   \url{https://nxskok.github.io/pasias/}. rwf's copy keeps its 433 complete cases, without
+#'   the id column and with the names in lowercase. The study that collected the data is
+#'   unknown. License: none stated. The text of the BFI items is copyright 1991 by Oliver P.
+#'   John, free for non-commercial research use.
 #' @references John, O. P., & Srivastava, S. (1999). The Big Five trait taxonomy:
 #'   History, measurement, and theoretical perspectives. In L. A. Pervin & O. P.
 #'   John (Eds.), \emph{Handbook of personality: Theory and research} (2nd ed.,
 #'   pp. 102-138). Guilford Press.
+#'
+#'   John, O. P., Donahue, E. M., & Kentle, R. L. (1991). \emph{The Big Five Inventory:
+#'   Versions 4a and 54}. University of California, Berkeley, Institute of Personality and
+#'   Social Research.
 #' @examples
 #' data(df_personality)
 #' head(df_personality)
 "df_personality"
 
 #' @title Titanic Dataset
-#' @description A dataset containing information about passengers on the Titanic.
+#' @description A dataset containing information about passengers on the Titanic: the titanic3
+#' data of the Vanderbilt University Department of Biostatistics, with 1309 passengers and no
+#' crew.
 #'
-#' @format A data frame with the following variables:
+#' @format A data frame with 1309 rows and 15 variables. An empty string ("") marks a missing
+#'   value in cabin (1014 rows), embarked (2), boat (823) and home.dest (564), and NA in age
+#'   (263), fare (1) and body (1188).
 #' \describe{
-#'   \item{PassengerId}{Unique identifier for each passenger}
+#'   \item{PassengerId}{Unique identifier for each passenger: the row number, added by rwf}
 #'   \item{survived}{Survival status (0=No, 1=Yes)}
 #'   \item{pclass}{Passenger class (1=1st, 2=2nd, 3=3rd)}
 #'   \item{name}{Name of the passenger}
 #'   \item{sex}{Gender of the passenger}
-#'   \item{age}{Age of the passenger}
+#'   \item{age}{Age of the passenger in years (fractional below 1; xx.5 when estimated)}
 #'   \item{sibsp}{Number of siblings / spouses aboard the Titanic}
 #'   \item{parch}{Number of parents / children aboard the Titanic}
 #'   \item{ticket}{Ticket number}
-#'   \item{fare}{Passenger fare}
+#'   \item{fare}{Passenger fare in pre-1970 British pounds}
 #'   \item{cabin}{Cabin number}
 #'   \item{embarked}{Port of embarkation (C=Cherbourg; Q=Queenstown; S=Southampton)}
-#'   \item{boat}{Lifeboat number}
-#'   \item{body}{Body number}
+#'   \item{boat}{Lifeboat number or letter}
+#'   \item{body}{Body identification number of a victim whose body was recovered}
 #'   \item{home.dest}{Home destination}
 #' }
+#' @source titanic3 (file titanic3.xls), made by Thomas E. Cason (University of Virginia)
+#'   from Encyclopedia Titanica, \url{https://hbiostat.org/data/repo/titanic.html}. "Data
+#'   obtained from \url{http://hbiostat.org/data} courtesy of the Vanderbilt University
+#'   Department of Biostatistics." rwf added PassengerId and put survived before pclass.
+#'   License: none named; the site gives "permission ... to anyone wishing to use the data sets".
+#' @references Eaton, J. P., & Haas, C. A. (1994). \emph{Titanic: Triumph and tragedy}.
+#'   Patrick Stephens. Its passenger list was edited by Michael A. Findlay.
+#'
+#'   Simonoff, J. S. (1997). The "unusual episode" and a second statistics course.
+#'   \emph{Journal of Statistics Education}, 5(1).
 #' @examples
 #' data(df_titanic)
 #' head(df_titanic)
@@ -262,10 +324,10 @@
 #'
 #' @format A data frame with 84 rows and 5 variables:
 #' \describe{
-#'   \item{Plant}{an ordered factor with levels Qn1 < Qn2 < Qn3 < ... < Mc1 giving a unique identifier for each plant. Used as a grouping factor.}
-#'   \item{Type}{a factor with levels Quebec and Mississippi giving the origin of the plant}
-#'   \item{Treatment}{a factor with levels nonchilled chilled}
-#'   \item{conc}{a numeric vector of ambient carbon dioxide concentrations (mL/L)}
+#'   \item{Plant}{a character vector giving a unique identifier for each plant (Qn1 to Qn3, Qc1 to Qc3, Mn1 to Mn3, Mc1 to Mc3; an ordered factor in \code{datasets::CO2}). Used as a grouping factor.}
+#'   \item{Type}{a character vector, Quebec or Mississippi, giving the origin of the plant}
+#'   \item{Treatment}{a character vector, nonchilled or chilled}
+#'   \item{conc}{a numeric vector of ambient carbon dioxide concentrations (\eqn{\mu}L/L)}
 #'   \item{uptake}{a numeric vector of carbon dioxide uptake rates (in \eqn{\mu}mol/m²/sec)}
 #' }
 #'
@@ -276,7 +338,10 @@
 #' (\code{conc}) within each level of \code{Plant}.
 #'
 #' @source
+#' R's \code{datasets::CO2}, read from a CSV file, so its factors are character here.
+#' License: GPL-2 | GPL-3 (part of R).
 #' Potvin, C., Lechowicz, M. J. and Tardif, S. (1990) “The statistical analysis of ecophysiological response curves obtained from experiments involving repeated measures”, Ecology, 71, 1389–1400.
+#' \url{https://doi.org/10.2307/1938276}.
 #' Pinheiro, J. C. and Bates, D. M. (2000) Mixed-effects Models in S and S-PLUS, Springer.
 #' @examples
 #' data(df_co2)
@@ -287,12 +352,13 @@
 #' @description This dataset contains responses to an interactive online Big Five personality test
 #' conducted around 2012. Participants rated themselves on 50 personality statements,
 #' and also provided demographic and technical metadata. Responses were collected
-#' with informed consent, and missing data is coded as 0.
+#' with informed consent. A missing answer is coded as 0 in the 50 items and in race,
+#' engnat, gender and hand; age and country are described below.
 #'
 #' @format A data frame with 19719 rows and 57 variables:
 #' \describe{
 #'   \item{race}{Race / ethnic background (1–13, 0=missing)}
-#'   \item{age}{Age (integer; only responses from participants 13 and older included)}
+#'   \item{age}{Age (integer, entered as text; participants under 13 were not recorded). 83 values over 100 are not ages: 73 are birth years (1961-2000), and 10 are errors (118 to 999999999)}
 #'   \item{engnat}{Is English your native language? (1=Yes, 2=No, 0=missing)}
 #'   \item{gender}{1=Male, 2=Female, 3=Other, 0=missing}
 #'   \item{hand}{Dominant writing hand: 1=Right, 2=Left, 3=Both, 0=missing}
@@ -301,8 +367,8 @@
 #'     2=Google,
 #'     3=Facebook,
 #'     4=.edu site,
-#'     6=Other / unknown}
-#'   \item{country}{Two-letter ISO country code (e.g., "US", "GB")}
+#'     5=Other / unknown (the codebook says 6, but the data use 5)}
+#'   \item{country}{Two-letter ISO country code (e.g., "US", "GB"). "(nu" (369 rows, a cut "(null)") and "" (1 row) mark an unknown location. The 8 NA are Namibia, whose code "NA" read.csv() reads as missing}
 #'   \item{E1}{I am the life of the party.}
 #'   \item{E2}{I don't talk a lot.}
 #'   \item{E3}{I feel comfortable around people.}
@@ -366,8 +432,13 @@
 #'
 #' On this page users were also asked to confirm that their answers were accurate and could be used for research. Participants who did not were not recorded. Some values were calculated from technical information.
 #'
-#' \strong{country}	The participant's technical location. ISO country code.
-#' \strong{source}	How the participant came to the test. Based on HTTP Referrer. 1=from another page on the test website, 2=from google, 3=from facebook, 4=from any url with ".edu" in its domain name (e.g. xxx.edu, xxx.edu.au), 6=other source, or HTTP Referrer not provided.
+#' \strong{country}	The participant's technical location. ISO country code. \cr
+#' \strong{source}	How the participant came to the test. Based on HTTP Referrer. 1=from another page on the test website, 2=from google, 3=from facebook, 4=from any url with ".edu" in its domain name (e.g. xxx.edu, xxx.edu.au), 5=other source, or HTTP Referrer not provided (the codebook says 6, but the data use 5).
+#'
+#' The text on the Big Five below, from "In psychological trait theory" to "through
+#' adulthood", is from Wikipedia, \emph{Big Five personality traits} (CC BY-SA),
+#' \url{https://en.wikipedia.org/wiki/Big_Five_personality_traits}, as quoted on the Kaggle
+#' page of the data.
 #'
 #' In psychological trait theory, the Big Five personality traits, also known as the five-factor model (FFM) and the OCEAN model, is a suggested taxonomy, or grouping, for personality traits, developed from the 1980s onwards. When factor analysis (a statistical technique) is applied to personality survey data, some words used to describe aspects of personality are often applied to the same person. For example, someone described as conscientious is more likely to be described as "always prepared" rather than "messy". This theory is based therefore on semantic associations between words and not on neuropsychological experiments. This theory uses descriptors of common language and suggests five broad dimensions commonly used to describe the human personality and psyche.
 #'
@@ -396,15 +467,33 @@
 #'
 #' @source
 #' Collected via an online personality test with informed consent (~2012).
-#' Downloaded from Kaggle.com by the user Lucas Greenwell. see \url{https://www.kaggle.com/datasets/lucasgreenwell/ocean-five-factor-personality-test-responses}
+#' Open-Source Psychometrics Project, Answers to the Big Five Personality Test, constructed
+#' with items from the International Personality Item Pool (updated 2014),
+#' \url{https://openpsychometrics.org/_rawdata/}, file BIG5.zip with the data and the
+#' codebook. rwf's copy comes from the copy of Lucas Greenwell on
+#' \href{https://www.kaggle.com/datasets/lucasgreenwell/ocean-five-factor-personality-test-responses}{Kaggle}.
+#' License: none stated by openpsychometrics.org (Kaggle shows ODbL, set by the uploader).
+#' The items are the IPIP Big-Five Factor Markers (Goldberg, 1992), which are in the public
+#' domain: \url{https://ipip.ori.org/}.
 #'
 #' @examples
 #' data(df_ocean)
 #' head(df_ocean)
 #'
-#' # Compute Big Five average scores (after reverse scoring)
-#' # library(dplyr)
-#' # df_ocean <- df_ocean %>% mutate(E=rowMeans(select(., E1:E10), na.rm=TRUE))
+#' # Big Five scores: set the 0 codes (missed) to NA, reverse the negatively
+#' # keyed items (see Details) with 6 - x, and average the items of each trait
+#' items <- df_ocean[, 8:57]
+#' items[items == 0] <- NA
+#' reverse_keyed <- c(
+#'   "E2", "E4", "E6", "E8", "E10", "N2", "N4", "A1", "A3", "A5", "A7",
+#'   "C2", "C4", "C6", "C8", "O2", "O4", "O6"
+#' )
+#' items[, reverse_keyed] <- 6 - items[, reverse_keyed]
+#' scores <- data.frame(row.names = rownames(items))
+#' for (trait in c("E", "N", "A", "C", "O")) {
+#'   scores[[trait]] <- rowMeans(items[, paste0(trait, 1:10)], na.rm = TRUE)
+#' }
+#' summary(scores)
 "df_ocean"
 
 #' @title Young People Survey Responses
@@ -412,13 +501,17 @@
 #' movie preferences, hobbies, phobias, health habits, personality traits,
 #' spending habits, and demographics.
 #'
-#' @format A data frame with 1010 rows and 151 variables. All preference and
-#'   personality items are rated on a 1-5 Likert scale (1=strongly disagree /
-#'   not interested, 5=strongly agree / very interested) unless otherwise noted.
-#'   Eleven columns hold text answers (listed with their values below); in
-#'   these an empty string ("") marks a missing answer.
+#' @format A data frame with 1010 rows and 151 variables. Most items are rated from 1 to 5:
+#'   the music and movie genres (Dance to Opera, Horror to Action) from 1 (don't enjoy at
+#'   all) to 5 (enjoy very much); the hobbies and interests (History to Pets) from 1 (not
+#'   interested) to 5 (very interested); the phobias (Flying to Fear of public speaking) from
+#'   1 (not afraid at all) to 5 (very afraid of); Slow songs or fast songs from 1 (slow paced
+#'   music) to 5 (fast paced music); and Music, Movies and the items from Healthy eating to
+#'   Spending on healthy eating from 1 (strongly disagree) to 5 (strongly agree). Eleven
+#'   columns hold text answers (listed with their values below); in these an empty string
+#'   ("") marks a missing answer. The numeric columns use NA for a missing answer.
 #' \itemize{
-#'   \item \strong{Participant Number}: Unique participant identifier
+#'   \item \strong{Participant Number}: Unique participant identifier: the row number, added by researchpy (not in the original data)
 #'   \item \strong{Music}: Interest in music generally
 #'   \item \strong{Slow songs or fast songs}: Preference for slow vs fast songs
 #'   \item \strong{Dance}: Interest in dance music
@@ -460,20 +553,20 @@
 #'   \item \strong{Economy Management}: Interest in economy / management
 #'   \item \strong{Biology}: Interest in biology
 #'   \item \strong{Chemistry}: Interest in chemistry
-#'   \item \strong{Reading}: Interest in reading
+#'   \item \strong{Reading}: Interest in poetry reading
 #'   \item \strong{Geography}: Interest in geography
 #'   \item \strong{Foreign languages}: Interest in foreign languages
 #'   \item \strong{Medicine}: Interest in medicine
 #'   \item \strong{Law}: Interest in law
 #'   \item \strong{Cars}: Interest in cars
-#'   \item \strong{Art exhibitions}: Interest in art exhibitions
+#'   \item \strong{Art exhibitions}: Interest in art
 #'   \item \strong{Religion}: Interest in religion
 #'   \item \strong{Countryside, outdoors}: Interest in countryside / outdoors
 #'   \item \strong{Dancing}: Interest in dancing
 #'   \item \strong{Musical instruments}: Interest in playing musical instruments
-#'   \item \strong{Writing}: Interest in writing
-#'   \item \strong{Passive sport}: Interest in watching sports
-#'   \item \strong{Active sport}: Interest in playing sports
+#'   \item \strong{Writing}: Interest in poetry writing
+#'   \item \strong{Passive sport}: Interest in sport and leisure activities
+#'   \item \strong{Active sport}: Interest in sport at competitive level
 #'   \item \strong{Gardening}: Interest in gardening
 #'   \item \strong{Celebrities}: Interest in celebrities
 #'   \item \strong{Shopping}: Interest in shopping
@@ -494,38 +587,38 @@
 #'   \item \strong{Fear of public speaking}: Fear of public speaking
 #'   \item \strong{Smoking}: Smoking habits (text: "never smoked", "tried smoking", "former smoker", "current smoker")
 #'   \item \strong{Alcohol}: Alcohol consumption (text: "never", "social drinker", "drink a lot")
-#'   \item \strong{Healthy eating}: Attitude toward healthy eating
-#'   \item \strong{Daily events}: Attitude toward planning daily events
-#'   \item \strong{Prioritising workload}: Ability to prioritize workload
+#'   \item \strong{Healthy eating}: "I live a very healthy lifestyle."
+#'   \item \strong{Daily events}: "I take notice of what goes on around me."
+#'   \item \strong{Prioritising workload}: "I try to do tasks as soon as possible and not leave them until last minute."
 #'   \item \strong{Writing notes}: Habit of writing notes
 #'   \item \strong{Workaholism}: Tendency toward workaholism
 #'   \item \strong{Thinking ahead}: Tendency to think ahead
-#'   \item \strong{Final judgement}: Tendency to make final judgments
+#'   \item \strong{Final judgement}: "I believe that bad people will suffer one day and good people will be rewarded."
 #'   \item \strong{Reliability}: Self-rated reliability
 #'   \item \strong{Keeping promises}: Tendency to keep promises
-#'   \item \strong{Loss of interest}: Tendency to lose interest
+#'   \item \strong{Loss of interest}: "I can fall for someone very quickly and then completely lose interest."
 #'   \item \strong{Friends versus money}: Attitude toward friends vs money
-#'   \item \strong{Funniness}: Self-rated funniness
+#'   \item \strong{Funniness}: "I always try to be the funniest one."
 #'   \item \strong{Fake}: Tendency to be fake
-#'   \item \strong{Criminal damage}: Attitude toward criminal damage
+#'   \item \strong{Criminal damage}: "I damaged things in the past when angry."
 #'   \item \strong{Decision making}: Decision-making style
 #'   \item \strong{Elections}: Attitude toward elections
 #'   \item \strong{Self-criticism}: Tendency toward self-criticism
-#'   \item \strong{Judgment calls}: Tendency to make judgment calls
+#'   \item \strong{Judgment calls}: "I can tell if people listen to me or not when I talk to them."
 #'   \item \strong{Hypochondria}: Tendency toward hypochondria
 #'   \item \strong{Empathy}: Level of empathy
 #'   \item \strong{Eating to survive}: Attitude toward eating
 #'   \item \strong{Giving}: Tendency to give to others
 #'   \item \strong{Compassion to animals}: Compassion toward animals
-#'   \item \strong{Borrowed stuff}: Attitude toward returning borrowed items
+#'   \item \strong{Borrowed stuff}: "I look after things I have borrowed from others."
 #'   \item \strong{Loneliness}: Tendency to feel lonely
-#'   \item \strong{Cheating in school}: Attitude toward cheating
-#'   \item \strong{Health}: Self-rated health
+#'   \item \strong{Cheating in school}: "I used to cheat at school."
+#'   \item \strong{Health}: "I worry about my health."
 #'   \item \strong{Changing the past}: Desire to change the past
 #'   \item \strong{God}: Belief in God
-#'   \item \strong{Dreams}: Belief in dreams
+#'   \item \strong{Dreams}: "I always have good dreams."
 #'   \item \strong{Charity}: Attitude toward charity
-#'   \item \strong{Number of friends}: Number of friends
+#'   \item \strong{Number of friends}: "I have lots of friends."
 #'   \item \strong{Punctuality}: Self-rated punctuality (text: "i am often early", "i am always on time", "i am often running late")
 #'   \item \strong{Lying}: Tendency to lie (text: "never", "sometimes", "only to avoid hurting someone", "everytime it suits me")
 #'   \item \strong{Waiting}: Attitude toward waiting
@@ -533,26 +626,26 @@
 #'   \item \strong{Mood swings}: Tendency to have mood swings
 #'   \item \strong{Appearence and gestures}: Attention to appearance and gestures
 #'   \item \strong{Socializing}: Enjoyment of socializing
-#'   \item \strong{Achievements}: Drive for achievements
-#'   \item \strong{Responding to a serious letter}: Tendency to respond to serious letters
+#'   \item \strong{Achievements}: "I always let other people know about my achievements."
+#'   \item \strong{Responding to a serious letter}: "I think carefully before answering any important letters."
 #'   \item \strong{Children}: Attitude toward children
 #'   \item \strong{Assertiveness}: Level of assertiveness
 #'   \item \strong{Getting angry}: Tendency to get angry
 #'   \item \strong{Knowing the right people}: Value placed on knowing the right people
-#'   \item \strong{Public speaking}: Comfort with public speaking
+#'   \item \strong{Public speaking}: "I have to be well prepared before public speaking."
 #'   \item \strong{Unpopularity}: Attitude toward unpopularity
-#'   \item \strong{Life struggles}: Attitude toward life struggles
+#'   \item \strong{Life struggles}: "I cry when I feel down or things don't go the right way."
 #'   \item \strong{Happiness in life}: Self-rated happiness
 #'   \item \strong{Energy levels}: Self-rated energy levels
-#'   \item \strong{Small - big dogs}: Preference for small vs big dogs
-#'   \item \strong{Personality}: Self-rated personality
+#'   \item \strong{Small - big dogs}: "I prefer big dangerous dogs to smaller, calmer dogs."
+#'   \item \strong{Personality}: "I believe all my personality traits are positive."
 #'   \item \strong{Finding lost valuables}: Tendency to return lost valuables
-#'   \item \strong{Getting up}: Ease of getting up in the morning
-#'   \item \strong{Interests or hobbies}: Number of interests or hobbies
+#'   \item \strong{Getting up}: "I find it very difficult to get up in the morning."
+#'   \item \strong{Interests or hobbies}: "I have many different hobbies and interests."
 #'   \item \strong{Parents' advice}: Attitude toward parents' advice
 #'   \item \strong{Questionnaires or polls}: Attitude toward questionnaires
 #'   \item \strong{Internet usage}: Time spent on the internet (text: "no time at all", "less than an hour a day", "few hours a day", "most of the day")
-#'   \item \strong{Finances}: Self-rated financial management
+#'   \item \strong{Finances}: "I save all the money I can."
 #'   \item \strong{Shopping centres}: Attitude toward shopping centers
 #'   \item \strong{Branded clothing}: Attitude toward branded clothing
 #'   \item \strong{Entertainment spending}: Spending on entertainment
@@ -560,7 +653,7 @@
 #'   \item \strong{Spending on gadgets}: Spending on gadgets
 #'   \item \strong{Spending on healthy eating}: Spending on healthy eating
 #'   \item \strong{Age}: Age in years
-#'   \item \strong{Height}: Height in cm
+#'   \item \strong{Height}: Height in cm (one value of 62, also in the original data, looks like an error)
 #'   \item \strong{Weight}: Weight in kg
 #'   \item \strong{Number of siblings}: Number of siblings
 #'   \item \strong{Gender}: text: "female", "male"
@@ -570,7 +663,13 @@
 #'   \item \strong{Village - town}: text: "village", "city"
 #'   \item \strong{House - block of flats}: text: "house/bungalow", "block of flats"
 #' }
-#' @source Collected from students of Statistics at FSEV UK. Available on Kaggle.
+#' @source Sabo, M. (2016). Young People Survey [Data set]. Kaggle.
+#' \url{https://www.kaggle.com/datasets/miroslavsabo/young-people-survey}. In 2013, students
+#' of Statistics at FSEV UK (Comenius University in Bratislava) asked their friends, Slovaks
+#' aged 15-30, to take part; the questionnaire was in Slovak and was later translated into
+#' English. License: CC0 1.0. rwf downloaded it from Corey Bryant's
+#' \href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository} (researchpy), which
+#' added Participant Number.
 #' @examples
 #' data(df_responses)
 #' head(df_responses)

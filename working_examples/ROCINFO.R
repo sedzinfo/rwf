@@ -1,4 +1,35 @@
 ##########################################################################################
+# ETHEN LIU ACKNOWLEDGMENT
+##########################################################################################
+# plot_roc_info and compute_cm_info in this file are adapted from ROCInfo and
+# ConfusionMatrixInfo by Ethen Liu, in unbalanced/unbalanced_code/unbalanced_functions.R of
+# https://github.com/ethen8181/machine-learning
+# that code is licensed under the MIT license below, whose notice this file keeps, and this
+# file is distributed under GPL (>= 3) like rwf
+# modified by Dimitrios Zacharatos 2023-2026 renamed restyled and documented
+#
+# MIT License
+#
+# Copyright (c) 2018 Ethen Liu
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+##########################################################################################
 # ROC CURVE AND CONFUSION MATRIX
 ##########################################################################################
 #' @title Plot ROC curve with cost-optimal cutoff
@@ -47,6 +78,9 @@
 #' \code{Inf}, at which every score is classified negative; it can still be the returned
 #' \code{cutoff}. Rows where \code{predict} is missing or infinite, or \code{actual} is
 #' missing, are left out, and Observations in the caption counts the others.
+#'
+#' Adapted from \code{ROCInfo()} by Ethen Liu,
+#' \url{https://github.com/ethen8181/machine-learning}, MIT license.
 #' @examples
 #' # Fit a logistic regression on the built-in admission dataset,
 #' # then evaluate the classifier with equal fp/fn costs.
@@ -159,103 +193,117 @@ plot_roc_info <- function(data, predict, actual, cost.fp, cost.fn, base_size = 1
 ##########################################################################################
 # CONFUSION MATRIX
 ##########################################################################################
-#' Confusion matrix visualization
-#'
-#' Classifies every observation in \code{data} as a true positive (TP), false
-#' positive (FP), true negative (TN), or false negative (FN) based on a chosen
-#' decision threshold, then produces a jittered violin plot that shows the
-#' distribution of predicted scores for each actual class, colored by
-#' classification type.
-#'
-#' @param data A \code{data.frame} or \code{data.table} containing at least the
-#'   predicted score column and the actual outcome column.
-#' @param predict Character. Name of the column holding the predicted
-#'   probability or score.
-#' @param actual Character. Name of the column holding the binary actual outcome
-#'   (\code{0} = negative, \code{1} = positive).
-#' @param cutoff Numeric. Decision threshold.  Observations with a predicted
-#'   score \eqn{\ge} \code{cutoff} are classified as positive.  Typically
-#'   obtained from \code{\link{plot_roc_info}}.
-#'
-#' @return A named list with two elements:
-#' \describe{
-#'   \item{data}{A \code{data.table} with columns \code{actual}, \code{predict},
-#'     and \code{type} (factor with levels TP, FP, TN, FN).}
-#'   \item{plot}{A \code{ggplot} object showing the jittered violin plot.}
-#' }
-#'
+#' @title Classify and plot predictions at a cutoff
+#' @description Classifies the observations as true or false positives or negatives at a cutoff, and plots their scores by observed class.
+#' @param data data frame or data.table with the predicted scores and the observed outcomes
+#' @param predict name of the column of predicted probabilities or scores
+#' @param actual name of the column of observed outcomes, 0 for negative and 1 for positive
+#' @param cutoff decision threshold: scores at or above it are classified as positive, usually the \code{cutoff} of \code{\link{plot_roc_info}}
+#' @param base_size base font size of the plot
+#' @param title text added after "Confusion Matrix" in the title of the plot
+#' @return list of the classified observations (\code{data}), a data.table with the columns \code{actual}, \code{predict} and \code{type} (TP, FP, TN or FN), and the plot (\code{plot})
+#' @importFrom data.table data.table
+#' @importFrom ggplot2 ggplot aes geom_violin geom_point position_jitter geom_hline
+#' @importFrom ggplot2 scale_y_continuous scale_color_discrete guides guide_legend labs theme_bw
+#' @importFrom stats complete.cases relevel
+#' @keywords functions
+#' @export
 #' @details
+#' With the cutoff \eqn{t}, an observation with score \eqn{s_i} and actual outcome \eqn{y_i} is
+#' a true positive when \eqn{s_i \ge t} and \eqn{y_i = 1}, a false positive when
+#' \eqn{s_i \ge t} and \eqn{y_i = 0}, a false negative when \eqn{s_i < t} and \eqn{y_i = 1},
+#' and a true negative when \eqn{s_i < t} and \eqn{y_i = 0}.
+#'
 #' The \code{actual} column is releveled so that \code{1} (positive class)
 #' appears first — matching the conventional top-left position of a two-by-two
 #' confusion matrix.
 #'
 #' The horizontal dashed line marks the decision threshold.  Points above the
 #' line are predicted positive; points below are predicted negative.  Color
-#' encodes whether each prediction was correct (TP/TN) or incorrect (FP/FN).
+#' shows the type of each point, and each type keeps its color at any cutoff.
 #'
-#' @importFrom data.table data.table
-#' @importFrom ggplot2 ggplot aes geom_violin geom_jitter geom_hline
-#'   scale_y_continuous scale_color_discrete guides guide_legend ggtitle
-#' @importFrom dplyr mutate
+#' The points are jittered sideways only, so their height is their score, and the jitter is the
+#' same at each call. Rows where \code{predict} or \code{actual} is missing are left out, and
+#' Observations in the caption counts the others.
 #'
-#' @export
-#'
+#' Adapted from \code{ConfusionMatrixInfo()} by Ethen Liu,
+#' \url{https://github.com/ethen8181/machine-learning}, MIT license.
 #' @examples
 #' # Continued from plot_roc_info example
-#' data(df_admission)
-#' model <- glm(admit ~ gre + gpa + rank,
-#'              data   = df_admission,
-#'              family = binomial)
-#' df_admission$score <- predict(model, type = "response")
+#' data(df_admission, package = "rwf")
+#' model <- glm(formula = admit ~ gre + gpa + rank, family = binomial, data = df_admission)
+#' df_admission$score <- predict(object = model, type = "response")
 #'
 #' # Use the cost-optimal cutoff from plot_roc_info
 #' roc_result <- plot_roc_info(
-#'   data    = df_admission,
+#'   data = df_admission,
 #'   predict = "score",
-#'   actual  = "admit",
+#'   actual = "admit",
 #'   cost.fp = 1,
 #'   cost.fn = 1
 #' )
 #'
 #' cm <- compute_cm_info(
-#'   data    = df_admission,
+#'   data = df_admission,
 #'   predict = "score",
-#'   actual  = "admit",
-#'   cutoff  = roc_result$cutoff
+#'   actual = "admit",
+#'   cutoff = roc_result$cutoff
 #' )
 #'
-#' print(cm$plot)
+#' cm$plot
 #'
 #' # Tabulate the four categories
 #' table(cm$data$type)
 #'
 #' # Try a different cutoff and compare
 #' cm_strict <- compute_cm_info(
-#'   data    = df_admission,
+#'   data = df_admission,
 #'   predict = "score",
-#'   actual  = "admit",
-#'   cutoff  = 0.7
+#'   actual = "admit",
+#'   cutoff = 0.7
 #' )
-#' print(cm_strict$plot)
-compute_cm_info <- function(data, predict, actual, cutoff) {
-  predict_col <- data[[predict]]
-  actual_col  <- relevel(as.factor(data[[actual]]), "1")
-
-  result <- data.table::data.table(actual = actual_col, predict = predict_col)
-  result[, type := as.factor(
-    ifelse(predict >= cutoff & actual == 1, "TP",
-    ifelse(predict >= cutoff & actual == 0, "FP",
-    ifelse(predict <  cutoff & actual == 1, "FN", "TN")))
-  )]
-
-  plot <- ggplot2::ggplot(result, ggplot2::aes(actual, predict, color = type)) +
-    ggplot2::geom_violin(fill = "white", color = NA) +
-    ggplot2::geom_jitter(shape = 1) +
-    ggplot2::geom_hline(yintercept = cutoff, color = "blue", alpha = 0.6) +
+#' cm_strict$plot
+compute_cm_info <- function(data, predict, actual, cutoff, base_size = 10, title = "") {
+  type <- NULL
+  predicted <- data[[predict]]
+  observed <- data[[actual]]
+  if (is.null(predicted) || !any(observed == 1, na.rm = TRUE)) {
+    stop(
+      "data needs the column ", predict, " with the scores and the column ", actual,
+      " with 1 for the positive class"
+    )
+  }
+  complete <- stats::complete.cases(predicted, observed)
+  predicted <- predicted[complete]
+  observed <- stats::relevel(as.factor(observed), "1")[complete]
+  classification <- ifelse(
+    predicted >= cutoff,
+    ifelse(observed == "1", "TP", "FP"),
+    ifelse(observed == "1", "FN", "TN")
+  )
+  cm_data <- data.table::data.table(
+    actual = observed,
+    predict = predicted,
+    type = as.factor(classification)
+  )
+  plot <- ggplot2::ggplot(cm_data, ggplot2::aes(x = actual, y = predict, color = type)) +
+    ggplot2::geom_violin(fill = "gray90", color = NA) +
+    ggplot2::geom_point(shape = 1, position = ggplot2::position_jitter(height = 0, seed = 1)) +
+    ggplot2::geom_hline(yintercept = cutoff, linetype = "dashed", color = "gray25") +
     ggplot2::scale_y_continuous(limits = c(0, 1)) +
-    ggplot2::scale_color_discrete(breaks = c("TP", "FN", "FP", "TN")) +
-    ggplot2::guides(col = ggplot2::guide_legend(nrow = 2)) +
-    ggplot2::ggtitle(sprintf("Confusion Matrix with Cutoff at %.2f", cutoff))
-
-  list(data = result, plot = plot)
+    ggplot2::scale_color_discrete(
+      limits = c("FN", "FP", "TN", "TP"),
+      breaks = c("TP", "FN", "FP", "TN")
+    ) +
+    ggplot2::guides(color = ggplot2::guide_legend(nrow = 2)) +
+    ggplot2::labs(
+      title = paste("Confusion Matrix", title),
+      x = "Observed",
+      y = "Predicted Score",
+      color = "Type",
+      caption = paste0("Observations:", nrow(cm_data), "\nCutoff:", round(cutoff, 2))
+    ) +
+    ggplot2::theme_bw(base_size = base_size)
+  result <- list(data = cm_data, plot = plot)
+  return(result)
 }

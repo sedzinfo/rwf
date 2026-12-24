@@ -1,7 +1,7 @@
 ##########################################################################################
 # BOOST
 ##########################################################################################
-#' @title Report for gbm::gbm
+#' @title Report a gbm model
 #' @description Reports a gradient boosting model from \code{gbm::gbm}: its errors, the relative influence of the predictors, its settings and its predictions for the validation data, and writes plots to a PDF file and tables to an Excel file.
 #' @param model object from gbm::gbm
 #' @param validation_data data frame to predict, with the columns of the training data
@@ -14,7 +14,7 @@
 #' @importFrom ggplot2 ggplot aes geom_line geom_bar labs theme_bw coord_flip
 #' @importFrom gbm pretty.gbm.tree
 #' @importFrom reshape2 melt
-#' @importFrom stringr str_replace_all fixed
+#' @importFrom stats formula predict
 #' @importFrom grDevices cairo_pdf dev.off
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords ML boost
@@ -24,14 +24,16 @@
 #' boston_formula <- as.formula(paste("medv ~", paste(names(MASS::Boston)[1:13], collapse = " + ")))
 #' train_test_classification <- rwf::k_fold(df = infert, model_formula = infert_formula)
 #' train_test_regression <- rwf::k_fold(df = MASS::Boston, model_formula = boston_formula)
-#' boost_classification <- gbm::gbm(infert_formula,
+#' boost_classification <- gbm::gbm(
+#'   formula = infert_formula,
 #'   data = train_test_classification$f$train$f1,
 #'   distribution = "bernoulli",
 #'   n.trees = 500,
 #'   interaction.depth = 3,
 #'   keep.data = TRUE
 #' )
-#' boost_regression <- gbm::gbm(boston_formula,
+#' boost_regression <- gbm::gbm(
+#'   formula = boston_formula,
 #'   data = train_test_regression$f$train$f1,
 #'   distribution = "gaussian",
 #'   n.trees = 500,
@@ -52,7 +54,7 @@
 #' )
 report_boost <- function(model, validation_data, file = "boost", w = 10, h = 10, base_size = 10, n.trees = 5000) {
   value <- iteration <- Metric <- var <- rel.inf <- NULL
-  variable_names <- all.vars(formula(model$call))
+  variable_names <- all.vars(stats::formula(model$call))
   importance <- data.frame(unclass(summary(model, plot = FALSE)))
   names(importance) <- c("variable", "Relative.Influence")
   ##########################################################################################
@@ -88,12 +90,12 @@ report_boost <- function(model, validation_data, file = "boost", w = 10, h = 10,
     shrinkage = model$shrinkage,
     cv.folds = model$cv.folds,
     verbose = model$verbose,
-    call = stringr::str_replace_all(toString(deparse(model$call)), stringr::fixed(" "), "")
+    call = str_replace_all(string = toString(deparse(model$call)), pattern = fixed(pattern = " "), replacement = "")
   ))
   model_description <- data.frame(Name = names(model_description), Description = t(model_description), row.names = NULL)
   model_error <- data.frame(train.error = model$train.error, valid.error = model$valid.error, oob.improve = model$oobag.improve)
   # predictions for the validation data, with no more trees than the model has
-  predict_model <- data.frame(prediction = predict(model, newdata = validation_data, n.trees = min(n.trees, model$n.trees), type = "response"))
+  predict_model <- data.frame(prediction = stats::predict(model, newdata = validation_data, n.trees = min(n.trees, model$n.trees), type = "response"))
   tree_example <- gbm::pretty.gbm.tree(model)
   result <- list(importance = importance, model_description = model_description, terms = model$Terms, model_error = model_error, predict_model = predict_model, tree_example = tree_example)
 

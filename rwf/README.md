@@ -11,7 +11,7 @@
 - Statistical reporting for ANOVA, regression, t-tests, and more.
 - Intuitive visualizations: ROC curves, histograms, scatterplots, and interaction plots.
 - Support for advanced modeling: CFA, IRT models, Thurstonian scales.
-- Simulated datasets for practice and demonstration.
+- Example data sets for practice and demonstration, some real and some simulated.
 
 ## Installation
 
@@ -97,6 +97,46 @@ report_correlation(x, scatterplot = FALSE, file = "correlations")
 Most `report_*` functions take a `file` argument in the same way. Every function has a
 [help page](https://sedzinfo.github.io/rwf/reference/) with examples, and the
 [articles](https://sedzinfo.github.io/rwf/articles/) work through each method with its output.
+
+## Acknowledgments
+
+The example data sets come from the people and groups below. The help page of each data set
+gives its source and license.
+
+- `df_admission`: the UCLA Statistical Consulting Group, which made up these data for its
+  [example of logistic regression](https://stats.oarc.ucla.edu/r/dae/logit-regression/).
+- `df_automotive_data`: Jeffrey Schlimmer, for the [Automobile](https://doi.org/10.24432/C5B01C)
+  data of the UCI Machine Learning Repository (CC BY 4.0).
+- `df_blood_pressure`: StataCorp, for `bpwide.dta`, fictional data of the Stata manuals.
+- `df_co2`: Potvin, Lechowicz and Tardif (1990), through R's `datasets::CO2`.
+- `df_crop_yield` and `df_responses_state`: Corey Bryant, who made them up. Nine of the data
+  sets were downloaded from his [Data-sets](https://github.com/Corey-Bryant/Data-sets)
+  repository.
+- `df_difficile`: Andy Field, Jeremy Miles and Zoë Field, for the Viagra example of
+  *Discovering Statistics Using R* (2012), also in Andy Field's
+  [discovr](https://github.com/profandyfield/discovr) package (GPL-3).
+- `df_insurance`: Brett Lantz, for the simulated data of *Machine Learning with R* (2013).
+- `df_ocean` and `df_sexual_comp`: the
+  [Open-Source Psychometrics Project](https://openpsychometrics.org/_rawdata/), and for the
+  items of `df_ocean`, the [International Personality Item Pool](https://ipip.ori.org/).
+- `df_personality`: Ken Butler, for the data of his book
+  [Problems and Solutions in Applied Statistics](https://nxskok.github.io/pasias/), and
+  Oliver P. John, for the Big Five Inventory.
+- `df_responses`: Miroslav Sabo, for the
+  [Young People Survey](https://www.kaggle.com/datasets/miroslavsabo/young-people-survey) (CC0).
+- `df_titanic`: Thomas E. Cason, for titanic3. Data obtained from http://hbiostat.org/data
+  courtesy of the Vanderbilt University Department of Biostatistics.
+
+Some working examples outside the package adapt the code of others:
+
+- `working_examples/illustrations/ILLUSIONS.R`: Kohske Takahashi's
+  [Illusions in R](https://rpubs.com/kohske/R-de-illusion), with illusions designed by
+  [Akiyoshi Kitaoka](https://www.ritsumei.ac.jp/~akitaoka/index-e.html), and the lilac chaser
+  example of Yihui Xie's [animation](https://cran.r-project.org/package=animation) package.
+- `working_examples/illustrations/COLOR PALETTES.R`: Earl F. Glynn's
+  [ColorChart.R](https://github.com/EarlGlynn/colorchart).
+- `working_examples/ROCINFO.R`: Ethen Liu's ROC code from
+  [machine-learning](https://github.com/ethen8181/machine-learning) (MIT license).
 
 ---
 

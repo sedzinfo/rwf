@@ -1,3 +1,24 @@
+##########################################################################################
+# ILLUSIONS BY KOHSKE TAKAHASHI
+##########################################################################################
+# Kohske Takahashi wrote this code for his page "Rで錯視（第１版）" (Illusions in R, first
+# edition) of September 2012, made for the 5th Illusion Workshop. Only spaces and line breaks
+# were removed here. The café wall first appeared in his gist of 11 January 2012.
+#   https://rpubs.com/kohske/R-de-illusion
+#   https://web.archive.org/web/20150125132319/http://rstudio-pubs-static.s3.amazonaws.com/1704_8f4e918c76cc447fac11113df250e02b.html
+#   https://gist.github.com/kohske/1595133
+# His page lets anyone use the code (著作権について, about copyright):
+#   錯視を作成するためのRプログラムについては、好きに使ってもらって構いません。
+#   (You may use the R programs that make the illusions as you like.)
+# The drawings, in order: café wall, Hermann grid, scintillating grid, Ouchi illusion,
+# brightness contrast, color assimilation, Munker illusion, edge illusion, rotating snakes,
+# Hering and Zöllner illusions, Fraser illusion (twisted cord), "scintillating lustre induced
+# by radial fins", complementary color contrast (saturation), optimized Fraser-Wilcox illusion
+# type V, optimized Fraser-Wilcox illusion. The edge illusion (Kitaoka's checkered illusion),
+# the rotating snakes and the two optimized Fraser-Wilcox illusions follow designs of Akiyoshi
+# Kitaoka. His site allows educational and research use with a citation, but commercial use is
+# not free:
+#   https://www.ritsumei.ac.jp/~akitaoka/index-e.html
 library(grid)
 library(plyr)
 rs<-expand.grid(x=seq(0,1,1/10),y=seq(0,1,1/10))
@@ -203,6 +224,12 @@ for (y0 in seq(0,1,len=10)) {
   }
 }
 
+##########################################################################################
+# LILAC CHASER
+##########################################################################################
+# The example of vi.lilac.chaser() in the help page of the animation package by Yihui Xie,
+# versions 2.0-0 to 2.4 (2011-2015), under the GPL. The first call, with np=40, was added.
+#   https://cran.r-project.org/package=animation
 library(animation)
 vi.lilac.chaser(np=40)
 oopt=ani.options(interval=0.05,nmax=20)

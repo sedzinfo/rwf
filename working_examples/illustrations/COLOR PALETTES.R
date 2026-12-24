@@ -1,3 +1,13 @@
+##########################################################################################
+# COLOR CHART BY EARL F. GLYNN
+##########################################################################################
+# Earl F. Glynn ("efg") wrote this script, ColorChart.R, at the Stowers Institute for Medical
+# Research (6 July 2004, changed 23 May 2005). Here spaces and line breaks were removed, and
+# the name and width of the PDF, the spaces between the hex and decimal columns and the
+# parentheses of the page loop were changed. His page and script, archived:
+#   https://web.archive.org/web/20161126191558/http://research.stowers-institute.org:80/efg/R/Color/Chart/index.htm
+#   https://web.archive.org/web/20051027085942/http://research.stowers-institute.org:80/efg/R/Color/Chart/ColorChart.R
+# He put a copy on GitHub in 2013: https://github.com/EarlGlynn/colorchart
 # efg,Stowers Institute for Medical Research
 # efg's Research Notes: http://research.stowers-institute.org/efg/R/Color/Chart 6 July 2004. Modified 23 May 2005.
 pdf("COLOR_CHART.pdf",width=10,height=10)

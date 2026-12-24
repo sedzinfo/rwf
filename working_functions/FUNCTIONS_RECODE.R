@@ -41,42 +41,36 @@ swap <- function(vector) {
 ##########################################################################################
 # DUMMY ARRANGE
 ##########################################################################################
-#' @title Dummy-code a multiple response vector into a binary data frame
-#' @description Splits a vector of comma-separated multiple response values and
-#' returns a binary data frame where each unique response becomes a column, with
-#' \code{1} indicating the response was selected and \code{0} indicating it was
-#' not.
-#' @param vector A character or numeric vector where each element contains one
-#'   or more comma-separated response values (e.g. from a multiple choice question).
-#'   Single-value responses are also accepted.
-#' @return A binary data frame with one row per element of \code{vector} and one
-#'   column per unique response value, sorted alphabetically by column name.
-#'   Values are \code{1} (selected) or \code{0} (not selected).
-#' @importFrom stringr str_split_fixed
+#' @title Dummy-code multiple responses
+#' @description Splits comma-separated multiple responses into a data frame with one column per response, holding 1 where the response was selected and 0 where it was not.
+#' @param vector character or numeric vector, one element per respondent, holding one response or several separated by commas, such as the answers to a multiple choice question
+#' @return data frame with one row per element of \code{vector} and one column per response, in alphabetical order, with 1 for selected and 0 for not selected
 #' @keywords recode
 #' @seealso \code{\link{generate_multiple_response_vector}}
 #' @export
 #' @examples
-#' vector1 <- gsub(" ", "",
-#'   generate_multiple_response_vector(
-#'     responses = c("Agree", "Hi", "All"),
-#'     responded = 1:3, length = 10
-#'   ),
-#'   fixed = TRUE
+#' vector1 <- generate_multiple_response_vector(
+#'   responses = c("Agree", "Hi", "All"),
+#'   responded = 1:3,
+#'   length = 10
 #' )
-#' vector2 <- gsub(" ", "",
-#'   generate_multiple_response_vector(responses = 1:4, responded = 1:4, length = 10),
-#'   fixed = TRUE
+#' vector1 <- gsub(pattern = " ", replacement = "", x = vector1, fixed = TRUE)
+#' vector2 <- generate_multiple_response_vector(
+#'   responses = 1:4,
+#'   responded = 1:4,
+#'   length = 10
 #' )
-#' vector3 <- sample(1:4, 10, replace = TRUE)
-#' vector4 <- sample(LETTERS[1:3], 10, replace = TRUE)
+#' vector2 <- gsub(pattern = " ", replacement = "", x = vector2, fixed = TRUE)
+#' vector3 <- sample(x = 1:4, size = 10, replace = TRUE)
+#' vector4 <- sample(x = LETTERS[1:3], size = 10, replace = TRUE)
 #' dummy_arrange(vector = vector1)
 #' dummy_arrange(vector = vector2)
 #' dummy_arrange(vector = vector3)
 #' dummy_arrange(vector = vector4)
 dummy_arrange <- function(vector) {
-  result <- change_data_type(remove_nc(data.frame(stringr::str_split_fixed(vector, ",", n = Inf), check.names = FALSE), value = NA), type = "character")
-  mydata <- change_data_type(data.frame(matrix(nrow = length(vector), ncol = ncol(result))), type = "character")
+  pieces <- str_split_fixed(string = vector, pattern = ",", n = Inf)
+  result <- change_data_type(df = remove_nc(df = data.frame(pieces, check.names = FALSE), value = NA), type = "character")
+  mydata <- change_data_type(df = data.frame(matrix(nrow = length(vector), ncol = ncol(result))), type = "character")
   names(mydata) <- names(result)
   for (r in 1:nrow(result)) {
     for (c in 1:ncol(result)) {
@@ -86,7 +80,7 @@ dummy_arrange <- function(vector) {
       }
     }
   }
-  mydata <- remove_nc(mydata, remove_rows = FALSE, aggressive = FALSE, remove_cols = TRUE, remove_zero_variance = FALSE)
+  mydata <- remove_nc(df = mydata, remove_rows = FALSE, aggressive = FALSE, remove_cols = TRUE, remove_zero_variance = FALSE)
   mydata[!is.na(mydata)] <- 1
   mydata[is.na(mydata)] <- 0
   mydata <- mydata[, sort(names(mydata))]

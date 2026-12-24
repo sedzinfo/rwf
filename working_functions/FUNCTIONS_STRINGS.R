@@ -378,69 +378,80 @@ str_wrap <- function(string, width = 80) {
 ##########################################################################################
 #
 ##########################################################################################
-#' @title Split strings into a fixed-width matrix of pieces
-#' @description Splits each element of \code{string} by \code{pattern} and
-#'   returns a character matrix with exactly \code{n} columns. If a string
-#'   produces fewer than \code{n} pieces the remaining columns are filled with
-#'   \code{""}.
-#' @param string A character vector.
-#' @param pattern A regular expression string or a literal string wrapped in
-#'   \code{fixed()}.
-#' @param n Integer. Number of columns in the output matrix.
-#' @return A character matrix with \code{length(string)} rows and \code{n}
-#'   columns.
+#' @title Split strings into a matrix of pieces
+#' @description Splits each string at the matches of a pattern into the columns of a character matrix, as \code{stringr::str_split_fixed()} does.
+#' @param string character vector, or a vector that \code{as.character()} turns into one, such as numbers or a factor
+#' @param pattern regular expression, or a literal string wrapped in \code{\link{fixed}}
+#' @param n number of columns; \code{Inf} gives as many as the string with the most pieces needs
+#' @return character matrix with one row per element of \code{string} and \code{n} columns: a string with fewer pieces is followed by "", and the last column keeps the rest of a string with more pieces
+#' @details The pieces are those of \code{strsplit()}: a match of length zero at the start of the text, such as a match of the pattern "", splits off one character. Two things differ from stringr: a missing string gives a row of "", and with \code{n = Inf} a match at the end of a string adds no column.
 #' @keywords strings
 #' @export
 #' @examples
-#' # Split "trait.method" labels into two columns
-#' str_split_fixed(c("speed.run", "height.jump", "weight.lift"), fixed("."), 2)
+#' x <- c("speed.run", "height.jump", "weight.lift.max")
+#' # split "trait.method" labels into two columns: the second keeps the rest
+#' str_split_fixed(string = x, pattern = fixed(pattern = "."), n = 2)
 #'
-#' # Split on a regex pattern
-#' str_split_fixed(c("a1b", "c2d", "e3f"), "[0-9]", 2)
+#' # fewer pieces than n: the row is filled with ""
+#' str_split_fixed(string = x, pattern = fixed(pattern = "."), n = 4)
 #'
-#' # Fewer pieces than n: remainder filled with ""
-#' str_split_fixed(c("a.b.c", "x.y"), fixed("."), 3)
+#' # split on a regular expression
+#' str_split_fixed(string = c("a1b", "c2d", "e3f"), pattern = "[0-9]", n = 2)
+#'
+#' # as many columns as the longest split needs
+#' str_split_fixed(string = c("A,B,C", "B", "A,C"), pattern = ",", n = Inf)
 str_split_fixed <- function(string, pattern, n) {
-  if (inherits(pattern, "fixed_pattern")) {
-    parts <- strsplit(string, as.character(pattern), fixed = TRUE)
-  } else {
-    parts <- strsplit(string, pattern, perl = TRUE)
+  fixed_pattern <- inherits(pattern, "fixed_pattern")
+  pattern <- as.character(pattern)
+  row_names <- names(string)
+  string <- as.character(string)
+  parts <- strsplit(string, pattern, fixed = fixed_pattern, perl = !fixed_pattern)
+  keep_rest <- is.finite(n)
+  if (!keep_rest) {
+    n <- max(lengths(parts), 1)
   }
-  t(vapply(parts, function(x) {
-    length(x) <- n
-    x[is.na(x)] <- ""
-    x
-  }, character(n)))
+  result <- matrix(vapply(parts, "[", character(n), seq_len(n)), ncol = n, byrow = TRUE)
+  # strings with n pieces or more: the last column keeps what follows their first n - 1 matches;
+  # a match that ends where the text starts takes one character, as in strsplit()
+  rows <- which(keep_rest & lengths(parts) >= n)
+  rest <- string[rows]
+  for (k in seq_len(n - 1)) {
+    match <- regexpr(pattern, rest, fixed = fixed_pattern, perl = !fixed_pattern)
+    rest <- substring(rest, pmax(match + attr(match, "match.length"), 2))
+  }
+  result[rows, n] <- rest
+  result[is.na(result)] <- ""
+  rownames(result) <- row_names
+  return(result)
 }
 ##########################################################################################
 #
 ##########################################################################################
-#' @title Count the number of pattern matches in a string
-#' @description Returns the number of times \code{pattern} appears in each
-#'   element of \code{string}. Supports both regular expressions and literal
-#'   string matching via \code{fixed()}.
-#' @param string A character vector.
-#' @param pattern A regular expression string or a literal string wrapped in
-#'   \code{fixed()}.
-#' @return An integer vector the same length as \code{string}.
+#' @title Count the matches of a pattern
+#' @description Counts the matches of a pattern in each string, as \code{stringr::str_count()} does.
+#' @param string character vector, or a vector that \code{as.character()} turns into one, such as numbers
+#' @param pattern regular expression, or a literal string wrapped in \code{\link{fixed}}
+#' @return integer vector the length of \code{string}, with NA for a missing string
+#' @details The matches are those of \code{gregexpr()}, which do not overlap: "aa" occurs twice in "aaaa".
 #' @keywords strings
 #' @export
 #' @examples
-#' # Count vowels
-#' str_count(c("banana", "apple", "cherry"), "[aeiou]")
+#' # count vowels
+#' str_count(string = c("banana", "apple", "cherry"), pattern = "[aeiou]")
 #'
-#' # Count literal semicolons (useful for delimited data)
-#' str_count(c("a;b;c", "x;y", "z"), fixed(";"))
+#' # count literal semicolons, as in delimited data
+#' str_count(string = c("a;b;c", "x;y", "z", NA), pattern = fixed(pattern = ";"))
 #'
-#' # Count digits
-#' str_count(c("abc123", "99bottles", "none"), "[0-9]")
+#' # count digits
+#' str_count(string = c("abc123", "99bottles", "none"), pattern = "[0-9]")
 str_count <- function(string, pattern) {
-  if (inherits(pattern, "fixed_pattern")) {
-    m <- gregexpr(as.character(pattern), string, fixed = TRUE)
-  } else {
-    m <- gregexpr(pattern, string, perl = TRUE)
-  }
-  vapply(m, function(x) if (x[1] == -1L) 0L else length(x), integer(1))
+  fixed_pattern <- inherits(pattern, "fixed_pattern")
+  matches <- gregexpr(as.character(pattern), string, fixed = fixed_pattern, perl = !fixed_pattern)
+  first <- vapply(matches, "[", integer(1), 1)
+  result <- lengths(matches)
+  result[first %in% -1L] <- 0L
+  result[is.na(first)] <- NA_integer_
+  return(result)
 }
 ##########################################################################################
 #

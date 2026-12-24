@@ -25,7 +25,6 @@
 #' @references Campbell, D. T., & Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix. Psychological Bulletin, 56(2), 81-105. \doi{10.1037/h0046016}
 #' @importFrom stats cor
 #' @importFrom reshape2 melt
-#' @importFrom stringr str_split_fixed str_replace
 #' @importFrom ggplot2 ggplot geom_tile aes geom_text facet_grid labs theme_bw theme element_rect element_blank element_line element_text scale_fill_brewer
 #' @keywords reliability
 #' @export
@@ -35,10 +34,10 @@
 #'                      t2=~x4+.9*x5+.9*x6
 #'                      t3=~x7+.9*x8+.9*x9"
 #' model_data <- lavaan::simulateData(model = population_model, sample.nobs = 1000)
-#' model_data <- model_data[sample(1:1000, 1000, TRUE), ]
+#' model_data <- model_data[sample(x = 1:1000, size = 1000, replace = TRUE), ]
 #' model_data <- rbind(model_data, model_data, model_data)
-#' model_data$method <- c(rep("m1", 1000), rep("m2", 1000), rep("m3", 1000))
-#' model_data$id <- rep(1:1000, 3)
+#' model_data$method <- rep(x = c("m1", "m2", "m3"), each = 1000)
+#' model_data$id <- rep(x = 1:1000, times = 3)
 #' key <- list(t1 = paste0("x", 1:3), t2 = paste0("x", 4:6), t3 = paste0("x", 7:9))
 #' plot_mtmm(df = model_data, key = key, method = "method", subject = "id")
 plot_mtmm <- function(df, key, method, subject, title = "") {
@@ -60,8 +59,8 @@ plot_mtmm <- function(df, key, method, subject, title = "") {
   rel$var2 <- rel$var1
   rel <- rel[which(rel$var1 %in% colnames(cors)), c("var1", "var2", "value")]
   corm <- rbind(corm, rel)
-  corm[, c("trait_x", "method_x")] <- stringr::str_split_fixed(corm$var1, "\\.", n = 2)
-  corm[, c("trait_y", "method_y")] <- stringr::str_split_fixed(corm$var2, "\\.", n = 2)
+  corm[, c("trait_x", "method_x")] <- str_split_fixed(string = corm$var1, pattern = "\\.", n = 2)
+  corm[, c("trait_y", "method_y")] <- str_split_fixed(string = corm$var2, pattern = "\\.", n = 2)
   corm[, c("var1.s", "var2.s")] <- t(apply(corm[, c("var1", "var2")], 1, sort))
   corm[which(corm[, "trait_x"] == corm[, "trait_y"] & corm[, "method_x"] != corm[, "method_y"]), "type"] <- "monotrait-heteromethod (validity)"
   corm[which(corm[, "trait_x"] != corm[, "trait_y"] & corm[, "method_x"] == corm[, "method_y"]), "type"] <- "heterotrait-monomethod"
@@ -75,7 +74,7 @@ plot_mtmm <- function(df, key, method, subject, title = "") {
   corm <- corm[!duplicated(corm[, c("var1.s", "var2.s")]), ]
   plot <- ggplot2::ggplot(data = corm) +
     ggplot2::geom_tile(ggplot2::aes(x = trait_x, y = trait_y, fill = type), linewidth = 5) +
-    ggplot2::geom_text(ggplot2::aes(x = trait_x, y = trait_y, label = stringr::str_replace(round(value, 2), "0\\.", "."))) +
+    ggplot2::geom_text(ggplot2::aes(x = trait_x, y = trait_y, label = str_replace(string = round(value, 2), pattern = "0\\.", replacement = "."))) +
     ggplot2::facet_grid(method_y ~ method_x) +
     ggplot2::labs(x = "", y = "", title = paste("Multitrait Multimethod Matrix", title)) +
     ggplot2::theme_bw(base_size = 10) +
