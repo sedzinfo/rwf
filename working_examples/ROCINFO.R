@@ -1,142 +1,159 @@
 ##########################################################################################
 # ROC CURVE AND CONFUSION MATRIX
 ##########################################################################################
-#' ROC curve with cost-optimal cutoff
-#'
-#' Computes the ROC curve and an associated cost curve for a binary classifier.
-#' The optimal decision threshold is the cutoff that minimizes the weighted sum
-#' of false-positive and false-negative costs.  Returns a side-by-side plot of
-#' the ROC and cost curves, the optimal cutoff, total cost, AUC, sensitivity,
-#' and specificity.
-#'
-#' @param data A \code{data.frame} or \code{data.table} containing at least the
-#'   predicted score column and the actual outcome column.
-#' @param predict Character. Name of the column holding the predicted
-#'   probability or score (numeric, typically 0–1).
-#' @param actual Character. Name of the column holding the binary actual outcome
-#'   (\code{0} = negative, \code{1} = positive).
-#' @param cost.fp Numeric. Cost incurred for each false positive.
-#' @param cost.fn Numeric. Cost incurred for each false negative.
-#'
-#' @return A named list with six elements:
-#' \describe{
-#'   \item{plot}{A \code{gtable} object (from \code{gridExtra::arrangeGrob})
-#'     containing the ROC curve and the cost curve side by side.  Pass to
-#'     \code{grid::grid.draw()} or \code{gridExtra::grid.arrange()} to display.}
-#'   \item{cutoff}{Numeric. The optimal decision threshold.}
-#'   \item{totalcost}{Numeric. Total cost at the optimal cutoff.}
-#'   \item{auc}{Numeric. Area under the ROC curve.}
-#'   \item{sensitivity}{Numeric. True positive rate at the optimal cutoff
-#'     (TP / (TP + FN)).}
-#'   \item{specificity}{Numeric. True negative rate at the optimal cutoff
-#'     (TN / (FP + TN)).}
-#' }
-#'
+#' @title Plot ROC curve with cost-optimal cutoff
+#' @description Plots the ROC curve and the total cost at each cutoff of a binary classifier, and finds the cutoff with the lowest total cost.
+#' @param data data frame or data.table with the predicted scores and the observed outcomes
+#' @param predict name of the column of predicted probabilities or scores, usually 0 to 1
+#' @param actual name of the column of observed outcomes, 0 for negative and 1 for positive
+#' @param cost.fp cost of each false positive
+#' @param cost.fn cost of each false negative
+#' @param base_size base font size of the plots
+#' @param title text added after "ROC" and "Cost" in the titles of the plots
+#' @return list of the ROC and cost plots side by side (\code{plot}), the cutoff with the lowest total cost (\code{cutoff}), the total cost at that cutoff (\code{totalcost}), the area under the ROC curve (\code{auc}), and the true positive rate (\code{sensitivity}) and true negative rate (\code{specificity}) at that cutoff
+#' @importFrom ROCR prediction performance
+#' @importFrom ggplot2 ggplot aes geom_line geom_point geom_abline geom_hline geom_vline
+#' @importFrom ggplot2 scale_color_gradientn scale_y_continuous labs theme_bw theme coord_fixed
+#' @importFrom ggpubr ggarrange
+#' @importFrom scales comma
+#' @importFrom stats complete.cases
+#' @keywords functions
+#' @export
 #' @details
+#' A threshold \eqn{t} classifies the scores \eqn{\ge t} as positive. With \eqn{TP}, \eqn{FN},
+#' \eqn{FP} and \eqn{TN} the true positives, false negatives, false positives and true negatives
+#' at \eqn{t}:
+#' \deqn{TPR = \frac{TP}{TP + FN}, \quad FPR = \frac{FP}{FP + TN}, \quad FNR = 1 - TPR}
+#' \code{sensitivity} is the \eqn{TPR} and \code{specificity} is
+#' \eqn{1 - FPR = \frac{TN}{FP + TN}} at the cutoff.
+#'
 #' Total cost at each threshold is computed as:
 #' \deqn{cost = FPR \times N_{neg} \times cost_{fp} + FNR \times N_{pos} \times cost_{fn}}
 #' where \eqn{N_{neg}} and \eqn{N_{pos}} are the number of negative and positive
 #' instances respectively.  The threshold that minimizes this expression is
 #' returned as \code{cutoff}.
 #'
+#' The area under the ROC curve (AUC) is the probability that a positive gets a higher score
+#' than a negative, ties counting half. With the scores \eqn{s_i} of the \eqn{n_1} positives
+#' and \eqn{s_j} of the \eqn{n_0} negatives:
+#' \deqn{AUC = \frac{1}{n_1 n_0} \sum_{i=1}^{n_1} \sum_{j=1}^{n_0} \psi(s_i, s_j)}
+#' where \eqn{\psi(a, b)} is 1 when \eqn{a > b}, 1/2 when \eqn{a = b} and 0 when \eqn{a < b}.
+#'
 #' Points on both curves are colored on a green → orange → red → black gradient
 #' according to their normalized cost, making high-cost regions immediately
 #' visible.
 #'
-#' @importFrom ROCR prediction performance
-#' @importFrom ggplot2 ggplot aes geom_line geom_point geom_segment geom_hline
-#'   geom_vline labs ggtitle scale_y_continuous theme_bw
-#' @importFrom scales comma
-#' @importFrom gridExtra arrangeGrob
-#' @importFrom grid textGrob gpar
-#' @importFrom grDevices colorRampPalette rgb
-#'
-#' @export
-#'
+#' The dashed lines mark the cutoff on both plots. The cost plot leaves out the cutoff
+#' \code{Inf}, at which every score is classified negative; it can still be the returned
+#' \code{cutoff}. Rows where \code{predict} is missing or infinite, or \code{actual} is
+#' missing, are left out, and Observations in the caption counts the others.
 #' @examples
 #' # Fit a logistic regression on the built-in admission dataset,
 #' # then evaluate the classifier with equal fp/fn costs.
-#' data(df_admission)
-#' model <- glm(admit ~ gre + gpa + rank,
-#'              data   = df_admission,
-#'              family = binomial)
-#' df_admission$score <- predict(model, type = "response")
+#' data(df_admission, package = "rwf")
+#' model <- glm(formula = admit ~ gre + gpa + rank, family = binomial, data = df_admission)
+#' df_admission$score <- predict(object = model, type = "response")
 #'
 #' result <- plot_roc_info(
-#'   data     = df_admission,
-#'   predict  = "score",
-#'   actual   = "admit",
-#'   cost.fp  = 1,
-#'   cost.fn  = 1
+#'   data = df_admission,
+#'   predict = "score",
+#'   actual = "admit",
+#'   cost.fp = 1,
+#'   cost.fn = 1
 #' )
 #'
-#' grid::grid.draw(result$plot)
-#' cat("Optimal cutoff :", round(result$cutoff,     3), "\n")
-#' cat("AUC            :", round(result$auc,         3), "\n")
-#' cat("Sensitivity    :", round(result$sensitivity, 3), "\n")
-#' cat("Specificity    :", round(result$specificity, 3), "\n")
+#' result$plot
+#' cat("Optimal cutoff :", round(x = result$cutoff, digits = 3), "\n")
+#' cat("AUC            :", round(x = result$auc, digits = 3), "\n")
+#' cat("Sensitivity    :", round(x = result$sensitivity, digits = 3), "\n")
+#' cat("Specificity    :", round(x = result$specificity, digits = 3), "\n")
 #'
 #' # False negatives cost twice as much as false positives
 #' result2 <- plot_roc_info(
-#'   data     = df_admission,
-#'   predict  = "score",
-#'   actual   = "admit",
-#'   cost.fp  = 1,
-#'   cost.fn  = 2
+#'   data = df_admission,
+#'   predict = "score",
+#'   actual = "admit",
+#'   cost.fp = 1,
+#'   cost.fn = 2
 #' )
-#' cat("Cutoff shifts to:", round(result2$cutoff, 3),
-#'     "(lower threshold catches more positives)\n")
-plot_roc_info <- function(data, predict, actual, cost.fp, cost.fn) {
-  pred    <- ROCR::prediction(data[[predict]], data[[actual]])
-  perf    <- ROCR::performance(pred, "tpr", "fpr")
-  roc_dt  <- data.frame(fpr = perf@x.values[[1]], tpr = perf@y.values[[1]])
-
-  cost <- perf@x.values[[1]] * cost.fp  * sum(data[[actual]] == 0) +
-         (1 - perf@y.values[[1]]) * cost.fn * sum(data[[actual]] == 1)
-  cost_dt <- data.frame(cutoff = pred@cutoffs[[1]], cost = cost)
-
-  best_index  <- which.min(cost)
-  best_cost   <- cost_dt[best_index, "cost"]
-  best_tpr    <- roc_dt[best_index,  "tpr"]
-  best_fpr    <- roc_dt[best_index,  "fpr"]
-  best_cutoff <- pred@cutoffs[[1]][best_index]
-
-  auc <- ROCR::performance(pred, "auc")@y.values[[1]]
-
-  normalize   <- function(v) (v - min(v)) / diff(range(v))
-  col_ramp    <- grDevices::colorRampPalette(c("green", "orange", "red", "black"))(100)
-  col_by_cost <- col_ramp[ceiling(normalize(cost) * 99) + 1]
-
-  roc_plot <- ggplot2::ggplot(roc_dt, ggplot2::aes(fpr, tpr)) +
-    ggplot2::geom_line(color = grDevices::rgb(0, 0, 1, alpha = 0.1)) +
-    ggplot2::geom_point(color = col_by_cost, size = 1, alpha = 0.1) +
-    ggplot2::geom_segment(ggplot2::aes(x = 0, y = 0, xend = 1, yend = 1), alpha = 0.5) +
-    ggplot2::labs(title = "ROC", x = "False Positive Rate", y = "True Positive Rate") +
-    ggplot2::geom_hline(yintercept = best_tpr, alpha = 0.8, linetype = "dashed", color = "steelblue4") +
-    ggplot2::geom_vline(xintercept = best_fpr, alpha = 0.8, linetype = "dashed", color = "steelblue4") +
-    ggplot2::theme_bw()
-
-  cost_plot <- ggplot2::ggplot(cost_dt, ggplot2::aes(cutoff, cost)) +
-    ggplot2::geom_line(color = "blue", alpha = 0.5) +
-    ggplot2::geom_point(color = col_by_cost, size = 4, alpha = 0.5) +
-    ggplot2::ggtitle("Cost") +
-    ggplot2::scale_y_continuous(labels = scales::comma) +
-    ggplot2::geom_vline(xintercept = best_cutoff, alpha = 0.8, linetype = "dashed", color = "steelblue4")
-
-  sub_title <- sprintf("Cutoff at %.2f - Total Cost = %d, AUC = %.3f",
-                       best_cutoff, best_cost, auc)
-  plot <- gridExtra::arrangeGrob(roc_plot, cost_plot, ncol = 2,
-                                 top = grid::textGrob(sub_title,
-                                                      gp = grid::gpar(fontsize = 16,
-                                                                      fontface = "bold")))
-  list(
-    plot        = plot,
-    cutoff      = best_cutoff,
-    totalcost   = best_cost,
-    auc         = auc,
-    sensitivity = best_tpr,
-    specificity = 1 - best_fpr
+#' cat(
+#'   "Cutoff shifts to:", round(x = result2$cutoff, digits = 3),
+#'   "(lower threshold catches more positives)\n"
+#' )
+plot_roc_info <- function(data, predict, actual, cost.fp, cost.fn, base_size = 10, title = "") {
+  fpr <- tpr <- cutoff <- cost <- NULL
+  predicted <- data[[predict]]
+  observed <- data[[actual]]
+  complete <- stats::complete.cases(predicted, observed) & !is.infinite(predicted)
+  predicted <- predicted[complete]
+  observed <- observed[complete]
+  classes <- unique(observed)
+  if (length(classes) != 2) {
+    stop("actual needs two classes in the rows with a score and an outcome, not ", length(classes))
+  }
+  roc_prediction <- ROCR::prediction(predicted, observed)
+  roc_performance <- ROCR::performance(roc_prediction, "tpr", "fpr")
+  roc_data <- data.frame(
+    cutoff = roc_prediction@cutoffs[[1]],
+    fpr = roc_performance@x.values[[1]],
+    tpr = roc_performance@y.values[[1]]
   )
+  roc_data$cost <- roc_data$fpr * cost.fp * sum(observed == 0) +
+    (1 - roc_data$tpr) * cost.fn * sum(observed == 1)
+  best <- roc_data[which.min(roc_data$cost), ]
+  auc <- ROCR::performance(roc_prediction, "auc")@y.values[[1]]
+  cost_colors <- c("green", "orange", "red", "black")
+  cost_limits <- range(roc_data$cost)
+  cost_data <- roc_data[is.finite(roc_data$cutoff), ]
+  roc_plot <- ggplot2::ggplot(roc_data, ggplot2::aes(x = fpr, y = tpr)) +
+    ggplot2::geom_line(alpha = 0.5) +
+    ggplot2::geom_point(ggplot2::aes(color = cost), size = 1) +
+    ggplot2::geom_abline(intercept = 0, slope = 1) +
+    ggplot2::geom_hline(yintercept = best$tpr, linetype = "dashed", color = "gray25") +
+    ggplot2::geom_vline(xintercept = best$fpr, linetype = "dashed", color = "gray25") +
+    ggplot2::scale_color_gradientn(colors = cost_colors, limits = cost_limits, guide = "none") +
+    ggplot2::labs(
+      title = paste("ROC", title),
+      x = "False Positive Rate",
+      y = "True Positive Rate",
+      caption = paste0(
+        "Observations:", length(observed),
+        "\nAUC:", round(auc * 100, 2), "%",
+        "\nSensitivity:", round(best$tpr * 100, 2), "%",
+        "\nSpecificity:", round((1 - best$fpr) * 100, 2), "%"
+      )
+    ) +
+    ggplot2::theme_bw(base_size = base_size) +
+    ggplot2::coord_fixed()
+  cost_plot <- ggplot2::ggplot(cost_data, ggplot2::aes(x = cutoff, y = cost)) +
+    ggplot2::geom_line(alpha = 0.5) +
+    ggplot2::geom_point(ggplot2::aes(color = cost), size = 4, alpha = 0.5) +
+    ggplot2::geom_vline(xintercept = best$cutoff, linetype = "dashed", color = "gray25") +
+    ggplot2::scale_color_gradientn(colors = cost_colors, limits = cost_limits, guide = "none") +
+    ggplot2::scale_y_continuous(labels = scales::comma) +
+    ggplot2::labs(
+      title = paste("Cost", title),
+      x = "Cutoff",
+      y = "Total Cost",
+      caption = paste0(
+        "Cutoff:", round(best$cutoff, 2),
+        "\nTotal cost:", round(best$cost, 2),
+        "\nFalse positive cost:", cost.fp,
+        "\nFalse negative cost:", cost.fn
+      )
+    ) +
+    ggplot2::theme_bw(base_size = base_size) +
+    ggplot2::theme(aspect.ratio = 1)
+  plot <- ggpubr::ggarrange(plotlist = list(roc_plot, cost_plot), ncol = 2)
+  result <- list(
+    plot = plot,
+    cutoff = best$cutoff,
+    totalcost = best$cost,
+    auc = auc,
+    sensitivity = best$tpr,
+    specificity = 1 - best$fpr
+  )
+  return(result)
 }
 
 ##########################################################################################
