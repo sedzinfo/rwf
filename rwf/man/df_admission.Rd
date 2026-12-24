@@ -14,14 +14,19 @@ A data frame with 400 rows and 4 variables:
 }
 }
 \source{
-researchpy repo
+UCLA Statistical Consulting Group, Logit Regression: R Data Analysis Examples, file
+binary.csv, \url{https://stats.oarc.ucla.edu/r/dae/logit-regression/}. rwf downloaded
+it from Corey Bryant's
+\href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository} (researchpy).
+License: none; UCLA allows copying and redistribution for nonprofit purposes, with credit.
 }
 \usage{
 df_admission
 }
 \description{
-This data set contains information about graduate admission,
-including GRE scores, GPA, and the ranking of the undergraduate institution.
+This data set contains hypothetical information about graduate admission,
+including GRE scores, GPA, and the ranking of the undergraduate institution. The UCLA
+Statistical Consulting Group made it up for its example of logistic regression.
 }
 \examples{
 data(df_admission)

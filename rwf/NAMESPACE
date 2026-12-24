@@ -437,14 +437,6 @@ importFrom(stats,
   var,
   wilcox.test
 )
-importFrom(stringr,
-  fixed,
-  str_count,
-  str_pad,
-  str_replace,
-  str_replace_all,
-  str_split_fixed
-)
 importFrom(tm,stopwords)
 importFrom(utils,
   available.packages,

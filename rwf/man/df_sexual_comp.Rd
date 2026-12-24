@@ -3,42 +3,53 @@
 \docType{data}
 \name{df_sexual_comp}
 \alias{df_sexual_comp}
-\title{Sexual Compatibility Data}
+\title{Sexual Compulsivity Scale Data}
 \format{
-A data frame with 3376 rows and 13 variables. Each of Q1-Q10 is
-  rated on a 0-4 scale; \code{score} is the unweighted sum (range 0-40).
-  Note: age value 999 is a missing-data code; gender codes 0 and 3 are
-  rare and likely represent missing or other responses.
+A data frame with 3376 rows and 13 variables. Q1-Q10 are rated from 1 (not at
+  all like me) to 4 (very much like me). The codebook has no 0, but the data have 195
+  zeros (in 133 rows), most likely unanswered items. \code{score} is the sum of Q1-Q10,
+  zeros included (10-40 when all ten items are answered). Age was entered as text, and
+  ages under 14 were removed; 999, 123 and 100 are not plausible ages.
 \describe{
-  \item{Q1}{Sexual compatibility item 1 (0-4)}
-  \item{Q2}{Sexual compatibility item 2 (0-4)}
-  \item{Q3}{Sexual compatibility item 3 (0-4)}
-  \item{Q4}{Sexual compatibility item 4 (0-4)}
-  \item{Q5}{Sexual compatibility item 5 (0-4)}
-  \item{Q6}{Sexual compatibility item 6 (0-4)}
-  \item{Q7}{Sexual compatibility item 7 (0-4)}
-  \item{Q8}{Sexual compatibility item 8 (0-4)}
-  \item{Q9}{Sexual compatibility item 9 (0-4)}
-  \item{Q10}{Sexual compatibility item 10 (0-4)}
-  \item{score}{Total scale score (sum of Q1-Q10, range 0-40)}
-  \item{gender}{Gender (1=Male, 2=Female; 0 and 3 = missing / other)}
-  \item{age}{Age in years (999 = missing)}
+  \item{Q1}{Sexual compulsivity item 1 (1-4; 0 most likely not answered)}
+  \item{Q2}{Sexual compulsivity item 2 (1-4; 0 most likely not answered)}
+  \item{Q3}{Sexual compulsivity item 3 (1-4; 0 most likely not answered)}
+  \item{Q4}{Sexual compulsivity item 4 (1-4; 0 most likely not answered)}
+  \item{Q5}{Sexual compulsivity item 5 (1-4; 0 most likely not answered)}
+  \item{Q6}{Sexual compulsivity item 6 (1-4; 0 most likely not answered)}
+  \item{Q7}{Sexual compulsivity item 7 (1-4; 0 most likely not answered)}
+  \item{Q8}{Sexual compulsivity item 8 (1-4; 0 most likely not answered)}
+  \item{Q9}{Sexual compulsivity item 9 (1-4; 0 most likely not answered)}
+  \item{Q10}{Sexual compulsivity item 10 (1-4; 0 most likely not answered)}
+  \item{score}{Total scale score (sum of Q1-Q10)}
+  \item{gender}{Gender (1=Male, 2=Female, 3=Other, 0=Not answered)}
+  \item{age}{Age in years (999, 123 and 100 are not plausible)}
 }
 }
 \source{
-researchpy Data-sets repository (\url{https://github.com/researchpy/Data-sets})
+Open-Source Psychometrics Project, Answers to the Sexual Compulsivity Scale
+(updated 2012), \url{https://openpsychometrics.org/_rawdata/}, file SCS.zip with the data
+and the codebook. rwf downloaded it from Corey Bryant's
+\href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository} (researchpy).
+License: none stated.
 }
 \usage{
 df_sexual_comp
 }
 \description{
-Responses from 3,376 participants to a 10-item sexual compatibility
-questionnaire. The dataset is used as a teaching example in the researchpy
-Python statistics tutorials. The exact item wording is not publicly
-documented by the original source.
+Responses from 3,376 participants to the Sexual Compulsivity Scale of
+Kalichman and Rompa (1995), a 10-item questionnaire, in its online version on
+openpsychometrics.org. Only the takers who said their answers were accurate and could be
+used for research were kept (79\%). The wording of the items is in the codebook of the
+original data (see Source).
 }
 \examples{
 data(df_sexual_comp)
 head(df_sexual_comp)
+}
+\references{
+Kalichman, S. C., & Rompa, D. (1995). Sexual sensation seeking and Sexual
+Compulsivity Scales: Validity, and predicting HIV risk behavior. \emph{Journal of
+Personality Assessment}, 65(3), 586-601. \url{https://doi.org/10.1207/s15327752jpa6503_16}
 }
 \keyword{datasets}

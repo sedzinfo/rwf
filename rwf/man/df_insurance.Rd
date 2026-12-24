@@ -13,18 +13,22 @@ A data frame with 1338 rows and 7 variables:
   \item{children}{Number of children covered by the insurance}
   \item{smoker}{Smoking status (yes or no)}
   \item{region}{Region where the individual resides (e.g., southwest, southeast, northwest, northeast)}
-  \item{charges}{Insurance charges}
+  \item{charges}{Individual medical costs billed by health insurance}
 }
 }
 \source{
-researchpy repo
+Lantz, B. (2013). \emph{Machine learning with R}. Packt. Chapter 6, file
+insurance.csv, \url{https://github.com/dataspelunking/MLwR}. Miri Choi put a copy on
+\href{https://www.kaggle.com/datasets/mirichoi0218/insurance}{Kaggle}, and rwf downloaded it
+from Corey Bryant's \href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository}
+(researchpy). License: none stated by the author (Kaggle shows ODbL, set by the uploader).
 }
 \usage{
 df_insurance
 }
 \description{
-This data set contains information about insurance charges based on various factors
-such as age, sex, BMI, number of children, smoking status, and region.
+This data set contains simulated medical costs billed by health insurance,
+with various factors such as age, sex, BMI, number of children, smoking status, and region.
 }
 \examples{
 data(df_insurance)

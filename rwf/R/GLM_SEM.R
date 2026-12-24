@@ -323,7 +323,6 @@ plot_cfa <- function(model, ...) {
 #' @return list with \code{r_squared}, \code{fit_indices}, \code{parameters}, \code{modification_indices}, \code{sample_covariance} (the sample covariance matrix lavaan stores, with columns X1, X2, ... in the order of the observed variables and the groups side by side; with \code{missing = "ML"} it is not the matrix lavaan fits), \code{unstandardized_estimates}, \code{standardized_estimates}, \code{group}, \code{predict} (the data with the factor scores, only for the cases lavaan used, with the items named X1, X2, ... and the rows numbered 1 to n, grouped by group) and \code{call}
 #' @importFrom stats predict
 #' @importFrom lavaan inspect parameterEstimates modificationIndices
-#' @importFrom stringr str_replace_all fixed
 #' @importFrom openxlsx createWorkbook saveWorkbook
 #' @keywords SEM
 #' @export
@@ -334,10 +333,10 @@ plot_cfa <- function(model, ...) {
 #'   model = model, model.type = "cfa",
 #'   return.type = "data.frame", sample.nobs = 100
 #' )
-#' df <- generate_missing(df)
-#' fit <- lavaan::cfa(model, data = df, missing = "ML")
-#' report_cfa(fit)
-#' report_cfa(fit, file = file)
+#' df <- generate_missing(df = df)
+#' fit <- lavaan::cfa(model = model, data = df, missing = "ML")
+#' report_cfa(model = fit)
+#' report_cfa(model = fit, file = file)
 report_cfa <- function(model, file = NULL, w = 10, h = 10) {
   pt <- options(fit = c("GFI", "AGFI", "RMSEA", "NFI", "NNFI", "CFI", "RNI", "IFI", "SRMR", "AIC", "AICc", "BIC", "CAIC"))
   r_squared <- data.frame(r_squared = lavaan::inspect(model, "rsquare", add.labels = TRUE, add.class = TRUE, list.by.group = TRUE, drop.list.single.group = TRUE))
@@ -363,24 +362,24 @@ report_cfa <- function(model, file = NULL, w = 10, h = 10) {
   } else {
     predict <- data.frame(model@Data@X, lavaan::predict(model))
   }
-  call <- data.frame(call = stringr::str_replace_all(deparse(model@call), stringr::fixed(" "), ""), stringsAsFactors = FALSE)
+  call <- data.frame(call = str_replace_all(string = deparse(model@call), pattern = fixed(pattern = " "), replacement = ""), stringsAsFactors = FALSE)
   result <- list(
     r_squared = r_squared, fit_indices = fit, parameters = parameters, modification_indices = modification_indices, sample_covariance = sample_covariance,
     unstandardized_estimates = unstandardized_estimates, standardized_estimates = standardized_estimates, group = group, predict = predict, call = call
   )
 
-  plot <- plot_cfa(model)
+  plot <- plot_cfa(model = model)
   report_pdf(plotlist = plot, file = file, title = "diagram", w = w, h = h, print_plot = TRUE)
   write_txt(
-    {
-      output_separator("SUMMARY", output = lavaan::summary(model, standardized = TRUE, fit.measures = TRUE, rsquare = TRUE))
-      output_separator("R_SQUARED", output = data.frame(result$r_squared))
-      output_separator("FIT INDICES", output = data.frame(result$fit_indices))
-      output_separator("PARAMETERS", output = result$parameters)
-      output_separator("UNSTANDARDIZED PARAMETERS", output = result$unstandardized_estimates)
-      output_separator("STANDARDIZED PARAMETERS", output = result$standardized_estimates)
-      output_separator("SAMPLE COVARIANCE", output = result$sample_covariance)
-      output_separator("CALL", output = result$call$call)
+    input = {
+      output_separator(string = "SUMMARY", output = lavaan::summary(model, standardized = TRUE, fit.measures = TRUE, rsquare = TRUE))
+      output_separator(string = "R_SQUARED", output = data.frame(result$r_squared))
+      output_separator(string = "FIT INDICES", output = data.frame(result$fit_indices))
+      output_separator(string = "PARAMETERS", output = result$parameters)
+      output_separator(string = "UNSTANDARDIZED PARAMETERS", output = result$unstandardized_estimates)
+      output_separator(string = "STANDARDIZED PARAMETERS", output = result$standardized_estimates)
+      output_separator(string = "SAMPLE COVARIANCE", output = result$sample_covariance)
+      output_separator(string = "CALL", output = result$call$call)
     },
     file = file
   )
@@ -388,14 +387,14 @@ report_cfa <- function(model, file = NULL, w = 10, h = 10) {
     filename <- paste0(file, ".xlsx")
     if (file.exists(filename)) file.remove(filename)
     wb <- openxlsx::createWorkbook()
-    excel_critical_value(result$r_squared, workbook = wb, sheet = "R_Squared", numFmt = "#0.00")
-    excel_critical_value(result$fit_indices, workbook = wb, sheet = "Fit_Indices", numFmt = "#0.00")
-    excel_critical_value(result$parameters, workbook = wb, sheet = "Parameters", numFmt = "#0.00")
-    excel_critical_value(result$modification_indices, workbook = wb, sheet = "Modification_Indices", numFmt = "#0.00")
-    excel_critical_value(result$group, workbook = wb, sheet = "Groups", numFmt = "#0.00")
-    excel_matrix(result$sample_covariance, workbook = wb, sheet = "Sample_Covariance", numFmt = "#0.00")
-    excel_matrix(result$predict, workbook = wb, sheet = "Scores", numFmt = "#0.00")
-    excel_critical_value(result$call, workbook = wb, sheet = "Call", numFmt = "#0.00")
+    excel_critical_value(df = result$r_squared, workbook = wb, sheet = "R_Squared", numFmt = "#0.00")
+    excel_critical_value(df = result$fit_indices, workbook = wb, sheet = "Fit_Indices", numFmt = "#0.00")
+    excel_critical_value(df = result$parameters, workbook = wb, sheet = "Parameters", numFmt = "#0.00")
+    excel_critical_value(df = result$modification_indices, workbook = wb, sheet = "Modification_Indices", numFmt = "#0.00")
+    excel_critical_value(df = result$group, workbook = wb, sheet = "Groups", numFmt = "#0.00")
+    excel_matrix(df = result$sample_covariance, workbook = wb, sheet = "Sample_Covariance", numFmt = "#0.00")
+    excel_matrix(df = result$predict, workbook = wb, sheet = "Scores", numFmt = "#0.00")
+    excel_critical_value(df = result$call, workbook = wb, sheet = "Call", numFmt = "#0.00")
     openxlsx::saveWorkbook(wb = wb, file = filename, overwrite = TRUE)
   }
   return(result)

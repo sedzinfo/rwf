@@ -8,7 +8,7 @@
 A data frame with 19719 rows and 57 variables:
 \describe{
   \item{race}{Race / ethnic background (1–13, 0=missing)}
-  \item{age}{Age (integer; only responses from participants 13 and older included)}
+  \item{age}{Age (integer, entered as text; participants under 13 were not recorded). 83 values over 100 are not ages: 73 are birth years (1961-2000), and 10 are errors (118 to 999999999)}
   \item{engnat}{Is English your native language? (1=Yes, 2=No, 0=missing)}
   \item{gender}{1=Male, 2=Female, 3=Other, 0=missing}
   \item{hand}{Dominant writing hand: 1=Right, 2=Left, 3=Both, 0=missing}
@@ -17,8 +17,8 @@ A data frame with 19719 rows and 57 variables:
     2=Google,
     3=Facebook,
     4=.edu site,
-    6=Other / unknown}
-  \item{country}{Two-letter ISO country code (e.g., "US", "GB")}
+    5=Other / unknown (the codebook says 6, but the data use 5)}
+  \item{country}{Two-letter ISO country code (e.g., "US", "GB"). "(nu" (369 rows, a cut "(null)") and "" (1 row) mark an unknown location. The 8 NA are Namibia, whose code "NA" read.csv() reads as missing}
   \item{E1}{I am the life of the party.}
   \item{E2}{I don't talk a lot.}
   \item{E3}{I feel comfortable around people.}
@@ -73,7 +73,14 @@ A data frame with 19719 rows and 57 variables:
 }
 \source{
 Collected via an online personality test with informed consent (~2012).
-Downloaded from Kaggle.com by the user Lucas Greenwell. see \url{https://www.kaggle.com/datasets/lucasgreenwell/ocean-five-factor-personality-test-responses}
+Open-Source Psychometrics Project, Answers to the Big Five Personality Test, constructed
+with items from the International Personality Item Pool (updated 2014),
+\url{https://openpsychometrics.org/_rawdata/}, file BIG5.zip with the data and the
+codebook. rwf's copy comes from the copy of Lucas Greenwell on
+\href{https://www.kaggle.com/datasets/lucasgreenwell/ocean-five-factor-personality-test-responses}{Kaggle}.
+License: none stated by openpsychometrics.org (Kaggle shows ODbL, set by the uploader).
+The items are the IPIP Big-Five Factor Markers (Goldberg, 1992), which are in the public
+domain: \url{https://ipip.ori.org/}.
 }
 \usage{
 df_ocean
@@ -82,7 +89,8 @@ df_ocean
 This dataset contains responses to an interactive online Big Five personality test
 conducted around 2012. Participants rated themselves on 50 personality statements,
 and also provided demographic and technical metadata. Responses were collected
-with informed consent, and missing data is coded as 0.
+with informed consent. A missing answer is coded as 0 in the 50 items and in race,
+engnat, gender and hand; age and country are described below.
 }
 \details{
 Personality items were rated on a five-point Likert scale: 1=Disagree, 3=Neutral, 5=Agree. Missed=0.
@@ -95,8 +103,13 @@ Personality items were rated on a five-point Likert scale: 1=Disagree, 3=Neutral
 
 On this page users were also asked to confirm that their answers were accurate and could be used for research. Participants who did not were not recorded. Some values were calculated from technical information.
 
-\strong{country}	The participant's technical location. ISO country code.
-\strong{source}	How the participant came to the test. Based on HTTP Referrer. 1=from another page on the test website, 2=from google, 3=from facebook, 4=from any url with ".edu" in its domain name (e.g. xxx.edu, xxx.edu.au), 6=other source, or HTTP Referrer not provided.
+\strong{country}	The participant's technical location. ISO country code. \cr
+\strong{source}	How the participant came to the test. Based on HTTP Referrer. 1=from another page on the test website, 2=from google, 3=from facebook, 4=from any url with ".edu" in its domain name (e.g. xxx.edu, xxx.edu.au), 5=other source, or HTTP Referrer not provided (the codebook says 6, but the data use 5).
+
+The text on the Big Five below, from "In psychological trait theory" to "through
+adulthood", is from Wikipedia, \emph{Big Five personality traits} (CC BY-SA),
+\url{https://en.wikipedia.org/wiki/Big_Five_personality_traits}, as quoted on the Kaggle
+page of the data.
 
 In psychological trait theory, the Big Five personality traits, also known as the five-factor model (FFM) and the OCEAN model, is a suggested taxonomy, or grouping, for personality traits, developed from the 1980s onwards. When factor analysis (a statistical technique) is applied to personality survey data, some words used to describe aspects of personality are often applied to the same person. For example, someone described as conscientious is more likely to be described as "always prepared" rather than "messy". This theory is based therefore on semantic associations between words and not on neuropsychological experiments. This theory uses descriptors of common language and suggests five broad dimensions commonly used to describe the human personality and psyche.
 
@@ -127,8 +140,19 @@ These should be reverse-coded prior to scoring.
 data(df_ocean)
 head(df_ocean)
 
-# Compute Big Five average scores (after reverse scoring)
-# library(dplyr)
-# df_ocean <- df_ocean \%>\% mutate(E=rowMeans(select(., E1:E10), na.rm=TRUE))
+# Big Five scores: set the 0 codes (missed) to NA, reverse the negatively
+# keyed items (see Details) with 6 - x, and average the items of each trait
+items <- df_ocean[, 8:57]
+items[items == 0] <- NA
+reverse_keyed <- c(
+  "E2", "E4", "E6", "E8", "E10", "N2", "N4", "A1", "A3", "A5", "A7",
+  "C2", "C4", "C6", "C8", "O2", "O4", "O6"
+)
+items[, reverse_keyed] <- 6 - items[, reverse_keyed]
+scores <- data.frame(row.names = rownames(items))
+for (trait in c("E", "N", "A", "C", "O")) {
+  scores[[trait]] <- rowMeans(items[, paste0(trait, 1:10)], na.rm = TRUE)
+}
+summary(scores)
 }
 \keyword{datasets}

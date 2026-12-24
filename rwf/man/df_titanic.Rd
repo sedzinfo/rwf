@@ -5,33 +5,51 @@
 \alias{df_titanic}
 \title{Titanic Dataset}
 \format{
-A data frame with the following variables:
+A data frame with 1309 rows and 15 variables. An empty string ("") marks a missing
+  value in cabin (1014 rows), embarked (2), boat (823) and home.dest (564), and NA in age
+  (263), fare (1) and body (1188).
 \describe{
-  \item{PassengerId}{Unique identifier for each passenger}
+  \item{PassengerId}{Unique identifier for each passenger: the row number, added by rwf}
   \item{survived}{Survival status (0=No, 1=Yes)}
   \item{pclass}{Passenger class (1=1st, 2=2nd, 3=3rd)}
   \item{name}{Name of the passenger}
   \item{sex}{Gender of the passenger}
-  \item{age}{Age of the passenger}
+  \item{age}{Age of the passenger in years (fractional below 1; xx.5 when estimated)}
   \item{sibsp}{Number of siblings / spouses aboard the Titanic}
   \item{parch}{Number of parents / children aboard the Titanic}
   \item{ticket}{Ticket number}
-  \item{fare}{Passenger fare}
+  \item{fare}{Passenger fare in pre-1970 British pounds}
   \item{cabin}{Cabin number}
   \item{embarked}{Port of embarkation (C=Cherbourg; Q=Queenstown; S=Southampton)}
-  \item{boat}{Lifeboat number}
-  \item{body}{Body number}
+  \item{boat}{Lifeboat number or letter}
+  \item{body}{Body identification number of a victim whose body was recovered}
   \item{home.dest}{Home destination}
 }
+}
+\source{
+titanic3 (file titanic3.xls), made by Thomas E. Cason (University of Virginia)
+  from Encyclopedia Titanica, \url{https://hbiostat.org/data/repo/titanic.html}. "Data
+  obtained from \url{http://hbiostat.org/data} courtesy of the Vanderbilt University
+  Department of Biostatistics." rwf added PassengerId and put survived before pclass.
+  License: none named; the site gives "permission ... to anyone wishing to use the data sets".
 }
 \usage{
 df_titanic
 }
 \description{
-A dataset containing information about passengers on the Titanic.
+A dataset containing information about passengers on the Titanic: the titanic3
+data of the Vanderbilt University Department of Biostatistics, with 1309 passengers and no
+crew.
 }
 \examples{
 data(df_titanic)
 head(df_titanic)
+}
+\references{
+Eaton, J. P., & Haas, C. A. (1994). \emph{Titanic: Triumph and tragedy}.
+  Patrick Stephens. Its passenger list was edited by Michael A. Findlay.
+
+  Simonoff, J. S. (1997). The "unusual episode" and a second statistics course.
+  \emph{Journal of Statistics Education}, 5(1).
 }
 \keyword{datasets}

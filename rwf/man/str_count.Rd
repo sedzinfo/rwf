@@ -2,32 +2,32 @@
 % Please edit documentation in R/FUNCTIONS_STRINGS.R
 \name{str_count}
 \alias{str_count}
-\title{Count the number of pattern matches in a string}
+\title{Count the matches of a pattern}
 \usage{
 str_count(string, pattern)
 }
 \arguments{
-\item{string}{A character vector.}
+\item{string}{character vector, or a vector that \code{as.character()} turns into one, such as numbers}
 
-\item{pattern}{A regular expression string or a literal string wrapped in
-\code{fixed()}.}
+\item{pattern}{regular expression, or a literal string wrapped in \code{\link{fixed}}}
 }
 \value{
-An integer vector the same length as \code{string}.
+integer vector the length of \code{string}, with NA for a missing string
 }
 \description{
-Returns the number of times \code{pattern} appears in each
-  element of \code{string}. Supports both regular expressions and literal
-  string matching via \code{fixed()}.
+Counts the matches of a pattern in each string, as \code{stringr::str_count()} does.
+}
+\details{
+The matches are those of \code{gregexpr()}, which do not overlap: "aa" occurs twice in "aaaa".
 }
 \examples{
-# Count vowels
-str_count(c("banana", "apple", "cherry"), "[aeiou]")
+# count vowels
+str_count(string = c("banana", "apple", "cherry"), pattern = "[aeiou]")
 
-# Count literal semicolons (useful for delimited data)
-str_count(c("a;b;c", "x;y", "z"), fixed(";"))
+# count literal semicolons, as in delimited data
+str_count(string = c("a;b;c", "x;y", "z", NA), pattern = fixed(pattern = ";"))
 
-# Count digits
-str_count(c("abc123", "99bottles", "none"), "[0-9]")
+# count digits
+str_count(string = c("abc123", "99bottles", "none"), pattern = "[0-9]")
 }
 \keyword{strings}

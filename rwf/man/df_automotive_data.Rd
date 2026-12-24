@@ -5,10 +5,12 @@
 \alias{df_automotive_data}
 \title{Automotive Data}
 \format{
-A data frame with 205 rows and 26 variables:
+A data frame with 205 rows and 26 variables. Missing values (? in the source)
+  are NA: normalized-losses (41 rows), bore, stroke and price (4 each), and num-of-doors,
+  horsepower and peak-rpm (2 each).
 \describe{
-  \item{symboling}{Symboling code for the vehicle}
-  \item{normalized-losses}{Normalized losses in the vehicle}
+  \item{symboling}{Insurance risk rating, from -3 (probably pretty safe) to +3 (risky)}
+  \item{normalized-losses}{Relative average loss payment per insured vehicle year, normalized within the size class of the car (65-256)}
   \item{make}{Make of the vehicle}
   \item{fuel-type}{Type of fuel used (e.g., gas, diesel)}
   \item{aspiration}{Aspiration type (e.g., std, turbo)}
@@ -36,8 +38,11 @@ A data frame with 205 rows and 26 variables:
   }
 }
 \source{
-Downloaded from Kaggle.com by the user Ramakrishnan Srinivasan.
-see \url{https://www.kaggle.com/toramky/automobile-dataset}
+Schlimmer, J. (1985). Automobile [Data set]. UCI Machine Learning Repository.
+\url{https://doi.org/10.24432/C5B01C}. License: CC BY 4.0. rwf downloaded it from Corey
+Bryant's \href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository}
+(researchpy), which took it from the copy of Ramakrishnan Srinivasan on
+\href{https://www.kaggle.com/toramky/automobile-dataset}{Kaggle}.
 }
 \usage{
 df_automotive_data

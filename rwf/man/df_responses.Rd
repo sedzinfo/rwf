@@ -5,13 +5,17 @@
 \alias{df_responses}
 \title{Young People Survey Responses}
 \format{
-A data frame with 1010 rows and 151 variables. All preference and
-  personality items are rated on a 1-5 Likert scale (1=strongly disagree /
-  not interested, 5=strongly agree / very interested) unless otherwise noted.
-  Eleven columns hold text answers (listed with their values below); in
-  these an empty string ("") marks a missing answer.
+A data frame with 1010 rows and 151 variables. Most items are rated from 1 to 5:
+  the music and movie genres (Dance to Opera, Horror to Action) from 1 (don't enjoy at
+  all) to 5 (enjoy very much); the hobbies and interests (History to Pets) from 1 (not
+  interested) to 5 (very interested); the phobias (Flying to Fear of public speaking) from
+  1 (not afraid at all) to 5 (very afraid of); Slow songs or fast songs from 1 (slow paced
+  music) to 5 (fast paced music); and Music, Movies and the items from Healthy eating to
+  Spending on healthy eating from 1 (strongly disagree) to 5 (strongly agree). Eleven
+  columns hold text answers (listed with their values below); in these an empty string
+  ("") marks a missing answer. The numeric columns use NA for a missing answer.
 \itemize{
-  \item \strong{Participant Number}: Unique participant identifier
+  \item \strong{Participant Number}: Unique participant identifier: the row number, added by researchpy (not in the original data)
   \item \strong{Music}: Interest in music generally
   \item \strong{Slow songs or fast songs}: Preference for slow vs fast songs
   \item \strong{Dance}: Interest in dance music
@@ -53,20 +57,20 @@ A data frame with 1010 rows and 151 variables. All preference and
   \item \strong{Economy Management}: Interest in economy / management
   \item \strong{Biology}: Interest in biology
   \item \strong{Chemistry}: Interest in chemistry
-  \item \strong{Reading}: Interest in reading
+  \item \strong{Reading}: Interest in poetry reading
   \item \strong{Geography}: Interest in geography
   \item \strong{Foreign languages}: Interest in foreign languages
   \item \strong{Medicine}: Interest in medicine
   \item \strong{Law}: Interest in law
   \item \strong{Cars}: Interest in cars
-  \item \strong{Art exhibitions}: Interest in art exhibitions
+  \item \strong{Art exhibitions}: Interest in art
   \item \strong{Religion}: Interest in religion
   \item \strong{Countryside, outdoors}: Interest in countryside / outdoors
   \item \strong{Dancing}: Interest in dancing
   \item \strong{Musical instruments}: Interest in playing musical instruments
-  \item \strong{Writing}: Interest in writing
-  \item \strong{Passive sport}: Interest in watching sports
-  \item \strong{Active sport}: Interest in playing sports
+  \item \strong{Writing}: Interest in poetry writing
+  \item \strong{Passive sport}: Interest in sport and leisure activities
+  \item \strong{Active sport}: Interest in sport at competitive level
   \item \strong{Gardening}: Interest in gardening
   \item \strong{Celebrities}: Interest in celebrities
   \item \strong{Shopping}: Interest in shopping
@@ -87,38 +91,38 @@ A data frame with 1010 rows and 151 variables. All preference and
   \item \strong{Fear of public speaking}: Fear of public speaking
   \item \strong{Smoking}: Smoking habits (text: "never smoked", "tried smoking", "former smoker", "current smoker")
   \item \strong{Alcohol}: Alcohol consumption (text: "never", "social drinker", "drink a lot")
-  \item \strong{Healthy eating}: Attitude toward healthy eating
-  \item \strong{Daily events}: Attitude toward planning daily events
-  \item \strong{Prioritising workload}: Ability to prioritize workload
+  \item \strong{Healthy eating}: "I live a very healthy lifestyle."
+  \item \strong{Daily events}: "I take notice of what goes on around me."
+  \item \strong{Prioritising workload}: "I try to do tasks as soon as possible and not leave them until last minute."
   \item \strong{Writing notes}: Habit of writing notes
   \item \strong{Workaholism}: Tendency toward workaholism
   \item \strong{Thinking ahead}: Tendency to think ahead
-  \item \strong{Final judgement}: Tendency to make final judgments
+  \item \strong{Final judgement}: "I believe that bad people will suffer one day and good people will be rewarded."
   \item \strong{Reliability}: Self-rated reliability
   \item \strong{Keeping promises}: Tendency to keep promises
-  \item \strong{Loss of interest}: Tendency to lose interest
+  \item \strong{Loss of interest}: "I can fall for someone very quickly and then completely lose interest."
   \item \strong{Friends versus money}: Attitude toward friends vs money
-  \item \strong{Funniness}: Self-rated funniness
+  \item \strong{Funniness}: "I always try to be the funniest one."
   \item \strong{Fake}: Tendency to be fake
-  \item \strong{Criminal damage}: Attitude toward criminal damage
+  \item \strong{Criminal damage}: "I damaged things in the past when angry."
   \item \strong{Decision making}: Decision-making style
   \item \strong{Elections}: Attitude toward elections
   \item \strong{Self-criticism}: Tendency toward self-criticism
-  \item \strong{Judgment calls}: Tendency to make judgment calls
+  \item \strong{Judgment calls}: "I can tell if people listen to me or not when I talk to them."
   \item \strong{Hypochondria}: Tendency toward hypochondria
   \item \strong{Empathy}: Level of empathy
   \item \strong{Eating to survive}: Attitude toward eating
   \item \strong{Giving}: Tendency to give to others
   \item \strong{Compassion to animals}: Compassion toward animals
-  \item \strong{Borrowed stuff}: Attitude toward returning borrowed items
+  \item \strong{Borrowed stuff}: "I look after things I have borrowed from others."
   \item \strong{Loneliness}: Tendency to feel lonely
-  \item \strong{Cheating in school}: Attitude toward cheating
-  \item \strong{Health}: Self-rated health
+  \item \strong{Cheating in school}: "I used to cheat at school."
+  \item \strong{Health}: "I worry about my health."
   \item \strong{Changing the past}: Desire to change the past
   \item \strong{God}: Belief in God
-  \item \strong{Dreams}: Belief in dreams
+  \item \strong{Dreams}: "I always have good dreams."
   \item \strong{Charity}: Attitude toward charity
-  \item \strong{Number of friends}: Number of friends
+  \item \strong{Number of friends}: "I have lots of friends."
   \item \strong{Punctuality}: Self-rated punctuality (text: "i am often early", "i am always on time", "i am often running late")
   \item \strong{Lying}: Tendency to lie (text: "never", "sometimes", "only to avoid hurting someone", "everytime it suits me")
   \item \strong{Waiting}: Attitude toward waiting
@@ -126,26 +130,26 @@ A data frame with 1010 rows and 151 variables. All preference and
   \item \strong{Mood swings}: Tendency to have mood swings
   \item \strong{Appearence and gestures}: Attention to appearance and gestures
   \item \strong{Socializing}: Enjoyment of socializing
-  \item \strong{Achievements}: Drive for achievements
-  \item \strong{Responding to a serious letter}: Tendency to respond to serious letters
+  \item \strong{Achievements}: "I always let other people know about my achievements."
+  \item \strong{Responding to a serious letter}: "I think carefully before answering any important letters."
   \item \strong{Children}: Attitude toward children
   \item \strong{Assertiveness}: Level of assertiveness
   \item \strong{Getting angry}: Tendency to get angry
   \item \strong{Knowing the right people}: Value placed on knowing the right people
-  \item \strong{Public speaking}: Comfort with public speaking
+  \item \strong{Public speaking}: "I have to be well prepared before public speaking."
   \item \strong{Unpopularity}: Attitude toward unpopularity
-  \item \strong{Life struggles}: Attitude toward life struggles
+  \item \strong{Life struggles}: "I cry when I feel down or things don't go the right way."
   \item \strong{Happiness in life}: Self-rated happiness
   \item \strong{Energy levels}: Self-rated energy levels
-  \item \strong{Small - big dogs}: Preference for small vs big dogs
-  \item \strong{Personality}: Self-rated personality
+  \item \strong{Small - big dogs}: "I prefer big dangerous dogs to smaller, calmer dogs."
+  \item \strong{Personality}: "I believe all my personality traits are positive."
   \item \strong{Finding lost valuables}: Tendency to return lost valuables
-  \item \strong{Getting up}: Ease of getting up in the morning
-  \item \strong{Interests or hobbies}: Number of interests or hobbies
+  \item \strong{Getting up}: "I find it very difficult to get up in the morning."
+  \item \strong{Interests or hobbies}: "I have many different hobbies and interests."
   \item \strong{Parents' advice}: Attitude toward parents' advice
   \item \strong{Questionnaires or polls}: Attitude toward questionnaires
   \item \strong{Internet usage}: Time spent on the internet (text: "no time at all", "less than an hour a day", "few hours a day", "most of the day")
-  \item \strong{Finances}: Self-rated financial management
+  \item \strong{Finances}: "I save all the money I can."
   \item \strong{Shopping centres}: Attitude toward shopping centers
   \item \strong{Branded clothing}: Attitude toward branded clothing
   \item \strong{Entertainment spending}: Spending on entertainment
@@ -153,7 +157,7 @@ A data frame with 1010 rows and 151 variables. All preference and
   \item \strong{Spending on gadgets}: Spending on gadgets
   \item \strong{Spending on healthy eating}: Spending on healthy eating
   \item \strong{Age}: Age in years
-  \item \strong{Height}: Height in cm
+  \item \strong{Height}: Height in cm (one value of 62, also in the original data, looks like an error)
   \item \strong{Weight}: Weight in kg
   \item \strong{Number of siblings}: Number of siblings
   \item \strong{Gender}: text: "female", "male"
@@ -165,7 +169,13 @@ A data frame with 1010 rows and 151 variables. All preference and
 }
 }
 \source{
-Collected from students of Statistics at FSEV UK. Available on Kaggle.
+Sabo, M. (2016). Young People Survey [Data set]. Kaggle.
+\url{https://www.kaggle.com/datasets/miroslavsabo/young-people-survey}. In 2013, students
+of Statistics at FSEV UK (Comenius University in Bratislava) asked their friends, Slovaks
+aged 15-30, to take part; the questionnaire was in Slovak and was later translated into
+English. License: CC0 1.0. rwf downloaded it from Corey Bryant's
+\href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository} (researchpy), which
+added Participant Number.
 }
 \usage{
 df_responses

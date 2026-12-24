@@ -8,18 +8,24 @@
 A data frame with 15 rows and 3 variables:
 \describe{
   \item{person}{Unique identifier for each person}
-  \item{dose}{Dose received (e.g., 1, 2, 3)}
+  \item{dose}{Dose received (1=placebo, 2=low dose, 3=high dose)}
   \item{libido}{Libido level of the person}
 }
 }
 \source{
-researchpy repo
+Field, A., Miles, J., & Field, Z. (2012). \emph{Discovering statistics using R}.
+Sage. Chapter 10, file Viagra.dat. Andy Field also publishes these values under GPL-3, as
+\code{puppies} in his R package discovr (\url{https://github.com/profandyfield/discovr}).
+rwf downloaded them from Corey Bryant's
+\href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository} (researchpy).
+License: GPL-3 (discovr).
 }
 \usage{
 df_difficile
 }
 \description{
-This data set contains information about the impact of different doses on libido.
+This data set contains fictional information about the impact of different
+doses of Viagra on libido: the example of one-way ANOVA in Field, Miles and Field (2012).
 }
 \examples{
 data(df_difficile)

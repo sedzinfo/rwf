@@ -7,15 +7,18 @@
 \format{
 A data frame with 84 rows and 5 variables:
 \describe{
-  \item{Plant}{an ordered factor with levels Qn1 < Qn2 < Qn3 < ... < Mc1 giving a unique identifier for each plant. Used as a grouping factor.}
-  \item{Type}{a factor with levels Quebec and Mississippi giving the origin of the plant}
-  \item{Treatment}{a factor with levels nonchilled chilled}
-  \item{conc}{a numeric vector of ambient carbon dioxide concentrations (mL/L)}
+  \item{Plant}{a character vector giving a unique identifier for each plant (Qn1 to Qn3, Qc1 to Qc3, Mn1 to Mn3, Mc1 to Mc3; an ordered factor in \code{datasets::CO2}). Used as a grouping factor.}
+  \item{Type}{a character vector, Quebec or Mississippi, giving the origin of the plant}
+  \item{Treatment}{a character vector, nonchilled or chilled}
+  \item{conc}{a numeric vector of ambient carbon dioxide concentrations (\eqn{\mu}L/L)}
   \item{uptake}{a numeric vector of carbon dioxide uptake rates (in \eqn{\mu}mol/m²/sec)}
 }
 }
 \source{
+R's \code{datasets::CO2}, read from a CSV file, so its factors are character here.
+License: GPL-2 | GPL-3 (part of R).
 Potvin, C., Lechowicz, M. J. and Tardif, S. (1990) “The statistical analysis of ecophysiological response curves obtained from experiments involving repeated measures”, Ecology, 71, 1389–1400.
+\url{https://doi.org/10.2307/1938276}.
 Pinheiro, J. C. and Bates, D. M. (2000) Mixed-effects Models in S and S-PLUS, Springer.
 }
 \usage{

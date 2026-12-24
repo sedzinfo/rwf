@@ -28,9 +28,9 @@ df <- lavaan::simulateData(
   model = model, model.type = "cfa",
   return.type = "data.frame", sample.nobs = 100
 )
-df <- generate_missing(df)
-fit <- lavaan::cfa(model, data = df, missing = "ML")
-report_cfa(fit)
-report_cfa(fit, file = file)
+df <- generate_missing(df = df)
+fit <- lavaan::cfa(model = model, data = df, missing = "ML")
+report_cfa(model = fit)
+report_cfa(model = fit, file = file)
 }
 \keyword{SEM}

@@ -12,7 +12,9 @@ A data frame with 1010 rows and 2 variables:
 }
 }
 \source{
-researchpy repo (simulated data, not real)
+Simulated data (not real), made by Corey Bryant, the author of researchpy, to pair
+with the responses data in examples of merging, in his Data-sets repository,
+\url{https://github.com/Corey-Bryant/Data-sets}. License: none stated.
 }
 \usage{
 df_responses_state

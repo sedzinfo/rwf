@@ -2,36 +2,38 @@
 % Please edit documentation in R/FUNCTIONS_STRINGS.R
 \name{str_split_fixed}
 \alias{str_split_fixed}
-\title{Split strings into a fixed-width matrix of pieces}
+\title{Split strings into a matrix of pieces}
 \usage{
 str_split_fixed(string, pattern, n)
 }
 \arguments{
-\item{string}{A character vector.}
+\item{string}{character vector, or a vector that \code{as.character()} turns into one, such as numbers or a factor}
 
-\item{pattern}{A regular expression string or a literal string wrapped in
-\code{fixed()}.}
+\item{pattern}{regular expression, or a literal string wrapped in \code{\link{fixed}}}
 
-\item{n}{Integer. Number of columns in the output matrix.}
+\item{n}{number of columns; \code{Inf} gives as many as the string with the most pieces needs}
 }
 \value{
-A character matrix with \code{length(string)} rows and \code{n}
-  columns.
+character matrix with one row per element of \code{string} and \code{n} columns: a string with fewer pieces is followed by "", and the last column keeps the rest of a string with more pieces
 }
 \description{
-Splits each element of \code{string} by \code{pattern} and
-  returns a character matrix with exactly \code{n} columns. If a string
-  produces fewer than \code{n} pieces the remaining columns are filled with
-  \code{""}.
+Splits each string at the matches of a pattern into the columns of a character matrix, as \code{stringr::str_split_fixed()} does.
+}
+\details{
+The pieces are those of \code{strsplit()}: a match of length zero at the start of the text, such as a match of the pattern "", splits off one character. Two things differ from stringr: a missing string gives a row of "", and with \code{n = Inf} a match at the end of a string adds no column.
 }
 \examples{
-# Split "trait.method" labels into two columns
-str_split_fixed(c("speed.run", "height.jump", "weight.lift"), fixed("."), 2)
+x <- c("speed.run", "height.jump", "weight.lift.max")
+# split "trait.method" labels into two columns: the second keeps the rest
+str_split_fixed(string = x, pattern = fixed(pattern = "."), n = 2)
 
-# Split on a regex pattern
-str_split_fixed(c("a1b", "c2d", "e3f"), "[0-9]", 2)
+# fewer pieces than n: the row is filled with ""
+str_split_fixed(string = x, pattern = fixed(pattern = "."), n = 4)
 
-# Fewer pieces than n: remainder filled with ""
-str_split_fixed(c("a.b.c", "x.y"), fixed("."), 3)
+# split on a regular expression
+str_split_fixed(string = c("a1b", "c2d", "e3f"), pattern = "[0-9]", n = 2)
+
+# as many columns as the longest split needs
+str_split_fixed(string = c("A,B,C", "B", "A,C"), pattern = ",", n = Inf)
 }
 \keyword{strings}

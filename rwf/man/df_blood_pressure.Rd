@@ -9,19 +9,23 @@ A data frame with 120 rows and 5 variables:
 \describe{
   \item{patient}{Unique identifier for each patient}
   \item{sex}{Sex of the patient (e.g., Male, Female)}
-  \item{agegrp}{Age group of the patient (e.g., 30-45, 46-59)}
+  \item{agegrp}{Age group of the patient (30-45, 46-59, 60+)}
   \item{bp_before}{Blood pressure reading before the intervention}
   \item{bp_after}{Blood pressure reading after the intervention}
 }
 }
 \source{
-researchpy repo
+StataCorp, bpwide.dta ("fictional blood-pressure data"), an example data set of
+the Stata manuals, \url{https://www.stata-press.com/data/r15/bpwide.dta}. rwf downloaded it
+from Corey Bryant's \href{https://github.com/Corey-Bryant/Data-sets}{Data-sets repository}
+(researchpy). License: none; the terms of StataCorp's site allow use, copying and
+distribution for informational purposes only, with its copyright notice.
 }
 \usage{
 df_blood_pressure
 }
 \description{
-This data set contains blood pressure readings for patients before and after a certain treatment or intervention.
+This data set contains fictional blood pressure readings for patients before and after a certain treatment or intervention.
 }
 \examples{
 data(df_blood_pressure)

@@ -21,10 +21,10 @@ Reports a linear discriminant analysis from \code{MASS::lda}: priors, group mean
 \code{SDV} holds the singular values \eqn{d_j}{d_j} of \code{MASS::lda}, not standard deviations: \eqn{d_j}{d_j} is the ratio of the between-group to the within-group standard deviation on linear discriminant j. The proportion of trace that \code{print(model)} shows is \deqn{\frac{d_j^2}{\sum_k d_k^2}}{d_j^2 / sum_k d_k^2}
 }
 \examples{
-model <- MASS::lda(case ~ ., data = infert)
+model <- MASS::lda(formula = case ~ ., data = infert)
 result <- report_lda(model = model)
 result <- report_lda(model = model, file = file.path(tempdir(), "lda"))
-model <- MASS::lda(Species ~ ., data = iris)
+model <- MASS::lda(formula = Species ~ ., data = iris)
 result <- report_lda(model = model, file = file.path(tempdir(), "lda"))
 }
 \keyword{ML}

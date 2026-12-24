@@ -114,7 +114,6 @@ plot_trees_xgboost <- function(model, train, file = "xgboost") {
 #'   }
 #' @importFrom ggplot2 ggplot aes geom_point labs theme_bw geom_line geom_bar position_dodge coord_flip
 #' @importFrom openxlsx createWorkbook saveWorkbook
-#' @importFrom stringr str_replace_all fixed
 #' @importFrom xgboost xgb.DMatrix xgb.plot.deepness xgb.importance xgb.ggplot.importance xgb.config getinfo xgb.model.dt.tree
 #' @importFrom reshape2 melt
 #' @importFrom stats predict cor
