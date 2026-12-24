@@ -17,7 +17,13 @@ The code can be found
 
 ## Plot Receiver Operating Characteristic ROC Curve
 
-`# Observed vector binary`` ``observed`` ``<-`` `[`rbinom`](https://rdrr.io/r/stats/Binomial.html)`(``n ``=`` ``100``, size ``=`` ``1``, prob ``=`` ``0.5``)`` ``# Predicted vector continuous`` ``predicted`` ``<-`` `[`runif`](https://rdrr.io/r/stats/Uniform.html)`(``n ``=`` ``100``)`` `[`plot_roc`](https://sedzinfo.github.io/rwf/reference/plot_roc.md)`(``observed``=``observed``,predicted``=``predicted``)`
+``` r
+# Observed vector binary
+observed <- rbinom(n = 100, size = 1, prob = 0.5)
+# Predicted vector continuous
+predicted <- runif(n = 100)
+plot_roc(observed=observed,predicted=predicted)
+```
 
 ![ROC curve of random predictions, sensitivity against specificity, with
 control level 1: the curve stays close to the diagonal line of
@@ -26,7 +32,17 @@ curve of the same random predictions with control level 0: the curve
 again stays close to the
 diagonal.](FUNCTIONS_TRAIN_TEST_files/figure-html/plot_roc-2.png)
 
-`# An example with a good prediction`` ``df1``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``.999``,ncol``=``2``,nrow``=``2``)``)`` ``correlation_matrix``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``df1``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``correlation_matrix``)``<-``1`` ``df1``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``correlation_matrix``,nrows``=``1000``)`` ``df1``$``X1``<-`[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df1``$``X1``)``<``1``,``0``,``1``)`` ``df1``$``X2``<-`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df1``$``X2``)`` ``df1``$``X2``<-``(``df1``$``X2``-`[`min`](https://rdrr.io/r/base/Extremes.html)`(``df1``$``X2``)``)``/``(`[`max`](https://rdrr.io/r/base/Extremes.html)`(``df1``$``X2``)``-`[`min`](https://rdrr.io/r/base/Extremes.html)`(``df1``$``X2``)``)`` `[`plot_roc`](https://sedzinfo.github.io/rwf/reference/plot_roc.md)`(``observed``=`[`round`](https://rdrr.io/r/base/Round.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df1``$``X1``)``,``0``)``,predicted``=`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df1``$``X2``)``)`
+``` r
+# An example with a good prediction
+df1<-data.frame(matrix(.999,ncol=2,nrow=2))
+correlation_matrix<-as.matrix(df1)
+diag(correlation_matrix)<-1
+df1<-generate_correlation_matrix(correlation_matrix,nrows=1000)
+df1$X1<-ifelse(abs(df1$X1)<1,0,1)
+df1$X2<-abs(df1$X2)
+df1$X2<-(df1$X2-min(df1$X2))/(max(df1$X2)-min(df1$X2))
+plot_roc(observed=round(abs(df1$X1),0),predicted=abs(df1$X2))
+```
 
 ![ROC curve of strongly related predictions with control level 1: the
 curve rises straight to the top left corner, far above the diagonal,
@@ -38,13 +54,19 @@ left corner, with an AUC near
 
 ## Plot Confusion Matrix
 
-[`plot_confusion`](https://sedzinfo.github.io/rwf/reference/plot_confusion.md)`(``observed``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``1``,``2``,``3``)``,predicted``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``1``,``2``,``3``)``)`
+``` r
+plot_confusion(observed=c(1,2,3,1,2,3),predicted=c(1,2,3,1,2,3))
+```
 
 ![Confusion matrix heatmap of 6 observations in 3 classes: 2 in each
 diagonal cell and 0 elsewhere, with accuracy and kappa equal to 1 in the
 caption.](FUNCTIONS_TRAIN_TEST_files/figure-html/plot_confusion-1.png)
 
-`observed``<-`[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``"male"``,``10``)``,`[`rep`](https://rdrr.io/r/base/rep.html)`(``"female"``,``10``)``,``"male"``,``"male"``)`` ``predicted``<-`[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``"male"``,``10``)``,`[`rep`](https://rdrr.io/r/base/rep.html)`(``"female"``,``10``)``,``"female"``,``"female"``)`` `[`plot_confusion`](https://sedzinfo.github.io/rwf/reference/plot_confusion.md)`(``observed``=``observed``,predicted``=``predicted``)`
+``` r
+observed<-c(rep("male",10),rep("female",10),"male","male")
+predicted<-c(rep("male",10),rep("female",10),"female","female")
+plot_confusion(observed=observed,predicted=predicted)
+```
 
 ![Confusion matrix heatmap of male and female: 10 correct in each
 diagonal cell and 2 males predicted as female, with accuracy 0.91 in the
@@ -57,7 +79,16 @@ density distribution of predicted probabilities for different observed
 categories. The plot helps to visualize how well the predicted
 probabilities separate the different observed categories.
 
-`df1``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``.999``,ncol``=``2``,nrow``=``2``)``)`` ``correlation_matrix``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``df1``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``correlation_matrix``)``<-``1`` ``df1``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``correlation_matrix``,nrows``=``1000``)`` ``df1``$``X1``<-`[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df1``$``X1``)``<``1``,``0``,``1``)`` ``df1``$``X2``<-`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df1``$``X2``)`` ``df1``$``X2``<-``(``df1``$``X2``-`[`min`](https://rdrr.io/r/base/Extremes.html)`(``df1``$``X2``)``)``/``(`[`max`](https://rdrr.io/r/base/Extremes.html)`(``df1``$``X2``)``-`[`min`](https://rdrr.io/r/base/Extremes.html)`(``df1``$``X2``)``)`` `[`plot_separability`](https://sedzinfo.github.io/rwf/reference/plot_separability.md)`(``observed``=`[`round`](https://rdrr.io/r/base/Round.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df1``$``X1``)``,``0``)``,predicted``=`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df1``$``X2``)``)`
+``` r
+df1<-data.frame(matrix(.999,ncol=2,nrow=2))
+correlation_matrix<-as.matrix(df1)
+diag(correlation_matrix)<-1
+df1<-generate_correlation_matrix(correlation_matrix,nrows=1000)
+df1$X1<-ifelse(abs(df1$X1)<1,0,1)
+df1$X2<-abs(df1$X2)
+df1$X2<-(df1$X2-min(df1$X2))/(max(df1$X2)-min(df1$X2))
+plot_separability(observed=round(abs(df1$X1),0),predicted=abs(df1$X2))
+```
 
 ![Density curves of the predicted probabilities for observed 0 and
 observed 1: the curve for 0 lies mostly below 0.3 and the curve for 1
@@ -71,7 +102,18 @@ different cut-off points. It iterates through a range of cut-off points,
 calculates the confusion matrix, and evaluates the proportion of correct
 classifications for each cut-off.
 
-`df``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``.999``,ncol``=``2``,nrow``=``2``)``)`` ``correlation_matrix``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``df``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``correlation_matrix``)``<-``1`` ``df``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``correlation_matrix``,nrows``=``1000``)`` ``df``$``X1``<-`[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df``$``X1``)``<``1``,``0``,``1``)`` ``df``$``X2``<-`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df``$``X2``)`` ``df``$``X2``<-``(``df``$``X2``-`[`min`](https://rdrr.io/r/base/Extremes.html)`(``df``$``X2``)``)``/``(`[`max`](https://rdrr.io/r/base/Extremes.html)`(``df``$``X2``)``-`[`min`](https://rdrr.io/r/base/Extremes.html)`(``df``$``X2``)``)`` `[`result_confusion_performance`](https://sedzinfo.github.io/rwf/reference/result_confusion_performance.md)`(``observed``=`[`round`](https://rdrr.io/r/base/Round.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df``$``X1``)``,``0``)``,`` `` predicted``=`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``df``$``X2``)``,`` `` step``=``.01``)`
+``` r
+df<-data.frame(matrix(.999,ncol=2,nrow=2))
+correlation_matrix<-as.matrix(df)
+diag(correlation_matrix)<-1
+df<-generate_correlation_matrix(correlation_matrix,nrows=1000)
+df$X1<-ifelse(abs(df$X1)<1,0,1)
+df$X2<-abs(df$X2)
+df$X2<-(df$X2-min(df$X2))/(max(df$X2)-min(df$X2))
+result_confusion_performance(observed=round(abs(df$X1),0),
+                             predicted=abs(df$X2),
+                             step=.01)
+```
 
     ## $plot_performance
 
@@ -195,7 +237,9 @@ line.](FUNCTIONS_TRAIN_TEST_files/figure-html/plot_confusion_performance-1.png)
     ## sum 695.00 305.00 1000.00 1.00
     ## p     0.99   0.98    1.00 0.99
 
-[`result_confusion_performance`](https://sedzinfo.github.io/rwf/reference/result_confusion_performance.md)`(``observed``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``1``,``2``,``3``)``,predicted``=`[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``6``,``0``,sd``=``.1``)``)``)`
+``` r
+result_confusion_performance(observed=c(1,2,3,1,2,3),predicted=abs(rnorm(6,0,sd=.1)))
+```
 
     ## $plot_performance
 
@@ -225,7 +269,10 @@ points.](FUNCTIONS_TRAIN_TEST_files/figure-html/plot_confusion_performance-2.png
 
 Sample data for train test validation procedures
 
-`infert_formula``<-`[`as.formula`](https://rdrr.io/r/stats/formula.html)`(`[`factor`](https://rdrr.io/r/base/factor.html)`(``case``)``~``age``+``parity``+``education``+``spontaneous``+``induced``)`` ``result``<-`[`k_fold`](https://sedzinfo.github.io/rwf/reference/k_fold.md)`(``infert``,k``=``10``,model_formula``=``infert_formula``)`
+``` r
+infert_formula<-as.formula(factor(case)~age+parity+education+spontaneous+induced)
+result<-k_fold(infert,k=10,model_formula=infert_formula)
+```
 
     ## Fold Cases: 1 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
     ## Fold Cases: 2 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
@@ -238,7 +285,10 @@ Sample data for train test validation procedures
     ## Fold Cases: 9 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25 
     ## Fold Cases: 10 Train: 223 Test: 25 Total: 248 Unique Train: 223 Unique Test: 25
 
-`model_formula``<-`[`as.formula`](https://rdrr.io/r/stats/formula.html)`(``mpg``~``cyl``+``disp``+``hp``+``drat``+``wt``+``qsec``+``vs``+``am``+``gear``+``carb``)`` ``result``<-`[`k_fold`](https://sedzinfo.github.io/rwf/reference/k_fold.md)`(``mtcars``,k``=``2``,model_formula``=``model_formula``)`
+``` r
+model_formula<-as.formula(mpg~cyl+disp+hp+drat+wt+qsec+vs+am+gear+carb)
+result<-k_fold(mtcars,k=2,model_formula=model_formula)
+```
 
     ## Fold Cases: 1 Train: 16 Test: 16 Total: 32 Unique Train: 16 Unique Test: 16 
     ## Fold Cases: 2 Train: 16 Test: 16 Total: 32 Unique Train: 16 Unique Test: 16
@@ -247,7 +297,10 @@ Sample data for train test validation procedures
 
 Sample data for train test validation procedures
 
-`infert_formula``<-`[`as.formula`](https://rdrr.io/r/stats/formula.html)`(`[`factor`](https://rdrr.io/r/base/factor.html)`(``case``)``~``age``+``parity``+``education``+``spontaneous``+``induced``)`` ``result``<-`[`k_sample`](https://sedzinfo.github.io/rwf/reference/k_sample.md)`(``df``=``infert``,k``=``10``,model_formula``=``infert_formula``)`
+``` r
+infert_formula<-as.formula(factor(case)~age+parity+education+spontaneous+induced)
+result<-k_sample(df=infert,k=10,model_formula=infert_formula)
+```
 
     ## Fold Cases: 1 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
     ## Fold Cases: 2 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
@@ -260,7 +313,10 @@ Sample data for train test validation procedures
     ## Fold Cases: 9 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7 
     ## Fold Cases: 10 Train: 12 Test: 6 Validation: 7 Total: 25 Unique Train: 12 Unique Test: 6 Unique Validation: 7
 
-`model_formula``<-`[`as.formula`](https://rdrr.io/r/stats/formula.html)`(``mpg``~``cyl``+``disp``+``hp``+``drat``+``wt``+``qsec``+``vs``+``am``+``gear``+``carb``)`` ``result``<-`[`k_sample`](https://sedzinfo.github.io/rwf/reference/k_sample.md)`(``df``=``mtcars``,k``=``10``,model_formula``=``model_formula``)`
+``` r
+model_formula<-as.formula(mpg~cyl+disp+hp+drat+wt+qsec+vs+am+gear+carb)
+result<-k_sample(df=mtcars,k=10,model_formula=model_formula)
+```
 
     ## Fold Cases: 1 Train: 2 Test: 1 Validation: 1 Total: 4 Unique Train: 2 Unique Test: 1 Unique Validation: 1 
     ## Fold Cases: 2 Train: 1 Test: 1 Validation: 1 Total: 3 Unique Train: 1 Unique Test: 1 Unique Validation: 1 
@@ -277,7 +333,10 @@ Sample data for train test validation procedures
 
 Scale all data between 0 and 1
 
-`result``<-`[`recode_scale_dummy`](https://sedzinfo.github.io/rwf/reference/recode_scale_dummy.md)`(``infert``)`` `[`head`](https://rdrr.io/r/utils/head.html)`(``result``)`
+``` r
+result<-recode_scale_dummy(infert)
+head(result)
+```
 
     ##   X6.11yrs X12..yrs X0.5yrs       age parity induced case spontaneous    stratum pooled.stratum
     ## 1        0        0       1 0.2173913    1.0     0.5    1         1.0 0.00000000     0.03225806
@@ -289,7 +348,9 @@ Scale all data between 0 and 1
 
 ## Confusion Matrix
 
-[`confusion`](https://sedzinfo.github.io/rwf/reference/confusion.md)`(``observed``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``4``,``5``,``10``)``,predicted``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``4``,``5``,``11``)``)`
+``` r
+confusion(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
+```
 
     ##          observed
     ## predicted 1 2 3 4 5 10 11
@@ -301,7 +362,9 @@ Scale all data between 0 and 1
     ##        10 0 0 0 0 0  0  0
     ##        11 0 0 0 0 0  1  0
 
-[`confusion`](https://sedzinfo.github.io/rwf/reference/confusion.md)`(``observed``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``2``,``2``,``2``)``,predicted``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``1``,``2``,``2``,``2``)``)`
+``` r
+confusion(observed=c(1,2,2,2,2),predicted=c(1,1,2,2,2))
+```
 
     ##          observed
     ## predicted 1 2
@@ -310,31 +373,39 @@ Scale all data between 0 and 1
 
 ## Proportion Accurate
 
-[`compute_proportion_accurate`](https://sedzinfo.github.io/rwf/reference/compute_proportion_accurate.md)`(``observed``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``4``,``5``,``10``)``,predicted``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``,``4``,``5``,``11``)``)`
+``` r
+compute_proportion_accurate(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
+```
 
     ##   cm_diagonal cm_off_diagonal kappa_unweighted kappa_linear kappa_squared
     ## 1   0.8333333               1        0.8064516    0.9285714     0.9801325
 
 ## Confusion Matrix Percent
 
-`observed``<-`[`factor`](https://rdrr.io/r/base/factor.html)`(`[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``10000``,m``=``10``,sd``=``1``)``)``)`` ``predicted``<-`[`factor`](https://rdrr.io/r/base/factor.html)`(`[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``10000``,m``=``10``,sd``=``1``)``)``)`` `[`confusion_matrix_percent`](https://sedzinfo.github.io/rwf/reference/confusion_matrix_percent.md)`(``observed``,``predicted``)`
+``` r
+observed<-factor(round(rnorm(10000,m=10,sd=1)))
+predicted<-factor(round(rnorm(10000,m=10,sd=1)))
+confusion_matrix_percent(observed,predicted)
+```
 
     ##        6     7      8       9      10      11     12    13   14      sum    p
-    ## 6   0.00  0.00   1.00    1.00    2.00    1.00   0.00  0.00 0.00     5.00 0.00
-    ## 7   0.00  0.00   2.00   14.00   24.00   16.00   2.00  0.00 0.00    58.00 0.00
-    ## 8   0.00  2.00  30.00  154.00  246.00  131.00  33.00  1.00 0.00   597.00 0.05
-    ## 9   0.00 13.00 160.00  606.00  905.00  587.00 150.00 12.00 0.00  2433.00 0.25
-    ## 10  0.00 35.00 241.00  958.00 1403.00  938.00 212.00 25.00 0.00  3812.00 0.37
-    ## 11  0.00 10.00 157.00  608.00  929.00  565.00 124.00 18.00 1.00  2412.00 0.23
-    ## 12  0.00  4.00  30.00  164.00  246.00  154.00  29.00  4.00 0.00   631.00 0.05
-    ## 13  0.00  0.00   4.00   17.00   19.00    8.00   1.00  3.00 0.00    52.00 0.06
+    ## 6   0.00  0.00   0.00    1.00    2.00    0.00   0.00  0.00 0.00     3.00 0.00
+    ## 7   0.00  1.00   3.00   16.00   21.00   12.00   2.00  0.00 0.00    55.00 0.02
+    ## 8   1.00  1.00  41.00  135.00  222.00  148.00  39.00  4.00 2.00   593.00 0.07
+    ## 9   1.00 19.00 146.00  572.00  904.00  587.00 133.00 13.00 0.00  2375.00 0.24
+    ## 10  0.00 28.00 202.00  901.00 1498.00  946.00 246.00 24.00 0.00  3845.00 0.39
+    ## 11  1.00 22.00 151.00  622.00  922.00  610.00 140.00 17.00 2.00  2487.00 0.25
+    ## 12  0.00  3.00  36.00  137.00  241.00  135.00  37.00  5.00 0.00   594.00 0.06
+    ## 13  0.00  0.00   1.00   12.00   23.00   10.00   2.00  0.00 0.00    48.00 0.00
     ## 14  0.00  0.00   0.00    0.00    0.00    0.00   0.00  0.00 0.00     0.00 0.00
-    ## sum 0.00 64.00 625.00 2522.00 3774.00 2400.00 551.00 63.00 1.00 10000.00 1.00
-    ## p   0.00  0.00   0.05    0.24    0.37    0.24   0.05  0.05 0.00     1.00 0.26
+    ## sum 3.00 74.00 580.00 2396.00 3833.00 2448.00 599.00 63.00 4.00 10000.00 1.00
+    ## p   0.00  0.01   0.07    0.24    0.39    0.25   0.06  0.00 0.00     1.00 0.28
 
 ## Plot Confusion Extended
 
-[`plot_confusion_extended`](https://sedzinfo.github.io/rwf/reference/plot_confusion_extended.md)`(``observed``=`[`c`](https://rdrr.io/r/base/c.html)`(``0``,``0``,``0``,``1``,``1``,``1``)``,predicted``=`[`c`](https://rdrr.io/r/base/c.html)`(``0``,``0``,``0``,``1``,``1``,``1``)``)`
+``` r
+plot_confusion_extended(observed=c(0,0,0,1,1,1),predicted=c(0,0,0,1,1,1))
+```
 
 ![A 2 by 2 confusion matrix with 3 true positives and 3 true negatives
 and no errors, with a margin of statistics: precision, negative

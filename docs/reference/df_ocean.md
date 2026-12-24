@@ -3,8 +3,9 @@
 This dataset contains responses to an interactive online Big Five
 personality test conducted around 2012. Participants rated themselves on
 50 personality statements, and also provided demographic and technical
-metadata. Responses were collected with informed consent, and missing
-data is coded as 0.
+metadata. Responses were collected with informed consent. A missing
+answer is coded as 0 in the 50 items and in race, engnat, gender and
+hand; age and country are described below.
 
 ## Usage
 
@@ -22,7 +23,9 @@ A data frame with 19719 rows and 57 variables:
 
 - age:
 
-  Age (integer; only responses from participants 13 and older included)
+  Age (integer, entered as text; participants under 13 were not
+  recorded). 83 values over 100 are not ages: 73 are birth years
+  (1961-2000), and 10 are errors (118 to 999999999)
 
 - engnat:
 
@@ -39,11 +42,14 @@ A data frame with 19719 rows and 57 variables:
 - source:
 
   How participant came to the test site: 1=Internal link, 2=Google,
-  3=Facebook, 4=.edu site, 6=Other / unknown
+  3=Facebook, 4=.edu site, 5=Other / unknown (the codebook says 6, but
+  the data use 5)
 
 - country:
 
-  Two-letter ISO country code (e.g., "US", "GB")
+  Two-letter ISO country code (e.g., "US", "GB"). "(nu" (369 rows, a cut
+  "(null)") and "" (1 row) mark an unknown location. The 8 NA are
+  Namibia, whose code "NA" read.csv() reads as missing
 
 - E1:
 
@@ -248,8 +254,15 @@ A data frame with 19719 rows and 57 variables:
 ## Source
 
 Collected via an online personality test with informed consent (~2012).
-Downloaded from Kaggle.com by the user Lucas Greenwell. see
-<https://www.kaggle.com/datasets/lucasgreenwell/ocean-five-factor-personality-test-responses>
+Open-Source Psychometrics Project, Answers to the Big Five Personality
+Test, constructed with items from the International Personality Item
+Pool (updated 2014), <https://openpsychometrics.org/_rawdata/>, file
+BIG5.zip with the data and the codebook. rwf's copy comes from the copy
+of Lucas Greenwell on
+[Kaggle](https://www.kaggle.com/datasets/lucasgreenwell/ocean-five-factor-personality-test-responses).
+License: none stated by openpsychometrics.org (Kaggle shows ODbL, set by
+the uploader). The items are the IPIP Big-Five Factor Markers (Goldberg,
+1992), which are in the public domain: <https://ipip.ori.org/>.
 
 ## Details
 
@@ -262,13 +275,13 @@ Eskimo), 3=Caucasian (European), 4=Caucasian (Indian), 5=Caucasian
 Australian, 8=Native American, 9=North East Asian (Mongol, Tibetan,
 Korean, Japanese, etc), 10=Pacific (Polynesian, Micronesian, etc),
 11=South East Asian (Chinese, Thai, Malay, Filipino, etc), 12=West
-African, Bushmen, Ethiopian, 13=Other (0=missed)\
+African, Bushmen, Ethiopian, 13=Other (0=missed)  
 **age** Entered as text (individuals reporting age \< 13 were not
-recorded)\
+recorded)  
 **engnat** Response to "is English your native language?". 1=Yes, 2=No
-(0=missed)\
+(0=missed)  
 **gender** Chosen from a drop down menu. 1=Male, 2=Female, 3=Other
-(0=missed)\
+(0=missed)  
 **hand** "What hand do you use to write with?". 1=Right, 2=Left, 3=Both
 (0=missed)
 
@@ -276,11 +289,17 @@ On this page users were also asked to confirm that their answers were
 accurate and could be used for research. Participants who did not were
 not recorded. Some values were calculated from technical information.
 
-**country** The participant's technical location. ISO country code.
+**country** The participant's technical location. ISO country code.  
 **source** How the participant came to the test. Based on HTTP Referrer.
 1=from another page on the test website, 2=from google, 3=from facebook,
 4=from any url with ".edu" in its domain name (e.g. xxx.edu,
-xxx.edu.au), 6=other source, or HTTP Referrer not provided.
+xxx.edu.au), 5=other source, or HTTP Referrer not provided (the codebook
+says 6, but the data use 5).
+
+The text on the Big Five below, from "In psychological trait theory" to
+"through adulthood", is from Wikipedia, *Big Five personality traits*
+(CC BY-SA), <https://en.wikipedia.org/wiki/Big_Five_personality_traits>,
+as quoted on the Kaggle page of the data.
 
 In psychological trait theory, the Big Five personality traits, also
 known as the five-factor model (FFM) and the OCEAN model, is a suggested
@@ -351,7 +370,26 @@ head(df_ocean)
 #> 5   11  25      2      2    1      2      US  3  1  3  3  3  1  3  1  3   5  3  3  3  4  3  3  3  3  3   4  5  5  3  5  1  5  1  5  5   5  3  1  5  3  3  1  1  3  3   3  3  1  1  1  3  1  3  1  5   3
 #> 6   13  31      1      2    1      2      US  1  5  2  4  1  3  2  4  1   5  1  5  4  5  1  4  4  1  5   2  2  2  3  4  3  4  3  5  5   3  2  5  4  3  3  4  5  3  5   3  4  2  1  3  3  5  5  4  5   3
 
-# Compute Big Five average scores (after reverse scoring)
-# library(dplyr)
-# df_ocean <- df_ocean %>% mutate(E=rowMeans(select(., E1:E10), na.rm=TRUE))
+# Big Five scores: set the 0 codes (missed) to NA, reverse the negatively
+# keyed items (see Details) with 6 - x, and average the items of each trait
+items <- df_ocean[, 8:57]
+items[items == 0] <- NA
+reverse_keyed <- c(
+  "E2", "E4", "E6", "E8", "E10", "N2", "N4", "A1", "A3", "A5", "A7",
+  "C2", "C4", "C6", "C8", "O2", "O4", "O6"
+)
+items[, reverse_keyed] <- 6 - items[, reverse_keyed]
+scores <- data.frame(row.names = rownames(items))
+for (trait in c("E", "N", "A", "C", "O")) {
+  scores[[trait]] <- rowMeans(items[, paste0(trait, 1:10)], na.rm = TRUE)
+}
+summary(scores)
+#>        E               N               A               C               O        
+#>  Min.   :1.000   Min.   :1.000   Min.   :1.000   Min.   :1.000   Min.   :1.000  
+#>  1st Qu.:2.300   1st Qu.:2.500   1st Qu.:3.400   1st Qu.:2.800   1st Qu.:3.500  
+#>  Median :3.000   Median :3.100   Median :3.900   Median :3.400   Median :4.000  
+#>  Mean   :3.011   Mean   :3.097   Mean   :3.845   Mean   :3.347   Mean   :3.909  
+#>  3rd Qu.:3.700   3rd Qu.:3.700   3rd Qu.:4.400   3rd Qu.:3.900   3rd Qu.:4.400  
+#>  Max.   :5.000   Max.   :5.000   Max.   :5.000   Max.   :5.000   Max.   :5.000  
+#>  NAs    :1       NAs    :1       NAs    :1       NAs    :1       NAs    :1      
 ```

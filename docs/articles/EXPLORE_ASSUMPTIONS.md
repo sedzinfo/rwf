@@ -22,7 +22,14 @@ right-skewed (exponential) and one with heavy tails (t distribution with
 3 degrees of freedom). Five missing values are added to the normal
 variable.
 
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``1``)`` ``df`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``normal ``=`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``300``, mean ``=`` ``50``, sd ``=`` ``10``)``,`` `` skewed ``=`` `[`rexp`](https://rdrr.io/r/stats/Exponential.html)`(``300``, rate ``=`` ``0.1``)``,`` `` heavy_tails ``=`` ``50`` ``+`` ``10`` ``*`` `[`rt`](https://rdrr.io/r/stats/TDist.html)`(``300``, df ``=`` ``3``)``)`` ``df``$``normal``[`[`sample`](https://rdrr.io/r/base/sample.html)`(``300``, ``5``)``]`` ``<-`` ``NA`` `[`head`](https://rdrr.io/r/utils/head.html)`(``df``)`
+``` r
+set.seed(1)
+df <- data.frame(normal = rnorm(300, mean = 50, sd = 10),
+                 skewed = rexp(300, rate = 0.1),
+                 heavy_tails = 50 + 10 * rt(300, df = 3))
+df$normal[sample(300, 5)] <- NA
+head(df)
+```
 
     ##     normal     skewed heavy_tails
     ## 1       NA  6.2850350    33.31939
@@ -82,7 +89,9 @@ n\>10\end{cases}
 Points close to the line mean the data are close to normal; a curve
 means skew and an S shape means heavier or lighter tails than normal.
 
-[`plot_normality_diagnostics`](https://sedzinfo.github.io/rwf/reference/plot_normality_diagnostics.md)`(``df ``=`` ``df``, title ``=`` ``"Simulated data"``)`
+``` r
+plot_normality_diagnostics(df = df, title = "Simulated data")
+```
 
 ![Four panels for the normal variable: a bell-shaped histogram and
 density curve, a boxplot with one low and one high outlier, and Q-Q
@@ -106,7 +115,9 @@ bins on the minimum and maximum, so the bin width is:
 
 w=\frac{x\_{(n)}-x\_{(1)}}{\text{bins}-1}
 
-[`invisible`](https://rdrr.io/r/base/invisible.html)`(`[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` `[`plot_histogram`](https://sedzinfo.github.io/rwf/reference/plot_histogram.md)`(``df ``=`` ``df``, bins ``=`` ``30``)``, cols ``=`` ``3``)``)`
+``` r
+invisible(plot_multiplot(plotlist = plot_histogram(df = df, bins = 30), cols = 3))
+```
 
 ![Histogram of the normal variable: roughly bell-shaped around 50, from
 about 20 to
@@ -122,7 +133,9 @@ heavy_tails.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-4.png)
 
 `xlims` fixes the x-axis range, `fill` and `color` set the bar colors:
 
-[`plot_histogram`](https://sedzinfo.github.io/rwf/reference/plot_histogram.md)`(``df ``=`` ``df``$``skewed``, bins ``=`` ``20``, xlims ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``60``)``, fill ``=`` ``"steelblue"``, color ``=`` ``"white"``)``[[``1``]``]`
+``` r
+plot_histogram(df = df$skewed, bins = 20, xlims = c(0, 60), fill = "steelblue", color = "white")[[1]]
+```
 
 ![Histogram of the skewed variable with 20 steel blue bars with white
 borders, on an x axis from 0 to 60: most values lie below
@@ -137,7 +150,9 @@ One `ggplot2` Q-Q plot per numeric variable, with the same plotting
 positions p_i and quartile reference line as in
 [plot_normality_diagnostics](#plot_normality_diagnostics).
 
-[`invisible`](https://rdrr.io/r/base/invisible.html)`(`[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` `[`plot_qq`](https://sedzinfo.github.io/rwf/reference/plot_qq.md)`(``df ``=`` ``df``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"skewed"``, ``"heavy_tails"``)``]``)``, cols ``=`` ``2``)``)`
+``` r
+invisible(plot_multiplot(plotlist = plot_qq(df = df[, c("skewed", "heavy_tails")]), cols = 2))
+```
 
 ![Normal Q-Q plot of the skewed variable: the points curve away above
 the reference line at the right
@@ -160,7 +175,9 @@ extreme values inside the fences and values outside are drawn as points:
 
 \left\[Q_1-1.5\\IQR,\\ \\ Q_3+1.5\\IQR\right\]
 
-[`plot_boxplot`](https://sedzinfo.github.io/rwf/reference/plot_boxplot.md)`(``df ``=`` ``df``, title ``=`` ``"Simulated data"``)`
+``` r
+plot_boxplot(df = df, title = "Simulated data")
+```
 
 ![Horizontal boxplots of normal, skewed and heavy_tails on one axis from
 0 to about 110: skewed lies low with many high outliers, and heavy_tails
@@ -176,64 +193,59 @@ and variables with fewer than 8 or more than 4999 values are skipped.
 Small p values mean the data deviate from normality; with large samples
 even small, unimportant deviations give small p values.
 
-[`report_normality_tests`](https://sedzinfo.github.io/rwf/reference/report_normality_tests.md)`(``df ``=`` ``df``)`
+``` r
+report_normality_tests(df = df)
+```
 
     ## [1] "##################################################"
     ## [1] "NORMALITY TESTS"
     ## [1] "##################################################"
-    ## [1] ""
+    ## [1] "Significant values indicate deviation from normality,p values depend on sample size"
     ## [1] "#########################"
     ##       variable   n    statistic df            p                                         method alternative n.classes
-    ## 1       normal 295 9.972825e-01 NA 9.060430e-01                    Shapiro-Wilk normality test        <NA>        NA
-    ## 2       normal 295 2.718761e-01 NA 6.691560e-01                Anderson-Darling normality test        <NA>        NA
-    ## 3       normal 295 5.050757e-02 NA 5.023404e-01                Cramer-von Mises normality test        <NA>        NA
-    ## 4       normal 295 9.976499e-01 NA 9.079017e-01                 Shapiro-Francia normality test        <NA>        NA
-    ## 5       normal 295 1.472553e-01  2 9.290176e-01                        Robust Jarque Bera Test        <NA>        NA
-    ## 6       normal 295 4.067779e-02 NA 2.755917e-01 Lilliefors (Kolmogorov-Smirnov) normality test        <NA>        NA
-    ## 7       normal 295 4.067779e-02 NA 7.134580e-01  Asymptotic one-sample Kolmogorov-Smirnov test   two-sided        NA
-    ## 8       normal 295 1.530508e+01 17 5.735170e-01              Pearson chi-square normality test        <NA>        20
-    ## 9       skewed 300 7.899850e-01 NA 2.287367e-19                    Shapiro-Wilk normality test        <NA>        NA
-    ## 10      skewed 300 1.589933e+01 NA 3.700000e-24                Anderson-Darling normality test        <NA>        NA
-    ## 11      skewed 300 2.660485e+00 NA 7.370000e-10                Cramer-von Mises normality test        <NA>        NA
-    ## 12      skewed 300 7.886278e-01 NA 7.775158e-17                 Shapiro-Francia normality test        <NA>        NA
-    ## 13      skewed 300 1.530339e+03  2 0.000000e+00                        Robust Jarque Bera Test        <NA>        NA
-    ## 14      skewed 300 1.749833e-01 NA 6.644600e-25 Lilliefors (Kolmogorov-Smirnov) normality test        <NA>        NA
-    ## 15      skewed 300 1.749833e-01 NA 2.100843e-08  Asymptotic one-sample Kolmogorov-Smirnov test   two-sided        NA
-    ## 16      skewed 300 1.869333e+02 17 1.192809e-30              Pearson chi-square normality test        <NA>        20
-    ## 17 heavy_tails 300 9.740061e-01 NA 2.937593e-05                    Shapiro-Wilk normality test        <NA>        NA
-    ## 18 heavy_tails 300 1.994873e+00 NA 4.321204e-05                Anderson-Darling normality test        <NA>        NA
-    ## 19 heavy_tails 300 3.432478e-01 NA 1.067328e-04                Cramer-von Mises normality test        <NA>        NA
-    ## 20 heavy_tails 300 9.711620e-01 NA 2.863242e-05                 Shapiro-Francia normality test        <NA>        NA
-    ## 21 heavy_tails 300 8.216889e+01  2 1.436324e-18                        Robust Jarque Bera Test        <NA>        NA
-    ## 22 heavy_tails 300 7.338292e-02 NA 5.103346e-04 Lilliefors (Kolmogorov-Smirnov) normality test        <NA>        NA
-    ## 23 heavy_tails 300 7.338292e-02 NA 7.902856e-02  Asymptotic one-sample Kolmogorov-Smirnov test   two-sided        NA
-    ## 24 heavy_tails 300 3.453333e+01 17 7.160032e-03              Pearson chi-square normality test        <NA>        20
+    ## 1       normal 295 9.972825e-01 NA 9.060430e-01                    Shapiro-Wilk normality test          NA        NA
+    ## 2       normal 295 2.718761e-01 NA 6.691560e-01                Anderson-Darling normality test          NA        NA
+    ## 3       normal 295 5.050757e-02 NA 5.023404e-01                Cramer-von Mises normality test          NA        NA
+    ## 4       normal 295 9.976499e-01 NA 9.079017e-01                 Shapiro-Francia normality test          NA        NA
+    ## 5       normal 295 1.472553e-01  2 9.290176e-01                        Robust Jarque Bera Test          NA        NA
+    ## 6       normal 295 4.067779e-02 NA 2.755917e-01 Lilliefors (Kolmogorov-Smirnov) normality test          NA        NA
+    ## 7       normal 295 1.530508e+01 17 5.735170e-01              Pearson chi-square normality test          NA        20
+    ## 8       skewed 300 7.899850e-01 NA 2.287367e-19                    Shapiro-Wilk normality test          NA        NA
+    ## 9       skewed 300 1.589933e+01 NA 3.700000e-24                Anderson-Darling normality test          NA        NA
+    ## 10      skewed 300 2.660485e+00 NA 7.370000e-10                Cramer-von Mises normality test          NA        NA
+    ## 11      skewed 300 7.886278e-01 NA 7.775158e-17                 Shapiro-Francia normality test          NA        NA
+    ## 12      skewed 300 1.530339e+03  2 0.000000e+00                        Robust Jarque Bera Test          NA        NA
+    ## 13      skewed 300 1.749833e-01 NA 6.644600e-25 Lilliefors (Kolmogorov-Smirnov) normality test          NA        NA
+    ## 14      skewed 300 1.869333e+02 17 1.192809e-30              Pearson chi-square normality test          NA        20
+    ## 15 heavy_tails 300 9.740061e-01 NA 2.937593e-05                    Shapiro-Wilk normality test          NA        NA
+    ## 16 heavy_tails 300 1.994873e+00 NA 4.321204e-05                Anderson-Darling normality test          NA        NA
+    ## 17 heavy_tails 300 3.432478e-01 NA 1.067328e-04                Cramer-von Mises normality test          NA        NA
+    ## 18 heavy_tails 300 9.711620e-01 NA 2.863242e-05                 Shapiro-Francia normality test          NA        NA
+    ## 19 heavy_tails 300 8.216889e+01  2 1.436324e-18                        Robust Jarque Bera Test          NA        NA
+    ## 20 heavy_tails 300 7.338292e-02 NA 5.103346e-04 Lilliefors (Kolmogorov-Smirnov) normality test          NA        NA
+    ## 21 heavy_tails 300 3.453333e+01 17 7.160032e-03              Pearson chi-square normality test          NA        20
     ##                                                                                                            instruction
     ## 1                                                      Shapiro-Wilk Composite null hypothesis: any normal distribution
     ## 2                                                  Anderson-Darling Composite null hypothesis: any normal distribution
     ## 3                                                  Cramer-von-Mises Composite null hypothesis: any normal distribution
     ## 4                                                   Shapiro-Francia Composite null hypothesis: any normal distribution
     ## 5                                                       Jarque-Bera Composite null hypothesis: any normal distribution
-    ## 6                                                        Lilliefors Composite null hypothesis: any normal distribution
-    ## 7                                        Kolmogorov-Smirnov Exact null hypothesis: fully specified normal distribution
-    ## 8  Pearson X2 Tests weaker null hypothesis: any distribution with the same probabilities for the given class intervals
-    ## 9                                                      Shapiro-Wilk Composite null hypothesis: any normal distribution
-    ## 10                                                 Anderson-Darling Composite null hypothesis: any normal distribution
-    ## 11                                                 Cramer-von-Mises Composite null hypothesis: any normal distribution
-    ## 12                                                  Shapiro-Francia Composite null hypothesis: any normal distribution
-    ## 13                                                      Jarque-Bera Composite null hypothesis: any normal distribution
-    ## 14                                                       Lilliefors Composite null hypothesis: any normal distribution
-    ## 15                                       Kolmogorov-Smirnov Exact null hypothesis: fully specified normal distribution
-    ## 16 Pearson X2 Tests weaker null hypothesis: any distribution with the same probabilities for the given class intervals
-    ## 17                                                     Shapiro-Wilk Composite null hypothesis: any normal distribution
-    ## 18                                                 Anderson-Darling Composite null hypothesis: any normal distribution
-    ## 19                                                 Cramer-von-Mises Composite null hypothesis: any normal distribution
-    ## 20                                                  Shapiro-Francia Composite null hypothesis: any normal distribution
-    ## 21                                                      Jarque-Bera Composite null hypothesis: any normal distribution
-    ## 22                                                       Lilliefors Composite null hypothesis: any normal distribution
-    ## 23                                       Kolmogorov-Smirnov Exact null hypothesis: fully specified normal distribution
-    ## 24 Pearson X2 Tests weaker null hypothesis: any distribution with the same probabilities for the given class intervals
-    ## NULL
+    ## 6        Lilliefors (Kolmogorov-Smirnov with estimated mean and SD) Composite null hypothesis: any normal distribution
+    ## 7  Pearson X2 Tests weaker null hypothesis: any distribution with the same probabilities for the given class intervals
+    ## 8                                                      Shapiro-Wilk Composite null hypothesis: any normal distribution
+    ## 9                                                  Anderson-Darling Composite null hypothesis: any normal distribution
+    ## 10                                                 Cramer-von-Mises Composite null hypothesis: any normal distribution
+    ## 11                                                  Shapiro-Francia Composite null hypothesis: any normal distribution
+    ## 12                                                      Jarque-Bera Composite null hypothesis: any normal distribution
+    ## 13       Lilliefors (Kolmogorov-Smirnov with estimated mean and SD) Composite null hypothesis: any normal distribution
+    ## 14 Pearson X2 Tests weaker null hypothesis: any distribution with the same probabilities for the given class intervals
+    ## 15                                                     Shapiro-Wilk Composite null hypothesis: any normal distribution
+    ## 16                                                 Anderson-Darling Composite null hypothesis: any normal distribution
+    ## 17                                                 Cramer-von-Mises Composite null hypothesis: any normal distribution
+    ## 18                                                  Shapiro-Francia Composite null hypothesis: any normal distribution
+    ## 19                                                      Jarque-Bera Composite null hypothesis: any normal distribution
+    ## 20       Lilliefors (Kolmogorov-Smirnov with estimated mean and SD) Composite null hypothesis: any normal distribution
+    ## 21 Pearson X2 Tests weaker null hypothesis: any distribution with the same probabilities for the given class intervals
 
 **Shapiro-Wilk** (Shapiro & Wilk, 1965). The weights a_i come from the
 expected values of normal order statistics; R computes W and its p value
@@ -314,11 +326,11 @@ One dot plot per numeric variable with outliers colored and labeled by
 row name. Dashed lines show the center and the two cut-offs. `method`
 selects the rule:
 
-| `method` | Outlier when | Center line |
-|----|----|----|
-| `"mean"` | \left\lvert x_i-\bar{x}\right\rvert\>2s | \bar{x} |
-| `"median"` | \left\lvert x_i-M\right\rvert\>2\\\dfrac{MAD}{0.6745}, with MAD=\operatorname{median}\_i\left\lvert x_i-M\right\rvert | M |
-| `"boxplot"` | x_i\<Q_1-1.5\\IQR or x_i\>Q_3+1.5\\IQR | M |
+| `method`    | Outlier when                                                                                                          | Center line |
+|-------------|-----------------------------------------------------------------------------------------------------------------------|-------------|
+| `"mean"`    | \left\lvert x_i-\bar{x}\right\rvert\>2s                                                                               | \bar{x}     |
+| `"median"`  | \left\lvert x_i-M\right\rvert\>2\\\dfrac{MAD}{0.6745}, with MAD=\operatorname{median}\_i\left\lvert x_i-M\right\rvert | M           |
+| `"boxplot"` | x_i\<Q_1-1.5\\IQR or x_i\>Q_3+1.5\\IQR                                                                                | M           |
 
 Dividing the MAD by 0.6745 \left(=\Phi^{-1}(0.75)\right) makes it
 estimate the standard deviation for normal data (Leys et al., 2013). The
@@ -326,7 +338,13 @@ mean and SD are pulled towards outliers themselves, so the median and
 boxplot rules are more robust. The plots below apply the three rules to
 the first 100 cases of the skewed variable.
 
-`skewed`` ``<-`` ``df``$``skewed``[``1``:``100``]`` `[`invisible`](https://rdrr.io/r/base/invisible.html)`(`[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`plot_outlier`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)`(``df ``=`` ``skewed``, method ``=`` ``"mean"``, title ``=`` ``"mean"``)``,`` `` `[`plot_outlier`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)`(``df ``=`` ``skewed``, method ``=`` ``"median"``, title ``=`` ``"median"``)``,`` `` `[`plot_outlier`](https://sedzinfo.github.io/rwf/reference/plot_outlier.md)`(``df ``=`` ``skewed``, method ``=`` ``"boxplot"``, title ``=`` ``"boxplot"``)``)``,`` `` cols ``=`` ``3``)``)`
+``` r
+skewed <- df$skewed[1:100]
+invisible(plot_multiplot(plotlist = c(plot_outlier(df = skewed, method = "mean", title = "mean"),
+                                      plot_outlier(df = skewed, method = "median", title = "median"),
+                                      plot_outlier(df = skewed, method = "boxplot", title = "boxplot")),
+                         cols = 3))
+```
 
 ![Dot plot of the first 100 skewed values by observation ID, with dashed
 lines at the mean and 2 SD on each side: the 5 values above the upper
@@ -354,7 +372,9 @@ For normal data about 100\cdot2\left(1-\Phi(c)\right) percent are
 expected: 5%, 1% and 0.1%. Clearly larger percentages point to heavy
 tails or outliers (Tabachnick & Fidell, 2013).
 
-[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`t`](https://rdrr.io/r/base/t.html)`(`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``df``, ``outlier_summary``)``)``)`
+``` r
+data.frame(t(sapply(df, outlier_summary)))
+```
 
     ##             abs_z_1.96 abs_z_2.58 abs_z_3.29
     ## normal          5.76 %     0.68 %        0 %
@@ -371,7 +391,11 @@ x_i\>Q\_{p_2}+1.5\\IQR\\ x_i & \text{otherwise}\end{cases}
 IQR is always Q\_{0.75}-Q\_{0.25}, whatever `probs` is; with the default
 `probs = c(0.25, 0.75)` these are the boxplot fences (Tukey, 1977).
 
-`cleaned`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``df``, ``remove_outliers``)``)`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``missing_before ``=`` `[`colSums`](https://rdrr.io/r/base/colSums.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``df``)``)``,`` `` missing_after ``=`` `[`colSums`](https://rdrr.io/r/base/colSums.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``cleaned``)``)``)`
+``` r
+cleaned <- data.frame(sapply(df, remove_outliers))
+data.frame(missing_before = colSums(is.na(df)),
+           missing_after = colSums(is.na(cleaned)))
+```
 
     ##             missing_before missing_after
     ## normal                   5             7

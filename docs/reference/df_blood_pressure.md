@@ -1,7 +1,7 @@
 # Blood Pressure Data
 
-This data set contains blood pressure readings for patients before and
-after a certain treatment or intervention.
+This data set contains fictional blood pressure readings for patients
+before and after a certain treatment or intervention.
 
 ## Usage
 
@@ -23,7 +23,7 @@ A data frame with 120 rows and 5 variables:
 
 - agegrp:
 
-  Age group of the patient (e.g., 30-45, 46-59)
+  Age group of the patient (30-45, 46-59, 60+)
 
 - bp_before:
 
@@ -35,7 +35,13 @@ A data frame with 120 rows and 5 variables:
 
 ## Source
 
-researchpy repo
+StataCorp, bpwide.dta ("fictional blood-pressure data"), an example data
+set of the Stata manuals,
+<https://www.stata-press.com/data/r15/bpwide.dta>. rwf downloaded it
+from Corey Bryant's [Data-sets
+repository](https://github.com/Corey-Bryant/Data-sets) (researchpy).
+License: none; the terms of StataCorp's site allow use, copying and
+distribution for informational purposes only, with its copyright notice.
 
 ## Examples
 

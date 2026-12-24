@@ -124,7 +124,7 @@ and
 
 ## Note
 
-Orthogonal=varimax, Oblique=oblimin\
+Orthogonal=varimax, Oblique=oblimin  
 Correlations above .8 between items suggest multicollinearity.
 
 ## Examples

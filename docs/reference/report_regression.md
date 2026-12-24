@@ -59,7 +59,7 @@ and `diagnostics` (the residuals and influence measures of each case)
 1.  Standardized residuals beyond +-1.96 are highlighted, but in a
     correct model about 5% of cases lie there, so they are a concern
     only when many more do; values beyond +-3.29 are outliers (Field et
-    al., 2012)\
+    al., 2012)  
     **Standardized residuals** are residuals divided by an estimated
     standard deviation and they can be interpreted as z scores in that:
 
@@ -93,18 +93,18 @@ and `diagnostics` (the residuals and influence measures of each case)
     - Stevens (2002) recommends investigating cases with values greater
       than three times the average (3p/n)
 
-**T-tests**: test the hypothesis that b's are different from 0\
-**Multiple R^2**: Variance Explained\
+**T-tests**: test the hypothesis that b's are different from 0  
+**Multiple R^2**: Variance Explained  
 **Adjusted R^2**: Indicates how much variance in Y would be accounted
 for if the model is derived from the population from which the sample
-was taken. Ideally, R^2 = Adjusted R^2\
+was taken. Ideally, R^2 = Adjusted R^2  
 **F-Statistic**: tests the null hypothesis that the overall model has no
-effect\
+effect  
 **Covariance ratios**: critical values CVR\>1+\[3(k+1)/n\] or
 CVR\<1-\[3(k+1)/n\]. In general we should obtain small values or we may
-have to remove cases\
-\
-\
+have to remove cases  
+  
+  
 **ASSUMPTIONS**
 
 1.  variable types: All predictors must be quantitative or categorical
@@ -124,7 +124,7 @@ have to remove cases\
     (homoscedasticity)
 
 6.  Independent errors: For any two observations the residual terms
-    should be uncorrelated (or independent)\
+    should be uncorrelated (or independent)  
     This eventuality is sometimes described as a lack of
     autocorrelation. This assumption can be tested with the
     Durbin-Watson test, which tests for serial correlations between
@@ -172,7 +172,7 @@ res <- report_regression(model = regressionmodel, plot_diagnostics = TRUE)
 #> (Intercept)   -5.114     10.030   -0.51    0.614  
 #> qsec           1.412      0.559    2.53    0.017 *
 #> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
 #> Residual standard error: 5.56 on 30 degrees of freedom
 #> Multiple R-squared:  0.175,  Adjusted R-squared:  0.148 
@@ -203,7 +203,7 @@ res <- report_regression(model = regressionmodel, plot_diagnostics = TRUE)
 #> qsec       1    197     197    6.38  0.017 *
 #> Residuals 30    929      31                 
 #> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> [1] "##################################################"
 #> [1] "Deviance"
 #> [1] "##################################################"
@@ -319,7 +319,7 @@ res <- report_regression(model = multipleregressionmodel)
 #> qsec:hp:wt:drat  1     12      12    2.39        0.14    
 #> Residuals       16     83       5                        
 #> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> [1] "##################################################"
 #> [1] "Deviance"
 #> [1] "##################################################"
@@ -363,7 +363,7 @@ res <- report_regression(model = regressionmodel, file = file.path(tempdir(), "r
 #> (Intercept)   -5.114     10.030   -0.51    0.614  
 #> qsec           1.412      0.559    2.53    0.017 *
 #> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
 #> Residual standard error: 5.56 on 30 degrees of freedom
 #> Multiple R-squared:  0.175,  Adjusted R-squared:  0.148 
@@ -394,7 +394,7 @@ res <- report_regression(model = regressionmodel, file = file.path(tempdir(), "r
 #> qsec       1    197     197    6.38  0.017 *
 #> Residuals 30    929      31                 
 #> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> [1] "##################################################"
 #> [1] "Deviance"
 #> [1] "##################################################"
@@ -514,7 +514,7 @@ res <- report_regression(
 #> qsec:hp:wt:drat  1     12      12    2.39        0.14    
 #> Residuals       16     83       5                        
 #> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> [1] "##################################################"
 #> [1] "Deviance"
 #> [1] "##################################################"

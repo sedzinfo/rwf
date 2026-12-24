@@ -15,21 +15,23 @@ A data frame with 84 rows and 5 variables:
 
 - Plant:
 
-  an ordered factor with levels Qn1 \< Qn2 \< Qn3 \< ... \< Mc1 giving a
-  unique identifier for each plant. Used as a grouping factor.
+  a character vector giving a unique identifier for each plant (Qn1 to
+  Qn3, Qc1 to Qc3, Mn1 to Mn3, Mc1 to Mc3; an ordered factor in
+  [`datasets::CO2`](https://rdrr.io/r/datasets/zCO2.html)). Used as a
+  grouping factor.
 
 - Type:
 
-  a factor with levels Quebec and Mississippi giving the origin of the
+  a character vector, Quebec or Mississippi, giving the origin of the
   plant
 
 - Treatment:
 
-  a factor with levels nonchilled chilled
+  a character vector, nonchilled or chilled
 
 - conc:
 
-  a numeric vector of ambient carbon dioxide concentrations (mL/L)
+  a numeric vector of ambient carbon dioxide concentrations (\\\mu\\L/L)
 
 - uptake:
 
@@ -37,10 +39,13 @@ A data frame with 84 rows and 5 variables:
 
 ## Source
 
-Potvin, C., Lechowicz, M. J. and Tardif, S. (1990) “The statistical
-analysis of ecophysiological response curves obtained from experiments
-involving repeated measures”, Ecology, 71, 1389–1400. Pinheiro, J. C.
-and Bates, D. M. (2000) Mixed-effects Models in S and S-PLUS, Springer.
+R's [`datasets::CO2`](https://rdrr.io/r/datasets/zCO2.html), read from a
+CSV file, so its factors are character here. License: GPL-2 \| GPL-3
+(part of R). Potvin, C., Lechowicz, M. J. and Tardif, S. (1990) “The
+statistical analysis of ecophysiological response curves obtained from
+experiments involving repeated measures”, Ecology, 71, 1389–1400.
+<https://doi.org/10.2307/1938276>. Pinheiro, J. C. and Bates, D. M.
+(2000) Mixed-effects Models in S and S-PLUS, Springer.
 
 ## Details
 

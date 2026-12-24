@@ -1,3 +1,14 @@
+##########################################################################################
+# RORSCHACH ACKNOWLEDGMENT
+##########################################################################################
+# parse2graph and its call at the end of this file are adapted from the 2015 answer of
+# Rorschach, https://stackoverflow.com/users/2415684/rorschach, to the question "Visualize
+# Parse Tree Structure" by Indi on Stack Overflow: https://stackoverflow.com/a/33536291
+# its code is kept as it is, without the comments and spaces of the answer
+# that answer is licensed under CC BY-SA 3.0, and so are parse2graph and its call here
+# https://creativecommons.org/licenses/by-sa/3.0/
+# paRsing follows the example of the help page of openNLP::Parse_Annotator
+
 reviews<-itunesr::getReviews(756904853,"GB",1)
 text<-reviews$Review
 

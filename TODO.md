@@ -1,6 +1,7 @@
 # TODO
 
-What is left to do in rwf. Line numbers are those of 2026-12-24 (commit 458ed600).
+What is left to do in rwf. Line numbers are those of 2026-12-24 (commit 458ed600), except in the
+working_examples files fixed later that day, where they are those of the fixed files.
 
 - **Worst first** ranks the worst items. **Package** covers the whole package. **Code** has one
   part per file of `working_functions`, with the folders IRR/, OTHER/ and ENVIRONMENT/ last. Then
@@ -16,8 +17,8 @@ What is left to do in rwf. Line numbers are those of 2026-12-24 (commit 458ed600
 
 ## Worst first
 
-The open Calculation and Failure items, ranked on 2026-12-24 by the harm they do. Of 302 items,
-3 have severity 5, 44 severity 4, 117 severity 3, 131 severity 2 and 7 severity 1. Output, Docs,
+The open Calculation and Failure items, ranked on 2026-12-24 by the harm they do. Of 301 items,
+3 have severity 5, 44 severity 4, 116 severity 3, 132 severity 2 and 6 severity 1. Output, Docs,
 Warning, Code and Not checked items are not ranked. Each line gives severity/reach, the size of
 the fix, and "checked" when the item was reproduced in R; the others were scored from their text.
 
@@ -217,11 +218,14 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   Acknowledgments, but `Authors@R` has only the owner, while the READMEs now thank the holders of
   the 13 data sets. Fix: add as `ctb` those whose data stay in rwf once the licenses item of
   DATA.R is settled; Andy Field (discovr, GPL-3) can go in now (your call).
-- **Code** `rwf/R` and NAMESPACE still call and import stringr, which DESCRIPTION lists only in
-  Suggests (for the tests), and test-FUNCTIONS_STRINGS.R expects the `str_split_fixed()` and
-  `str_count()` of `working_functions`; until the copy, R CMD check and those tests fail. Fix:
-  run `generate_package.R`, which also installs the rwf that pwf's `make_reference.R` reads
-  (pwf's str_split_fixed.csv already has the new values).
+- **Docs** READMEs, Acknowledgments: "Some working examples outside the package adapt the code of
+  others" lists ILLUSIONS.R, COLOR PALETTES.R and ROCINFO.R, but not the examples whose files now
+  credit others: ridge_regression.R (Michal Oleszak's tutorial and his momisc package), MSEM.R
+  (Francis L. Huang's multilevel CFA note, mcfa2.R and data), NLP_PARSE.R (Rorschach's Stack
+  Overflow answer, CC BY-SA 3.0) and MPLUS.R (Thuy Nguyen's mplus.R, Muthen & Muthen), nor
+  shap.R and HRV_Beats.R, whose credits are still to be added (see their items under
+  **working_examples**). Fix: add them to README.md and rwf/README.md, MPLUS.R only if it stays
+  (see its license item).
 - **Not checked**: the steps that install packages or run on GitHub: the apt and R installs of
   the three bash scripts, `install.packages()` in `dependencies.R`, `devinstall.R` and the two
   workflows.
@@ -241,11 +245,11 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   (openpsychometrics.org; Kaggle's ODbL is the uploader's label), `df_personality` (Ken Butler's
   teaching file, from an unknown study) and `df_titanic` (Vanderbilt gives "permission ... to
   anyone wishing to use the data sets" with a credit line; the terms of Encyclopedia Titanica,
-  its source, were not checked). Clear: `df_automotive_data` (CC BY 4.0), `df_co2` (part of R), `df_difficile`
-  (GPL-3 through discovr) and `df_responses` (CC0). Fix: ask the holders for permission or an
-  open license (UCLA OARC, StataCorp, Corey Bryant, Brett Lantz or Packt, the Open-Source
-  Psychometrics Project, Ken Butler, the Berkeley Personality Lab), replace those data with data
-  rwf simulates, or drop the BFI item text and keep the keys (your call).
+  its source, were not checked). Clear: `df_automotive_data` (CC BY 4.0), `df_co2` (part of
+  R), `df_difficile` (GPL-3 through discovr) and `df_responses` (CC0). Fix: ask the holders for
+  permission or an open license (UCLA OARC, StataCorp, Corey Bryant, Brett Lantz or Packt, the
+  Open-Source Psychometrics Project, Ken Butler, the Berkeley Personality Lab), replace those
+  data with data rwf simulates, or drop the BFI item text and keep the keys (your call).
 - **Docs** `df_ocean`, details: the paragraphs on the Big Five are Wikipedia's (CC BY-SA). They
   came through the Kaggle page in 2020, when Wikipedia used CC BY-SA 3.0; the help credits them,
   but only CC BY-SA 4.0 is one-way compatible with GPL-3. Fix: rewrite them in your own words
@@ -407,9 +411,9 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 - **Code** `outlier_summary()`, lines 554-558: the first `result` (rows "|z-score| > 1.96" ...)
   is overwritten at line 559 and never used. `remove_outliers()`: `@importFrom stats IQR`
   (line 584) is no longer used. Fix: delete both (your call).
-- **Not checked**: RStudio itself, which is not installed here. Its Plots pane was emulated with
-  `png()` plus `dev.control("enable")` and with X11 under xvfb-run: `plot_normality_diagnostics()`
-  with `file` then writes its 3 pages, with the problems listed above.
+- **Not checked**: in RStudio itself. Its Plots pane was emulated with `png()` plus
+  `dev.control("enable")` and with X11 under xvfb-run: `plot_normality_diagnostics()` with `file`
+  then writes its 3 pages, with the problems listed above.
 
 ### [EXPLORE_DESCRIPTIVES.R](working_functions/EXPLORE_DESCRIPTIVES.R)
 
@@ -695,6 +699,13 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   2:(nrow(df) - 1)`, then delete the skip.
 - **Code** `data_frame_index()`, line 491: `m` is never used. Lines 294-386 are an older
   `excel_critical_value()`, commented out. Fix: delete them (your call).
+- **Code** `excel_generic_format()`, `excel_critical_value()` and `excel_confusion_matrix()`
+  (lines 74-99, 277-288 and 413-421) call openxlsx's `createComment()`, `writeComment()`,
+  `freezePane()`, `modifyBaseFont()`, `createStyle()`, `addStyle()`, `setColWidths()` and
+  `conditionalFormatting()` without `openxlsx::`, which AGENTS.md asks for. In the package
+  `@importFrom` covers them, but with the working_functions sourced on their own,
+  `report_xgboost()` stops with 'could not find function "freezePane"'. Fix: write `openxlsx::`
+  before each call.
 - **Not checked**: how Excel draws the comments (width 5 and the height formula of lines 74 and
   79): no Excel here, and LibreOffice doesn't draw hidden comments. Whether any report function
   writes duplicated column names: the about 170 calls were not traced.
@@ -1342,8 +1353,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `report_correlation()`, line 175: `results <- list(scatterplot, correlation_result)` is never
   used. Lines 113-117, 197-199 and 276-279 are notes and old calls with no code behind them
   (partial and semi-partial correlation). Fix: delete them, or show the legend (your call).
-- **Not checked**: the page-size tests test-GLM_CORRELATION.R:303 and :426 skip because pdftools
-  is not installed here; how Excel itself draws the color scales (only the XML rules were read).
+- **Not checked**: how Excel itself draws the color scales (only the XML rules were read).
 
 ### [GLM_EFA.R](working_functions/GLM_EFA.R)
 
@@ -1699,8 +1709,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `# iPsi<-solve(Psi)` (line 808) and `tirt_diagnose()` (lines 1051-1072). Fix (your call): drop
   `hessian = TRUE` and delete the commented-out code.
 - **Not checked**: how the plots of `plot_icc_thurstonian()` and `compute_ability(plot = TRUE)`
-  look (drawn on a null device only); `extract_tirt_params()` on Mplus or Stan fits (neither is
-  installed here).
+  look (drawn on a null device only); `extract_tirt_params()` on Mplus or Stan fits.
 
 ### [GLM_IRT_U.R](working_functions/GLM_IRT_U.R)
 
@@ -2182,8 +2191,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   (your call): drop them from the @importFrom lines.
 - **Not checked**: `simulate_cfa_fit()` with real workers: it starts one per core (32 here), so it
   ran only with `parallel::detectCores()` mocked to 1; the article's simulation chunk (100 fits)
-  was not run. The two PDF page-size tests (test-GLM_SEM.R:248 and 332) need pdftools, which is
-  not installed.
+  was not run.
 
 ### [GLM_VALIDITY.R](working_functions/GLM_VALIDITY.R)
 
@@ -2358,8 +2366,8 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   the variance negative, so SE and p are NaN with "In sqrt(var.ac1): NaNs produced" (N = 3,
   8 subjects). Fix: stop when `N < n`.
 - **Not checked** the df of the Krippendorff p value (`n.tot - 1` against `n - 1` of the
-  subjects rated twice or more): no published reference at hand. irrCAC is not installed, so
-  the coefficients were compared with irr, psych, a manual alpha, the formulas and a jackknife.
+  subjects rated twice or more): no published reference at hand. The coefficients were not
+  compared with irrCAC (only with irr, psych, a manual alpha, the formulas and a jackknife).
 
 ### [IRR/IRR_weights.r](working_functions/IRR/IRR_weights.r)
 
@@ -2783,14 +2791,6 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [GLM_RELIABILITY.rmd](rwf/vignettes/articles/GLM_RELIABILITY.rmd)
 
-- **Article** line 109 selects `raw_alpha` from `result_item_statistics`, a column now named
-  `scale_alpha`: with today's code the chunk stops with "undefined columns selected". The built
-  page still shows the old table, and an `alpha_criterion` of "Good and Acceptable", where
-  today's code gives "Acceptable" (.725 and .709). Fix: select `scale_alpha`, and rebuild without
-  the cache.
-- **Article** line 112 gives the old alpha classes, "Unacceptable" (<0.60) through "Excellent"
-  (>0.90), while `report_alpha()` uses those of George and Mallery (2003). Fix: make it
-  Unacceptable (below .50) through Excellent (.90 or more).
 - **Article** line 30 says alpha of .80 or more is enough for applied or clinical decisions.
   Nunnally and Bernstein (1994, p. 265) ask .80 for basic research and at least .90 (.95
   desirable) when important decisions are made about people. Fix: say so, with the reference.
@@ -2969,143 +2969,289 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   old doSNOW copies of the functions in `GLM_ANOVA_PLOT.R`, with `@export` tags; sourcing the
   file masks the package versions. Fix: delete the file or mark it as an old note (your call).
 
-### [GLM_LINEAR_REGRESSION.R](working_examples/GLM_LINEAR_REGRESSION.R)
-
-- **Failure** line 2: the banner word `SCATTERPLOT` is not commented out, so `source()` stops at
-  once with "object 'SCATTERPLOT' not found". Fix: `# SCATTERPLOT`.
-- **Docs** lines 4-128: an old copy of `plot_scatterplot()` (argument `string_aes`, now
-  `str_aes`; doSNOW instead of the package's code) with an `@export` tag. Fix: delete the file or
-  mark it as an old note (your call).
-
 ### [HRV_Beats.R](working_examples/HRV_Beats.R)
 
-- **Failure** lines 213-226: in both loops `ecg$MLII[i + 1]` is NA at the last index, so `if()`
-  stops with "missing value where TRUE/FALSE needed" (a 7-value vector stops at i = 7). Fix: loop
-  over `seq_len(length(ecg$MLII) - 1)`.
-- **Failure** lines 243, 245 and 304: `check()` and `RR()` exist neither in base R, rwf nor RHRV.
-  Fix: use rwf's `cdf()` (or `str()`) and `diff(hrv.data$Beat$Time)`.
-- **Not checked**: the beat and ECG files (`/home/dimitrios/Dropbox (Psycholate)/...`, lines 5,
-  60, 87, 197-198; `nonlinearHB.beats` and `example2.beats`, lines 125 and 160) and the folder
-  `OUTPUT/PLOTS` (lines 233, 291) are missing, so the RHRV analyses were not run.
+- **Failure** lines 5, 60, 87 and 197-198: the data (`beats2`, `beats`, `100.csv`) come from
+  `/home/dimitrios/Dropbox (Psycholate)/dimitrios/Working/PROJECTS/juul/data/`, which is on no
+  disk of this machine (the old Dropbox copy on `/mnt/WD4` has only `archive/juul.zip`, without
+  them), so line 5 stops with "cannot open file". The script runs on stand-ins: the RHRV
+  tutorial's `example.beats` and MIT-BIH record 100 from PhysioNet, converted to CSV in mV. Fix:
+  point the paths at those public files, or restore your data (your call).
+- **Failure** line 14: `CalculateEmbeddingDim(numberPoints = 5000, timeLag = 1000,
+  maxEmbeddingDim = 15)` can't work with any record: the embedding is built from `numberPoints`
+  RR values only, and 15 dimensions at lag 1000 need more than 14,000 of them, so it stops with
+  "subscript out of bounds". Fix: lower `timeLag` (line 261 uses 100) or raise `numberPoints`
+  above 15 times the lag (your call).
+- **Failure** lines 41, 42, 288, 289 and 294: `ggplot()` is called, but the script never loads
+  ggplot2 and `library(RHRV)` doesn't attach it, so each line stops with 'could not find function
+  "ggplot"'. With ggplot2 loaded they run, but warn "Use of `HRD$DATA` is discouraged". Fix:
+  `library(ggplot2)` after line 1, and `aes(x = TIME, y = DATA, colour = TYPE)`.
+- **Failure** lines 44-55: the list of RHRV `Calculate*()` functions stops at every line. Line 44
+  (`CalculateApEn()`) stops with "attempt to select less than one element in integerOneIndex",
+  and lines 45-46 with "There are no non-linear analysis structures! Create some using
+  CreateNonLinearAnalysis()". Line 47 replaces `hrv.data` with the embedding dimension (a
+  number), so lines 48-55 stop with "$ operator is invalid for atomic vectors"; lines 54 and 55
+  would do the same with the spectrogram matrix and the time lag. Even after
+  `CreateNonLinearAnalysis()`, 7 of the 10 other calls stop with their default arguments on
+  RHRV's example beats, and `CalculateApEn()`, `CalculateFracDim()` and
+  `CalculateRfromCorrelation()` are deprecated. Fix: comment the block out as a list of
+  functions, or replace it with the nonlinear analysis of lines 128-155 (your call).
+- **Failure** lines 233 and 291: `cairo_pdf()` writes into `OUTPUT/PLOTS`, which the script
+  doesn't create, so in any other working directory it stops with "unable to start device
+  'cairo_pdf'". Fix: `dir.create("OUTPUT/PLOTS", recursive = TRUE, showWarnings = FALSE)` before
+  line 233.
+- **Failure** lines 246 and 252: line 246 writes the peaks to `peaks.csv` (a header and five
+  columns), but line 252 loads a file named `peaks`, and `LoadBeatAscii()` reads one column of
+  beat times in seconds. It stops with "cannot open file 'peaks'", and the RHRV calls after it
+  (lines 253-272) stop too. Fix: after line 246, `write.table(peaks$si0.0027777.sec, "peaks",
+  row.names = FALSE, col.names = FALSE)`.
+- **Output** lines 107-121: the results are labeled "Apnea mean" and "Normal mean", as in the RHRV
+  tutorial's apnea example, though the episodes here are Before, During and After. Line 108
+  prints the mean heart rate outside Before as "Apnea mean", and lines 117 and 121 print mean ULF
+  power under the same labels. Fix: name the measure, tag and side in each label, for example
+  "Mean HR outside Before: ".
+- **Docs** much of the file, and lines 84-181 almost line by line, follows the tutorial "Getting
+  started with RHRV" (García, Otero, Vila, Méndez, Rodríguez-Liñares and Lado, 2014,
+  <http://rhrv.r-forge.r-project.org/tutorial/tutorial.pdf>), with no credit. The tutorial states
+  no license (RHRV itself is GPL-2). `nonlinearHB.beats` and `example2.beats` (lines 125 and 160)
+  are the tutorial's files from the same folder. Fix: credit the tutorial and its authors in a
+  comment and say where the two beats files come from; for the license, ask the authors or keep
+  the file out of the public repository (your call).
+- **Warning** line 2: `rm(hrv.data)` runs before `hrv.data` exists, so a fresh session warns
+  "object 'hrv.data' not found". Fix: `if (exists("hrv.data")) rm(hrv.data)`, or drop the line,
+  since line 3 overwrites `hrv.data` (your call).
+- **Warning** lines 10, 12, 257 and 259 pass `verbose = TRUE`, and lines 67, 72, 93, 96, 102 and
+  103 pass `Tag =`. RHRV 5.0.0 warns "verbose: deprecated argument. Using SetVerbose() instead."
+  and "Tag: deprecated argument. Using Tags instead." Fix: drop `verbose = TRUE` (lines 4 and 251
+  already call `SetVerbose()`) and write `Tags =` on those six lines.
 
 ### [hyperparameter_tuning.R](working_examples/hyperparameter_tuning.R)
 
-- **Calculation** lines 147-151: the PSO search runs on log10 scales (lines 82-84 and 126 use
-  `10^x`), but the final grid uses `PSO_model_XGBoost_Linear$par[2:4]` as they are. A result
-  inside the bounds, `c(500, -1.3, -2, 0.5)`, gives eta = -1.3 and alpha = -2, and caret stops at
-  line 153: "value -2 for Parameter reg_alpha should be greater equal to 0"; the searched values
-  are 0.050, 0.01, 3.16. Fix: `eta = 10^par[2], alpha = 10^par[3], lambda = 10^par[4]`, as
-  lines 92 and 116.
-- **Calculation** lines 189, 199, 208, 217 and 226: `R_squared` is `cor()`, not its square, so
-  the table column "R-squared" (line 233) and the plot subtitles (line 174) show r (0.8 where
-  R-squared is 0.64). Fix: `cor(...)^2`.
-- **Failure** line 165: `GS_T0` ... `PSO_T1` are never assigned (tictoc is loaded but no `tic()`
-  or `toc()` is called), so the summary table stops; the DE time is also `DE_T1 - GS_T0`. Fix:
-  time each search, for example `GS_T0 <- Sys.time()` before and `GS_T1` after, and use
-  `DE_T1 - DE_T0`.
-- **Output** lines 119-120: the Differential Evolution models are saved as
-  `DE_XGBoost_Linear_model_PSO_*.rds`. Fix: drop `_PSO` (your call).
-- **Docs** lines 149-150: the comments swap the penalties: in xgboost `alpha` is L1 (lasso) and
-  `lambda` is L2 (ridge). Fix: swap the two comments.
-- **Not checked**: the data come from the UCI archive (line 20, no network here), and the
-  searches start one worker per core (lines 27-29 and 90, `GA::ga(parallel = n_cores)`); the
-  tuning was not run.
+- **Calculation** lines 52, 71, 82, 99, 106, 126, 134 and 163: caret's `xgbLinear` (6.0-94 and
+  7.1-0) passes only `lambda` and `alpha` to xgboost: no `eta` and no `booster = "gblinear"`.
+  With caret 7.1-0 and xgboost 3.2.1.1 the models are tree boosters (`gbtree`, eta 0.3), and eta
+  0.001, 0.01, 1 and 100 give identical predictions. So the five searches tune an eta that
+  changes nothing (PSO ended at eta 1000), and "Linear" in the plot titles is wrong. Fix (your
+  call): pass `booster = "gblinear"` to every `train()` and drop eta from the searches, or use a
+  copy of `caret::getModelInfo("xgbLinear", regex = FALSE)$xgbLinear` whose `fit` adds
+  `booster = "gblinear"` and `eta = param$eta`, as `method = <copy>`.
+- **Failure** lines 91-95: `GA::ga(parallel = n_cores)` forks its workers after line 29
+  registered the socket cluster and after the main process ran xgboost (the final fits of lines
+  52 and 71). In the forked workers `train()` sends its resamples over the parent's cluster
+  connections, and xgboost hangs in a fork whose parent has used several OpenMP threads. On 2
+  cores the search stops with 'task 1 failed - "error reading from connection"' or hangs.
+  Afterwards the cluster is broken and foreach runs sequentially; lines 97-100, 168-180, 217-221
+  and 250 fail, and line 222 keeps the Random Search RMSE, MAE and R-squared, so the test table
+  (lines 243-249) shows them again as the Genetic Algorithm row. `allowParallel = FALSE` with
+  `nthread = 1` still hung, because caret builds the xgb.DMatrix and predicts with xgboost's
+  default threads. Fix: `parallel = FALSE`; caret then spreads each evaluation's resamples over
+  the cluster (checked: the whole script then runs, 46 s on 2 cores).
+- **Output** lines 100, 127, 128 and 164: `stringr::str_remove_all(Sys.time(), pattern = ":")`
+  gives file names with a space and fractional seconds, such as "GA_XGBoost_Linear_model_2026-12-24
+  123318.027309.rds". Fix: `format(Sys.time(), "%Y%m%d_%H%M%S")`.
+- **Output** lines 109-118: `set.seed(1)` doesn't make the Differential Evolution search repeat.
+  With `parallelType=1`, DEoptim evaluates in new worker processes, where caret draws its folds
+  from unseeded random streams. Two runs of the script gave a DE test R-squared of 0.8604 and
+  0.8082, while the other four searches repeated exactly. Fix: `parallelType=0` (checked: two
+  runs with the same seed then match).
+- **Output** lines 214-215 and 241-242: the plot titles read "Random Seach" and "Particle Swarm
+  Optimisation". Fix: "Random Search" and "Particle Swarm Optimization", as in the tables (lines
+  175 and 245).
+- **Docs** line 43: "partioning" should read "partitioning", and the comment describes the split
+  on line 34, not the `trainControl()` lines under it. Fix: correct the spelling and move the
+  comment above line 34.
+- **Warning** lines 52, 71, 82, 99, 106, 126, 134 and 163: `silent=1` is not an xgboost parameter
+  any more, and xgboost 3.2.1.1 prints 'Parameters: { "silent" } are not used.' for every fit
+  (hundreds of times per run). Fix: `verbosity = 0` (checked: no message).
+- **Warning** lines 59, 61 and 63: `geom_line(size=1)` warns "Using `size` aesthetic for lines was
+  deprecated in ggplot2 3.4.0". Fix: `linewidth = 1`.
+- **Code** lines 6, 14, 16 and 19: readr, GGally, broom and tictoc are loaded but not used (the
+  times use `Sys.time()`). Fix: drop the four `library()` calls (your call).
+- **Code** lines 28 and 111-118: xgboost starts one OpenMP thread per core (32 here) in every
+  worker, so the cluster's workers and DEoptim's (one per core each) oversubscribe the machine.
+  On 2 workers the grid search took 23.4 s, and 2.9 s with `OMP_NUM_THREADS=1`. Fix:
+  `Sys.setenv(OMP_NUM_THREADS = 1)` before `makeCluster()` (line 28); DEoptim's workers inherit
+  it too.
+- **Code** line 28: the cluster is never stopped, so its workers (one per core) stay until R
+  exits. Fix: `stopCluster(cluster)` at the end.
 
 ### [ICD10.R](working_examples/ICD10.R)
 
-- **Not checked**: reads its data from data.cdc.gov (line 13); no network here.
+- **Output** lines 25, 33 and 35: the maps leave out Alaska and Hawaii, which have data (Alaska's
+  63.7 in 2017 is the 7th highest of 51), because `map_data("state")` has only the lower 48
+  states and DC. The title and legend also say "AADR" without explaining that it is the
+  age-adjusted death rate per 100,000. Fix: say both in a caption and the legend title, or draw
+  all 50 states, for example with the usmap package (your call).
 
 ### [MLR.R](working_examples/MLR.R)
 
-- **Failure** lines 21-22, 52-53, 63-64 and 92-93: `k_fold()` now returns `$f` and `$xgb` with
-  folds `f1`, `f2`, ...; `ttd$k_folding$train$fold1` and `ttd$xbg$fold1` are NULL, so the tasks
-  get no data. Fix: `ttd$f$train$f1`, `ttd$f$test$f1` and `ttd$xgb$f1`.
-- **Failure** line 57: `titanic_formula` and `titanic` are never defined. Fix: use `df_titanic`
-  with `survived ~ pclass + sex + age + sibsp + parch + fare + embarked`, and write the column
-  names of lines 58-66 (`Survived`, `Age`, `Sex`, ...) in lower case, as `df_titanic` has them.
-- **Warning** lines 25-26 and 96-97: `objective = "reg:linear"` prints "reg:linear is now
-  deprecated in favor of reg:squarederror", and `eval_metric = "error"` is a classification
-  metric (the log shows `train_error` for a regression). Fix: `"reg:squarederror"` and `"rmse"`.
-- **Not checked**: mlr is not installed and the data files under `rworking/projects/graduace/`
-  (lines 8-9) are missing; the tuning was not run.
+- **Warning** lines 19 and 103: `as.formula()` gets a character vector of length 2, and R 4.6
+  warns "Using formula(x) is deprecated when x is a character vector of length > 1". Fix:
+  `reformulate(names(essay_feat)[9:length(essay_feat)], response = "total")` and
+  `reformulate(names(df)[2:length(df)], response = predictor)`, which give the same formulas.
+- **Warning** lines 28, 41-45, 47, 85, 89-93, 95, 112, 115-119 and 121: mlr 2.19.4, the newest
+  version on CRAN, calls `xgboost::xgb.train()` the old way, and xgboost 3.2 warns three times at
+  every fit, inside `tuneParams()` too: "Argument 'objective' is only for custom objectives",
+  "Parameter 'watchlist' has been renamed to 'evals'" and "Passed invalid function arguments:
+  eval_metric, booster, eta, ...", all "will become an error in a future version". mlr is retired
+  (its README points to mlr3), so a later xgboost will stop the script. Fix: move the script to
+  mlr3 with mlr3learners and mlr3tuning, or tune with xgboost directly (your call).
+- **Warning** lines 30-38 and 53: the tuning set has no `requires`, so the dart parameters
+  (`sample_type`, `normalize_type`, `rate_drop`, `skip_drop`) are drawn for every booster, and
+  `gamma` and `max_depth` for gblinear too; at every fit with booster gbtree or gblinear xgboost
+  prints "Parameters: { "gamma", "max_depth", "normalize_type", ... } are not used". Line 53 also
+  passes the tuned `nrounds` inside `params`, where `xgb.train()` ignores it (line 55 sets 100).
+  Fix: `requires = quote(booster == "dart")` on the four dart parameters and
+  `requires = quote(booster != "gblinear")` on `gamma` and `max_depth`; on line 53,
+  `tuned_params$x[names(tuned_params$x) != "nrounds"]`, and `nrounds = tuned_params$x$nrounds` on
+  line 55 if the tuned value was meant (your call).
+- **Code** lines 72-74: they work around two `k_fold()` failures listed under
+  FUNCTIONS_TRAIN_TEST.R (a factor outcome, and a `.` formula): `survived` goes back to 0/1 for
+  `k_fold()`, and the formula names every column. Fix: once `k_fold()` handles both, delete lines
+  72-74 and give line 75 the formula `survived ~ .` (your call).
+- **Not checked**: the data of lines 8-9 (`essay_feat.RD`, `tsr.RD`) are only in `graduace.zip`
+  of the old Dropbox archive on the WD4 drive, which is encrypted (AES, needs your password), so
+  lines 8-15 did not run and the regression sections (lines 19-60 and 101-125) ran only on
+  stand-in data. Fix: extract the two files to `rworking/projects/graduace/data/` and run the
+  script.
 
 ### [MPLUS.R](working_examples/MPLUS.R)
 
-- **Docs** lines 1-38: the header credits Thuy Nguyen (Muthen & Muthen) but gives no license, and
-  AGENTS.md asks for a license that allows publishing. Fix: check the terms of the Mplus R script
-  on statmodel.com; without a license, keep the file out of the public repository (your call).
-- **Not checked**: rhdf5 is not installed, and lines 39-50 would install it with
-  `source("https://bioconductor.org/biocLite.R")`, which needs the network (biocLite was replaced
-  by BiocManager); no GH5 file was at hand.
+- **Failure** with Mplus 8.2 GH5 files (140 calls on 16 test models, 110 ran):
+  `mplus.get.estimated_means()` with `classidx` (object 'i' not found);
+  `mplus.plot.estimated_probabilities()` for one variable and `mplus.plot.timeseries.observed()`
+  with `idnum` (object 'yy' not found); `mplus.compute.irt.iic()` (object 'flabels' not found);
+  `mplus.plot.irt.icc()` and `mplus.plot.irt.iic()` for all items and `mplus.plot.irt.tic()`
+  (subscript out of bounds); `mplus.list.bayesian.predictive.labels()`,
+  `mplus.get.bayesian.predictive.pvalue_type()` and both predictive plots (Mplus 8.2 stores the
+  labels as datasets, not attributes); the three plausible-value functions (they look for
+  `bayesian_data/plausible`, Mplus 8.2 writes `plausible_histogram`);
+  `mplus.get.survival.baseline.values()`, `mplus.get.survival.basehazard.values()` and
+  `mplus.get.discrete.survival.baseline.values()` without `classnum` (they open
+  `estimated_survival` or `basehazard`, Mplus 8.2 writes `estimated_survival1` and `basehazard1`);
+  `mplus.plot.sensitivity()` without `zvalue` for an effect with Z values (object 'zvalues' not
+  found); `mplus.compute.timeseries.acf()` (`if (true)`, and that branch never fills `ac`);
+  `mplus.list.sensitivity.zvalues()` (HDF5 error when a model has no Z values).
+  `mplus.plot.irt.tic()` takes `xvar` and `uvar` names only in lower case, `mplus.plot.irt.iic()`
+  several `uvar` names only in lower case, and `mplus.list.cluster.idnums()` the cluster name only
+  in upper case. The six supporting functions at the end of the file
+  (`mplus.get.group.attribute()` and the others) close the GH5 file only when they succeed: after
+  a failed call, later calls warn "An open HDF5 file handle exists" and R segfaulted at exit. The
+  2024 mplus.R of statmodel.com fixes the means, probabilities, IRT, predictive, continuous
+  survival and sensitivity plot failures. Fix: decide with the license item; if the file stays,
+  port those fixes with credit and close the files with `on.exit()`, or list the limits in the
+  header (your call).
+- **Docs** license: MPLUS.R is Thuy Nguyen's mplus.R of 2017-10-17 (Muthen & Muthen), from
+  <https://www.statmodel.com/mplus-R/>, and was added to this repository on 2023-11-15 (7c35bbca);
+  the repository is public and GPL-3. Nothing allows publishing it: the file, the page (now and
+  in 2018) and the Mplus R tutorial state no license; the site has no terms of use (its Terms &
+  Conditions cover purchases); the Mplus Single-User License Agreement covers "the copyrighted
+  computer program Mplus and the accompanying written materials" and says "Unauthorized copying
+  of Mplus and the accompanying written materials is expressly forbidden"; the order pages end
+  "Copyright 2026 Muthen & Muthen." Fix: ask Muthen & Muthen for permission; or take the file out
+  of the public repository (it stays in the git history); or replace it with lines that download
+  MplusPlotsUI.zip from that page and source its mplus.R (that version fails on the individual
+  data and time series of Mplus 8.2 files). MplusAutomation (CRAN, LGPL-3) reads GH5 files with
+  `readModels(what = "gh5")`, without plots (your call).
 
 ### [MSEM.R](working_examples/MSEM.R)
 
-- **Docs** lines 5-6: the script runs Francis Huang's `mcfa.R` and data from his site, with no
-  credit beyond the URLs. Fix: name the author and source in a comment.
-- **Not checked**: `mcfa.R` and `raw.csv` come from the network (lines 5-6), so the models were
-  not fitted.
+- **Docs** license: Francis L. Huang's code and data state no license: his repository
+  <https://github.com/flh3/mcfa> has no LICENSE file, and neither its README, mcfa2.R nor his note
+  gives one; his website (francish.netlify.app) is CC BY-NC-SA 4.0, which GPL-3 cannot take.
+  MSEM.R holds no copy of his function or data (it downloads them when it runs), but its seven
+  lavaan models are those of his note. Fix: ask him for an open license, or keep the file as it
+  is, credited (your call).
+- **Code** suggestion: lavaan fits two-level CFA from the raw data (`level: 1` and `level: 2`
+  blocks with `cluster = "sid"`), as Huang's page notes. On raw.csv it comes close to the Mplus
+  results of his note: one between factor, chi-square (17) = 140.15 (Mplus 140.12), RMSEA .043,
+  SRMR within .022, between .055; two between factors, chi-square (16) = 86.96 (Mplus 86.93),
+  where the manual setup of MSEM.R gives 142.47 and 85.67. Fix: add these two fits at the end of
+  MSEM.R for comparison (your call).
 
 ### [NLP_PARSE.R](working_examples/NLP_PARSE.R)
 
-- **Not checked**: itunesr and openNLPmodels.en are not installed and line 1 needs the network,
-  so `paRsing()` was not run.
-
-### [OLS.R](working_examples/OLS.R)
-
-- **Calculation** lines 33-39: the "MULTIPLE OLS" matrix algebra has no intercept column, so `m1`
-  differs from `lm()` (seed 1: X1 0.2627 against 0.2581; X4 0.2482 against 0.2444), and line 39
-  returns a 4 x 4 matrix (values near 7.3) instead of the intercept 0.1832. Fix:
-  `x_matrix <- cbind(1, as.matrix(res[, 1:4]))`; the intercept is then `m1[1]`.
-- **Calculation** lines 20-21: `cov1` and `var1` sum the deviations (always 0: -6e-25 and
-  -9e-13) instead of their products and squares (967 and 1061). Fix:
-  `sum((res$X5 - mean(res$X5)) * (res$X1 - mean(res$X1)))` and `sum((res$X1 - mean(res$X1))^2)`,
-  or delete the two unused lines.
-- **Failure** line 5: `options(scippen = 999)` is a typo; `scipen` stays 0. Fix: `scipen`.
+- **Failure** line 12: `itunesr::getReviews(756904853, "GB", 1)` stops with "attempt to set an
+  attribute on NULL" when Apple's review feed is empty, so nothing after it runs. The feed comes
+  and goes: the same request, with "GB" or "gb", gave 50 reviews and a few minutes later none.
+  When the feed has reviews, `getReviews()` stops anyway ("replacement has 0 rows, data has 49"),
+  because it also reads the feed's XML form for the dates, and that form was empty in 17 of 18
+  requests. itunesr has been archived on CRAN since 2020. `paRsing()` and `parse2graph()` work on
+  reviews read with jsonlite. Fix: parse a fixed sentence so the script runs offline, or read the
+  JSON feed with `jsonlite::fromJSON()` (`$feed$entry$content$label`) and stop with a clear
+  message when it has no reviews (your call).
+- **Output** line 56: `sub("\\d+", "", V(g)$name)` removes the first digits in a name, not only
+  the number that line 35 appends to each word, so numbers in a sentence lose their labels: in "I
+  gave it 5 stars in 2024 but version 3.2 crashes." the leaves 5 and 2024 are blank and 3.2 reads
+  ".229". Fix: append the number after a separator (`paste0(words, "_",
+  seq.int(length(words)))`, and `"TOP_1"` at line 41) and remove only it
+  (`sub("_\\d+$", "", V(g)$name)`), together with the Warning fix below, since `parse2graph()`
+  must then be restyled as a whole; keep the credit.
+- **Warning** line 57: `layout.reingold.tilford` is deprecated since igraph 2.1.0 ("Please use
+  `layout_as_tree()` instead"). The script shows no warning because igraph calls it from inside,
+  but a later igraph may drop it. Fix: `layout = layout_as_tree`. `parse2graph()` must then be
+  restyled as a whole (AGENTS.md), its nested `edgemaker()` and `g()` included; keep the credit.
 
 ### [prometheus.R](working_examples/prometheus.R)
 
-- **Not checked**: needs the Prometheus server (line 20); only lines 23-36 were run, on a
-  made-up reply.
+- **Not checked**: needs the Prometheus server (line 20); only its reply (the `humidity` series)
+  is unchecked.
 
 ### [ridge_regression.R](working_examples/ridge_regression.R)
 
-- **Calculation** `hridge()`, lines 94-95: `hridge_loss()` uses the global `lambda`, which the
-  loop of line 30 left at 100 (an index), and the global `weights`, not the arguments of
-  `hridge()`; so `hridge(lambda = 0.001)` fits lambda = 100 and line 115 reports R-squared 0.728
-  instead of 0.866. Fix: give `hridge_loss()` the arguments `y, X, lambda, weights` and pass them
-  in `optim()` (line 104).
-- **Calculation** lines 33 and 39: the AIC/BIC residuals multiply `X_scaled` by coefficients that
-  glmnet returns on the original scale (at lambda 9.11 the RSS used is 304.5; the model's RSS is
-  220.7), and BIC uses `2 * df * log(n)` instead of `df * log(n)`. Fix:
-  `resid <- y - predict(model, X)` and `df * log(n)`.
-- **Failure** line 150: `train(mpg ~ ., data = cbind(y, X))` stops with "invalid type (list) for
-  variable 'mpg'" (the matrix has no `mpg` column), so lines 153-154 stop too. Fix:
-  `data = data.frame(mpg = as.vector(y), X)`.
-- **Docs** line 117: the code seems to come from Michal Oleszak's work (his repository is
-  linked), with no credit or license. Fix: credit the source and check its license (your call).
-- **Code** lines 65-83: repeat lines 46-63 almost word for word. Fix: delete the repeat.
-
-### [ROCINFO.R](working_examples/ROCINFO.R)
-
-- **Output** `plot_roc_info()`: the ROC plot has the false positive rate on x, from 0 to 1
-  ("False Positive Rate", "True Positive Rate"), while rwf's `plot_roc()` has specificity on x,
-  from 1 to 0 ("specificity", "sensitivity"), so the two ROC plots of one model run in opposite
-  directions. Fix: label the axes "1 - Specificity" and "Sensitivity", or draw specificity
-  reversed as `plot_roc()` does (your call).
-- **Output** `compute_cm_info()`, line 238: `scale_y_continuous(limits = c(0, 1))` drops every
-  score outside 0-1, though @param `predict` (line 155) allows any score: scores -1.2, 0.3, 1.5,
-  2.4 draw 1 point of 4 and no violin, with five warnings (stat_ydensity fails when no class keeps
-  two scores). Fix: drop the limits, or say in @param that scores must be probabilities (your
+- **Calculation** line 48: the AIC/BIC degrees of freedom use the penalty `lambda` on `X_scaled`.
+  But glmnet's ridge at `lambda` is the ridge on `X_scaled` with penalty `(n - 1) * lambda / s_y`,
+  where `s_y` is the standard deviation of `y` with divisor n. So df is too high: at lambda 9.11
+  the loop uses 4.60 while the fit has 2.28, and `lambda_bic` is 5.21 instead of 3.59
+  (`lambda_aic` stays 2.48). Fix: `ld <- (nrow(X_scaled) - 1) * lambdas_to_try[lambda] /
+  sqrt(mean((y - mean(y))^2)) * diag(ncol(X_scaled))`.
+- **Calculation** `hridge()`, lines 96-110: it fits no intercept, and only `y` is centered, not
+  `X`, so at larger lambdas it fits worse than a ridge with an intercept: at lambda 100 R-squared
+  is 0.770 against 0.807 with centered `X` (0.868 against 0.869 at the script's lambda 0.001;
+  momisc does the same). Fix: center `X` with `scale(X, scale = FALSE)` before `hridge()` (your
   call).
+- **Calculation** `hridge()`, lines 101-103: `stats::optim()`'s default Nelder-Mead stops at its
+  500-iteration limit (convergence 1) above the minimum of the loss. At lambda 0.001 it reaches a
+  loss of 150.6 instead of 148.7, so R-squared is 0.866 instead of 0.868; at lambda 100, 419.4
+  instead of 290.2 and 0.723 instead of 0.770. Fix: `method = "BFGS"` in `stats::optim()`, or the
+  closed form `solve(crossprod(x) + lambda * diag(weights), crossprod(x, y))`.
+- **Output** lines 78-79 and 136-137: the coefficient-path plots draw 10 variables in 6 recycled
+  colors, and their legends say `col = 1:6`, so cyl and vs, disp and am, hp and gear, and drat and
+  carb share a color and can't be told apart. Fix: give `plot()` and `legend()` the same 10
+  colors, such as `col = grDevices::hcl.colors(10, "Dark 3")`.
+- **Docs** lines 2-14: the file is Michal Oleszak's tutorial "Regularization: Ridge, Lasso and
+  Elastic Net" (DataCamp, 2018; the same code is in understanding_regularization.Rmd of his
+  repository <https://github.com/MichalOleszak/blogs>) almost line for line. The banner credits
+  both, but only the heteroskedastic ridge part (lines 84-110) has a license: GPL (>= 2), in his
+  package momisc. Neither the tutorial nor the blogs repository states a license, DataCamp's terms
+  of use allow no copying or republishing unless they expressly allow it, and rwf is public. Fix:
+  ask him (or DataCamp) for permission, or rewrite the ridge, lasso and elastic net parts in your
+  own code (your call).
+- **Warning** lines 149-153: `train()` warns "There were missing values in resampled performance
+  measures.": one of its 25 random tuning pairs (alpha 0.95, lambda 6.67) gets a NaN R-squared in
+  resampling. The choice, made by RMSE, is unaffected. Fix: none needed; to silence it, give
+  `train()` a `tuneGrid` with smaller lambdas (your call).
+- **Code** line 19: `library(dplyr)` loads a package that the file no longer uses, since the
+  tutorial's pipes became base R. Fix: delete the line (your call).
+- **Code** line 45: `betas` is no longer used, since the residuals now come from
+  `predict(model, X)`. Fix: delete the line (your call).
 
 ### [shap.R](working_examples/shap.R)
 
-- **Warning** lines 11 and 16: xgboost 3.2 warns six times for line 16: `data`, `label`, `gamma`,
-  `eta` and `lambda` "have been renamed" (to `x`, `y`, `min_split_loss`, `learning_rate`,
-  `reg_lambda`) and `verbose` is unrecognized, all "will become an error in a future version".
-  Fix: `xgboost(x = predictors, y = iris$Species, min_split_loss = 0, learning_rate = 1,
-  reg_lambda = 0, nrounds = 10)`, and `x =`, `y =` for line 11.
-- **Not checked**: the bike data (line 8) come from the network.
+- **Output** lines 9-12: `bike.RData` now also has `casual` and `registered`, which add up to `cnt`
+  in all 728 rows, `instant` (`days_since_2011` + 1) and `dteday` (728 dates). Line 9 keeps them,
+  so the model predicts `cnt` from its own parts: the SHAP summary of line 12 ranks `registered`
+  (mean absolute SHAP value 1348) and `casual` (452) first, then `instant` (32), and `bike_x` has
+  759 columns, 727 of them `dteday` dummies. Fix:
+  `select(bike, -days_since_2011, -cnt, -yr, -casual, -registered, -instant, -dteday)`, which
+  leaves 29 columns and ranks `cnt_2d_bfr`, `atemp`, `hum` and `temp` first (your call).
+- **Docs** lines 8-11 follow Pablo Casas's `shap_analysis.R` (github.com/pablo14/shap-values, the
+  code of his post "How to interpret SHAP values in R"), which has no license, and line 8 loads
+  `bike.RData` from Christoph Molnar's interpretable-ml-book repository (its code is MIT; the data
+  are the UCI Bike Sharing data of Hadi Fanaee-T, CC BY 4.0), with no credit. Lines 15-16 follow
+  the `shap.values()` example of SHAPforxgboost 0.1.x (Yang Liu, Allan Just and Michael Mayer;
+  MIT). Fix: credit all three in a comment and keep SHAPforxgboost's MIT notice; for lines 9-11,
+  ask Pablo Casas for a license or rewrite them (your call).
 
 ### [SOUND.R](working_examples/SOUND.R)
 
@@ -3113,7 +3259,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   'view3d' instead"). Fix: `view3d()`.
 - **Failure** lines 50-52: `degrees` is never defined, and `/file_directory/filename` is a
   placeholder path. Fix: define `degrees` and a real folder, or delete the loop (your call).
-- **Not checked**: the sound and seewave packages are not installed, so lines 1-32 were not run.
+- **Not checked**: lines 1-32 were not run.
 
 ### [TZOKER.R](working_examples/TZOKER.R)
 

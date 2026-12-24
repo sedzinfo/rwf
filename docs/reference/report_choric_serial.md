@@ -21,18 +21,18 @@ report_choric_serial(
 
 - x:
 
-  the input, in one of four forms:\
+  the input, in one of four forms:  
   a) a data frame or matrix of dichotomous data (e.g., the lsat6 from
   the bock data set) or discrete numerical (i.e., not too many levels,
   e.g., the big 5 data set, bfi) for polychoric, or continuous for the
-  case of biserial and polyserial\
+  case of biserial and polyserial  
   b) a 2 x 2 table of cell counts or cell frequencies (for tetrachoric)
   or an n x m table of cell counts (for both tetrachoric and
-  polychoric)\
+  polychoric)  
   c) a vector with elements corresponding to the four cell frequencies
-  (for tetrachoric)\
+  (for tetrachoric)  
   d) a vector with elements of the two marginal frequencies (row and
-  column) and the comorbidity (for tetrachoric)\
+  column) and the comorbidity (for tetrachoric)  
 
 - y:
 
@@ -78,7 +78,6 @@ report_choric_serial(
   x = generate_data(min = 0, max = 1, type = "uniform"),
   type = "tetrachoric", file = file.path(tempdir(), "tetrachoric")
 )
-#> For i = 4 j = 3  A cell entry of 0 was replaced with correct =  0.5.  Check your data!
 #> Warning: Matrix was not positive definite, smoothing was done
 #> 
 

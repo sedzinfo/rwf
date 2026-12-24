@@ -44,7 +44,8 @@
 #' @return list of the ROC and cost plots side by side (\code{plot}), the cutoff with the lowest total cost (\code{cutoff}), the total cost at that cutoff (\code{totalcost}), the area under the ROC curve (\code{auc}), and the true positive rate (\code{sensitivity}) and true negative rate (\code{specificity}) at that cutoff
 #' @importFrom ROCR prediction performance
 #' @importFrom ggplot2 ggplot aes geom_line geom_point geom_abline geom_hline geom_vline
-#' @importFrom ggplot2 scale_color_gradientn scale_y_continuous labs theme_bw theme coord_fixed
+#' @importFrom ggplot2 scale_color_gradientn scale_x_reverse scale_y_continuous labs theme_bw
+#' @importFrom ggplot2 theme coord_fixed
 #' @importFrom ggpubr ggarrange
 #' @importFrom scales comma
 #' @importFrom stats complete.cases
@@ -74,9 +75,10 @@
 #' according to their normalized cost, making high-cost regions immediately
 #' visible.
 #'
-#' The dashed lines mark the cutoff on both plots. The cost plot leaves out the cutoff
-#' \code{Inf}, at which every score is classified negative; it can still be the returned
-#' \code{cutoff}. Rows where \code{predict} is missing or infinite, or \code{actual} is
+#' The ROC plot shows sensitivity against specificity, with specificity running from 1 to 0, as
+#' in \code{plot_roc()}. The dashed lines mark the cutoff on both plots. The cost plot leaves out
+#' the cutoff \code{Inf}, at which every score is classified negative; it can still be the
+#' returned \code{cutoff}. Rows where \code{predict} is missing or infinite, or \code{actual} is
 #' missing, are left out, and Observations in the caption counts the others.
 #'
 #' Adapted from \code{ROCInfo()} by Ethen Liu,
@@ -139,17 +141,18 @@ plot_roc_info <- function(data, predict, actual, cost.fp, cost.fn, base_size = 1
   cost_colors <- c("green", "orange", "red", "black")
   cost_limits <- range(roc_data$cost)
   cost_data <- roc_data[is.finite(roc_data$cutoff), ]
-  roc_plot <- ggplot2::ggplot(roc_data, ggplot2::aes(x = fpr, y = tpr)) +
+  roc_plot <- ggplot2::ggplot(roc_data, ggplot2::aes(x = 1 - fpr, y = tpr)) +
     ggplot2::geom_line(alpha = 0.5) +
     ggplot2::geom_point(ggplot2::aes(color = cost), size = 1) +
-    ggplot2::geom_abline(intercept = 0, slope = 1) +
+    ggplot2::geom_abline(intercept = 1, slope = 1) +
     ggplot2::geom_hline(yintercept = best$tpr, linetype = "dashed", color = "gray25") +
-    ggplot2::geom_vline(xintercept = best$fpr, linetype = "dashed", color = "gray25") +
+    ggplot2::geom_vline(xintercept = 1 - best$fpr, linetype = "dashed", color = "gray25") +
+    ggplot2::scale_x_reverse() +
     ggplot2::scale_color_gradientn(colors = cost_colors, limits = cost_limits, guide = "none") +
     ggplot2::labs(
       title = paste("ROC", title),
-      x = "False Positive Rate",
-      y = "True Positive Rate",
+      x = "Specificity",
+      y = "Sensitivity",
       caption = paste0(
         "Observations:", length(observed),
         "\nAUC:", round(auc * 100, 2), "%",
@@ -204,7 +207,7 @@ plot_roc_info <- function(data, predict, actual, cost.fp, cost.fn, base_size = 1
 #' @return list of the classified observations (\code{data}), a data.table with the columns \code{actual}, \code{predict} and \code{type} (TP, FP, TN or FN), and the plot (\code{plot})
 #' @importFrom data.table data.table
 #' @importFrom ggplot2 ggplot aes geom_violin geom_point position_jitter geom_hline
-#' @importFrom ggplot2 scale_y_continuous scale_color_discrete guides guide_legend labs theme_bw
+#' @importFrom ggplot2 scale_color_discrete guides guide_legend labs theme_bw
 #' @importFrom stats complete.cases relevel
 #' @keywords functions
 #' @export
@@ -290,7 +293,6 @@ compute_cm_info <- function(data, predict, actual, cutoff, base_size = 10, title
     ggplot2::geom_violin(fill = "gray90", color = NA) +
     ggplot2::geom_point(shape = 1, position = ggplot2::position_jitter(height = 0, seed = 1)) +
     ggplot2::geom_hline(yintercept = cutoff, linetype = "dashed", color = "gray25") +
-    ggplot2::scale_y_continuous(limits = c(0, 1)) +
     ggplot2::scale_color_discrete(
       limits = c("FN", "FP", "TN", "TP"),
       breaks = c("TP", "FN", "FP", "TN")

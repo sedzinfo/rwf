@@ -54,12 +54,12 @@ on the raw 0/1 or ordinal codes systematically *underestimates* the true
 association between the underlying continuous constructs. Four
 corrections exist depending on variable types:
 
-| Correlation | X | Y |
-|----|----|----|
+| Correlation | X                                                                                 | Y           |
+|-------------|-----------------------------------------------------------------------------------|-------------|
 | Tetrachoric | dichotomous (assumed to reflect an underlying continuous, normal latent variable) | dichotomous |
-| Polychoric | ordinal (few categories) | ordinal |
-| Biserial | continuous | dichotomous |
-| Polyserial | continuous | ordinal |
+| Polychoric  | ordinal (few categories)                                                          | ordinal     |
+| Biserial    | continuous                                                                        | dichotomous |
+| Polyserial  | continuous                                                                        | ordinal     |
 
 All four estimate the correlation between the *latent continuous*
 variables assumed to underlie the observed discrete/dichotomous scores,
@@ -75,7 +75,9 @@ same values), while a table of the correlations between two sets of
 variables, such as the polyserial and biserial tables below, shows every
 cell.
 
-[`plot_corrplot`](https://sedzinfo.github.io/rwf/reference/plot_corrplot.md)`(``stats``::`[`cor`](https://rdrr.io/r/stats/cor.html)`(``mtcars``)``, title ``=`` ``"mtcars correlation matrix"``)`
+``` r
+plot_corrplot(stats::cor(mtcars), title = "mtcars correlation matrix")
+```
 
 ![Heatmap of the correlations of the 11 mtcars variables, one triangle
 with the coefficients in the cells, blue for positive and red for
@@ -93,13 +95,18 @@ statistical power to detect a correlation of magnitude `r` at the given
 significance level, via
 [`pwr::pwr.r.test`](https://rdrr.io/pkg/pwr/man/pwr.r.test.html).
 
-`result`` ``<-`` `[`compute_power_r`](https://sedzinfo.github.io/rwf/reference/compute_power_r.md)`(``n ``=`` ``100``, r ``=`` ``0.5``, sig.level ``=`` ``0.05``, alternative ``=`` ``"two.sided"``)`` ``result``$``plot`
+``` r
+result <- compute_power_r(n = 100, r = 0.5, sig.level = 0.05, alternative = "two.sided")
+result$plot
+```
 
 ![Power curve for r = 0.5 and alpha = 0.05: power rises from about 0.33
 with 10 observations and comes close to 1 above 50
 observations.](GLM_CORRELATION_files/figure-html/compute_power_r-1.png)
 
-[`head`](https://rdrr.io/r/utils/head.html)`(``result``$``power_table``)`
+``` r
+head(result$power_table)
+```
 
     ##    n   r    p     power alternative                                                              method
     ## 1 10 0.5 0.05 0.3290749   two.sided approximate correlation power calculation (arctangh transformation)
@@ -120,14 +127,18 @@ and median absolute correlation (off-diagonal), and arranging all four
 power curves in one multiplot — a quick way to see the range of power
 your dataset’s correlations imply.
 
-`result_matrix`` ``<-`` `[`compute_power_r_matrix`](https://sedzinfo.github.io/rwf/reference/compute_power_r_matrix.md)`(``m ``=`` ``stats``::`[`cor`](https://rdrr.io/r/stats/cor.html)`(``mtcars``, use ``=`` ``"pairwise.complete.obs"``)``, n ``=`` ``100``)`
+``` r
+result_matrix <- compute_power_r_matrix(m = stats::cor(mtcars, use = "pairwise.complete.obs"), n = 100)
+```
 
 ![Four power curves, for the smallest, largest, mean and median absolute
 correlation of mtcars (r = 0.06, 0.9, 0.56 and 0.59): the smallest stays
 near 0.05 up to 100 observations, the others come close to 1 within
 40.](GLM_CORRELATION_files/figure-html/compute_power_r_matrix-1.png)
 
-`result_matrix``$``plot`
+``` r
+result_matrix$plot
+```
 
     ## [[1]]
 
@@ -139,7 +150,9 @@ returns every quantity you’d need for a correlation table in a paper: r,
 r², p (raw and adjusted), t, n, and SE — each as a lower-triangle matrix
 — plus confidence intervals and (optionally) all pairwise scatterplots.
 
-`result`` ``<-`` `[`report_correlation`](https://sedzinfo.github.io/rwf/reference/report_correlation.md)`(``x ``=`` ``mtcars``[``, ``1``:``5``]``, scatterplot ``=`` ``TRUE``)`
+``` r
+result <- report_correlation(x = mtcars[, 1:5], scatterplot = TRUE)
+```
 
 ![Heatmap of the Pearson correlations of mpg, cyl, disp, hp and drat,
 one triangle with the coefficients in the cells: mpg correlates
@@ -167,7 +180,9 @@ same scatterplot for drat against disp: r =
 same scatterplot for drat against hp: r =
 -0.45.](GLM_CORRELATION_files/figure-html/report_correlation-11.png)
 
-`result``$``r_lower`
+``` r
+result$r_lower
+```
 
     ##             mpg        cyl       disp         hp drat
     ## mpg          NA         NA         NA         NA   NA
@@ -176,7 +191,9 @@ same scatterplot for drat against hp: r =
     ## hp   -0.7761684  0.8324475  0.7909486         NA   NA
     ## drat  0.6811719 -0.6999381 -0.7102139 -0.4487591   NA
 
-`result``$``p_lower`
+``` r
+result$p_lower
+```
 
     ##               mpg          cyl         disp          hp drat
     ## mpg            NA           NA           NA          NA   NA
@@ -185,7 +202,9 @@ same scatterplot for drat against hp: r =
     ## hp   1.787835e-07 3.477861e-09 7.142679e-08          NA   NA
     ## drat 1.776240e-05 8.244636e-06 5.282022e-06 0.009988772   NA
 
-`result``$``p_lower_adjusted`
+``` r
+result$p_lower_adjusted
+```
 
     ##               mpg          cyl         disp          hp drat
     ## mpg            NA           NA           NA          NA   NA
@@ -194,12 +213,16 @@ same scatterplot for drat against hp: r =
     ## hp   8.939176e-07 2.434502e-08 4.285607e-07          NA   NA
     ## drat 3.552480e-05 2.473391e-05 2.112809e-05 0.009988772   NA
 
-`result``$``n_lower`
+``` r
+result$n_lower
+```
 
     ##    n
     ## 1 32
 
-[`head`](https://rdrr.io/r/utils/head.html)`(``result``$``ci``)`
+``` r
+head(result$ci)
+```
 
     ##               lower          r      upper            p  lower.adj  upper.adj
     ## mpg-cyl  -0.9257694 -0.8521620 -0.7163171 6.112687e-10 -0.9445783 -0.6345981
@@ -232,15 +255,22 @@ of others”) is worded the other way round, so it correlates negatively
 with the rest. Each table is followed by the Pearson correlations of the
 same codes.
 
-`binary_data`` ``<-`` ``psych``::`[`lsat6`](https://rdrr.io/pkg/psych/man/bock.table.html)` ``ordinal_data`` ``<-`` ``psych``::`[`bfi`](https://rdrr.io/pkg/psych/man/bfi.html)`[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A1"``, ``"A2"``, ``"A3"``, ``"A4"``, ``"A5"``)``]`
+``` r
+binary_data <- psych::lsat6
+ordinal_data <- psych::bfi[, c("A1", "A2", "A3", "A4", "A5")]
+```
 
-`result_tetrachoric`` ``<-`` `[`report_choric_serial`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)`(``x ``=`` ``binary_data``, type ``=`` ``"tetrachoric"``)`
+``` r
+result_tetrachoric <- report_choric_serial(x = binary_data, type = "tetrachoric")
+```
 
 ![Heatmap of the tetrachoric correlations of the five LSAT items Q1 to
 Q5, one triangle: all small and positive, from 0.07 to
 0.23.](GLM_CORRELATION_files/figure-html/tetrachoric-1.png)
 
-[`round`](https://rdrr.io/r/base/Round.html)`(``result_tetrachoric``$``rho``, ``2``)`
+``` r
+round(result_tetrachoric$rho, 2)
+```
 
     ##      Q1   Q2   Q3   Q4   Q5
     ## Q1 1.00 0.17 0.23 0.11 0.07
@@ -249,7 +279,9 @@ Q5, one triangle: all small and positive, from 0.07 to
     ## Q4 0.11 0.11 0.19 1.00 0.20
     ## Q5 0.07 0.17 0.11 0.20 1.00
 
-[`round`](https://rdrr.io/r/base/Round.html)`(``stats``::`[`cor`](https://rdrr.io/r/stats/cor.html)`(``binary_data``)``, ``2``)`
+``` r
+round(stats::cor(binary_data), 2)
+```
 
     ##      Q1   Q2   Q3   Q4   Q5
     ## Q1 1.00 0.07 0.10 0.04 0.02
@@ -258,14 +290,18 @@ Q5, one triangle: all small and positive, from 0.07 to
     ## Q4 0.04 0.06 0.11 1.00 0.10
     ## Q5 0.02 0.09 0.05 0.10 1.00
 
-`result_polychoric`` ``<-`` `[`report_choric_serial`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)`(``x ``=`` ``ordinal_data``, type ``=`` ``"polychoric"``)`
+``` r
+result_polychoric <- report_choric_serial(x = ordinal_data, type = "polychoric")
+```
 
 ![Heatmap of the polychoric correlations of the agreeableness items A1
 to A5, one triangle: A1 correlates negatively with the others, -0.18 to
 -0.41, and A2 to A5 positively with each other, 0.36 to
 0.57.](GLM_CORRELATION_files/figure-html/polychoric-1.png)
 
-[`round`](https://rdrr.io/r/base/Round.html)`(``result_polychoric``$``rho``, ``2``)`
+``` r
+round(result_polychoric$rho, 2)
+```
 
     ##       A1    A2    A3    A4    A5
     ## A1  1.00 -0.41 -0.32 -0.18 -0.23
@@ -274,7 +310,9 @@ to A5, one triangle: A1 correlates negatively with the others, -0.18 to
     ## A4 -0.18  0.39  0.41  1.00  0.36
     ## A5 -0.23  0.45  0.57  0.36  1.00
 
-[`round`](https://rdrr.io/r/base/Round.html)`(``stats``::`[`cor`](https://rdrr.io/r/stats/cor.html)`(``ordinal_data``, use ``=`` ``"pairwise.complete.obs"``)``, ``2``)`
+``` r
+round(stats::cor(ordinal_data, use = "pairwise.complete.obs"), 2)
+```
 
     ##       A1    A2    A3    A4    A5
     ## A1  1.00 -0.34 -0.27 -0.15 -0.18
@@ -288,27 +326,35 @@ and discrete ones in `y`: here the continuous `mpg`, `hp` and `wt` of
 `mtcars`, against its ordered `cyl`, `gear` and `carb`, and its binary
 `am` and `vs`.
 
-`result_polyserial`` ``<-`` `[`report_choric_serial`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)`(``x ``=`` ``mtcars``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"mpg"``, ``"hp"``, ``"wt"``)``]``, y ``=`` ``mtcars``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"cyl"``, ``"gear"``, ``"carb"``)``]``, type ``=`` ``"polyserial"``)`
+``` r
+result_polyserial <- report_choric_serial(x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("cyl", "gear", "carb")], type = "polyserial")
+```
 
 ![Heatmap of the polyserial correlations of mpg, hp and wt with cyl,
 gear and carb, all nine cells: the strongest are those of cyl with mpg
 (-0.98), hp (0.96) and wt
 (0.90).](GLM_CORRELATION_files/figure-html/polyserial-1.png)
 
-`result_polyserial`
+``` r
+result_polyserial
+```
 
     ##             mpg         hp         wt
     ## cyl  -0.9829243  0.9601846  0.9025680
     ## gear  0.5472949 -0.1432427 -0.6646682
     ## carb -0.6003962  0.8171430  0.4660035
 
-`result_biserial`` ``<-`` `[`report_choric_serial`](https://sedzinfo.github.io/rwf/reference/report_choric_serial.md)`(``x ``=`` ``mtcars``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"mpg"``, ``"hp"``, ``"wt"``)``]``, y ``=`` ``mtcars``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"am"``, ``"vs"``)``]``, type ``=`` ``"biserial"``)`
+``` r
+result_biserial <- report_choric_serial(x = mtcars[, c("mpg", "hp", "wt")], y = mtcars[, c("am", "vs")], type = "biserial")
+```
 
 ![Heatmap of the biserial correlations of mpg, hp and wt with am and vs,
 all six cells: from -0.90 for hp and vs to 0.82 for mpg and
 vs.](GLM_CORRELATION_files/figure-html/biserial-1.png)
 
-`result_biserial`
+``` r
+result_biserial
+```
 
     ##         mpg         hp         wt
     ## am 0.747553 -0.3030981 -0.8630359

@@ -1,7 +1,8 @@
 # Difficile Data
 
-This data set contains information about the impact of different doses
-on libido.
+This data set contains fictional information about the impact of
+different doses of Viagra on libido: the example of one-way ANOVA in
+Field, Miles and Field (2012).
 
 ## Usage
 
@@ -19,7 +20,7 @@ A data frame with 15 rows and 3 variables:
 
 - dose:
 
-  Dose received (e.g., 1, 2, 3)
+  Dose received (1=placebo, 2=low dose, 3=high dose)
 
 - libido:
 
@@ -27,7 +28,13 @@ A data frame with 15 rows and 3 variables:
 
 ## Source
 
-researchpy repo
+Field, A., Miles, J., & Field, Z. (2012). *Discovering statistics using
+R*. Sage. Chapter 10, file Viagra.dat. Andy Field also publishes these
+values under GPL-3, as `puppies` in his R package discovr
+(<https://github.com/profandyfield/discovr>). rwf downloaded them from
+Corey Bryant's [Data-sets
+repository](https://github.com/Corey-Bryant/Data-sets) (researchpy).
+License: GPL-3 (discovr).
 
 ## Examples
 

@@ -1,4 +1,17 @@
 ##########################################################################################
+# MICHAL OLESZAK ACKNOWLEDGMENT
+##########################################################################################
+# this file is adapted from the code of the tutorial "Regularization: Ridge, Lasso and
+# Elastic Net" by Michal Oleszak, DataCamp, 29 November 2018
+# https://www.datacamp.com/tutorial/tutorial-ridge-lasso-elastic-net
+# the tutorial, also in https://github.com/MichalOleszak/blogs, states no code license
+# its heteroskedastic ridge (the weights, hridge_loss and hridge) is also in R/hridge.R of
+# his R package momisc, https://github.com/MichalOleszak/momisc
+# whose R/hridge.R says "@author Michal Oleszak" and whose DESCRIPTION says
+# "License: GPL (>= 2)", so that part can be distributed under GPL (>= 3) like rwf
+# modified by Dimitrios Zacharatos 2023-2026 base R in place of dplyr, restyled, and fixed
+# (hridge_loss arguments, AIC and BIC residuals, BIC penalty, elastic net data)
+##########################################################################################
 # 
 ##########################################################################################
 set.seed(123)
@@ -30,42 +43,25 @@ aic<-bic<-c()
 for (lambda in seq(lambdas_to_try)) {
   model<-glmnet(X,y,alpha=0,lambda=lambdas_to_try[lambda],standardize=TRUE)
   betas<-as.vector((as.matrix(coef(model))[-1,]))
-  resid<-y-(X_scaled %*% betas)
+  resid <- y - predict(model, X)
   # Compute hat-matrix and degrees of freedom
   ld<-lambdas_to_try[lambda]*diag(ncol(X_scaled))
   H<-X_scaled %*% solve(t(X_scaled) %*% X_scaled+ld) %*% t(X_scaled)
   df<-tr(H)
   aic[lambda]<-nrow(X_scaled)*log(t(resid) %*% resid)+2*df
-  bic[lambda]<-nrow(X_scaled)*log(t(resid) %*% resid)+2*df*log(nrow(X_scaled))
+  bic[lambda] <- nrow(X_scaled) * log(t(resid) %*% resid) + df * log(nrow(X_scaled))
 }
 
 # Plot information criteria against tried values of lambdas
-plot(log(lambdas_to_try),aic,col="orange",type="l",ylim=c(190,260),ylab="Information Criterion")
+plot(
+  log(lambdas_to_try), aic,
+  col = "orange", type = "l", ylim = range(c(aic, bic)), ylab = "Information Criterion"
+)
 lines(log(lambdas_to_try),bic,col="skyblue3")
 legend("bottomright",lwd=1,col=c("orange","skyblue3"),legend=c("AIC","BIC"))
 # Optimal lambdas according to both criteria
 lambda_aic<-lambdas_to_try[which.min(aic)]
 lambda_bic<-lambdas_to_try[which.min(bic)]
-# Fit final models,get their sum of squared residuals and multiple R-squared
-model_aic<-glmnet(X,y,alpha=0,lambda=lambda_aic,standardize=TRUE)
-y_hat_aic<-predict(model_aic,X)
-ssr_aic<-t(y-y_hat_aic) %*% (y-y_hat_aic)
-rsq_ridge_aic<-cor(y,y_hat_aic)^2
-
-model_bic<-glmnet(X,y,alpha=0,lambda=lambda_bic,standardize=TRUE)
-y_hat_bic<-predict(model_bic,X)
-ssr_bic<-t(y-y_hat_bic) %*% (y-y_hat_bic)
-rsq_ridge_bic<-cor(y,y_hat_bic)^2
-
-# See how increasing lambda shrinks the coefficients --------------------------
-# Each line shows coefficients for one variables,for different lambdas. The higher the lambda,the more the coefficients are shrinked towards zero.
-plot(glmnet(X,y,alpha=0,lambda=lambdas_to_try,standardize=FALSE),xvar="lambda")
-legend("bottomright",lwd=1,col=1:6,legend=colnames(X),cex=.7)
-
-# Optimal lambdas according to both criteria
-lambda_aic<-lambdas_to_try[which.min(aic)]
-lambda_bic<-lambdas_to_try[which.min(bic)]
-
 # Fit final models,get their sum of squared residuals and multiple R-squared
 model_aic<-glmnet(X,y,alpha=0,lambda=lambda_aic,standardize=TRUE)
 y_hat_aic<-predict(model_aic,X)
@@ -91,23 +87,26 @@ weights<-sapply(seq(ncol(X)),function(predictor) {
 })
 
 # Heteroskedastic Ridge Regression loss function-to be minimized
-hridge_loss<-function(betas) {
-  sum((y-X %*% betas)^2)+lambda*sum(weights*betas^2)
+hridge_loss <- function(betas, y, x, lambda, weights) {
+  loss <- sum((y - x %*% betas)^2) + lambda * sum(weights * betas^2)
+  return(loss)
 }
 
 # Heteroskedastic Ridge Regression function
-hridge<-function(y,X,lambda,weights) {
+hridge <- function(y, x, lambda, weights) {
   # Use regular ridge regression coefficient as initial values for optimization
-  model_init<-glmnet(X,y,alpha=0,lambda=lambda,standardize=FALSE)
-  betas_init<-as.vector(model_init$beta)
+  model_init <- glmnet::glmnet(x, y, alpha = 0, lambda = lambda, standardize = FALSE)
+  betas_init <- as.vector(model_init$beta)
   # Solve optimization problem to get coefficients
-  coef<-optim(betas_init,hridge_loss)$par
+  coef <- stats::optim(
+    par = betas_init, fn = hridge_loss, y = y, x = x, lambda = lambda, weights = weights
+  )$par
   # Compute fitted values and multiple R-squared
-  fitted<-X %*% coef
-  rsq<-cor(y,fitted)^2
-  names(coef)<-colnames(X)
-  output<-list("coef"=coef,"fitted"=fitted,"rsq"=rsq)
-  return(output)
+  fitted <- x %*% coef
+  rsq <- stats::cor(y, fitted)^2
+  names(coef) <- colnames(x)
+  result <- list("coef" = coef, "fitted" = fitted, "rsq" = rsq)
+  return(result)
 }
 
 # Fit model to the data for lambda=0.001
@@ -147,7 +146,11 @@ library(caret)
 train_control<-trainControl(method="repeatedcv",number=5,repeats=5,search="random",verboseIter=TRUE)
 
 # Train the model
-elastic_net_model<-train(mpg~.,data=cbind(y,X),method="glmnet",preProcess=c("center","scale"),tuneLength=25,trControl=train_control)
+elastic_net_model <- train(
+  mpg ~ .,
+  data = data.frame(mpg = as.vector(y), X), method = "glmnet",
+  preProcess = c("center", "scale"), tuneLength = 25, trControl = train_control
+)
 
 # Check multiple R-squared
 y_hat_enet<-predict(elastic_net_model,X)

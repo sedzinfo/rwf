@@ -50,9 +50,9 @@
     <li><a class="dropdown-item" href="../articles/GLM_EFA.html">Exploratory factor analysis</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_FRIEDMAN.html">Friedman test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_HLR.html">Hierarchical linear regression</a></li>
-    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_T.html">Thurstonian item response theory</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_U.html">Unidimensional IRT from scratch</a></li>
+    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_KRUSKAL_WALLIS.html">Kruskal–Wallis test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LINEAR_REGRESSION.html">Linear regression</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LOGISTIC_REGRESSION.html">Logistic regression</a></li>
@@ -289,21 +289,21 @@ together.</p>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_alpha.html">report_alpha</a></span><span class="op">(</span>df <span class="op">=</span> <span class="va">df_items</span>, key <span class="op">=</span> <span class="va">key</span>, check.keys <span class="op">=</span> <span class="cn">FALSE</span>, n.iter <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">result_total</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dimension"</span>, <span class="st">"items"</span>, <span class="st">"raw_alpha"</span>, <span class="st">"alpha_criterion"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">##   dimension items raw_alpha     alpha_criterion</span></span>
-<span><span class="co">## 1        f1     3 0.7247834 Good and Acceptable</span></span>
-<span><span class="co">## 2        f2     3 0.7093562 Good and Acceptable</span></span></code></pre>
+<pre><code><span><span class="co">##   dimension items raw_alpha alpha_criterion</span></span>
+<span><span class="co">## 1        f1     3 0.7247834      Acceptable</span></span>
+<span><span class="co">## 2        f2     3 0.7093562      Acceptable</span></span></code></pre>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">result_item_statistics</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dimension"</span>, <span class="st">"question"</span>, <span class="st">"raw_alpha"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">##   dimension question raw_alpha</span></span>
-<span><span class="co">## 1        f1       X1 0.7247834</span></span>
-<span><span class="co">## 2        f1       X2 0.7247834</span></span>
-<span><span class="co">## 3        f1       X3 0.7247834</span></span>
-<span><span class="co">## 4        f2       X4 0.7093562</span></span>
-<span><span class="co">## 5        f2       X5 0.7093562</span></span>
-<span><span class="co">## 6        f2       X6 0.7093562</span></span></code></pre>
+<code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">result_item_statistics</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dimension"</span>, <span class="st">"question"</span>, <span class="st">"scale_alpha"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">##   dimension question scale_alpha</span></span>
+<span><span class="co">## 1        f1       X1   0.7247834</span></span>
+<span><span class="co">## 2        f1       X2   0.7247834</span></span>
+<span><span class="co">## 3        f1       X3   0.7247834</span></span>
+<span><span class="co">## 4        f2       X4   0.7093562</span></span>
+<span><span class="co">## 5        f2       X5   0.7093562</span></span>
+<span><span class="co">## 6        f2       X6   0.7093562</span></span></code></pre>
 <p>The <code>alpha_criterion</code> column classifies each scale from
-“Unacceptable” (&lt;0.60) through “Excellent” (&gt;0.90), giving an
-immediate at-a-glance verdict alongside the numeric alpha.</p>
+“Unacceptable” (below 0.50) through “Excellent” (0.90 or more), giving
+an immediate at-a-glance verdict alongside the numeric alpha.</p>
 </div>
 <div class="section level2">
 <h2 id="mtmm-matrix">MTMM Matrix<a class="anchor" aria-label="anchor" href="#mtmm-matrix"></a>

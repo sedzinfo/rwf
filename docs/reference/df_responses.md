@@ -12,13 +12,20 @@ df_responses
 
 ## Format
 
-A data frame with 1010 rows and 151 variables. All preference and
-personality items are rated on a 1-5 Likert scale (1=strongly disagree /
-not interested, 5=strongly agree / very interested) unless otherwise
-noted. Eleven columns hold text answers (listed with their values
-below); in these an empty string ("") marks a missing answer.
+A data frame with 1010 rows and 151 variables. Most items are rated from
+1 to 5: the music and movie genres (Dance to Opera, Horror to Action)
+from 1 (don't enjoy at all) to 5 (enjoy very much); the hobbies and
+interests (History to Pets) from 1 (not interested) to 5 (very
+interested); the phobias (Flying to Fear of public speaking) from 1 (not
+afraid at all) to 5 (very afraid of); Slow songs or fast songs from 1
+(slow paced music) to 5 (fast paced music); and Music, Movies and the
+items from Healthy eating to Spending on healthy eating from 1 (strongly
+disagree) to 5 (strongly agree). Eleven columns hold text answers
+(listed with their values below); in these an empty string ("") marks a
+missing answer. The numeric columns use NA for a missing answer.
 
-- **Participant Number**: Unique participant identifier
+- **Participant Number**: Unique participant identifier: the row number,
+  added by researchpy (not in the original data)
 
 - **Music**: Interest in music generally
 
@@ -102,7 +109,7 @@ below); in these an empty string ("") marks a missing answer.
 
 - **Chemistry**: Interest in chemistry
 
-- **Reading**: Interest in reading
+- **Reading**: Interest in poetry reading
 
 - **Geography**: Interest in geography
 
@@ -114,7 +121,7 @@ below); in these an empty string ("") marks a missing answer.
 
 - **Cars**: Interest in cars
 
-- **Art exhibitions**: Interest in art exhibitions
+- **Art exhibitions**: Interest in art
 
 - **Religion**: Interest in religion
 
@@ -124,11 +131,11 @@ below); in these an empty string ("") marks a missing answer.
 
 - **Musical instruments**: Interest in playing musical instruments
 
-- **Writing**: Interest in writing
+- **Writing**: Interest in poetry writing
 
-- **Passive sport**: Interest in watching sports
+- **Passive sport**: Interest in sport and leisure activities
 
-- **Active sport**: Interest in playing sports
+- **Active sport**: Interest in sport at competitive level
 
 - **Gardening**: Interest in gardening
 
@@ -172,11 +179,12 @@ below); in these an empty string ("") marks a missing answer.
 - **Alcohol**: Alcohol consumption (text: "never", "social drinker",
   "drink a lot")
 
-- **Healthy eating**: Attitude toward healthy eating
+- **Healthy eating**: "I live a very healthy lifestyle."
 
-- **Daily events**: Attitude toward planning daily events
+- **Daily events**: "I take notice of what goes on around me."
 
-- **Prioritising workload**: Ability to prioritize workload
+- **Prioritising workload**: "I try to do tasks as soon as possible and
+  not leave them until last minute."
 
 - **Writing notes**: Habit of writing notes
 
@@ -184,21 +192,23 @@ below); in these an empty string ("") marks a missing answer.
 
 - **Thinking ahead**: Tendency to think ahead
 
-- **Final judgement**: Tendency to make final judgments
+- **Final judgement**: "I believe that bad people will suffer one day
+  and good people will be rewarded."
 
 - **Reliability**: Self-rated reliability
 
 - **Keeping promises**: Tendency to keep promises
 
-- **Loss of interest**: Tendency to lose interest
+- **Loss of interest**: "I can fall for someone very quickly and then
+  completely lose interest."
 
 - **Friends versus money**: Attitude toward friends vs money
 
-- **Funniness**: Self-rated funniness
+- **Funniness**: "I always try to be the funniest one."
 
 - **Fake**: Tendency to be fake
 
-- **Criminal damage**: Attitude toward criminal damage
+- **Criminal damage**: "I damaged things in the past when angry."
 
 - **Decision making**: Decision-making style
 
@@ -206,7 +216,8 @@ below); in these an empty string ("") marks a missing answer.
 
 - **Self-criticism**: Tendency toward self-criticism
 
-- **Judgment calls**: Tendency to make judgment calls
+- **Judgment calls**: "I can tell if people listen to me or not when I
+  talk to them."
 
 - **Hypochondria**: Tendency toward hypochondria
 
@@ -218,23 +229,23 @@ below); in these an empty string ("") marks a missing answer.
 
 - **Compassion to animals**: Compassion toward animals
 
-- **Borrowed stuff**: Attitude toward returning borrowed items
+- **Borrowed stuff**: "I look after things I have borrowed from others."
 
 - **Loneliness**: Tendency to feel lonely
 
-- **Cheating in school**: Attitude toward cheating
+- **Cheating in school**: "I used to cheat at school."
 
-- **Health**: Self-rated health
+- **Health**: "I worry about my health."
 
 - **Changing the past**: Desire to change the past
 
 - **God**: Belief in God
 
-- **Dreams**: Belief in dreams
+- **Dreams**: "I always have good dreams."
 
 - **Charity**: Attitude toward charity
 
-- **Number of friends**: Number of friends
+- **Number of friends**: "I have lots of friends."
 
 - **Punctuality**: Self-rated punctuality (text: "i am often early", "i
   am always on time", "i am often running late")
@@ -252,10 +263,11 @@ below); in these an empty string ("") marks a missing answer.
 
 - **Socializing**: Enjoyment of socializing
 
-- **Achievements**: Drive for achievements
+- **Achievements**: "I always let other people know about my
+  achievements."
 
-- **Responding to a serious letter**: Tendency to respond to serious
-  letters
+- **Responding to a serious letter**: "I think carefully before
+  answering any important letters."
 
 - **Children**: Attitude toward children
 
@@ -265,25 +277,29 @@ below); in these an empty string ("") marks a missing answer.
 
 - **Knowing the right people**: Value placed on knowing the right people
 
-- **Public speaking**: Comfort with public speaking
+- **Public speaking**: "I have to be well prepared before public
+  speaking."
 
 - **Unpopularity**: Attitude toward unpopularity
 
-- **Life struggles**: Attitude toward life struggles
+- **Life struggles**: "I cry when I feel down or things don't go the
+  right way."
 
 - **Happiness in life**: Self-rated happiness
 
 - **Energy levels**: Self-rated energy levels
 
-- **Small - big dogs**: Preference for small vs big dogs
+- **Small - big dogs**: "I prefer big dangerous dogs to smaller, calmer
+  dogs."
 
-- **Personality**: Self-rated personality
+- **Personality**: "I believe all my personality traits are positive."
 
 - **Finding lost valuables**: Tendency to return lost valuables
 
-- **Getting up**: Ease of getting up in the morning
+- **Getting up**: "I find it very difficult to get up in the morning."
 
-- **Interests or hobbies**: Number of interests or hobbies
+- **Interests or hobbies**: "I have many different hobbies and
+  interests."
 
 - **Parents' advice**: Attitude toward parents' advice
 
@@ -292,7 +308,7 @@ below); in these an empty string ("") marks a missing answer.
 - **Internet usage**: Time spent on the internet (text: "no time at
   all", "less than an hour a day", "few hours a day", "most of the day")
 
-- **Finances**: Self-rated financial management
+- **Finances**: "I save all the money I can."
 
 - **Shopping centres**: Attitude toward shopping centers
 
@@ -308,7 +324,8 @@ below); in these an empty string ("") marks a missing answer.
 
 - **Age**: Age in years
 
-- **Height**: Height in cm
+- **Height**: Height in cm (one value of 62, also in the original data,
+  looks like an error)
 
 - **Weight**: Weight in kg
 
@@ -330,7 +347,14 @@ below); in these an empty string ("") marks a missing answer.
 
 ## Source
 
-Collected from students of Statistics at FSEV UK. Available on Kaggle.
+Sabo, M. (2016). Young People Survey \[Data set\]. Kaggle.
+<https://www.kaggle.com/datasets/miroslavsabo/young-people-survey>. In
+2013, students of Statistics at FSEV UK (Comenius University in
+Bratislava) asked their friends, Slovaks aged 15-30, to take part; the
+questionnaire was in Slovak and was later translated into English.
+License: CC0 1.0. rwf downloaded it from Corey Bryant's [Data-sets
+repository](https://github.com/Corey-Bryant/Data-sets) (researchpy),
+which added Participant Number.
 
 ## Examples
 

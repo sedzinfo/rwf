@@ -29,9 +29,9 @@
     <li><a class="dropdown-item" href="../articles/GLM_EFA.html">Exploratory factor analysis</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_FRIEDMAN.html">Friedman test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_HLR.html">Hierarchical linear regression</a></li>
-    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_T.html">Thurstonian item response theory</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_U.html">Unidimensional IRT from scratch</a></li>
+    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_KRUSKAL_WALLIS.html">Kruskal–Wallis test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LINEAR_REGRESSION.html">Linear regression</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LOGISTIC_REGRESSION.html">Logistic regression</a></li>
@@ -69,16 +69,16 @@
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
     <p>A data frame with 84 rows and 5 variables:</p><dl><dt>Plant</dt>
-<dd><p>an ordered factor with levels Qn1 &lt; Qn2 &lt; Qn3 &lt; ... &lt; Mc1 giving a unique identifier for each plant. Used as a grouping factor.</p></dd>
+<dd><p>a character vector giving a unique identifier for each plant (Qn1 to Qn3, Qc1 to Qc3, Mn1 to Mn3, Mc1 to Mc3; an ordered factor in <code><a href="https://rdrr.io/r/datasets/zCO2.html" class="external-link">datasets::CO2</a></code>). Used as a grouping factor.</p></dd>
 
   <dt>Type</dt>
-<dd><p>a factor with levels Quebec and Mississippi giving the origin of the plant</p></dd>
+<dd><p>a character vector, Quebec or Mississippi, giving the origin of the plant</p></dd>
 
   <dt>Treatment</dt>
-<dd><p>a factor with levels nonchilled chilled</p></dd>
+<dd><p>a character vector, nonchilled or chilled</p></dd>
 
   <dt>conc</dt>
-<dd><p>a numeric vector of ambient carbon dioxide concentrations (mL/L)</p></dd>
+<dd><p>a numeric vector of ambient carbon dioxide concentrations (\(\mu\)L/L)</p></dd>
 
   <dt>uptake</dt>
 <dd><p>a numeric vector of carbon dioxide uptake rates (in \(\mu\)mol/m²/sec)</p></dd>
@@ -87,7 +87,10 @@
 </dl></div>
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
-    <p>Potvin, C., Lechowicz, M. J. and Tardif, S. (1990) “The statistical analysis of ecophysiological response curves obtained from experiments involving repeated measures”, Ecology, 71, 1389–1400.
+    <p>R's <code><a href="https://rdrr.io/r/datasets/zCO2.html" class="external-link">datasets::CO2</a></code>, read from a CSV file, so its factors are character here.
+License: GPL-2 | GPL-3 (part of R).
+Potvin, C., Lechowicz, M. J. and Tardif, S. (1990) “The statistical analysis of ecophysiological response curves obtained from experiments involving repeated measures”, Ecology, 71, 1389–1400.
+<a href="https://doi.org/10.2307/1938276" class="external-link">https://doi.org/10.2307/1938276</a>.
 Pinheiro, J. C. and Bates, D. M. (2000) Mixed-effects Models in S and S-PLUS, Springer.</p>
     </div>
     <div class="section level2">

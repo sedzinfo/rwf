@@ -1,8 +1,8 @@
 # Insurance Data
 
-This data set contains information about insurance charges based on
-various factors such as age, sex, BMI, number of children, smoking
-status, and region.
+This data set contains simulated medical costs billed by health
+insurance, with various factors such as age, sex, BMI, number of
+children, smoking status, and region.
 
 ## Usage
 
@@ -41,11 +41,18 @@ A data frame with 1338 rows and 7 variables:
 
 - charges:
 
-  Insurance charges
+  Individual medical costs billed by health insurance
 
 ## Source
 
-researchpy repo
+Lantz, B. (2013). *Machine learning with R*. Packt. Chapter 6, file
+insurance.csv, <https://github.com/dataspelunking/MLwR>. Miri Choi put a
+copy on
+[Kaggle](https://www.kaggle.com/datasets/mirichoi0218/insurance), and
+rwf downloaded it from Corey Bryant's [Data-sets
+repository](https://github.com/Corey-Bryant/Data-sets) (researchpy).
+License: none stated by the author (Kaggle shows ODbL, set by the
+uploader).
 
 ## Examples
 

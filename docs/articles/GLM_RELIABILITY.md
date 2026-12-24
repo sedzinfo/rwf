@@ -50,12 +50,12 @@ Campbell & Fiske (1959)’s MTMM design measures several **traits** using
 several **methods**, then examines four types of correlation among the
 resulting scale scores:
 
-| Type | Same trait? | Same method? | Interpretation |
-|----|----|----|----|
-| Monotrait-monomethod | ✓ | ✓ | Reliability (this is Cronbach’s alpha) |
-| Monotrait-heteromethod | ✓ | ✗ | **Convergent validity** — different methods measuring the same trait should agree |
-| Heterotrait-monomethod | ✗ | ✓ | Method variance — different traits measured the same way should *not* agree strongly |
-| Heterotrait-heteromethod | ✗ | ✗ | **Discriminant validity** — the weakest correlations of all, since neither trait nor method is shared |
+| Type                     | Same trait? | Same method? | Interpretation                                                                                        |
+|--------------------------|-------------|--------------|-------------------------------------------------------------------------------------------------------|
+| Monotrait-monomethod     | ✓           | ✓            | Reliability (this is Cronbach’s alpha)                                                                |
+| Monotrait-heteromethod   | ✓           | ✗            | **Convergent validity** — different methods measuring the same trait should agree                     |
+| Heterotrait-monomethod   | ✗           | ✓            | Method variance — different traits measured the same way should *not* agree strongly                  |
+| Heterotrait-heteromethod | ✗           | ✗            | **Discriminant validity** — the weakest correlations of all, since neither trait nor method is shared |
 
 Good construct validity shows high monotrait-heteromethod correlations
 (convergence) and low heterotrait correlations of both kinds
@@ -100,13 +100,22 @@ variance, and rc, which looks at change within persons, leaves it out.
 
 ## Cronbach’s Alpha
 
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``cm`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``.5``, ncol ``=`` ``6``, nrow ``=`` ``6``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``cm``)`` ``<-`` ``1`` ``df_items`` ``<-`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``cm``, nrows ``=`` ``1000``)``, ``0``)`` ``+`` ``5`
+``` r
+set.seed(12345)
+cm <- matrix(.5, ncol = 6, nrow = 6)
+diag(cm) <- 1
+df_items <- round(generate_correlation_matrix(cm, nrows = 1000), 0) + 5
+```
 
-`psych``::`[`alpha`](https://rdrr.io/pkg/psych/man/alpha.html)`(``df_items``)``$``total``$``raw_alpha`
+``` r
+psych::alpha(df_items)$total$raw_alpha
+```
 
     ## [1] 0.8375375
 
-[`compute_raw_alpha`](https://sedzinfo.github.io/rwf/reference/compute_raw_alpha.md)`(``df ``=`` ``df_items``)`
+``` r
+compute_raw_alpha(df = df_items)
+```
 
     ## [1] 0.8375375
 
@@ -117,7 +126,9 @@ rather than via `psych`’s more elaborate internals.
 
 ### Item diagnostics
 
-[`compute_alpha_diagnostics`](https://sedzinfo.github.io/rwf/reference/compute_alpha_diagnostics.md)`(``df ``=`` ``df_items``)`
+``` r
+compute_alpha_diagnostics(df = df_items)
+```
 
     ##    item alpha.if.item.removed item.total.correlation item.total.correlation.r.drop
     ## X1   X1             0.8172775              0.7188293                     0.5813271
@@ -135,12 +146,16 @@ candidate for removal.
 
 ### Scale score mean and SD
 
-[`compute_mean_sd_alpha`](https://sedzinfo.github.io/rwf/reference/compute_mean_sd_alpha.md)`(``df_items``)`
+``` r
+compute_mean_sd_alpha(df_items)
+```
 
     ##       MEAN        SD
     ## 1 5.006833 0.7683419
 
-[`compute_mean_sd_alpha`](https://sedzinfo.github.io/rwf/reference/compute_mean_sd_alpha.md)`(``df_items``, divisor ``=`` ``100``)`
+``` r
+compute_mean_sd_alpha(df_items, divisor = 100)
+```
 
     ##      Mean         SD
     ## 1 0.30041 0.04610051
@@ -158,36 +173,56 @@ more named scales at once (with optional item reversal and bootstrap
 CIs), returning scale-level, item-level, and alpha-if-dropped tables
 together.
 
-`key`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``f1 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"X1"``, ``"X2"``, ``"X3"``)``, f2 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"X4"``, ``"X5"``, ``"X6"``)``)`` ``result`` ``<-`` `[`report_alpha`](https://sedzinfo.github.io/rwf/reference/report_alpha.md)`(``df ``=`` ``df_items``, key ``=`` ``key``, check.keys ``=`` ``FALSE``, n.iter ``=`` ``2``)`
+``` r
+key <- list(f1 = c("X1", "X2", "X3"), f2 = c("X4", "X5", "X6"))
+result <- report_alpha(df = df_items, key = key, check.keys = FALSE, n.iter = 2)
+```
 
-`result``$``result_total``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"dimension"``, ``"items"``, ``"raw_alpha"``, ``"alpha_criterion"``)``]`
+``` r
+result$result_total[, c("dimension", "items", "raw_alpha", "alpha_criterion")]
+```
 
-    ##   dimension items raw_alpha     alpha_criterion
-    ## 1        f1     3 0.7247834 Good and Acceptable
-    ## 2        f2     3 0.7093562 Good and Acceptable
+    ##   dimension items raw_alpha alpha_criterion
+    ## 1        f1     3 0.7247834      Acceptable
+    ## 2        f2     3 0.7093562      Acceptable
 
-`result``$``result_item_statistics``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"dimension"``, ``"question"``, ``"raw_alpha"``)``]`
+``` r
+result$result_item_statistics[, c("dimension", "question", "scale_alpha")]
+```
 
-    ##   dimension question raw_alpha
-    ## 1        f1       X1 0.7247834
-    ## 2        f1       X2 0.7247834
-    ## 3        f1       X3 0.7247834
-    ## 4        f2       X4 0.7093562
-    ## 5        f2       X5 0.7093562
-    ## 6        f2       X6 0.7093562
+    ##   dimension question scale_alpha
+    ## 1        f1       X1   0.7247834
+    ## 2        f1       X2   0.7247834
+    ## 3        f1       X3   0.7247834
+    ## 4        f2       X4   0.7093562
+    ## 5        f2       X5   0.7093562
+    ## 6        f2       X6   0.7093562
 
 The `alpha_criterion` column classifies each scale from “Unacceptable”
-(\<0.60) through “Excellent” (\>0.90), giving an immediate at-a-glance
-verdict alongside the numeric alpha.
+(below 0.50) through “Excellent” (0.90 or more), giving an immediate
+at-a-glance verdict alongside the numeric alpha.
 
 ## MTMM Matrix
 
 `plot_mtmm` requires long-format data (one row per subject per method)
 with the same trait items repeated under each method.
 
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``population_model`` ``<-`` ``"t1=~x1+.9*x2+.9*x3`` `` t2=~x4+.9*x5+.9*x6`` `` t3=~x7+.9*x8+.9*x9"`` ``model_data`` ``<-`` ``lavaan``::`[`simulateData`](https://rdrr.io/pkg/lavaan/man/simulateData.html)`(``population_model``, sample.nobs ``=`` ``1000``)`` ``model_data`` ``<-`` ``model_data``[`[`sample`](https://rdrr.io/r/base/sample.html)`(``1``:``1000``, ``1000``, ``TRUE``)``, ``]`` ``model_data`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(``model_data``, ``model_data``, ``model_data``)`` ``model_data``$``method`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``"m1"``, ``1000``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``"m2"``, ``1000``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``"m3"``, ``1000``)``)`` ``model_data``$``id`` ``<-`` `[`rep`](https://rdrr.io/r/base/rep.html)`(``1``:``1000``, ``3``)`` ``key_mtmm`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``t1 ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"x"``, ``1``:``3``)``, t2 ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"x"``, ``4``:``6``)``, t3 ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"x"``, ``7``:``9``)``)`
+``` r
+set.seed(12345)
+population_model <- "t1=~x1+.9*x2+.9*x3
+                     t2=~x4+.9*x5+.9*x6
+                     t3=~x7+.9*x8+.9*x9"
+model_data <- lavaan::simulateData(population_model, sample.nobs = 1000)
+model_data <- model_data[sample(1:1000, 1000, TRUE), ]
+model_data <- rbind(model_data, model_data, model_data)
+model_data$method <- c(rep("m1", 1000), rep("m2", 1000), rep("m3", 1000))
+model_data$id <- rep(1:1000, 3)
+key_mtmm <- list(t1 = paste0("x", 1:3), t2 = paste0("x", 4:6), t3 = paste0("x", 7:9))
+```
 
-[`plot_mtmm`](https://sedzinfo.github.io/rwf/reference/plot_mtmm.md)`(``df ``=`` ``model_data``, key ``=`` ``key_mtmm``, method ``=`` ``"method"``, subject ``=`` ``"id"``)`
+``` r
+plot_mtmm(df = model_data, key = key_mtmm, method = "method", subject = "id")
+```
 
 ![MTMM matrix of three traits under three methods, in one triangle of
 blocks: the reliabilities are about .75, the validities between methods
@@ -206,7 +241,9 @@ variance in this simulation.
 syntax, for fitting a formal confirmatory model on the same trait
 structure:
 
-[`cat`](https://rdrr.io/r/base/cat.html)`(`[`key_to_cfa_model`](https://sedzinfo.github.io/rwf/reference/key_to_cfa_model.md)`(``key_mtmm``)``)`
+``` r
+cat(key_to_cfa_model(key_mtmm))
+```
 
     ## t1 =~ x1+x2+x3 
     ##  t2 =~ x4+x5+x6 
@@ -224,7 +261,31 @@ crossed. Without one of them, such as time by item, that effect merges
 into the error, which changes all the components and so the
 coefficients.
 
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``design`` ``<-`` `[`expand.grid`](https://rdrr.io/r/base/expand.grid.html)`(``time ``=`` ``1``:``4``, item ``=`` ``1``:``3``, person ``=`` ``1``:``20``)`` ``# stable differences between people`` ``person`` ``<-`` ``stats``::`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n ``=`` ``20``)`` ``# people change differently over time`` ``person_time`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``stats``::`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n ``=`` ``80``, sd ``=`` ``0.7``)``, nrow ``=`` ``20``)`` ``# people answer the items differently`` ``person_item`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``stats``::`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n ``=`` ``60``, sd ``=`` ``0.4``)``, nrow ``=`` ``20``)`` ``# the items change differently over time`` ``time_item`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``stats``::`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n ``=`` ``12``, sd ``=`` ``0.3``)``, nrow ``=`` ``4``)`` ``response`` ``<-`` ``person``[``design``$``person``]`` ``+`` ``0.5`` ``*`` ``design``$``time`` ``+`` ``0.3`` ``*`` ``design``$``item`` ``+`` `` ``person_time``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``design``$``person``, ``design``$``time``)``]`` ``+`` `` ``person_item``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``design``$``person``, ``design``$``item``)``]`` ``+`` `` ``time_item``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``design``$``time``, ``design``$``item``)``]`` ``+`` `` ``stats``::`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n ``=`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``x ``=`` ``design``)``, sd ``=`` ``0.5``)`` ``design`` ``<-`` `[`change_data_type`](https://sedzinfo.github.io/rwf/reference/change_data_type.md)`(``df ``=`` ``design``, type ``=`` ``"factor"``)`` ``design``$``response`` ``<-`` ``response`` ``model_vc`` ``<-`` ``mixlm``::`[`lm`](https://rdrr.io/pkg/mixlm/man/lm.html)`(`` `` formula ``=`` ``response`` ``~`` ``r``(``time``)`` ``*`` ``r``(``person``)`` ``+`` ``r``(``item``)`` ``*`` ``r``(``person``)`` ``+`` ``r``(``time``)`` ``*`` ``r``(``item``)``,`` `` data ``=`` ``design`` ``)`` ``result_vc`` ``<-`` `[`extract_components`](https://sedzinfo.github.io/rwf/reference/extract_components.md)`(``model ``=`` ``model_vc``)`` ``result_vc``$``components`
+``` r
+set.seed(12345)
+design <- expand.grid(time = 1:4, item = 1:3, person = 1:20)
+# stable differences between people
+person <- stats::rnorm(n = 20)
+# people change differently over time
+person_time <- matrix(data = stats::rnorm(n = 80, sd = 0.7), nrow = 20)
+# people answer the items differently
+person_item <- matrix(data = stats::rnorm(n = 60, sd = 0.4), nrow = 20)
+# the items change differently over time
+time_item <- matrix(data = stats::rnorm(n = 12, sd = 0.3), nrow = 4)
+response <- person[design$person] + 0.5 * design$time + 0.3 * design$item +
+  person_time[cbind(design$person, design$time)] +
+  person_item[cbind(design$person, design$item)] +
+  time_item[cbind(design$time, design$item)] +
+  stats::rnorm(n = nrow(x = design), sd = 0.5)
+design <- change_data_type(df = design, type = "factor")
+design$response <- response
+model_vc <- mixlm::lm(
+  formula = response ~ r(time) * r(person) + r(item) * r(person) + r(time) * r(item),
+  data = design
+)
+result_vc <- extract_components(model = model_vc)
+result_vc$components
+```
 
     ##     component         VC vc_percent
     ## 1        time 0.39985325  16.345354
@@ -235,7 +296,9 @@ coefficients.
     ## 6   time:item 0.06070974   2.481716
     ## 7   Residuals 0.22828392   9.331878
 
-`result_vc``$``plot`
+``` r
+result_vc$plot
+```
 
 ![Bar chart of the percentage of variance of each component: person 34%,
 time by person 26%, time 16%, residuals 9%, person by item 6%, item 5%
@@ -246,7 +309,13 @@ and time by item
 reliability coefficients of the formulas above, with m = 3 items and k =
 4 time points:
 
-`vc`` ``<-`` ``stats``::`[`setNames`](https://rdrr.io/r/stats/setNames.html)`(``object ``=`` ``result_vc``$``components``$``VC``, nm ``=`` ``result_vc``$``components``$``component``)`` `[`compute_shrout`](https://sedzinfo.github.io/rwf/reference/compute_shrout.md)`(`` `` sperson ``=`` ``vc``[[``"person"``]``]``, spersonitem ``=`` ``vc``[[``"person:item"``]``]``, stime ``=`` ``vc``[[``"time"``]``]``,`` `` spersontime ``=`` ``vc``[[``"time:person"``]``]``, serror ``=`` ``vc``[[``"Residuals"``]``]``, m ``=`` ``3``, k ``=`` ``4`` ``)`
+``` r
+vc <- stats::setNames(object = result_vc$components$VC, nm = result_vc$components$component)
+compute_shrout(
+  sperson = vc[["person"]], spersonitem = vc[["person:item"]], stime = vc[["time"]],
+  spersontime = vc[["time:person"]], serror = vc[["Residuals"]], m = 3, k = 4
+)
+```
 
     ##   measure    result                                                                        description
     ## 1     r1f 0.9205777        Reliability (between persons) of the m-item average at one fixed time point
@@ -260,7 +329,20 @@ gives the same rkf, r1r, rkr and rc from the same answers in wide form,
 one row per person and time point. It does not report r1f, which is rkf
 with k = 1.
 
-`wide`` ``<-`` ``stats``::`[`reshape`](https://rdrr.io/r/stats/reshape.html)`(`` `` data ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` person ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``x ``=`` ``design``$``person``)``, time ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``x ``=`` ``design``$``time``)``,`` `` item ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``x ``=`` ``design``$``item``)``, response ``=`` ``design``$``response`` `` ``)``,`` `` idvar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"person"``, ``"time"``)``, timevar ``=`` ``"item"``, direction ``=`` ``"wide"`` ``)`` ``psych_vc`` ``<-`` ``psych``::`[`multilevel.reliability`](https://rdrr.io/pkg/psych/man/multilevel.reliability.html)`(`` `` x ``=`` ``wide``, grp ``=`` ``"person"``, Time ``=`` ``"time"``, items ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"response.1"``, ``"response.2"``, ``"response.3"``)``,`` `` lmer ``=`` ``FALSE``, lme ``=`` ``FALSE``, alpha ``=`` ``FALSE``, plot ``=`` ``FALSE`` ``)`` `[`unlist`](https://rdrr.io/r/base/unlist.html)`(``x ``=`` ``psych_vc``[`[`c`](https://rdrr.io/r/base/c.html)`(``"RkF"``, ``"R1R"``, ``"RkR"``, ``"Rc"``)``]``)`
+``` r
+wide <- stats::reshape(
+  data = data.frame(
+    person = as.numeric(x = design$person), time = as.numeric(x = design$time),
+    item = as.numeric(x = design$item), response = design$response
+  ),
+  idvar = c("person", "time"), timevar = "item", direction = "wide"
+)
+psych_vc <- psych::multilevel.reliability(
+  x = wide, grp = "person", Time = "time", items = c("response.1", "response.2", "response.3"),
+  lmer = FALSE, lme = FALSE, alpha = FALSE, plot = FALSE
+)
+unlist(x = psych_vc[c("RkF", "R1R", "RkR", "Rc")])
+```
 
     ##       RkF       R1R       RkR        Rc 
     ## 0.9788868 0.4401161 0.7587070 0.8946310

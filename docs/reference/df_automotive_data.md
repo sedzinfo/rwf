@@ -12,15 +12,18 @@ df_automotive_data
 
 ## Format
 
-A data frame with 205 rows and 26 variables:
+A data frame with 205 rows and 26 variables. Missing values (? in the
+source) are NA: normalized-losses (41 rows), bore, stroke and price (4
+each), and num-of-doors, horsepower and peak-rpm (2 each).
 
 - symboling:
 
-  Symboling code for the vehicle
+  Insurance risk rating, from -3 (probably pretty safe) to +3 (risky)
 
 - normalized-losses:
 
-  Normalized losses in the vehicle
+  Relative average loss payment per insured vehicle year, normalized
+  within the size class of the car (65-256)
 
 - make:
 
@@ -120,8 +123,12 @@ A data frame with 205 rows and 26 variables:
 
 ## Source
 
-Downloaded from Kaggle.com by the user Ramakrishnan Srinivasan. see
-<https://www.kaggle.com/toramky/automobile-dataset>
+Schlimmer, J. (1985). Automobile \[Data set\]. UCI Machine Learning
+Repository. <https://doi.org/10.24432/C5B01C>. License: CC BY 4.0. rwf
+downloaded it from Corey Bryant's [Data-sets
+repository](https://github.com/Corey-Bryant/Data-sets) (researchpy),
+which took it from the copy of Ramakrishnan Srinivasan on
+[Kaggle](https://www.kaggle.com/toramky/automobile-dataset).
 
 ## Examples
 

@@ -33,9 +33,9 @@ and other specifications."><meta property="og:image" content="https://sedzinfo.g
     <li><a class="dropdown-item" href="../articles/GLM_EFA.html">Exploratory factor analysis</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_FRIEDMAN.html">Friedman test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_HLR.html">Hierarchical linear regression</a></li>
-    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_T.html">Thurstonian item response theory</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_U.html">Unidimensional IRT from scratch</a></li>
+    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_KRUSKAL_WALLIS.html">Kruskal–Wallis test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LINEAR_REGRESSION.html">Linear regression</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LOGISTIC_REGRESSION.html">Logistic regression</a></li>
@@ -74,11 +74,13 @@ and other specifications.</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A data frame with 205 rows and 26 variables:</p><dl><dt>symboling</dt>
-<dd><p>Symboling code for the vehicle</p></dd>
+    <p>A data frame with 205 rows and 26 variables. Missing values (? in the source)
+  are NA: normalized-losses (41 rows), bore, stroke and price (4 each), and num-of-doors,
+  horsepower and peak-rpm (2 each).</p><dl><dt>symboling</dt>
+<dd><p>Insurance risk rating, from -3 (probably pretty safe) to +3 (risky)</p></dd>
 
   <dt>normalized-losses</dt>
-<dd><p>Normalized losses in the vehicle</p></dd>
+<dd><p>Relative average loss payment per insured vehicle year, normalized within the size class of the car (65-256)</p></dd>
 
   <dt>make</dt>
 <dd><p>Make of the vehicle</p></dd>
@@ -156,8 +158,11 @@ and other specifications.</p>
 </dl></div>
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
-    <p>Downloaded from Kaggle.com by the user Ramakrishnan Srinivasan.
-see <a href="https://www.kaggle.com/toramky/automobile-dataset" class="external-link">https://www.kaggle.com/toramky/automobile-dataset</a></p>
+    <p>Schlimmer, J. (1985). Automobile [Data set]. UCI Machine Learning Repository.
+<a href="https://doi.org/10.24432/C5B01C" class="external-link">https://doi.org/10.24432/C5B01C</a>. License: CC BY 4.0. rwf downloaded it from Corey
+Bryant's <a href="https://github.com/Corey-Bryant/Data-sets" class="external-link">Data-sets repository</a>
+(researchpy), which took it from the copy of Ramakrishnan Srinivasan on
+<a href="https://www.kaggle.com/toramky/automobile-dataset" class="external-link">Kaggle</a>.</p>
     </div>
 
     <div class="section level2">

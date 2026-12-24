@@ -26,7 +26,12 @@ and 8 cylinders. As a number,
 [`lm()`](https://rdrr.io/r/stats/lm.html) would fit a slope with 1
 degree of freedom instead of comparing the three groups with 2.
 
-`df_cars`` ``<-`` ``mtcars`` ``df_cars``$``cyl`` ``<-`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``df_cars``$``cyl``)`` ``form`` ``<-`` `[`formula`](https://rdrr.io/r/stats/formula.html)`(``qsec`` ``~`` ``cyl``)`` `[`head`](https://rdrr.io/r/utils/head.html)`(``df_cars``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"qsec"``, ``"cyl"``)``]``)`
+``` r
+df_cars <- mtcars
+df_cars$cyl <- factor(df_cars$cyl)
+form <- formula(qsec ~ cyl)
+head(df_cars[, c("qsec", "cyl")])
+```
 
     ##                    qsec cyl
     ## Mazda RX4         16.46   6
@@ -60,7 +65,9 @@ statistic and p-value),
 and its `etasq` the η²\[H\] of `rstatix`, \eta^2_H=(H-k+1)/(n-k) for k
 groups: a different measure, which comes out smaller.
 
-`stats``::`[`kruskal.test`](https://rdrr.io/r/stats/kruskal.test.html)`(``formula``=``form``,data``=``df_cars``)`
+``` r
+stats::kruskal.test(formula=form,data=df_cars)
+```
 
     ## 
     ##  Kruskal-Wallis rank sum test
@@ -68,19 +75,25 @@ groups: a different measure, which comes out smaller.
     ## data:  qsec by cyl
     ## Kruskal-Wallis chi-squared = 10.155, df = 2, p-value = 0.006235
 
-`rcompanion``::`[`epsilonSquared`](https://rdrr.io/pkg/rcompanion/man/epsilonSquared.html)`(``x``=``df_cars``$``qsec``,g``=``df_cars``$``cyl``,group``=``"row"``,ci``=``TRUE``,conf``=``0.95``,type``=``"perc"``,R``=``1000``,digits``=``3``)`
+``` r
+rcompanion::epsilonSquared(x=df_cars$qsec,g=df_cars$cyl,group="row",ci=TRUE,conf=0.95,type="perc",R=1000,digits=3)
+```
 
     ##   epsilon.squared lower.ci upper.ci
     ## 1           0.328    0.105    0.653
 
-`rstatix``::`[`kruskal_effsize`](https://rpkgs.datanovia.com/rstatix/reference/kruskal_effsize.html)`(``df_cars``,``form``,ci``=``TRUE``,conf.level``=``0.95``,ci.type``=``"perc"``,nboot``=``100``)`
+``` r
+rstatix::kruskal_effsize(df_cars,form,ci=TRUE,conf.level=0.95,ci.type="perc",nboot=100)
+```
 
     ## # A tibble: 1 × 7
     ##   .y.       n effsize conf.low conf.high method  magnitude
     ## * <chr> <int>   <dbl>    <dbl>     <dbl> <chr>   <ord>    
     ## 1 qsec     32   0.281     0.03      0.65 eta2[H] large
 
-[`compute_kruskal_wallis_test`](https://sedzinfo.github.io/rwf/reference/compute_kruskal_wallis_test.md)`(``formula``=``form``,df``=``df_cars``)`
+``` r
+compute_kruskal_wallis_test(formula=form,df=df_cars)
+```
 
     ##      formula                       method     etasq epsilonsq        H df           p
     ## 1 qsec ~ cyl Kruskal-Wallis rank sum test 0.2812123 0.3275857 10.15516  2 0.006234986
@@ -100,17 +113,23 @@ Results are verified against `oneway.test` (F and p),
 [`sjstats::anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)
 (full table). All should agree.
 
-[`compute_one_way_test`](https://sedzinfo.github.io/rwf/reference/compute_one_way_test.md)`(``formula``=``form``,df``=``df_cars``,var.equal``=``TRUE``)`
+``` r
+compute_one_way_test(formula=form,df=df_cars,var.equal=TRUE)
+```
 
     ##      formula                             method ss_effect ss_error ms_effect ms_error     etasq partial.etasq   omegasq partial.omegasq  cohens.f     power statistic df_effect df_error           p
     ## 1 qsec ~ cyl Assuming homoscedasticity (Fisher)  34.60575  64.3824  17.30288 2.220083 0.3495949     0.3495949 0.2980547       0.2980547 0.7331462 0.9502718  7.793798         2       29 0.001955091
 
-[`compute_one_way_test`](https://sedzinfo.github.io/rwf/reference/compute_one_way_test.md)`(``formula``=``form``,df``=``df_cars``,var.equal``=``FALSE``)`
+``` r
+compute_one_way_test(formula=form,df=df_cars,var.equal=FALSE)
+```
 
     ##      formula                                method ss_effect ss_error ms_effect ms_error     etasq partial.etasq   omegasq partial.omegasq cohens.f     power statistic df_effect df_error           p
     ## 1 qsec ~ cyl Not assuming homoscedasticity (Welch)  32.28002  29.4274  16.14001 2.094919 0.5231141     0.5231141 0.4402688       0.4402688 1.047348 0.9984608  7.704359         2 14.04703 0.005512376
 
-[`oneway.test`](https://rdrr.io/r/stats/oneway.test.html)`(``formula``=``form``,data``=``df_cars``,var.equal``=``TRUE``)`
+``` r
+oneway.test(formula=form,data=df_cars,var.equal=TRUE)
+```
 
     ## 
     ##  One-way analysis of means
@@ -118,7 +137,9 @@ Results are verified against `oneway.test` (F and p),
     ## data:  qsec and cyl
     ## F = 7.7938, num df = 2, denom df = 29, p-value = 0.001955
 
-[`oneway.test`](https://rdrr.io/r/stats/oneway.test.html)`(``formula``=``form``,data``=``df_cars``,var.equal``=``FALSE``)`
+``` r
+oneway.test(formula=form,data=df_cars,var.equal=FALSE)
+```
 
     ## 
     ##  One-way analysis of means (not assuming equal variances)
@@ -126,7 +147,9 @@ Results are verified against `oneway.test` (F and p),
     ## data:  qsec and cyl
     ## F = 7.7044, num df = 2.000, denom df = 14.047, p-value = 0.005512
 
-`car``::`[`Anova`](https://rdrr.io/pkg/car/man/Anova.html)`(`[`aov`](https://rdrr.io/r/stats/aov.html)`(``form``,data``=``df_cars``)``,type``=``2``)`
+``` r
+car::Anova(aov(form,data=df_cars),type=2)
+```
 
     ## Anova Table (Type II tests)
     ## 
@@ -137,13 +160,18 @@ Results are verified against `oneway.test` (F and p),
     ## ---
     ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-`model``<-`[`lm`](https://rdrr.io/r/stats/lm.html)`(``form``,data``=``df_cars``)`` ``lsr``::`[`etaSquared`](https://lsr.djnavarro.net/reference/etaSquared.html)`(`[`aov`](https://rdrr.io/r/stats/aov.html)`(``form``,data``=``df_cars``)``,type``=``3``,anova``=``TRUE``)`
+``` r
+model<-lm(form,data=df_cars)
+lsr::etaSquared(aov(form,data=df_cars),type=3,anova=TRUE)
+```
 
     ##              eta.sq eta.sq.part       SS df        MS        F           p
     ## cyl       0.3495949   0.3495949 34.60575  2 17.302877 7.793798 0.001955091
     ## Residuals 0.6504051          NA 64.38240 29  2.220083       NA          NA
 
-`sjstats``::`[`anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)`(``model``,digits``=``22``)`
+``` r
+sjstats::anova_stats(model,digits=22)
+```
 
     ## etasq | partial.etasq | omegasq | partial.omegasq | epsilonsq | cohens.f |      term |  sumsq | df | meansq | statistic | p.value | power
     ## -----------------------------------------------------------------------------------------------------------------------------------------
@@ -165,7 +193,10 @@ sizes, power, and post hoc pairwise comparisons.
 The chunk uses `results='hide'` to suppress raw output during
 computation; the formatted results are printed in the next chunk.
 
-`result0``<-`[`report_oneway`](https://sedzinfo.github.io/rwf/reference/report_oneway.md)`(``df``=``mtcars``,dv``=``2``:``4``,iv``=``9``:``10``,plot_diagnostics``=``FALSE``,plot_means``=``FALSE``)`` ``result1``<-`[`report_oneway`](https://sedzinfo.github.io/rwf/reference/report_oneway.md)`(``df``=``mtcars``,dv``=``2``:``4``,iv``=``9``:``10``,plot_diagnostics``=``TRUE``,plot_means``=``TRUE``)`
+``` r
+result0<-report_oneway(df=mtcars,dv=2:4,iv=9:10,plot_diagnostics=FALSE,plot_means=FALSE)
+result1<-report_oneway(df=mtcars,dv=2:4,iv=9:10,plot_diagnostics=TRUE,plot_means=TRUE)
+```
 
 ![Six diagnostic panels for the ANOVA of cyl by am: residuals against
 fitted values, normal Q-Q plot, scale-location, Cook's distance by
@@ -215,40 +246,40 @@ gears.](GLM_ANOVA_files/figure-html/report_one-way-12.png)
     ## [1] "Post hoc Games Howell: good for unequal sample sizes and heteroscedasticity"
     ## 
     ## $instructions$homogeneity_instruction
-    ## [1] "significant tests show heteroscedasticity and suggest the use of Welch or alternative procedures. Levene test depends on normality: Non normal distributions may result in false significant results. Sample size may affect test results"
+    ## [1] "Significant tests suggest unequal variances (heteroscedasticity): then read Welch and Games-Howell. Levene's test here uses the deviations from the group means, which gives false alarms with skewed data; Bartlett's test assumes normality and gives even more. Large samples make small differences significant"
     ## 
     ## 
     ## $fisher
-    ##     DV   IV     formula                    method    ss_effect     ss_error    ms_effect     ms_error      etasq partial.etasq    omegasq partial.omegasq  cohens.f     power statistic df_effect
-    ## 1  cyl   am    cyl ~ am Assuming homoscedasticity     27.00455     71.87045     27.00455     2.395682 0.27311813    0.27311813 0.24300096      0.24300096 0.6129758 0.9184281 11.272181         1
-    ## 2  cyl gear  cyl ~ gear Assuming homoscedasticity     52.47500     46.40000     26.23750     1.600000 0.53072061    0.53072061 0.49042050      0.49042050 1.0634504 0.9996388 16.398437         2
-    ## 3 disp   am   disp ~ am Assuming homoscedasticity 166450.11542 309734.67927 166450.11542 10324.489309 0.34954941    0.34954941 0.32090986      0.32090986 0.7330728 0.9798600 16.121874         1
-    ## 4 disp gear disp ~ gear Assuming homoscedasticity 280220.63002 195964.16467 140110.31501  6757.384989 0.58847034    0.58847034 0.55225216      0.55225216 1.1958087 0.9999773 20.734399         2
-    ## 5   hp   am     hp ~ am Assuming homoscedasticity   8619.49848 137107.37652   8619.49848  4570.245884 0.05914831    0.05914831 0.02694165      0.02694165 0.2507325 0.2790832  1.886003         1
-    ## 6   hp gear   hp ~ gear Assuming homoscedasticity  64212.94167  81513.93333  32106.47083  2810.825287 0.44063898    0.44063898 0.39445401      0.39445401 0.8875552 0.9929814 11.422436         2
-    ##   df_error            p bonferroni_p significant
-    ## 1       30 2.151207e-03  0.008333333        TRUE
-    ## 2       29 1.720904e-05  0.008333333        TRUE
-    ## 3       30 3.662114e-04  0.008333333        TRUE
-    ## 4       29 2.563401e-06  0.008333333        TRUE
-    ## 5       30 1.798309e-01  0.008333333       FALSE
-    ## 6       29 2.195517e-04  0.008333333        TRUE
+    ##     DV   IV     formula                             method    ss_effect     ss_error    ms_effect     ms_error      etasq partial.etasq    omegasq partial.omegasq  cohens.f     power statistic
+    ## 1  cyl   am    cyl ~ am Assuming homoscedasticity (Fisher)     27.00455     71.87045     27.00455     2.395682 0.27311813    0.27311813 0.24300096      0.24300096 0.6129758 0.9184281 11.272181
+    ## 2  cyl gear  cyl ~ gear Assuming homoscedasticity (Fisher)     52.47500     46.40000     26.23750     1.600000 0.53072061    0.53072061 0.49042050      0.49042050 1.0634504 0.9996388 16.398437
+    ## 3 disp   am   disp ~ am Assuming homoscedasticity (Fisher) 166450.11542 309734.67927 166450.11542 10324.489309 0.34954941    0.34954941 0.32090986      0.32090986 0.7330728 0.9798600 16.121874
+    ## 4 disp gear disp ~ gear Assuming homoscedasticity (Fisher) 280220.63002 195964.16467 140110.31501  6757.384989 0.58847034    0.58847034 0.55225216      0.55225216 1.1958087 0.9999773 20.734399
+    ## 5   hp   am     hp ~ am Assuming homoscedasticity (Fisher)   8619.49848 137107.37652   8619.49848  4570.245884 0.05914831    0.05914831 0.02694165      0.02694165 0.2507325 0.2790832  1.886003
+    ## 6   hp gear   hp ~ gear Assuming homoscedasticity (Fisher)  64212.94167  81513.93333  32106.47083  2810.825287 0.44063898    0.44063898 0.39445401      0.39445401 0.8875552 0.9929814 11.422436
+    ##   df_effect df_error            p bonferroni_p significant
+    ## 1         1       30 2.151207e-03  0.008333333        TRUE
+    ## 2         2       29 1.720904e-05  0.008333333        TRUE
+    ## 3         1       30 3.662114e-04  0.008333333        TRUE
+    ## 4         2       29 2.563401e-06  0.008333333        TRUE
+    ## 5         1       30 1.798309e-01  0.008333333       FALSE
+    ## 6         2       29 2.195517e-04  0.008333333        TRUE
     ## 
     ## $welch
-    ##     DV   IV     formula                      method  ss_effect ss_error ms_effect ms_error      etasq partial.etasq    omegasq partial.omegasq  cohens.f     power statistic df_effect  df_error
-    ## 1  cyl   am    cyl ~ am Assuming heteroscedasticity  11.250079 25.85363 11.250079 1.000000 0.30320635    0.30320635 0.26900478      0.26900478 0.6596553 0.9484216 11.250079         1 25.853626
-    ## 2  cyl gear  cyl ~ gear Assuming heteroscedasticity  89.718224 21.14094 44.859112 2.134628 0.80929909    0.80929909 0.75622706      0.75622706 2.0600518 1.0000000 21.014951         2  9.903806
-    ## 3 disp   am   disp ~ am Assuming heteroscedasticity  17.620909 29.25845 17.620909 1.000000 0.37587775    0.37587775 0.34714140      0.34714140 0.7760478 0.9887519 17.620909         1 29.258453
-    ## 4 disp gear disp ~ gear Assuming heteroscedasticity 115.251778 20.05336 57.625889 2.142450 0.85179157    0.85179157 0.80733957      0.80733957 2.3973432 1.0000000 26.897193         2  9.360015
-    ## 5   hp   am     hp ~ am Assuming heteroscedasticity   1.603234 18.71541  1.603234 1.000000 0.07890458    0.07890458 0.02829608      0.02829608 0.2926839 0.3488429  1.603234         1 18.715410
-    ## 6   hp gear   hp ~ gear Assuming heteroscedasticity  78.700513 19.94351 39.350256 2.143291 0.79782339    0.79782339 0.73832634      0.73832634 1.9864971 1.0000000 18.359738         2  9.305091
-    ##              p bonferroni_p significant
-    ## 1 0.0024647126  0.008333333        TRUE
-    ## 2 0.0002731347  0.008333333        TRUE
-    ## 3 0.0002300413  0.008333333        TRUE
-    ## 4 0.0001317283  0.008333333        TRUE
-    ## 5 0.2209795813  0.008333333       FALSE
-    ## 6 0.0005886831  0.008333333        TRUE
+    ##     DV   IV     formula                                method  ss_effect ss_error ms_effect ms_error      etasq partial.etasq    omegasq partial.omegasq  cohens.f     power statistic df_effect
+    ## 1  cyl   am    cyl ~ am Not assuming homoscedasticity (Welch)  11.250079 25.85363 11.250079 1.000000 0.30320635    0.30320635 0.26900478      0.26900478 0.6596553 0.9484216 11.250079         1
+    ## 2  cyl gear  cyl ~ gear Not assuming homoscedasticity (Welch)  89.718224 21.14094 44.859112 2.134628 0.80929909    0.80929909 0.75622706      0.75622706 2.0600518 1.0000000 21.014951         2
+    ## 3 disp   am   disp ~ am Not assuming homoscedasticity (Welch)  17.620909 29.25845 17.620909 1.000000 0.37587775    0.37587775 0.34714140      0.34714140 0.7760478 0.9887519 17.620909         1
+    ## 4 disp gear disp ~ gear Not assuming homoscedasticity (Welch) 115.251778 20.05336 57.625889 2.142450 0.85179157    0.85179157 0.80733957      0.80733957 2.3973432 1.0000000 26.897193         2
+    ## 5   hp   am     hp ~ am Not assuming homoscedasticity (Welch)   1.603234 18.71541  1.603234 1.000000 0.07890458    0.07890458 0.02829608      0.02829608 0.2926839 0.3488429  1.603234         1
+    ## 6   hp gear   hp ~ gear Not assuming homoscedasticity (Welch)  78.700513 19.94351 39.350256 2.143291 0.79782339    0.79782339 0.73832634      0.73832634 1.9864971 1.0000000 18.359738         2
+    ##    df_error            p bonferroni_p significant
+    ## 1 25.853626 0.0024647126  0.008333333        TRUE
+    ## 2  9.903806 0.0002731347  0.008333333        TRUE
+    ## 3 29.258453 0.0002300413  0.008333333        TRUE
+    ## 4  9.360015 0.0001317283  0.008333333        TRUE
+    ## 5 18.715410 0.2209795813  0.008333333       FALSE
+    ## 6  9.305091 0.0005886831  0.008333333        TRUE
     ## 
     ## $kruskal_wallis
     ##     IV   DV     formula                       method     etasq epsilonsq         H df            p bonferroni_p significant
@@ -321,40 +352,40 @@ gears.](GLM_ANOVA_files/figure-html/report_one-way-12.png)
     ## [1] "Post hoc Games Howell: good for unequal sample sizes and heteroscedasticity"
     ## 
     ## $instructions$homogeneity_instruction
-    ## [1] "significant tests show heteroscedasticity and suggest the use of Welch or alternative procedures. Levene test depends on normality: Non normal distributions may result in false significant results. Sample size may affect test results"
+    ## [1] "Significant tests suggest unequal variances (heteroscedasticity): then read Welch and Games-Howell. Levene's test here uses the deviations from the group means, which gives false alarms with skewed data; Bartlett's test assumes normality and gives even more. Large samples make small differences significant"
     ## 
     ## 
     ## $fisher
-    ##     DV   IV     formula                    method    ss_effect     ss_error    ms_effect     ms_error      etasq partial.etasq    omegasq partial.omegasq  cohens.f     power statistic df_effect
-    ## 1  cyl   am    cyl ~ am Assuming homoscedasticity     27.00455     71.87045     27.00455     2.395682 0.27311813    0.27311813 0.24300096      0.24300096 0.6129758 0.9184281 11.272181         1
-    ## 2  cyl gear  cyl ~ gear Assuming homoscedasticity     52.47500     46.40000     26.23750     1.600000 0.53072061    0.53072061 0.49042050      0.49042050 1.0634504 0.9996388 16.398437         2
-    ## 3 disp   am   disp ~ am Assuming homoscedasticity 166450.11542 309734.67927 166450.11542 10324.489309 0.34954941    0.34954941 0.32090986      0.32090986 0.7330728 0.9798600 16.121874         1
-    ## 4 disp gear disp ~ gear Assuming homoscedasticity 280220.63002 195964.16467 140110.31501  6757.384989 0.58847034    0.58847034 0.55225216      0.55225216 1.1958087 0.9999773 20.734399         2
-    ## 5   hp   am     hp ~ am Assuming homoscedasticity   8619.49848 137107.37652   8619.49848  4570.245884 0.05914831    0.05914831 0.02694165      0.02694165 0.2507325 0.2790832  1.886003         1
-    ## 6   hp gear   hp ~ gear Assuming homoscedasticity  64212.94167  81513.93333  32106.47083  2810.825287 0.44063898    0.44063898 0.39445401      0.39445401 0.8875552 0.9929814 11.422436         2
-    ##   df_error            p bonferroni_p significant
-    ## 1       30 2.151207e-03  0.008333333        TRUE
-    ## 2       29 1.720904e-05  0.008333333        TRUE
-    ## 3       30 3.662114e-04  0.008333333        TRUE
-    ## 4       29 2.563401e-06  0.008333333        TRUE
-    ## 5       30 1.798309e-01  0.008333333       FALSE
-    ## 6       29 2.195517e-04  0.008333333        TRUE
+    ##     DV   IV     formula                             method    ss_effect     ss_error    ms_effect     ms_error      etasq partial.etasq    omegasq partial.omegasq  cohens.f     power statistic
+    ## 1  cyl   am    cyl ~ am Assuming homoscedasticity (Fisher)     27.00455     71.87045     27.00455     2.395682 0.27311813    0.27311813 0.24300096      0.24300096 0.6129758 0.9184281 11.272181
+    ## 2  cyl gear  cyl ~ gear Assuming homoscedasticity (Fisher)     52.47500     46.40000     26.23750     1.600000 0.53072061    0.53072061 0.49042050      0.49042050 1.0634504 0.9996388 16.398437
+    ## 3 disp   am   disp ~ am Assuming homoscedasticity (Fisher) 166450.11542 309734.67927 166450.11542 10324.489309 0.34954941    0.34954941 0.32090986      0.32090986 0.7330728 0.9798600 16.121874
+    ## 4 disp gear disp ~ gear Assuming homoscedasticity (Fisher) 280220.63002 195964.16467 140110.31501  6757.384989 0.58847034    0.58847034 0.55225216      0.55225216 1.1958087 0.9999773 20.734399
+    ## 5   hp   am     hp ~ am Assuming homoscedasticity (Fisher)   8619.49848 137107.37652   8619.49848  4570.245884 0.05914831    0.05914831 0.02694165      0.02694165 0.2507325 0.2790832  1.886003
+    ## 6   hp gear   hp ~ gear Assuming homoscedasticity (Fisher)  64212.94167  81513.93333  32106.47083  2810.825287 0.44063898    0.44063898 0.39445401      0.39445401 0.8875552 0.9929814 11.422436
+    ##   df_effect df_error            p bonferroni_p significant
+    ## 1         1       30 2.151207e-03  0.008333333        TRUE
+    ## 2         2       29 1.720904e-05  0.008333333        TRUE
+    ## 3         1       30 3.662114e-04  0.008333333        TRUE
+    ## 4         2       29 2.563401e-06  0.008333333        TRUE
+    ## 5         1       30 1.798309e-01  0.008333333       FALSE
+    ## 6         2       29 2.195517e-04  0.008333333        TRUE
     ## 
     ## $welch
-    ##     DV   IV     formula                      method  ss_effect ss_error ms_effect ms_error      etasq partial.etasq    omegasq partial.omegasq  cohens.f     power statistic df_effect  df_error
-    ## 1  cyl   am    cyl ~ am Assuming heteroscedasticity  11.250079 25.85363 11.250079 1.000000 0.30320635    0.30320635 0.26900478      0.26900478 0.6596553 0.9484216 11.250079         1 25.853626
-    ## 2  cyl gear  cyl ~ gear Assuming heteroscedasticity  89.718224 21.14094 44.859112 2.134628 0.80929909    0.80929909 0.75622706      0.75622706 2.0600518 1.0000000 21.014951         2  9.903806
-    ## 3 disp   am   disp ~ am Assuming heteroscedasticity  17.620909 29.25845 17.620909 1.000000 0.37587775    0.37587775 0.34714140      0.34714140 0.7760478 0.9887519 17.620909         1 29.258453
-    ## 4 disp gear disp ~ gear Assuming heteroscedasticity 115.251778 20.05336 57.625889 2.142450 0.85179157    0.85179157 0.80733957      0.80733957 2.3973432 1.0000000 26.897193         2  9.360015
-    ## 5   hp   am     hp ~ am Assuming heteroscedasticity   1.603234 18.71541  1.603234 1.000000 0.07890458    0.07890458 0.02829608      0.02829608 0.2926839 0.3488429  1.603234         1 18.715410
-    ## 6   hp gear   hp ~ gear Assuming heteroscedasticity  78.700513 19.94351 39.350256 2.143291 0.79782339    0.79782339 0.73832634      0.73832634 1.9864971 1.0000000 18.359738         2  9.305091
-    ##              p bonferroni_p significant
-    ## 1 0.0024647126  0.008333333        TRUE
-    ## 2 0.0002731347  0.008333333        TRUE
-    ## 3 0.0002300413  0.008333333        TRUE
-    ## 4 0.0001317283  0.008333333        TRUE
-    ## 5 0.2209795813  0.008333333       FALSE
-    ## 6 0.0005886831  0.008333333        TRUE
+    ##     DV   IV     formula                                method  ss_effect ss_error ms_effect ms_error      etasq partial.etasq    omegasq partial.omegasq  cohens.f     power statistic df_effect
+    ## 1  cyl   am    cyl ~ am Not assuming homoscedasticity (Welch)  11.250079 25.85363 11.250079 1.000000 0.30320635    0.30320635 0.26900478      0.26900478 0.6596553 0.9484216 11.250079         1
+    ## 2  cyl gear  cyl ~ gear Not assuming homoscedasticity (Welch)  89.718224 21.14094 44.859112 2.134628 0.80929909    0.80929909 0.75622706      0.75622706 2.0600518 1.0000000 21.014951         2
+    ## 3 disp   am   disp ~ am Not assuming homoscedasticity (Welch)  17.620909 29.25845 17.620909 1.000000 0.37587775    0.37587775 0.34714140      0.34714140 0.7760478 0.9887519 17.620909         1
+    ## 4 disp gear disp ~ gear Not assuming homoscedasticity (Welch) 115.251778 20.05336 57.625889 2.142450 0.85179157    0.85179157 0.80733957      0.80733957 2.3973432 1.0000000 26.897193         2
+    ## 5   hp   am     hp ~ am Not assuming homoscedasticity (Welch)   1.603234 18.71541  1.603234 1.000000 0.07890458    0.07890458 0.02829608      0.02829608 0.2926839 0.3488429  1.603234         1
+    ## 6   hp gear   hp ~ gear Not assuming homoscedasticity (Welch)  78.700513 19.94351 39.350256 2.143291 0.79782339    0.79782339 0.73832634      0.73832634 1.9864971 1.0000000 18.359738         2
+    ##    df_error            p bonferroni_p significant
+    ## 1 25.853626 0.0024647126  0.008333333        TRUE
+    ## 2  9.903806 0.0002731347  0.008333333        TRUE
+    ## 3 29.258453 0.0002300413  0.008333333        TRUE
+    ## 4  9.360015 0.0001317283  0.008333333        TRUE
+    ## 5 18.715410 0.2209795813  0.008333333       FALSE
+    ## 6  9.305091 0.0005886831  0.008333333        TRUE
     ## 
     ## $kruskal_wallis
     ##     IV   DV     formula                       method     etasq epsilonsq         H df            p bonferroni_p significant
@@ -438,7 +469,28 @@ detect.
 - **r4**: The within-subjects design of r1, adjusted for the
   within-subjects covariates DV3 and DV4
 
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`` ``df``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``id``=`[`rep`](https://rdrr.io/r/base/rep.html)`(`[`seq`](https://rdrr.io/r/base/seq.html)`(``1``,``80``)``,each``=``81``,``1``)``,`` `` IV1``=`[`rep`](https://rdrr.io/r/base/rep.html)`(``LETTERS``[``1``:``3``]``,each``=``1``,``2160``)``,`` `` IV2``=`[`rep`](https://rdrr.io/r/base/rep.html)`(``LETTERS``[``4``:``6``]``,each``=``3``,``720``)``,`` `` IV3``=`[`rep`](https://rdrr.io/r/base/rep.html)`(``LETTERS``[``7``:``9``]``,each``=``9``,``240``)``,`` `` IV4``=`[`rep`](https://rdrr.io/r/base/rep.html)`(``LETTERS``[``10``:``12``]``,each``=``27``,``80``)``,`` `` stringsAsFactors``=``FALSE``)`` ``ctdf``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``.01``,ncol``=``4``,nrow``=``4``)``)`` ``correlation_matrix``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``ctdf``)`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``correlation_matrix``)``<-``1`` ``ctdf``<-`[`generate_correlation_matrix`](https://sedzinfo.github.io/rwf/reference/generate_correlation_matrix.md)`(``correlation_matrix``,nrows``=`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``df``)``)``+``10`` `[`names`](https://rdrr.io/r/base/names.html)`(``ctdf``)``<-`[`paste0`](https://rdrr.io/r/base/paste.html)`(``"DV"``,``1``:``4``)`` ``df``<-`[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``df``,``ctdf``)`` ``df``$``DV2``<-``df``$``DV2``+``10`` ``df``$``DV3``<-``df``$``DV3``+``20`` ``df``$``DV4``<-``df``$``DV4``+``30`` ``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"A"``,``]``$``DV1``<-``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"A"``,``]``$``DV1``+``1`` ``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"B"``,``]``$``DV1``<-``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"B"``,``]``$``DV1``+``2`` ``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"C"``,``]``$``DV1``<-``df``[``df``$``IV1`[`%in%`](https://rdrr.io/r/base/match.html)`"C"``,``]``$``DV1``+``3`` `[`cdf`](https://sedzinfo.github.io/rwf/reference/cdf.md)`(``df``)`
+``` r
+set.seed(12345)
+df<-data.frame(id=rep(seq(1,80),each=81,1),
+               IV1=rep(LETTERS[1:3],each=1,2160),
+               IV2=rep(LETTERS[4:6],each=3,720),
+               IV3=rep(LETTERS[7:9],each=9,240),
+               IV4=rep(LETTERS[10:12],each=27,80),
+               stringsAsFactors=FALSE)
+ctdf<-data.frame(matrix(.01,ncol=4,nrow=4))
+correlation_matrix<-as.matrix(ctdf)
+diag(correlation_matrix)<-1
+ctdf<-generate_correlation_matrix(correlation_matrix,nrows=nrow(df))+10
+names(ctdf)<-paste0("DV",1:4)
+df<-data.frame(df,ctdf)
+df$DV2<-df$DV2+10
+df$DV3<-df$DV3+20
+df$DV4<-df$DV4+30
+df[df$IV1%in%"A",]$DV1<-df[df$IV1%in%"A",]$DV1+1
+df[df$IV1%in%"B",]$DV1<-df[df$IV1%in%"B",]$DV1+2
+df[df$IV1%in%"C",]$DV1<-df[df$IV1%in%"C",]$DV1+3
+cdf(df)
+```
 
     ## $summary
     ##   COLUMNS ROWS TOTAL EMPTY null NAN na INF   FIN FACTOR
@@ -456,11 +508,50 @@ detect.
     ## 8   DV3     0    0  0   6480   0   0 6480  6480 30.01  30.00  0.98 26.1265203294059 33.1419727424988   numeric    double   numeric  FALSE
     ## 9   DV4     0    0  0   6480   0   0 6480  6480 40.00  39.99  1.01  36.482400155701 43.7443144516511   numeric    double   numeric  FALSE
 
-`r1``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` within``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_full``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` between``=``NULL``,`` `` within_covariates``=``NULL``,`` `` between_covariates``=``NULL``,`` `` post_hoc_test``=``TRUE``)`` ``r2``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` within``=``NULL``,`` `` within_full``=``NULL``,`` `` between``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_covariates``=``NULL``,`` `` between_covariates``=``NULL``,`` `` post_hoc_test``=``TRUE``)`` ``r3``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` ``# within=c("IV3","IV4"),`` `` ``# within_full=c("IV3","IV4"),`` `` between``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_covariates``=``NULL``,`` `` between_covariates``=``NULL``,`` `` post_hoc_test``=``FALSE``)`` ``r4``<-`[`report_factorial_anova`](https://sedzinfo.github.io/rwf/reference/report_factorial_anova.md)`(``df``=``df``,`` `` wid``=``"id"``,`` `` dv``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV1"``,``"DV2"``)``,`` `` within``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` within_full``=`[`c`](https://rdrr.io/r/base/c.html)`(``"IV1"``,``"IV2"``)``,`` `` between``=``NULL``,`` `` within_covariates``=`[`c`](https://rdrr.io/r/base/c.html)`(``"DV3"``,``"DV4"``)``,`` `` between_covariates``=``NULL``,`` `` post_hoc_test``=``TRUE``)`
+``` r
+r1<-report_factorial_anova(df=df,
+                           wid="id",
+                           dv=c("DV1","DV2"),
+                           within=c("IV1","IV2"),
+                           within_full=c("IV1","IV2"),
+                           between=NULL,
+                           within_covariates=NULL,
+                           between_covariates=NULL,
+                           post_hoc_test=TRUE)
+r2<-report_factorial_anova(df=df,
+                           wid="id",
+                           dv=c("DV1","DV2"),
+                           within=NULL,
+                           within_full=NULL,
+                           between=c("IV1","IV2"),
+                           within_covariates=NULL,
+                           between_covariates=NULL,
+                           post_hoc_test=TRUE)
+r3<-report_factorial_anova(df=df,
+                           wid="id",
+                           dv=c("DV1","DV2"),
+                           # within=c("IV3","IV4"),
+                           # within_full=c("IV3","IV4"),
+                           between=c("IV1","IV2"),
+                           within_covariates=NULL,
+                           between_covariates=NULL,
+                           post_hoc_test=FALSE)
+r4<-report_factorial_anova(df=df,
+                           wid="id",
+                           dv=c("DV1","DV2"),
+                           within=c("IV1","IV2"),
+                           within_full=c("IV1","IV2"),
+                           between=NULL,
+                           within_covariates=c("DV3","DV4"),
+                           between_covariates=NULL,
+                           post_hoc_test=TRUE)
+```
 
 ### Within-subjects with post hocs
 
-`r1`
+``` r
+r1
+```
 
     ## $omnibus
     ##    dv      Effect DFn DFd          SSn       SSd            F             p      W[M]       p[M]       GGe         p[GG]       HFe         p[HF]
@@ -733,7 +824,9 @@ detect.
 
 ### Between-subjects with post hocs
 
-`r2`
+``` r
+r2
+```
 
     ## $omnibus
     ##    dv      Effect DFn DFd            F         p DFn[L] DFd[L]    SSn[L]   SSd[L]      F[L]      p[L]
@@ -916,7 +1009,9 @@ detect.
 
 ### Between-subjects without post hocs
 
-`r3`
+``` r
+r3
+```
 
     ## $omnibus
     ##    dv      Effect DFn DFd            F         p DFn[L] DFd[L]    SSn[L]   SSd[L]      F[L]      p[L]
@@ -1099,143 +1194,145 @@ detect.
 
 ### Within-subjects with covariates
 
-`r4`
+``` r
+r4
+```
 
     ## $omnibus
-    ##    dv      Effect DFn DFd          SSn       SSd            F             p      W[M]       p[M]       GGe         p[GG]       HFe         p[HF]
-    ## 1 DV1         IV1   2 158 5.006671e+02 17.930125 2.205935e+03 3.643342e-116 0.9782102 0.42350247 0.9786749 9.499976e-114 1.0032624 3.643342e-116
-    ## 2 DV1         IV2   2 158 4.504472e-01 17.900158 1.987989e+00  1.403820e-01 0.9706304 0.31268097 0.9714684  1.418139e-01 0.9955929  1.406031e-01
-    ## 3 DV1     IV1:IV2   4 316 2.462502e-01 32.449806 5.995034e-01  6.632592e-01 0.8975588 0.49773872 0.9505826  6.548731e-01 1.0046403  6.632592e-01
-    ## 4 DV1 (Intercept)   1  79 1.033068e+05  8.172377 9.986373e+05 8.512832e-164        NA         NA        NA            NA        NA            NA
-    ## 5 DV2         IV1   2 158 3.109476e-01 17.270983 1.422320e+00  2.442245e-01 0.9774644 0.41108985 0.9779610  2.443691e-01 1.0025025  2.442245e-01
-    ## 6 DV2         IV2   2 158 3.547385e-01 17.657932 1.587068e+00  2.077672e-01 0.9975940 0.91033076 0.9975998  2.078264e-01 1.0234165  2.077672e-01
-    ## 7 DV2     IV1:IV2   4 316 3.513928e-01 34.051055 8.152474e-01  5.161703e-01 0.8244874 0.09264403 0.9243789  5.080674e-01 0.9754035  5.136027e-01
-    ## 8 DV2 (Intercept)   1  79 2.884130e+05 10.463958 2.177439e+06 3.618624e-177        NA         NA        NA            NA        NA            NA
+    ##    dv      Effect DFn DFd          SSn       SSd            F             p      W[M]      p[M]       GGe        p[GG]       HFe        p[HF]
+    ## 1 DV1         IV1   2 158 2.967359e+02 51.994548 4.508575e+02  5.057923e-66 0.9760229 0.3880964 0.9765843 1.528332e-64 1.0010372 5.057923e-66
+    ## 2 DV1         IV2   2 158 1.220871e-01 32.927608 2.929118e-01  7.464922e-01 0.9705123 0.3112011 0.9713569 7.401368e-01 0.9954744 7.455025e-01
+    ## 3 DV1     IV1:IV2   4 316 1.340495e-01 76.447415 1.385254e-01  9.678921e-01 0.9255343 0.7409047 0.9624972 9.645320e-01 1.0179609 9.678921e-01
+    ## 4 DV1 (Intercept)   1  79 1.033068e+05  8.172377 9.986373e+05 8.512832e-164        NA        NA        NA           NA        NA           NA
+    ## 5 DV2         IV1   2 158 3.637383e-01 14.559097 1.973702e+00  1.423523e-01 0.9984852 0.9425907 0.9984875 1.424273e-01 1.0243623 1.423523e-01
+    ## 6 DV2         IV2   2 158 5.024354e-01 14.002782 2.834608e+00  6.173293e-02 0.9921089 0.7342007 0.9921707 6.218041e-02 1.0176327 6.173293e-02
+    ## 7 DV2     IV1:IV2   4 316 6.144287e-01 26.034286 1.864459e+00  1.164553e-01 0.8436821 0.1556243 0.9308177 1.216442e-01 0.9825801 1.177405e-01
+    ## 8 DV2 (Intercept)   1  79 2.884130e+05 10.463958 2.177439e+06 3.618624e-177        NA        NA        NA           NA        NA           NA
     ## 
     ## $omnibus_effect_size
     ##     dv etasq partial.etasq omegasq partial.omegasq epsilonsq cohens.f      group      term   sumsq  df  meansq statistic p.value power
-    ## 1  DV1 0.014         0.201   0.000           0.001     0.000    0.502         id Residuals   8.172  79   0.103        NA      NA 0.999
-    ## 2  DV1 0.866         0.939   0.866           0.871     0.866    3.928     id:IV1       IV1 500.667   2 250.334  2205.935   0.000 1.000
-    ## 3  DV1 0.031         0.356   0.003           0.023     0.003    0.743     id:IV1 Residuals  17.930 158   0.113        NA      NA 1.000
-    ## 4  DV1 0.001         0.014   0.000           0.003     0.000    0.118     id:IV2       IV2   0.450   2   0.225     1.988   0.140 0.450
-    ## 5  DV1 0.031         0.356   0.003           0.022     0.003    0.743     id:IV2 Residuals  17.900 158   0.113        NA      NA 1.000
-    ## 6  DV1 0.000         0.008   0.000          -0.002     0.000    0.087 id:IV1:IV2   IV1:IV2   0.246   4   0.062     0.600   0.663 0.200
-    ## 7  DV1    NA            NA      NA              NA        NA       NA id:IV1:IV2 Residuals  32.450 316   0.103        NA      NA    NA
-    ## 8  DV2 0.130         0.235   0.024           0.025     0.024    0.554         id Residuals  10.464  79   0.132        NA      NA 1.000
-    ## 9  DV2 0.004         0.009   0.001           0.001     0.001    0.096     id:IV1       IV1   0.311   2   0.155     1.422   0.244 0.311
-    ## 10 DV2 0.215         0.337   0.003           0.003     0.003    0.712     id:IV1 Residuals  17.271 158   0.109        NA      NA 1.000
-    ## 11 DV2 0.004         0.010   0.002           0.002     0.002    0.102     id:IV2       IV2   0.355   2   0.177     1.587   0.208 0.349
-    ## 12 DV2 0.219         0.341   0.008           0.008     0.008    0.720     id:IV2 Residuals  17.658 158   0.112        NA      NA 1.000
-    ## 13 DV2 0.004         0.010  -0.001          -0.001    -0.001    0.102 id:IV1:IV2   IV1:IV2   0.351   4   0.088     0.815   0.516 0.264
-    ## 14 DV2    NA            NA      NA              NA        NA       NA id:IV1:IV2 Residuals  34.051 316   0.108        NA      NA    NA
+    ## 1  DV1 0.018         0.097  -0.023          -0.067    -0.023    0.327         id Residuals   8.172  79   0.103        NA      NA 0.800
+    ## 2  DV1 0.636         0.795   0.635           0.630     0.635    1.970     id:IV1       IV1 296.736   2 148.368   450.858   0.000 1.000
+    ## 3  DV1 0.111         0.405   0.030           0.073     0.030    0.825     id:IV1 Residuals  51.995 158   0.329        NA      NA 1.000
+    ## 4  DV1 0.000         0.002  -0.001          -0.002    -0.001    0.040     id:IV2       IV2   0.122   2   0.061     0.293   0.746 0.090
+    ## 5  DV1 0.071         0.301  -0.011          -0.031    -0.011    0.656     id:IV2 Residuals  32.928 158   0.208        NA      NA 1.000
+    ## 6  DV1 0.000         0.002  -0.002          -0.005    -0.002    0.042 id:IV1:IV2   IV1:IV2   0.134   4   0.034     0.139   0.968 0.079
+    ## 7  DV1    NA            NA      NA              NA        NA       NA id:IV1:IV2 Residuals  76.447 316   0.242        NA      NA    NA
+    ## 8  DV2 0.157         0.287   0.059           0.063     0.059    0.634         id Residuals  10.464  79   0.132        NA      NA 1.000
+    ## 9  DV2 0.005         0.014   0.003           0.003     0.003    0.118     id:IV1       IV1   0.364   2   0.182     1.974   0.142 0.453
+    ## 10 DV2 0.219         0.359   0.023           0.025     0.023    0.748     id:IV1 Residuals  14.559 158   0.092        NA      NA 1.000
+    ## 11 DV2 0.008         0.019   0.005           0.006     0.005    0.139     id:IV2       IV2   0.502   2   0.251     2.835   0.062 0.591
+    ## 12 DV2 0.210         0.350   0.015           0.016     0.015    0.733     id:IV2 Residuals  14.003 158   0.089        NA      NA 1.000
+    ## 13 DV2 0.009         0.023   0.004           0.005     0.004    0.154 id:IV1:IV2   IV1:IV2   0.614   4   0.154     1.864   0.116 0.571
+    ## 14 DV2    NA            NA      NA              NA        NA       NA id:IV1:IV2 Residuals  26.034 316   0.082        NA      NA    NA
     ## 
     ## $post_hoc
-    ##     dv  contrast      estimate         SE       df      t.ratio      p.value
-    ## 1  DV1     A - B  1.0369057041 0.03075194 158.0000  33.71838554 1.465494e-14
-    ## 2  DV1     A - C  2.0425227385 0.03075194 158.0000  66.41931749 1.465494e-14
-    ## 3  DV1     B - C  1.0056170344 0.03075194 158.0000  32.70093195 1.465494e-14
-    ## 4  DV1     D - E -0.0504865094 0.03072623 158.0000  -1.64310789 2.307019e-01
-    ## 5  DV1     D - F -0.0553036770 0.03072623 158.0000  -1.79988494 1.729367e-01
-    ## 6  DV1     E - F -0.0048171676 0.03072623 158.0000  -0.15677705 9.865421e-01
-    ## 7  DV1 A D - B D  1.0083363900 0.05154774 472.9164  19.56121477 3.020106e-11
-    ## 8  DV1 A D - C D  2.0455057318 0.05154774 472.9164  39.68177420 3.020106e-11
-    ## 9  DV1 A D - A E -0.0727904308 0.05153241 472.9528  -1.41251762 8.928075e-01
-    ## 10 DV1 A D - B E  1.0144401291 0.05239777 553.4885  19.36036702 4.328203e-10
-    ## 11 DV1 A D - C E  1.9607328952 0.05239777 553.4885  37.42015658 4.328203e-10
-    ## 12 DV1 A D - A F -0.0585860764 0.05153241 472.9528  -1.13687835 9.683248e-01
-    ## 13 DV1 A D - B F  0.9565640860 0.05239777 553.4885  18.25581545 4.328203e-10
-    ## 14 DV1 A D - C F  1.9899530812 0.05239777 553.4885  37.97781741 4.328203e-10
-    ## 15 DV1 B D - C D  1.0371693419 0.05154774 472.9164  20.12055942 3.020106e-11
-    ## 16 DV1 B D - A E -1.0811268208 0.05239777 553.4885 -20.63306788 4.328203e-10
-    ## 17 DV1 B D - B E  0.0061037391 0.05153241 472.9528   0.11844468 1.000000e+00
-    ## 18 DV1 B D - C E  0.9523965053 0.05239777 553.4885  18.17627809 4.328203e-10
-    ## 19 DV1 B D - A F -1.0669224664 0.05239777 553.4885 -20.36198089 4.328203e-10
-    ## 20 DV1 B D - B F -0.0517723040 0.05153241 472.9528  -1.00465529 9.853769e-01
-    ## 21 DV1 B D - C F  0.9816166912 0.05239777 553.4885  18.73393892 4.328203e-10
-    ## 22 DV1 C D - A E -2.1182961626 0.05239777 553.4885 -40.42721693 4.328203e-10
-    ## 23 DV1 C D - B E -1.0310656027 0.05239777 553.4885 -19.67766053 4.328203e-10
-    ## 24 DV1 C D - C E -0.0847728366 0.05153241 472.9528  -1.64503938 7.792801e-01
-    ## 25 DV1 C D - A F -2.1040918082 0.05239777 553.4885 -40.15612994 4.328203e-10
-    ## 26 DV1 C D - B F -1.0889416459 0.05239777 553.4885 -20.78221210 4.328203e-10
-    ## 27 DV1 C D - C F -0.0555526506 0.05153241 472.9528  -1.07801392 9.771442e-01
-    ## 28 DV1 A E - B E  1.0872305599 0.05154774 472.9164  21.09172167 3.020106e-11
-    ## 29 DV1 A E - C E  2.0335233260 0.05154774 472.9164  39.44932160 3.020106e-11
-    ## 30 DV1 A E - A F  0.0142043544 0.05153241 472.9528   0.27563926 9.999990e-01
-    ## 31 DV1 A E - B F  1.0293545167 0.05239777 553.4885  19.64500483 4.328203e-10
-    ## 32 DV1 A E - C F  2.0627435120 0.05239777 553.4885  39.36700679 4.328203e-10
-    ## 33 DV1 B E - C E  0.9462927661 0.05154774 472.9164  18.35759992 3.020106e-11
-    ## 34 DV1 B E - A F -1.0730262055 0.05239777 553.4885 -20.47846941 4.328203e-10
-    ## 35 DV1 B E - B F -0.0578760432 0.05153241 472.9528  -1.12309997 9.705838e-01
-    ## 36 DV1 B E - C F  0.9755129521 0.05239777 553.4885  18.61745039 4.328203e-10
-    ## 37 DV1 C E - A F -2.0193189716 0.05239777 553.4885 -38.53825898 4.328203e-10
-    ## 38 DV1 C E - B F -1.0041688093 0.05239777 553.4885 -19.16434113 4.328203e-10
-    ## 39 DV1 C E - C F  0.0292201860 0.05153241 472.9528   0.56702546 9.997406e-01
-    ## 40 DV1 A F - B F  1.0151501623 0.05154774 472.9164  19.69339850 3.020106e-11
-    ## 41 DV1 A F - C F  2.0485391576 0.05154774 472.9164  39.74062112 3.020106e-11
-    ## 42 DV1 B F - C F  1.0333889953 0.05154774 472.9164  20.04722261 3.020106e-11
-    ## 43 DV2     A - B -0.0479519981 0.03018140 158.0000  -1.58879309 2.534586e-01
-    ## 44 DV2     A - C -0.0091815180 0.03018140 158.0000  -0.30421115 9.502826e-01
-    ## 45 DV2     B - C  0.0387704800 0.03018140 158.0000   1.28458195 4.059592e-01
-    ## 46 DV2     D - E -0.0188734694 0.03051763 158.0000  -0.61844486 8.102461e-01
-    ## 47 DV2     D - F  0.0347216147 0.03051763 158.0000   1.13775605 4.923455e-01
-    ## 48 DV2     E - F  0.0535950840 0.03051763 158.0000   1.75620091 1.878610e-01
-    ## 49 DV2 A D - B D -0.0011955595 0.05202748 473.9783  -0.02297938 1.000000e+00
-    ## 50 DV2 A D - C D  0.0240057438 0.05202748 473.9783   0.46140509 9.999455e-01
-    ## 51 DV2 A D - A E  0.0474360729 0.05222324 473.8582   0.90833255 9.924667e-01
-    ## 52 DV2 A D - B E -0.0514053968 0.05234705 564.8614  -0.98201141 9.874125e-01
-    ## 53 DV2 A D - C E -0.0298408999 0.05234705 564.8614  -0.57005891 9.997310e-01
-    ## 54 DV2 A D - A F  0.0483557728 0.05222324 473.8582   0.92594348 9.914345e-01
-    ## 55 DV2 A D - B F  0.0045368077 0.05234705 564.8614   0.08666788 1.000000e+00
-    ## 56 DV2 A D - C F  0.0740824478 0.05234705 564.8614   1.41521735 8.918559e-01
-    ## 57 DV2 B D - C D  0.0252013032 0.05202748 473.9783   0.48438448 9.999211e-01
-    ## 58 DV2 B D - A E  0.0486316323 0.05234705 564.8614   0.92902343 9.912641e-01
-    ## 59 DV2 B D - B E -0.0502098373 0.05222324 473.8582  -0.96144615 9.890141e-01
-    ## 60 DV2 B D - C E -0.0286453404 0.05234705 564.8614  -0.54721981 9.998020e-01
-    ## 61 DV2 B D - A F  0.0495513322 0.05234705 564.8614   0.94659271 9.901081e-01
-    ## 62 DV2 B D - B F  0.0057323672 0.05222324 473.8582   0.10976659 1.000000e+00
-    ## 63 DV2 B D - C F  0.0752780072 0.05234705 564.8614   1.43805645 8.826715e-01
-    ## 64 DV2 C D - A E  0.0234303291 0.05234705 564.8614   0.44759601 9.999570e-01
-    ## 65 DV2 C D - B E -0.0754111406 0.05234705 564.8614  -1.44059973 8.816204e-01
-    ## 66 DV2 C D - C E -0.0538466437 0.05222324 473.8582  -1.03108576 9.827313e-01
-    ## 67 DV2 C D - A F  0.0243500290 0.05234705 564.8614   0.46516529 9.999423e-01
-    ## 68 DV2 C D - B F -0.0194689360 0.05234705 564.8614  -0.37192043 9.999897e-01
-    ## 69 DV2 C D - C F  0.0500767040 0.05222324 473.8582   0.95889684 9.892040e-01
-    ## 70 DV2 A E - B E -0.0988414697 0.05202748 473.9783  -1.89979357 6.142402e-01
-    ## 71 DV2 A E - C E -0.0772769728 0.05202748 473.9783  -1.48531074 8.621149e-01
-    ## 72 DV2 A E - A F  0.0009196999 0.05222324 473.8582   0.01761093 1.000000e+00
-    ## 73 DV2 A E - B F -0.0428992651 0.05234705 564.8614  -0.81951644 9.962788e-01
-    ## 74 DV2 A E - C F  0.0266463749 0.05234705 564.8614   0.50903302 9.998853e-01
-    ## 75 DV2 B E - C E  0.0215644969 0.05202748 473.9783   0.41448284 9.999761e-01
-    ## 76 DV2 B E - A F  0.0997611696 0.05234705 564.8614   1.90576502 6.100317e-01
-    ## 77 DV2 B E - B F  0.0559422046 0.05222324 473.8582   1.07121274 9.780294e-01
-    ## 78 DV2 B E - C F  0.1254878446 0.05234705 564.8614   2.39722876 2.874034e-01
-    ## 79 DV2 C E - A F  0.0781966727 0.05234705 564.8614   1.49381251 8.583339e-01
-    ## 80 DV2 C E - B F  0.0343777077 0.05234705 564.8614   0.65672679 9.992339e-01
-    ## 81 DV2 C E - C F  0.1039233477 0.05222324 473.8582   1.98998260 5.511505e-01
-    ## 82 DV2 A F - B F -0.0438189650 0.05202748 473.9783  -0.84222734 9.954928e-01
-    ## 83 DV2 A F - C F  0.0257266750 0.05202748 473.9783   0.49448245 9.999077e-01
-    ## 84 DV2 B F - C F  0.0695456400 0.05202748 473.9783   1.33670979 9.198388e-01
+    ##     dv  contrast      estimate         SE       df       t.ratio      p.value
+    ## 1  DV1     A - B -0.8027747423 0.05236725 158.0000 -15.329710782 1.465494e-14
+    ## 2  DV1     A - C -1.5723970223 0.05236725 158.0000 -30.026345269 1.465494e-14
+    ## 3  DV1     B - C -0.7696222800 0.05236725 158.0000 -14.696634487 1.465494e-14
+    ## 4  DV1     D - E  0.0318604796 0.04167359 158.0000   0.764524457 7.252796e-01
+    ## 5  DV1     D - F  0.0172444149 0.04167359 158.0000   0.413797190 9.099986e-01
+    ## 6  DV1     E - F -0.0146160647 0.04167359 158.0000  -0.350727266 9.344736e-01
+    ## 7  DV1 A D - B D -0.7661149523 0.08230653 463.3477  -9.308069941 7.581713e-12
+    ## 8  DV1 A D - C D -1.5657766104 0.08230653 463.3477 -19.023722430 7.498113e-12
+    ## 9  DV1 A D - A E  0.0410791553 0.07595212 471.7877   0.540855927 9.998180e-01
+    ## 10 DV1 A D - B E -0.7655066163 0.08059178 530.3134  -9.498569402 3.029837e-10
+    ## 11 DV1 A D - C E -1.5118826630 0.08059178 530.3134 -18.759762616 3.029026e-10
+    ## 12 DV1 A D - A F  0.0513059410 0.07595212 471.7877   0.675503721 9.990561e-01
+    ## 13 DV1 A D - B F -0.7843175620 0.08059178 530.3134  -9.731979629 3.029846e-10
+    ## 14 DV1 A D - C F -1.5471466970 0.08059178 530.3134 -19.197326273 3.029026e-10
+    ## 15 DV1 B D - C D -0.7996616581 0.08230653 463.3477  -9.715652489 7.580048e-12
+    ## 16 DV1 B D - A E  0.8071941077 0.08059178 530.3134  10.015836689 3.029896e-10
+    ## 17 DV1 B D - B E  0.0006083361 0.07595212 471.7877   0.008009468 1.000000e+00
+    ## 18 DV1 B D - C E -0.7457677107 0.08059178 530.3134  -9.253644851 3.029913e-10
+    ## 19 DV1 B D - A F  0.8174208933 0.08059178 530.3134  10.142732827 3.029871e-10
+    ## 20 DV1 B D - B F -0.0182026097 0.07595212 471.7877  -0.239659001 9.999997e-01
+    ## 21 DV1 B D - C F -0.7810317447 0.08059178 530.3134  -9.691208508 3.029880e-10
+    ## 22 DV1 C D - A E  1.6068557658 0.08059178 530.3134  19.938209136 3.029026e-10
+    ## 23 DV1 C D - B E  0.8002699942 0.08059178 530.3134   9.929920811 3.029851e-10
+    ## 24 DV1 C D - C E  0.0538939474 0.07595212 471.7877   0.709577903 9.986526e-01
+    ## 25 DV1 C D - A F  1.6170825515 0.08059178 530.3134  20.065105275 3.029026e-10
+    ## 26 DV1 C D - B F  0.7814590485 0.08059178 530.3134   9.696510584 3.029871e-10
+    ## 27 DV1 C D - C F  0.0186299134 0.07595212 471.7877   0.245284963 9.999996e-01
+    ## 28 DV1 A E - B E -0.8065857716 0.08230653 463.3477  -9.799778418 7.581824e-12
+    ## 29 DV1 A E - C E -1.5529618184 0.08230653 463.3477 -18.868026499 7.498113e-12
+    ## 30 DV1 A E - A F  0.0102267857 0.07595212 471.7877   0.134647794 1.000000e+00
+    ## 31 DV1 A E - B F -0.8253967173 0.08059178 530.3134 -10.241698553 3.029906e-10
+    ## 32 DV1 A E - C F -1.5882258524 0.08059178 530.3134 -19.707045196 3.029026e-10
+    ## 33 DV1 B E - C E -0.7463760468 0.08230653 463.3477  -9.068248080 7.581935e-12
+    ## 34 DV1 B E - A F  0.8168125573 0.08059178 530.3134  10.135184463 3.029884e-10
+    ## 35 DV1 B E - B F -0.0188109457 0.07595212 471.7877  -0.247668469 9.999996e-01
+    ## 36 DV1 B E - C F -0.7816400808 0.08059178 530.3134  -9.698756871 3.029869e-10
+    ## 37 DV1 C E - A F  1.5631886040 0.08059178 530.3134  19.396377678 3.029026e-10
+    ## 38 DV1 C E - B F  0.7275651010 0.08059178 530.3134   9.027782987 3.029840e-10
+    ## 39 DV1 C E - C F -0.0352640340 0.07595212 471.7877  -0.464292940 9.999429e-01
+    ## 40 DV1 A F - B F -0.8356235030 0.08230653 463.3477 -10.152578261 7.581158e-12
+    ## 41 DV1 A F - C F -1.5984526380 0.08230653 463.3477 -19.420726495 7.498113e-12
+    ## 42 DV1 B F - C F -0.7628291350 0.08230653 463.3477  -9.268148234 7.585044e-12
+    ## 43 DV2     A - B  0.0548366590 0.02771074 158.0000   1.978895800 1.207846e-01
+    ## 44 DV2     A - C  0.0316692227 0.02771074 158.0000   1.142850294 4.892467e-01
+    ## 45 DV2     B - C -0.0231674363 0.02771074 158.0000  -0.836045506 6.812262e-01
+    ## 46 DV2     D - E  0.0261463471 0.02717615 158.0000   0.962106214 6.018729e-01
+    ## 47 DV2     D - F -0.0381859469 0.02717615 158.0000  -1.405126942 3.407047e-01
+    ## 48 DV2     E - F -0.0643322940 0.02717615 158.0000  -2.367233156 4.984965e-02
+    ## 49 DV2 A D - B D -0.0085060223 0.04627095 472.6361  -0.183830709 1.000000e+00
+    ## 50 DV2 A D - C D -0.0345753709 0.04627095 472.6361  -0.747237040 9.980496e-01
+    ## 51 DV2 A D - A E -0.0684037478 0.04595280 473.4262  -1.488565439 8.606342e-01
+    ## 52 DV2 A D - B E  0.0484255967 0.04682933 554.3230   1.034086835 9.824421e-01
+    ## 53 DV2 A D - C E  0.0553357992 0.04682933 554.3230   1.181648247 9.601594e-01
+    ## 54 DV2 A D - A F -0.0732231270 0.04595280 473.4262  -1.593442166 8.082207e-01
+    ## 55 DV2 A D - B F -0.0170364721 0.04682933 554.3230  -0.363799163 9.999913e-01
+    ## 56 DV2 A D - C F -0.0673796348 0.04682933 554.3230  -1.438833966 8.823405e-01
+    ## 57 DV2 B D - C D -0.0260693486 0.04627095 472.6361  -0.563406330 9.997528e-01
+    ## 58 DV2 B D - A E -0.0598977255 0.04682933 554.3230  -1.279064247 9.371544e-01
+    ## 59 DV2 B D - B E  0.0569316190 0.04595280 473.4262   1.238915164 9.474620e-01
+    ## 60 DV2 B D - C E  0.0638418215 0.04682933 554.3230   1.363287016 9.110215e-01
+    ## 61 DV2 B D - A F -0.0647171046 0.04682933 554.3230  -1.381977930 9.043924e-01
+    ## 62 DV2 B D - B F -0.0085304498 0.04595280 473.4262  -0.185635043 1.000000e+00
+    ## 63 DV2 B D - C F -0.0588736125 0.04682933 554.3230  -1.257195198 9.429678e-01
+    ## 64 DV2 C D - A E -0.0338283769 0.04682933 554.3230  -0.722375801 9.984724e-01
+    ## 65 DV2 C D - B E  0.0830009676 0.04682933 554.3230   1.772414049 7.004779e-01
+    ## 66 DV2 C D - C E  0.0899111701 0.04595280 473.4262   1.956598354 5.745727e-01
+    ## 67 DV2 C D - A F -0.0386477560 0.04682933 554.3230  -0.825289484 9.960921e-01
+    ## 68 DV2 C D - B F  0.0175388988 0.04682933 554.3230   0.374528051 9.999891e-01
+    ## 69 DV2 C D - C F -0.0328042639 0.04595280 473.4262  -0.713868685 9.985930e-01
+    ## 70 DV2 A E - B E  0.1168293445 0.04627095 472.6361   2.524895936 2.226703e-01
+    ## 71 DV2 A E - C E  0.1237395470 0.04627095 472.6361   2.674238058 1.599260e-01
+    ## 72 DV2 A E - A F -0.0048193791 0.04595280 473.4262  -0.104876727 1.000000e+00
+    ## 73 DV2 A E - B F  0.0513672757 0.04682933 554.3230   1.096903853 9.745899e-01
+    ## 74 DV2 A E - C F  0.0010241130 0.04682933 554.3230   0.021869050 1.000000e+00
+    ## 75 DV2 B E - C E  0.0069102025 0.04627095 472.6361   0.149342122 1.000000e+00
+    ## 76 DV2 B E - A F -0.1216487236 0.04682933 554.3230  -2.597703533 1.898338e-01
+    ## 77 DV2 B E - B F -0.0654620688 0.04595280 473.4262  -1.424550208 8.880545e-01
+    ## 78 DV2 B E - C F -0.1158052315 0.04682933 554.3230  -2.472920801 2.475251e-01
+    ## 79 DV2 C E - A F -0.1285589261 0.04682933 554.3230  -2.745264946 1.346682e-01
+    ## 80 DV2 C E - B F -0.0723722713 0.04682933 554.3230  -1.545447410 8.334126e-01
+    ## 81 DV2 C E - C F -0.1227154340 0.04595280 473.4262  -2.670467039 1.613277e-01
+    ## 82 DV2 A F - B F  0.0561866548 0.04627095 472.6361   1.214296435 9.531982e-01
+    ## 83 DV2 A F - C F  0.0058434921 0.04627095 472.6361   0.126288559 1.000000e+00
+    ## 84 DV2 B F - C F -0.0503431627 0.04627095 472.6361  -1.088007876 9.757956e-01
     ## 
     ## $object
     ## $object$DV1
     ## $object$DV1$ANOVA
     ##        Effect DFn DFd          SSn       SSd            F             p p<.05
     ## 1 (Intercept)   1  79 1.033068e+05  8.172377 9.986373e+05 8.512832e-164     *
-    ## 2         IV1   2 158 5.006671e+02 17.930125 2.205935e+03 3.643342e-116     *
-    ## 3         IV2   2 158 4.504472e-01 17.900158 1.987989e+00  1.403820e-01      
-    ## 4     IV1:IV2   4 316 2.462502e-01 32.449806 5.995034e-01  6.632592e-01      
+    ## 2         IV1   2 158 2.967359e+02 51.994548 4.508575e+02  5.057923e-66     *
+    ## 3         IV2   2 158 1.220871e-01 32.927608 2.929118e-01  7.464922e-01      
+    ## 4     IV1:IV2   4 316 1.340495e-01 76.447415 1.385254e-01  9.678921e-01      
     ## 
     ## $object$DV1$`Mauchly's Test for Sphericity`
     ##    Effect      W[M]      p[M] p<.05[M]
-    ## 2     IV1 0.9782102 0.4235025         
-    ## 3     IV2 0.9706304 0.3126810         
-    ## 4 IV1:IV2 0.8975588 0.4977387         
+    ## 2     IV1 0.9760229 0.3880964         
+    ## 3     IV2 0.9705123 0.3112011         
+    ## 4 IV1:IV2 0.9255343 0.7409047         
     ## 
     ## $object$DV1$`Sphericity Corrections`
-    ##    Effect       GGe         p[GG] p[GG]<.05       HFe         p[HF] p[HF]<.05
-    ## 2     IV1 0.9786749 9.499976e-114         * 1.0032624 3.643342e-116         *
-    ## 3     IV2 0.9714684  1.418139e-01           0.9955929  1.406031e-01          
-    ## 4 IV1:IV2 0.9505826  6.548731e-01           1.0046403  6.632592e-01          
+    ##    Effect       GGe        p[GG] p[GG]<.05       HFe        p[HF] p[HF]<.05
+    ## 2     IV1 0.9765843 1.528332e-64         * 1.0010372 5.057923e-66         *
+    ## 3     IV2 0.9713569 7.401368e-01           0.9954744 7.455025e-01          
+    ## 4 IV1:IV2 0.9624972 9.645320e-01           1.0179609 9.678921e-01          
     ## 
     ## $object$DV1$aov
     ## 
@@ -1256,63 +1353,63 @@ detect.
     ## Stratum 2: id:IV1
     ## 
     ## Terms:
-    ##                      IV1 Residuals
-    ## Sum of Squares  500.6671   17.9301
-    ## Deg. of Freedom        2       158
+    ##                       IV1 Residuals
+    ## Sum of Squares  296.73585  51.99455
+    ## Deg. of Freedom         2       158
     ## 
-    ## Residual standard error: 0.3368706
+    ## Residual standard error: 0.5736544
     ## Estimated effects may be unbalanced
     ## 
     ## Stratum 3: id:IV2
     ## 
     ## Terms:
-    ##                       IV2 Residuals
-    ## Sum of Squares   0.450447 17.900158
-    ## Deg. of Freedom         2       158
+    ##                      IV2 Residuals
+    ## Sum of Squares   0.12209  32.92761
+    ## Deg. of Freedom        2       158
     ## 
-    ## Residual standard error: 0.336589
+    ## Residual standard error: 0.4565113
     ## Estimated effects may be unbalanced
     ## 
     ## Stratum 4: id:IV1:IV2
     ## 
     ## Terms:
     ##                  IV1:IV2 Residuals
-    ## Sum of Squares   0.24625  32.44981
+    ## Sum of Squares   0.13405  76.44741
     ## Deg. of Freedom        4       316
     ## 
-    ## Residual standard error: 0.3204517
+    ## Residual standard error: 0.4918559
     ## Estimated effects may be unbalanced
     ## 
     ## $object$DV1$effect_size
     ##    dv etasq partial.etasq omegasq partial.omegasq epsilonsq cohens.f      group      term   sumsq  df  meansq statistic p.value power
-    ## 1 DV1 0.014         0.201   0.000           0.001     0.000    0.502         id Residuals   8.172  79   0.103        NA      NA 0.999
-    ## 2 DV1 0.866         0.939   0.866           0.871     0.866    3.928     id:IV1       IV1 500.667   2 250.334  2205.935   0.000 1.000
-    ## 3 DV1 0.031         0.356   0.003           0.023     0.003    0.743     id:IV1 Residuals  17.930 158   0.113        NA      NA 1.000
-    ## 4 DV1 0.001         0.014   0.000           0.003     0.000    0.118     id:IV2       IV2   0.450   2   0.225     1.988   0.140 0.450
-    ## 5 DV1 0.031         0.356   0.003           0.022     0.003    0.743     id:IV2 Residuals  17.900 158   0.113        NA      NA 1.000
-    ## 6 DV1 0.000         0.008   0.000          -0.002     0.000    0.087 id:IV1:IV2   IV1:IV2   0.246   4   0.062     0.600   0.663 0.200
-    ## 7 DV1    NA            NA      NA              NA        NA       NA id:IV1:IV2 Residuals  32.450 316   0.103        NA      NA    NA
+    ## 1 DV1 0.018         0.097  -0.023          -0.067    -0.023    0.327         id Residuals   8.172  79   0.103        NA      NA 0.800
+    ## 2 DV1 0.636         0.795   0.635           0.630     0.635    1.970     id:IV1       IV1 296.736   2 148.368   450.858   0.000 1.000
+    ## 3 DV1 0.111         0.405   0.030           0.073     0.030    0.825     id:IV1 Residuals  51.995 158   0.329        NA      NA 1.000
+    ## 4 DV1 0.000         0.002  -0.001          -0.002    -0.001    0.040     id:IV2       IV2   0.122   2   0.061     0.293   0.746 0.090
+    ## 5 DV1 0.071         0.301  -0.011          -0.031    -0.011    0.656     id:IV2 Residuals  32.928 158   0.208        NA      NA 1.000
+    ## 6 DV1 0.000         0.002  -0.002          -0.005    -0.002    0.042 id:IV1:IV2   IV1:IV2   0.134   4   0.034     0.139   0.968 0.079
+    ## 7 DV1    NA            NA      NA              NA        NA       NA id:IV1:IV2 Residuals  76.447 316   0.242        NA      NA    NA
     ## 
     ## 
     ## $object$DV2
     ## $object$DV2$ANOVA
     ##        Effect DFn DFd          SSn      SSd            F             p p<.05
     ## 1 (Intercept)   1  79 2.884130e+05 10.46396 2.177439e+06 3.618624e-177     *
-    ## 2         IV1   2 158 3.109476e-01 17.27098 1.422320e+00  2.442245e-01      
-    ## 3         IV2   2 158 3.547385e-01 17.65793 1.587068e+00  2.077672e-01      
-    ## 4     IV1:IV2   4 316 3.513928e-01 34.05105 8.152474e-01  5.161703e-01      
+    ## 2         IV1   2 158 3.637383e-01 14.55910 1.973702e+00  1.423523e-01      
+    ## 3         IV2   2 158 5.024354e-01 14.00278 2.834608e+00  6.173293e-02      
+    ## 4     IV1:IV2   4 316 6.144287e-01 26.03429 1.864459e+00  1.164553e-01      
     ## 
     ## $object$DV2$`Mauchly's Test for Sphericity`
-    ##    Effect      W[M]       p[M] p<.05[M]
-    ## 2     IV1 0.9774644 0.41108985         
-    ## 3     IV2 0.9975940 0.91033076         
-    ## 4 IV1:IV2 0.8244874 0.09264403         
+    ##    Effect      W[M]      p[M] p<.05[M]
+    ## 2     IV1 0.9984852 0.9425907         
+    ## 3     IV2 0.9921089 0.7342007         
+    ## 4 IV1:IV2 0.8436821 0.1556243         
     ## 
     ## $object$DV2$`Sphericity Corrections`
-    ##    Effect       GGe     p[GG] p[GG]<.05       HFe     p[HF] p[HF]<.05
-    ## 2     IV1 0.9779610 0.2443691           1.0025025 0.2442245          
-    ## 3     IV2 0.9975998 0.2078264           1.0234165 0.2077672          
-    ## 4 IV1:IV2 0.9243789 0.5080674           0.9754035 0.5136027          
+    ##    Effect       GGe      p[GG] p[GG]<.05       HFe      p[HF] p[HF]<.05
+    ## 2     IV1 0.9984875 0.14242731           1.0243623 0.14235227          
+    ## 3     IV2 0.9921707 0.06218041           1.0176327 0.06173293          
+    ## 4 IV1:IV2 0.9308177 0.12164418           0.9825801 0.11774049          
     ## 
     ## $object$DV2$aov
     ## 
@@ -1334,41 +1431,41 @@ detect.
     ## 
     ## Terms:
     ##                       IV1 Residuals
-    ## Sum of Squares   0.310948 17.270983
+    ## Sum of Squares   0.363738 14.559097
     ## Deg. of Freedom         2       158
     ## 
-    ## Residual standard error: 0.3306207
+    ## Residual standard error: 0.3035559
     ## Estimated effects may be unbalanced
     ## 
     ## Stratum 3: id:IV2
     ## 
     ## Terms:
     ##                       IV2 Residuals
-    ## Sum of Squares   0.354739 17.657932
+    ## Sum of Squares   0.502435 14.002782
     ## Deg. of Freedom         2       158
     ## 
-    ## Residual standard error: 0.3343039
+    ## Residual standard error: 0.2976999
     ## Estimated effects may be unbalanced
     ## 
     ## Stratum 4: id:IV1:IV2
     ## 
     ## Terms:
-    ##                  IV1:IV2 Residuals
-    ## Sum of Squares   0.35139  34.05105
-    ## Deg. of Freedom        4       316
+    ##                   IV1:IV2 Residuals
+    ## Sum of Squares   0.614429 26.034286
+    ## Deg. of Freedom         4       316
     ## 
-    ## Residual standard error: 0.3282629
+    ## Residual standard error: 0.2870313
     ## Estimated effects may be unbalanced
     ## 
     ## $object$DV2$effect_size
     ##    dv etasq partial.etasq omegasq partial.omegasq epsilonsq cohens.f      group      term  sumsq  df meansq statistic p.value power
-    ## 1 DV2 0.130         0.235   0.024           0.025     0.024    0.554         id Residuals 10.464  79  0.132        NA      NA 1.000
-    ## 2 DV2 0.004         0.009   0.001           0.001     0.001    0.096     id:IV1       IV1  0.311   2  0.155     1.422   0.244 0.311
-    ## 3 DV2 0.215         0.337   0.003           0.003     0.003    0.712     id:IV1 Residuals 17.271 158  0.109        NA      NA 1.000
-    ## 4 DV2 0.004         0.010   0.002           0.002     0.002    0.102     id:IV2       IV2  0.355   2  0.177     1.587   0.208 0.349
-    ## 5 DV2 0.219         0.341   0.008           0.008     0.008    0.720     id:IV2 Residuals 17.658 158  0.112        NA      NA 1.000
-    ## 6 DV2 0.004         0.010  -0.001          -0.001    -0.001    0.102 id:IV1:IV2   IV1:IV2  0.351   4  0.088     0.815   0.516 0.264
-    ## 7 DV2    NA            NA      NA              NA        NA       NA id:IV1:IV2 Residuals 34.051 316  0.108        NA      NA    NA
+    ## 1 DV2 0.157         0.287   0.059           0.063     0.059    0.634         id Residuals 10.464  79  0.132        NA      NA 1.000
+    ## 2 DV2 0.005         0.014   0.003           0.003     0.003    0.118     id:IV1       IV1  0.364   2  0.182     1.974   0.142 0.453
+    ## 3 DV2 0.219         0.359   0.023           0.025     0.023    0.748     id:IV1 Residuals 14.559 158  0.092        NA      NA 1.000
+    ## 4 DV2 0.008         0.019   0.005           0.006     0.005    0.139     id:IV2       IV2  0.502   2  0.251     2.835   0.062 0.591
+    ## 5 DV2 0.210         0.350   0.015           0.016     0.015    0.733     id:IV2 Residuals 14.003 158  0.089        NA      NA 1.000
+    ## 6 DV2 0.009         0.023   0.004           0.005     0.004    0.154 id:IV1:IV2   IV1:IV2  0.614   4  0.154     1.864   0.116 0.571
+    ## 7 DV2    NA            NA      NA              NA        NA       NA id:IV1:IV2 Residuals 26.034 316  0.082        NA      NA    NA
 
 ## MANOVA
 
@@ -1391,7 +1488,13 @@ Two models are demonstrated:
 - `model_between`: a fully between-subjects design with randomly
   generated variables, serving as a baseline showing near-null results.
 
-`## Set orthogonal contrasts.`` ``op``<-`[`options`](https://rdrr.io/r/base/options.html)`(``contrasts``=`[`c`](https://rdrr.io/r/base/c.html)`(``"contr.helmert"``,``"contr.poly"``)``)`` ``model_factorial``<-`[`manova`](https://rdrr.io/r/stats/manova.html)`(`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``yield``,``foo``)``~``N``*``P``*``K``,`[`within`](https://rdrr.io/r/base/with.html)`(``npk``,``foo``<-`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``)``)`` ``model_between``<-`[`manova`](https://rdrr.io/r/stats/manova.html)`(`[`cbind`](https://rdrr.io/r/base/cbind.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``,`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``)``~`[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``,``0``)``*`[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``24``)``,``0``)``)`` `[`report_manova`](https://sedzinfo.github.io/rwf/reference/report_manova.md)`(``model``=``model_factorial``)`
+``` r
+## Set orthogonal contrasts.
+op<-options(contrasts=c("contr.helmert","contr.poly"))
+model_factorial<-manova(cbind(yield,foo)~N*P*K,within(npk,foo<-rnorm(24)))
+model_between<-manova(cbind(rnorm(24),rnorm(24))~round(rnorm(24),0)*round(rnorm(24),0))
+report_manova(model=model_factorial)
+```
 
     ## [1] "##################################################"
     ## [1] "Pillai, Wilks, Hotelling-Lawley and Roy statistics, sequential (Type I)"
@@ -1450,7 +1553,9 @@ Two models are demonstrated:
     ## ---
     ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-[`report_manova`](https://sedzinfo.github.io/rwf/reference/report_manova.md)`(``model``=``model_between``)`
+``` r
+report_manova(model=model_between)
+```
 
     ## [1] "##################################################"
     ## [1] "Pillai, Wilks, Hotelling-Lawley and Roy statistics, sequential (Type I)"
@@ -1506,47 +1611,64 @@ sum to zero: the Helmert contrasts set in the MANOVA section above.
 three types give the same sums of squares here; they differ when the
 cells have different numbers of rows.
 
-`form``<-`[`formula`](https://rdrr.io/r/stats/formula.html)`(``uptake``~``Treatment``)`` ``one_way_between``<-`[`aov`](https://rdrr.io/r/stats/aov.html)`(``form``,``CO2``)`` ``factorial_between``<-`[`aov`](https://rdrr.io/r/stats/aov.html)`(``uptake``~``Treatment``*``Type``,``CO2``)`` `[`compute_aov_es`](https://sedzinfo.github.io/rwf/reference/compute_aov_es.md)`(``model``=``one_way_between``,ss``=``"I"``)`
+``` r
+form<-formula(uptake~Treatment)
+one_way_between<-aov(form,CO2)
+factorial_between<-aov(uptake~Treatment*Type,CO2)
+compute_aov_es(model=one_way_between,ss="I")
+```
 
     ##                 call ss comparisons Df    Sum Sq  Mean Sq  F value      Pr(>F)     etasq partial_etasq    omegasq partial_omegasq  epsilonsq  cohens_f
     ## 1 uptake ~ Treatment  I   Treatment  1  988.1144 988.1144 9.293115 0.003095733 0.1017943     0.1017943 0.08985627      0.08985627 0.09084053 0.3366462
     ## 2 uptake ~ Treatment  I   Residuals 82 8718.8612 106.3276       NA          NA        NA            NA         NA              NA         NA        NA
 
-`sjstats``::`[`anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)`(``one_way_between``,digits``=``10``)`
+``` r
+sjstats::anova_stats(one_way_between,digits=10)
+```
 
     ## etasq | partial.etasq | omegasq | partial.omegasq | epsilonsq | cohens.f |      term |    sumsq | df |  meansq | statistic | p.value | power
     ## --------------------------------------------------------------------------------------------------------------------------------------------
     ## 0.102 |         0.102 |   0.090 |           0.090 |     0.091 |    0.337 | Treatment |  988.114 |  1 | 988.114 |     9.293 |   0.003 | 0.862
     ##       |               |         |                 |           |          | Residuals | 8718.861 | 82 | 106.328 |           |         |
 
-[`compute_aov_es`](https://sedzinfo.github.io/rwf/reference/compute_aov_es.md)`(``model``=``one_way_between``,ss``=``"II"``)`
+``` r
+compute_aov_es(model=one_way_between,ss="II")
+```
 
     ##                 call ss comparisons Df    Sum Sq  Mean Sq  F value      Pr(>F)     etasq partial_etasq    omegasq partial_omegasq  epsilonsq  cohens_f
     ## 1 uptake ~ Treatment II   Treatment  1  988.1144 988.1144 9.293115 0.003095733 0.1017943     0.1017943 0.08985627      0.08985627 0.09084053 0.3366462
     ## 2 uptake ~ Treatment II   Residuals 82 8718.8612 106.3276       NA          NA        NA            NA         NA              NA         NA        NA
 
-`sjstats``::`[`anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)`(``one_way_between``,digits``=``10``)`
+``` r
+sjstats::anova_stats(one_way_between,digits=10)
+```
 
     ## etasq | partial.etasq | omegasq | partial.omegasq | epsilonsq | cohens.f |      term |    sumsq | df |  meansq | statistic | p.value | power
     ## --------------------------------------------------------------------------------------------------------------------------------------------
     ## 0.102 |         0.102 |   0.090 |           0.090 |     0.091 |    0.337 | Treatment |  988.114 |  1 | 988.114 |     9.293 |   0.003 | 0.862
     ##       |               |         |                 |           |          | Residuals | 8718.861 | 82 | 106.328 |           |         |
 
-[`compute_aov_es`](https://sedzinfo.github.io/rwf/reference/compute_aov_es.md)`(``model``=``one_way_between``,ss``=``"III"``)`
+``` r
+compute_aov_es(model=one_way_between,ss="III")
+```
 
     ##                 call  ss comparisons Df     Sum Sq    Mean Sq    F value       Pr(>F)     etasq partial_etasq    omegasq partial_omegasq  epsilonsq  cohens_f
     ## 1 uptake ~ Treatment III   Treatment  1   988.1144   988.1144   9.293115 3.095733e-03 0.1017943     0.1017943 0.08985627      0.08985627 0.09084053 0.3366462
     ## 2 uptake ~ Treatment III (Intercept)  1 62206.4144 62206.4144 585.044981 4.440975e-39        NA            NA         NA              NA         NA        NA
     ## 3 uptake ~ Treatment III   Residuals 82  8718.8612   106.3276         NA           NA        NA            NA         NA              NA         NA        NA
 
-`sjstats``::`[`anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)`(``one_way_between``,digits``=``10``)`
+``` r
+sjstats::anova_stats(one_way_between,digits=10)
+```
 
     ## etasq | partial.etasq | omegasq | partial.omegasq | epsilonsq | cohens.f |      term |    sumsq | df |  meansq | statistic | p.value | power
     ## --------------------------------------------------------------------------------------------------------------------------------------------
     ## 0.102 |         0.102 |   0.090 |           0.090 |     0.091 |    0.337 | Treatment |  988.114 |  1 | 988.114 |     9.293 |   0.003 | 0.862
     ##       |               |         |                 |           |          | Residuals | 8718.861 | 82 | 106.328 |           |         |
 
-[`compute_aov_es`](https://sedzinfo.github.io/rwf/reference/compute_aov_es.md)`(``model``=``factorial_between``,ss``=``"I"``)`
+``` r
+compute_aov_es(model=factorial_between,ss="I")
+```
 
     ##                        call ss    comparisons Df    Sum Sq    Mean Sq  F value       Pr(>F)      etasq partial_etasq    omegasq partial_omegasq  epsilonsq  cohens_f
     ## 1 uptake ~ Treatment * Type  I      Treatment  1  988.1144  988.11440 15.41641 1.817080e-04 0.10179426    0.16156982 0.09456686      0.14648382 0.09519128 0.4389820
@@ -1554,7 +1676,9 @@ cells have different numbers of rows.
     ## 3 uptake ~ Treatment * Type  I Treatment:Type  1  225.7296  225.72964  3.52180 6.421283e-02 0.02325437    0.04216624 0.01654217      0.02914641 0.01665139 0.2098154
     ## 4 uptake ~ Treatment * Type  I      Residuals 80 5127.5971   64.09496       NA           NA         NA            NA         NA              NA         NA        NA
 
-`sjstats``::`[`anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)`(``factorial_between``,digits``=``10``)`
+``` r
+sjstats::anova_stats(factorial_between,digits=10)
+```
 
     ## etasq | partial.etasq | omegasq | partial.omegasq | epsilonsq | cohens.f |           term |    sumsq | df |   meansq | statistic | p.value | power
     ## --------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1563,7 +1687,9 @@ cells have different numbers of rows.
     ## 0.023 |         0.042 |   0.017 |           0.029 |     0.017 |    0.210 | Treatment:Type |  225.730 |  1 |  225.730 |     3.522 |   0.064 | 0.467
     ##       |               |         |                 |           |          |      Residuals | 5127.597 | 80 |   64.095 |           |         |
 
-[`compute_aov_es`](https://sedzinfo.github.io/rwf/reference/compute_aov_es.md)`(``model``=``factorial_between``,ss``=``"II"``)`
+``` r
+compute_aov_es(model=factorial_between,ss="II")
+```
 
     ##                        call ss    comparisons Df    Sum Sq    Mean Sq  F value       Pr(>F)      etasq partial_etasq    omegasq partial_omegasq  epsilonsq  cohens_f
     ## 1 uptake ~ Treatment * Type II      Treatment  1  988.1144  988.11440 15.41641 1.817080e-04 0.10179426    0.16156982 0.09456686      0.14648382 0.09519128 0.4389820
@@ -1571,7 +1697,9 @@ cells have different numbers of rows.
     ## 3 uptake ~ Treatment * Type II Treatment:Type  1  225.7296  225.72964  3.52180 6.421283e-02 0.02325437    0.04216624 0.01654217      0.02914641 0.01665139 0.2098154
     ## 4 uptake ~ Treatment * Type II      Residuals 80 5127.5971   64.09496       NA           NA         NA            NA         NA              NA         NA        NA
 
-`sjstats``::`[`anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)`(``factorial_between``,digits``=``10``)`
+``` r
+sjstats::anova_stats(factorial_between,digits=10)
+```
 
     ## etasq | partial.etasq | omegasq | partial.omegasq | epsilonsq | cohens.f |           term |    sumsq | df |   meansq | statistic | p.value | power
     ## --------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1580,7 +1708,9 @@ cells have different numbers of rows.
     ## 0.023 |         0.042 |   0.017 |           0.029 |     0.017 |    0.210 | Treatment:Type |  225.730 |  1 |  225.730 |     3.522 |   0.064 | 0.467
     ##       |               |         |                 |           |          |      Residuals | 5127.597 | 80 |   64.095 |           |         |
 
-[`compute_aov_es`](https://sedzinfo.github.io/rwf/reference/compute_aov_es.md)`(``model``=``factorial_between``,ss``=``"III"``)`
+``` r
+compute_aov_es(model=factorial_between,ss="III")
+```
 
     ##                        call  ss    comparisons Df     Sum Sq     Mean Sq   F value       Pr(>F)      etasq partial_etasq    omegasq partial_omegasq  epsilonsq  cohens_f
     ## 1 uptake ~ Treatment * Type III      Treatment  1   988.1144   988.11440  15.41641 1.817080e-04 0.10179426    0.16156982 0.09456686      0.14648382 0.09519128 0.4389820
@@ -1589,7 +1719,9 @@ cells have different numbers of rows.
     ## 4 uptake ~ Treatment * Type III    (Intercept)  1 62206.4144 62206.41440 970.53513 1.709930e-46         NA            NA         NA              NA         NA        NA
     ## 5 uptake ~ Treatment * Type III      Residuals 80  5127.5971    64.09496        NA           NA         NA            NA         NA              NA         NA        NA
 
-`sjstats``::`[`anova_stats`](https://strengejacke.github.io/sjstats/reference/anova_stats.html)`(``car``::`[`Anova`](https://rdrr.io/pkg/car/man/Anova.html)`(``factorial_between``,type``=``3``)``,digits``=``10``)`
+``` r
+sjstats::anova_stats(car::Anova(factorial_between,type=3),digits=10)
+```
 
     ## etasq | partial.etasq | omegasq | partial.omegasq | epsilonsq | cohens.f |           term |    sumsq | df |   meansq | statistic | p.value | power
     ## --------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1608,7 +1740,9 @@ with p-value adjustment for multiple comparisons.
 Here, column 6 (`wt`, car weight) is compared across the groups defined
 by column 10 (`gear`, number of gears) in `mtcars`.
 
-[`compute_posthoc`](https://sedzinfo.github.io/rwf/reference/compute_posthoc.md)`(``mtcars``[``,``6``]``,``mtcars``[``,``10``]``)`
+``` r
+compute_posthoc(mtcars[,6],mtcars[,10])
+```
 
     ## $input
     ## $input$x

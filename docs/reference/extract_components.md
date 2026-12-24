@@ -55,13 +55,13 @@ model <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person) + r(time
 extract_components(model)
 #> $components
 #>     component         VC vc_percent
-#> 1        time  1.0088520   50.51298
-#> 2      person -0.0007790    0.03900
-#> 3        item  0.9747917   48.80758
-#> 4 time:person  0.0011911    0.05964
-#> 5 person:item -0.0004033    0.02019
-#> 6   time:item -0.0004046    0.02026
-#> 7   Residuals  0.0107920    0.54035
+#> 1        time  1.0196723  50.105453
+#> 2      person -0.0001568   0.007703
+#> 3        item  1.0032883  49.300363
+#> 4 time:person  0.0001793   0.008809
+#> 5 person:item -0.0008120   0.039900
+#> 6   time:item  0.0003583   0.017608
+#> 7   Residuals  0.0105856   0.520164
 #> 
 #> $plot
 

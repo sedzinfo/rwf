@@ -30,7 +30,14 @@
 # 2017-08-09 Fix loop plots for multiple labels in mplus.plot.loop.  Also add more arguments for customizations.
 # 2017-10-17 Fix mplus.plot.irt.icc and mplus.plot.irt.iic getting mean of factor in other groups.
 #
-# Written by: Thuy Nguyen Muthen & Muthen
+# Written by: Thuy Nguyen
+#             Muthen & Muthen
+#
+# Source: mplus.R of 2017-10-17 by Thuy Nguyen (Muthen & Muthen), from "Mplus Plotting Using R",
+# https://www.statmodel.com/mplus-R/, where it was https://www.statmodel.com/mplus-R/mplus.R; the
+# page now offers a newer mplus.R in MplusPlotsUI.zip. This copy changes only the layout, drops
+# some commented-out code and installs rhdf5 with BiocManager instead of the retired biocLite.
+# Neither the file nor the page states a license.
 #
 # Reference:
 #
@@ -40,8 +47,10 @@ if (require(rhdf5,quietly=TRUE)) {
   print("Loaded rhdf5 package")
 } else {
   print("trying to install rhdf5 from bioconductor.org")
-  source("https://bioconductor.org/biocLite.R")
-  biocLite("rhdf5")
+  if (!requireNamespace("BiocManager", quietly = TRUE)) {
+    install.packages("BiocManager")
+  }
+  BiocManager::install("rhdf5")
   if (require(rhdf5)) {
     print("Loaded missing rhdf5 package ")
   } else {

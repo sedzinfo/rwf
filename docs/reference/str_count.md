@@ -1,8 +1,8 @@
-# Count the number of pattern matches in a string
+# Count the matches of a pattern
 
-Returns the number of times `pattern` appears in each element of
-`string`. Supports both regular expressions and literal string matching
-via [`fixed()`](https://sedzinfo.github.io/rwf/reference/fixed.md).
+Counts the matches of a pattern in each string, as
+[`stringr::str_count()`](https://stringr.tidyverse.org/reference/str_count.html)
+does.
 
 ## Usage
 
@@ -14,29 +14,37 @@ str_count(string, pattern)
 
 - string:
 
-  A character vector.
+  character vector, or a vector that
+  [`as.character()`](https://rdrr.io/r/base/character.html) turns into
+  one, such as numbers
 
 - pattern:
 
-  A regular expression string or a literal string wrapped in
-  [`fixed()`](https://sedzinfo.github.io/rwf/reference/fixed.md).
+  regular expression, or a literal string wrapped in
+  [`fixed`](https://sedzinfo.github.io/rwf/reference/fixed.md)
 
 ## Value
 
-An integer vector the same length as `string`.
+integer vector the length of `string`, with NA for a missing string
+
+## Details
+
+The matches are those of
+[`gregexpr()`](https://rdrr.io/r/base/grep.html), which do not overlap:
+"aa" occurs twice in "aaaa".
 
 ## Examples
 
 ``` r
-# Count vowels
-str_count(c("banana", "apple", "cherry"), "[aeiou]")
+# count vowels
+str_count(string = c("banana", "apple", "cherry"), pattern = "[aeiou]")
 #> [1] 3 2 1
 
-# Count literal semicolons (useful for delimited data)
-str_count(c("a;b;c", "x;y", "z"), fixed(";"))
-#> [1] 2 1 0
+# count literal semicolons, as in delimited data
+str_count(string = c("a;b;c", "x;y", "z", NA), pattern = fixed(pattern = ";"))
+#> [1]  2  1  0 NA
 
-# Count digits
-str_count(c("abc123", "99bottles", "none"), "[0-9]")
+# count digits
+str_count(string = c("abc123", "99bottles", "none"), pattern = "[0-9]")
 #> [1] 3 2 0
 ```

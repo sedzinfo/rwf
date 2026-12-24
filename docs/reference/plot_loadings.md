@@ -110,6 +110,7 @@ cm <- matrix(
 )
 df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
 model3 <- psych::fa(df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+#> maximum iteration exceeded
 plot_loadings(model = model3, matrix_type = "pattern", base_size = 10)
 
 ```

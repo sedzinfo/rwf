@@ -33,9 +33,9 @@ spending habits, and demographics."><meta property="og:image" content="https://s
     <li><a class="dropdown-item" href="../articles/GLM_EFA.html">Exploratory factor analysis</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_FRIEDMAN.html">Friedman test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_HLR.html">Hierarchical linear regression</a></li>
-    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_T.html">Thurstonian item response theory</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_U.html">Unidimensional IRT from scratch</a></li>
+    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_KRUSKAL_WALLIS.html">Kruskal–Wallis test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LINEAR_REGRESSION.html">Linear regression</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LOGISTIC_REGRESSION.html">Logistic regression</a></li>
@@ -74,11 +74,15 @@ spending habits, and demographics.</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A data frame with 1010 rows and 151 variables. All preference and
-  personality items are rated on a 1-5 Likert scale (1=strongly disagree /
-  not interested, 5=strongly agree / very interested) unless otherwise noted.
-  Eleven columns hold text answers (listed with their values below); in
-  these an empty string ("") marks a missing answer.</p><ul><li><p><strong>Participant Number</strong>: Unique participant identifier</p></li>
+    <p>A data frame with 1010 rows and 151 variables. Most items are rated from 1 to 5:
+  the music and movie genres (Dance to Opera, Horror to Action) from 1 (don't enjoy at
+  all) to 5 (enjoy very much); the hobbies and interests (History to Pets) from 1 (not
+  interested) to 5 (very interested); the phobias (Flying to Fear of public speaking) from
+  1 (not afraid at all) to 5 (very afraid of); Slow songs or fast songs from 1 (slow paced
+  music) to 5 (fast paced music); and Music, Movies and the items from Healthy eating to
+  Spending on healthy eating from 1 (strongly disagree) to 5 (strongly agree). Eleven
+  columns hold text answers (listed with their values below); in these an empty string
+  ("") marks a missing answer. The numeric columns use NA for a missing answer.</p><ul><li><p><strong>Participant Number</strong>: Unique participant identifier: the row number, added by researchpy (not in the original data)</p></li>
 <li><p><strong>Music</strong>: Interest in music generally</p></li>
 <li><p><strong>Slow songs or fast songs</strong>: Preference for slow vs fast songs</p></li>
 <li><p><strong>Dance</strong>: Interest in dance music</p></li>
@@ -120,20 +124,20 @@ spending habits, and demographics.</p>
 <li><p><strong>Economy Management</strong>: Interest in economy / management</p></li>
 <li><p><strong>Biology</strong>: Interest in biology</p></li>
 <li><p><strong>Chemistry</strong>: Interest in chemistry</p></li>
-<li><p><strong>Reading</strong>: Interest in reading</p></li>
+<li><p><strong>Reading</strong>: Interest in poetry reading</p></li>
 <li><p><strong>Geography</strong>: Interest in geography</p></li>
 <li><p><strong>Foreign languages</strong>: Interest in foreign languages</p></li>
 <li><p><strong>Medicine</strong>: Interest in medicine</p></li>
 <li><p><strong>Law</strong>: Interest in law</p></li>
 <li><p><strong>Cars</strong>: Interest in cars</p></li>
-<li><p><strong>Art exhibitions</strong>: Interest in art exhibitions</p></li>
+<li><p><strong>Art exhibitions</strong>: Interest in art</p></li>
 <li><p><strong>Religion</strong>: Interest in religion</p></li>
 <li><p><strong>Countryside, outdoors</strong>: Interest in countryside / outdoors</p></li>
 <li><p><strong>Dancing</strong>: Interest in dancing</p></li>
 <li><p><strong>Musical instruments</strong>: Interest in playing musical instruments</p></li>
-<li><p><strong>Writing</strong>: Interest in writing</p></li>
-<li><p><strong>Passive sport</strong>: Interest in watching sports</p></li>
-<li><p><strong>Active sport</strong>: Interest in playing sports</p></li>
+<li><p><strong>Writing</strong>: Interest in poetry writing</p></li>
+<li><p><strong>Passive sport</strong>: Interest in sport and leisure activities</p></li>
+<li><p><strong>Active sport</strong>: Interest in sport at competitive level</p></li>
 <li><p><strong>Gardening</strong>: Interest in gardening</p></li>
 <li><p><strong>Celebrities</strong>: Interest in celebrities</p></li>
 <li><p><strong>Shopping</strong>: Interest in shopping</p></li>
@@ -154,38 +158,38 @@ spending habits, and demographics.</p>
 <li><p><strong>Fear of public speaking</strong>: Fear of public speaking</p></li>
 <li><p><strong>Smoking</strong>: Smoking habits (text: "never smoked", "tried smoking", "former smoker", "current smoker")</p></li>
 <li><p><strong>Alcohol</strong>: Alcohol consumption (text: "never", "social drinker", "drink a lot")</p></li>
-<li><p><strong>Healthy eating</strong>: Attitude toward healthy eating</p></li>
-<li><p><strong>Daily events</strong>: Attitude toward planning daily events</p></li>
-<li><p><strong>Prioritising workload</strong>: Ability to prioritize workload</p></li>
+<li><p><strong>Healthy eating</strong>: "I live a very healthy lifestyle."</p></li>
+<li><p><strong>Daily events</strong>: "I take notice of what goes on around me."</p></li>
+<li><p><strong>Prioritising workload</strong>: "I try to do tasks as soon as possible and not leave them until last minute."</p></li>
 <li><p><strong>Writing notes</strong>: Habit of writing notes</p></li>
 <li><p><strong>Workaholism</strong>: Tendency toward workaholism</p></li>
 <li><p><strong>Thinking ahead</strong>: Tendency to think ahead</p></li>
-<li><p><strong>Final judgement</strong>: Tendency to make final judgments</p></li>
+<li><p><strong>Final judgement</strong>: "I believe that bad people will suffer one day and good people will be rewarded."</p></li>
 <li><p><strong>Reliability</strong>: Self-rated reliability</p></li>
 <li><p><strong>Keeping promises</strong>: Tendency to keep promises</p></li>
-<li><p><strong>Loss of interest</strong>: Tendency to lose interest</p></li>
+<li><p><strong>Loss of interest</strong>: "I can fall for someone very quickly and then completely lose interest."</p></li>
 <li><p><strong>Friends versus money</strong>: Attitude toward friends vs money</p></li>
-<li><p><strong>Funniness</strong>: Self-rated funniness</p></li>
+<li><p><strong>Funniness</strong>: "I always try to be the funniest one."</p></li>
 <li><p><strong>Fake</strong>: Tendency to be fake</p></li>
-<li><p><strong>Criminal damage</strong>: Attitude toward criminal damage</p></li>
+<li><p><strong>Criminal damage</strong>: "I damaged things in the past when angry."</p></li>
 <li><p><strong>Decision making</strong>: Decision-making style</p></li>
 <li><p><strong>Elections</strong>: Attitude toward elections</p></li>
 <li><p><strong>Self-criticism</strong>: Tendency toward self-criticism</p></li>
-<li><p><strong>Judgment calls</strong>: Tendency to make judgment calls</p></li>
+<li><p><strong>Judgment calls</strong>: "I can tell if people listen to me or not when I talk to them."</p></li>
 <li><p><strong>Hypochondria</strong>: Tendency toward hypochondria</p></li>
 <li><p><strong>Empathy</strong>: Level of empathy</p></li>
 <li><p><strong>Eating to survive</strong>: Attitude toward eating</p></li>
 <li><p><strong>Giving</strong>: Tendency to give to others</p></li>
 <li><p><strong>Compassion to animals</strong>: Compassion toward animals</p></li>
-<li><p><strong>Borrowed stuff</strong>: Attitude toward returning borrowed items</p></li>
+<li><p><strong>Borrowed stuff</strong>: "I look after things I have borrowed from others."</p></li>
 <li><p><strong>Loneliness</strong>: Tendency to feel lonely</p></li>
-<li><p><strong>Cheating in school</strong>: Attitude toward cheating</p></li>
-<li><p><strong>Health</strong>: Self-rated health</p></li>
+<li><p><strong>Cheating in school</strong>: "I used to cheat at school."</p></li>
+<li><p><strong>Health</strong>: "I worry about my health."</p></li>
 <li><p><strong>Changing the past</strong>: Desire to change the past</p></li>
 <li><p><strong>God</strong>: Belief in God</p></li>
-<li><p><strong>Dreams</strong>: Belief in dreams</p></li>
+<li><p><strong>Dreams</strong>: "I always have good dreams."</p></li>
 <li><p><strong>Charity</strong>: Attitude toward charity</p></li>
-<li><p><strong>Number of friends</strong>: Number of friends</p></li>
+<li><p><strong>Number of friends</strong>: "I have lots of friends."</p></li>
 <li><p><strong>Punctuality</strong>: Self-rated punctuality (text: "i am often early", "i am always on time", "i am often running late")</p></li>
 <li><p><strong>Lying</strong>: Tendency to lie (text: "never", "sometimes", "only to avoid hurting someone", "everytime it suits me")</p></li>
 <li><p><strong>Waiting</strong>: Attitude toward waiting</p></li>
@@ -193,26 +197,26 @@ spending habits, and demographics.</p>
 <li><p><strong>Mood swings</strong>: Tendency to have mood swings</p></li>
 <li><p><strong>Appearence and gestures</strong>: Attention to appearance and gestures</p></li>
 <li><p><strong>Socializing</strong>: Enjoyment of socializing</p></li>
-<li><p><strong>Achievements</strong>: Drive for achievements</p></li>
-<li><p><strong>Responding to a serious letter</strong>: Tendency to respond to serious letters</p></li>
+<li><p><strong>Achievements</strong>: "I always let other people know about my achievements."</p></li>
+<li><p><strong>Responding to a serious letter</strong>: "I think carefully before answering any important letters."</p></li>
 <li><p><strong>Children</strong>: Attitude toward children</p></li>
 <li><p><strong>Assertiveness</strong>: Level of assertiveness</p></li>
 <li><p><strong>Getting angry</strong>: Tendency to get angry</p></li>
 <li><p><strong>Knowing the right people</strong>: Value placed on knowing the right people</p></li>
-<li><p><strong>Public speaking</strong>: Comfort with public speaking</p></li>
+<li><p><strong>Public speaking</strong>: "I have to be well prepared before public speaking."</p></li>
 <li><p><strong>Unpopularity</strong>: Attitude toward unpopularity</p></li>
-<li><p><strong>Life struggles</strong>: Attitude toward life struggles</p></li>
+<li><p><strong>Life struggles</strong>: "I cry when I feel down or things don't go the right way."</p></li>
 <li><p><strong>Happiness in life</strong>: Self-rated happiness</p></li>
 <li><p><strong>Energy levels</strong>: Self-rated energy levels</p></li>
-<li><p><strong>Small - big dogs</strong>: Preference for small vs big dogs</p></li>
-<li><p><strong>Personality</strong>: Self-rated personality</p></li>
+<li><p><strong>Small - big dogs</strong>: "I prefer big dangerous dogs to smaller, calmer dogs."</p></li>
+<li><p><strong>Personality</strong>: "I believe all my personality traits are positive."</p></li>
 <li><p><strong>Finding lost valuables</strong>: Tendency to return lost valuables</p></li>
-<li><p><strong>Getting up</strong>: Ease of getting up in the morning</p></li>
-<li><p><strong>Interests or hobbies</strong>: Number of interests or hobbies</p></li>
+<li><p><strong>Getting up</strong>: "I find it very difficult to get up in the morning."</p></li>
+<li><p><strong>Interests or hobbies</strong>: "I have many different hobbies and interests."</p></li>
 <li><p><strong>Parents' advice</strong>: Attitude toward parents' advice</p></li>
 <li><p><strong>Questionnaires or polls</strong>: Attitude toward questionnaires</p></li>
 <li><p><strong>Internet usage</strong>: Time spent on the internet (text: "no time at all", "less than an hour a day", "few hours a day", "most of the day")</p></li>
-<li><p><strong>Finances</strong>: Self-rated financial management</p></li>
+<li><p><strong>Finances</strong>: "I save all the money I can."</p></li>
 <li><p><strong>Shopping centres</strong>: Attitude toward shopping centers</p></li>
 <li><p><strong>Branded clothing</strong>: Attitude toward branded clothing</p></li>
 <li><p><strong>Entertainment spending</strong>: Spending on entertainment</p></li>
@@ -220,7 +224,7 @@ spending habits, and demographics.</p>
 <li><p><strong>Spending on gadgets</strong>: Spending on gadgets</p></li>
 <li><p><strong>Spending on healthy eating</strong>: Spending on healthy eating</p></li>
 <li><p><strong>Age</strong>: Age in years</p></li>
-<li><p><strong>Height</strong>: Height in cm</p></li>
+<li><p><strong>Height</strong>: Height in cm (one value of 62, also in the original data, looks like an error)</p></li>
 <li><p><strong>Weight</strong>: Weight in kg</p></li>
 <li><p><strong>Number of siblings</strong>: Number of siblings</p></li>
 <li><p><strong>Gender</strong>: text: "female", "male"</p></li>
@@ -232,7 +236,13 @@ spending habits, and demographics.</p>
 </ul></div>
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
-    <p>Collected from students of Statistics at FSEV UK. Available on Kaggle.</p>
+    <p>Sabo, M. (2016). Young People Survey [Data set]. Kaggle.
+<a href="https://www.kaggle.com/datasets/miroslavsabo/young-people-survey" class="external-link">https://www.kaggle.com/datasets/miroslavsabo/young-people-survey</a>. In 2013, students
+of Statistics at FSEV UK (Comenius University in Bratislava) asked their friends, Slovaks
+aged 15-30, to take part; the questionnaire was in Slovak and was later translated into
+English. License: CC0 1.0. rwf downloaded it from Corey Bryant's
+<a href="https://github.com/Corey-Bryant/Data-sets" class="external-link">Data-sets repository</a> (researchpy), which
+added Participant Number.</p>
     </div>
 
     <div class="section level2">

@@ -210,7 +210,7 @@ ecg$MLII<-sapply(ecg$MLII,function(x) if(x<0) {x=0} else {x})
 #sapply(xx,function(x){a<<-a+1;a;})
 #sapply(xx,function(x){y=x+a;a<<-x;x=y;});
 plot(ecg$MLII,type="l",main="ECG 0.002 INTERVAL",ylab="mV",xlab="Time Index")
-for (i in 1:length(ecg$MLII)){
+for (i in seq_len(length(ecg$MLII) - 1)) {
   if(ecg$MLII[i]<ecg$MLII[i+1]){
     ecg$MLII[i]=0
   }
@@ -218,7 +218,7 @@ for (i in 1:length(ecg$MLII)){
 }
 plot(ecg$MLII,type="o",main="ECG",ylab="mV",xlab="Time Index")
 ecg$MLII<-rev(ecg$MLII)
-for (i in 1:length(ecg$MLII)){
+for (i in seq_len(length(ecg$MLII) - 1)) {
   if(ecg$MLII[i]<ecg$MLII[i+1]){
     ecg$MLII[i]=0
   }
@@ -240,9 +240,9 @@ dev.off()
 
 peaks<-data.frame(ecg.original,points)
 peaks$points<-replace(peaks$points,!is.na(peaks$points),"PEAK")
-check(peaks)
+rwf::cdf(df = peaks)
 peaks<-peaks[peaks$points %in% "PEAK",]
-check(peaks)
+rwf::cdf(df = peaks)
 write.csv(peaks,"peaks.csv")
 
 library(RHRV)
@@ -301,7 +301,7 @@ plotly::plot_ly(HRD,y=~DATA,x=~TIME,color=~TYPE,type="scatter",mode="lines")
 numofbins=NULL
 mydata<-hrv.data$Beat$Time
 length(mydata)
-sd(RR(hrv.data$Beat$Time))
+sd(1000 * diff(hrv.data$Beat$Time))
 sd(hrv.data$Beat$RR)
 
 hrv.data$Beat$Time

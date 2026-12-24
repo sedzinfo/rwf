@@ -22,10 +22,11 @@
 <url><loc>https://sedzinfo.github.io/rwf/articles/GLM_PLOT_ANOVA.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/articles/GLM_RELIABILITY.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/articles/GLM_SEM.html</loc></url>
-<url><loc>https://sedzinfo.github.io/rwf/articles/index.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/articles/NLP.html</loc></url>
+<url><loc>https://sedzinfo.github.io/rwf/articles/index.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/authors.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/index.html</loc></url>
+<url><loc>https://sedzinfo.github.io/rwf/reference/c_bind.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/call_to_string.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/cdf.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/cdff.html</loc></url>
@@ -87,7 +88,6 @@
 <url><loc>https://sedzinfo.github.io/rwf/reference/confusion.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/confusion_matrix_percent.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/convert_excel_unix_timestamp.html</loc></url>
-<url><loc>https://sedzinfo.github.io/rwf/reference/c_bind.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/data_frame_index.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/decompose_datetime.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/deg2rad.html</loc></url>
@@ -135,9 +135,9 @@
 <url><loc>https://sedzinfo.github.io/rwf/reference/index.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/install_all_packages.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/install_load.html</loc></url>
-<url><loc>https://sedzinfo.github.io/rwf/reference/key_to_cfa_model.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/k_fold.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/k_sample.html</loc></url>
+<url><loc>https://sedzinfo.github.io/rwf/reference/key_to_cfa_model.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/matrix_triangle.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/min_max_index.html</loc></url>
 <url><loc>https://sedzinfo.github.io/rwf/reference/model_loadings.html</loc></url>

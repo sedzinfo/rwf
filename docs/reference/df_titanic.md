@@ -1,6 +1,8 @@
 # Titanic Dataset
 
-A dataset containing information about passengers on the Titanic.
+A dataset containing information about passengers on the Titanic: the
+titanic3 data of the Vanderbilt University Department of Biostatistics,
+with 1309 passengers and no crew.
 
 ## Usage
 
@@ -10,11 +12,13 @@ df_titanic
 
 ## Format
 
-A data frame with the following variables:
+A data frame with 1309 rows and 15 variables. An empty string ("") marks
+a missing value in cabin (1014 rows), embarked (2), boat (823) and
+home.dest (564), and NA in age (263), fare (1) and body (1188).
 
 - PassengerId:
 
-  Unique identifier for each passenger
+  Unique identifier for each passenger: the row number, added by rwf
 
 - survived:
 
@@ -34,7 +38,8 @@ A data frame with the following variables:
 
 - age:
 
-  Age of the passenger
+  Age of the passenger in years (fractional below 1; xx.5 when
+  estimated)
 
 - sibsp:
 
@@ -50,7 +55,7 @@ A data frame with the following variables:
 
 - fare:
 
-  Passenger fare
+  Passenger fare in pre-1970 British pounds
 
 - cabin:
 
@@ -62,15 +67,33 @@ A data frame with the following variables:
 
 - boat:
 
-  Lifeboat number
+  Lifeboat number or letter
 
 - body:
 
-  Body number
+  Body identification number of a victim whose body was recovered
 
 - home.dest:
 
   Home destination
+
+## Source
+
+titanic3 (file titanic3.xls), made by Thomas E. Cason (University of
+Virginia) from Encyclopedia Titanica,
+<https://hbiostat.org/data/repo/titanic.html>. "Data obtained from
+<http://hbiostat.org/data> courtesy of the Vanderbilt University
+Department of Biostatistics." rwf added PassengerId and put survived
+before pclass. License: none named; the site gives "permission ... to
+anyone wishing to use the data sets".
+
+## References
+
+Eaton, J. P., & Haas, C. A. (1994). *Titanic: Triumph and tragedy*.
+Patrick Stephens. Its passenger list was edited by Michael A. Findlay.
+
+Simonoff, J. S. (1997). The "unusual episode" and a second statistics
+course. *Journal of Statistics Education*, 5(1).
 
 ## Examples
 

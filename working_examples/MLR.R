@@ -18,13 +18,13 @@ predictor<-"score"
 ##########################################################################################
 feat_formula<-as.formula(c("total~",paste(names(essay_feat)[9:length(essay_feat)],collapse="+")))
 ttd<-k_fold(essay_feat,k=10,model_formula=feat_formula)
-trainTask<-makeRegrTask(data=ttd$k_folding$train$fold1,target="total")
-testTask<-makeRegrTask(data=ttd$k_folding$test$fold1,target="total")
+trainTask <- makeRegrTask(data = ttd$f$train$f1, target = "total")
+testTask <- makeRegrTask(data = ttd$f$test$f1, target = "total")
 xgb_learner<-makeLearner("regr.xgboost",
                          predict.type="response",
-                         par.vals=list(objective="reg:linear",
-                                       eval_metric="error",
-                                       nrounds=500))
+                         par.vals = list(objective = "reg:squarederror",
+                                         eval_metric = "rmse",
+                                         nrounds = 500))
 xgb_model<-train(xgb_learner,task=trainTask)
 getParamSet("regr.xgboost")
 xgb_params<-makeParamSet(makeDiscreteParam("booster",values=c("gbtree","gblinear","dart")),     # gbtree
@@ -49,21 +49,34 @@ pred<-predict(xgb_model,testTask)
 pred$data$response<-round(pred$data$response,0)
 compute_proportion_accurate(pred$data$truth,pred$data$response)
 confusion_matrix_percent(pred$data$truth,pred$data$response)
-xgb<-xgboost::xgb.train(params=utils::modifyList(tuned_params$x,list(nthread=8)),data=ttd$xbg$fold1$train,nrounds=100,evals=ttd$xbg$fold1$evals)
-report_xgboost(xgb_model$learner.model,ttd$xbg$fold1)
+xgb <- xgboost::xgb.train(
+  params = utils::modifyList(tuned_params$x, list(nthread = 8)),
+  data = ttd$xgb$f1$train,
+  nrounds = 100,
+  evals = ttd$xgb$f1$evals
+)
+report_xgboost(
+  model = xgb_model$learner.model, validation_data = ttd$f$test$f1, label = ttd$outcome
+)
 ##########################################################################################
 # CLASSIFICATION
 ##########################################################################################
-titanic_data<-get_all_vars(titanic_formula,titanic)
-titanic_data$Survived<-factor(titanic_data$Survived)
-combined<-normalizeFeatures(titanic_data,target="Survived",cols=c("Age","Fare","SibSp"))
-combined<-createDummyFeatures(combined,target="Survived",cols=c("Sex","Embarked"))
+titanic_formula <- survived ~ pclass + sex + age + sibsp + parch + fare + embarked
+titanic_data <- get_all_vars(titanic_formula, df_titanic)
+titanic_data$survived <- factor(titanic_data$survived)
+titanic_data$sex <- factor(titanic_data$sex)
+titanic_data$embarked <- factor(titanic_data$embarked)
+combined <- normalizeFeatures(titanic_data, target = "survived", cols = c("age", "fare", "sibsp"))
+combined <- createDummyFeatures(combined, target = "survived", cols = c("sex", "embarked"))
 imp<-impute(combined,classes=list(factor=imputeMode(),integer=imputeMean(),numeric=imputeMean()))
-ttd<-k_fold(imp$data,k=10,model_formula=as.formula(Survived~.))
-train<-ttd$k_folding$train$fold1
-test<-ttd$k_folding$test$fold1
-trainTask<-makeClassifTask(data=train,target="Survived",positive=1)
-testTask<-makeClassifTask(data=test,target="Survived")
+# k_fold() needs a numeric label for xgboost; makeClassifTask() turns 0/1 back into a factor
+imp$data$survived <- as.integer(as.character(imp$data$survived))
+imp_formula <- reformulate(setdiff(names(imp$data), "survived"), response = "survived")
+ttd <- k_fold(df = imp$data, k = 10, model_formula = imp_formula)
+train <- ttd$f$train$f1
+test <- ttd$f$test$f1
+trainTask <- makeClassifTask(data = train, target = "survived", positive = 1)
+testTask <- makeClassifTask(data = test, target = "survived")
 xgb_learner<-makeLearner("classif.xgboost",
                          predict.type="response",
                          par.vals=list(objective="binary:logistic",
@@ -89,13 +102,13 @@ getParamSet("regr.xgboost")
 getParamSet("classif.xgboost")
 model_formula<-as.formula(c(paste0(predictor,"~"),paste(names(df)[2:length(df)],collapse="+")))
 kfdata<-k_fold(df,k=10,model_formula=model_formula)
-trainTask<-makeRegrTask(data=kfdata$k_folding$train$fold1,target=predictor)
-testTask<-makeRegrTask(data=kfdata$k_folding$test$fold1,target=predictor)
+trainTask <- makeRegrTask(data = kfdata$f$train$f1, target = predictor)
+testTask <- makeRegrTask(data = kfdata$f$test$f1, target = predictor)
 xgb_learner<-makeLearner(cl="regr.xgboost",id="regr.xgboost",
                          predict.type="response",
-                         par.vals=list(objective="reg:linear",
-                                       eval_metric="error",
-                                       nrounds=500))
+                         par.vals = list(objective = "reg:squarederror",
+                                         eval_metric = "rmse",
+                                         nrounds = 500))
 xgb_model<-train(xgb_learner,task=trainTask)
 control<-makeTuneControlRandom(same.resampling.instance=TRUE,maxit=5,tune.threshold=FALSE)
 resample_desc<-makeResampleDesc("CV",iters=2)

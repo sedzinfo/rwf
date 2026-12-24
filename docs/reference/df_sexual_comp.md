@@ -1,9 +1,11 @@
-# Sexual Compatibility Data
+# Sexual Compulsivity Scale Data
 
-Responses from 3,376 participants to a 10-item sexual compatibility
-questionnaire. The dataset is used as a teaching example in the
-researchpy Python statistics tutorials. The exact item wording is not
-publicly documented by the original source.
+Responses from 3,376 participants to the Sexual Compulsivity Scale of
+Kalichman and Rompa (1995), a 10-item questionnaire, in its online
+version on openpsychometrics.org. Only the takers who said their answers
+were accurate and could be used for research were kept (79%). The
+wording of the items is in the codebook of the original data (see
+Source).
 
 ## Usage
 
@@ -13,67 +15,80 @@ df_sexual_comp
 
 ## Format
 
-A data frame with 3376 rows and 13 variables. Each of Q1-Q10 is rated on
-a 0-4 scale; `score` is the unweighted sum (range 0-40). Note: age value
-999 is a missing-data code; gender codes 0 and 3 are rare and likely
-represent missing or other responses.
+A data frame with 3376 rows and 13 variables. Q1-Q10 are rated from 1
+(not at all like me) to 4 (very much like me). The codebook has no 0,
+but the data have 195 zeros (in 133 rows), most likely unanswered items.
+`score` is the sum of Q1-Q10, zeros included (10-40 when all ten items
+are answered). Age was entered as text, and ages under 14 were removed;
+999, 123 and 100 are not plausible ages.
 
 - Q1:
 
-  Sexual compatibility item 1 (0-4)
+  Sexual compulsivity item 1 (1-4; 0 most likely not answered)
 
 - Q2:
 
-  Sexual compatibility item 2 (0-4)
+  Sexual compulsivity item 2 (1-4; 0 most likely not answered)
 
 - Q3:
 
-  Sexual compatibility item 3 (0-4)
+  Sexual compulsivity item 3 (1-4; 0 most likely not answered)
 
 - Q4:
 
-  Sexual compatibility item 4 (0-4)
+  Sexual compulsivity item 4 (1-4; 0 most likely not answered)
 
 - Q5:
 
-  Sexual compatibility item 5 (0-4)
+  Sexual compulsivity item 5 (1-4; 0 most likely not answered)
 
 - Q6:
 
-  Sexual compatibility item 6 (0-4)
+  Sexual compulsivity item 6 (1-4; 0 most likely not answered)
 
 - Q7:
 
-  Sexual compatibility item 7 (0-4)
+  Sexual compulsivity item 7 (1-4; 0 most likely not answered)
 
 - Q8:
 
-  Sexual compatibility item 8 (0-4)
+  Sexual compulsivity item 8 (1-4; 0 most likely not answered)
 
 - Q9:
 
-  Sexual compatibility item 9 (0-4)
+  Sexual compulsivity item 9 (1-4; 0 most likely not answered)
 
 - Q10:
 
-  Sexual compatibility item 10 (0-4)
+  Sexual compulsivity item 10 (1-4; 0 most likely not answered)
 
 - score:
 
-  Total scale score (sum of Q1-Q10, range 0-40)
+  Total scale score (sum of Q1-Q10)
 
 - gender:
 
-  Gender (1=Male, 2=Female; 0 and 3 = missing / other)
+  Gender (1=Male, 2=Female, 3=Other, 0=Not answered)
 
 - age:
 
-  Age in years (999 = missing)
+  Age in years (999, 123 and 100 are not plausible)
 
 ## Source
 
-researchpy Data-sets repository
-(<https://github.com/researchpy/Data-sets>)
+Open-Source Psychometrics Project, Answers to the Sexual Compulsivity
+Scale (updated 2012), <https://openpsychometrics.org/_rawdata/>, file
+SCS.zip with the data and the codebook. rwf downloaded it from Corey
+Bryant's [Data-sets
+repository](https://github.com/Corey-Bryant/Data-sets) (researchpy).
+License: none stated.
+
+## References
+
+Kalichman, S. C., & Rompa, D. (1995). Sexual sensation seeking and
+Sexual Compulsivity Scales: Validity, and predicting HIV risk behavior.
+*Journal of Personality Assessment*, 65(3), 586-601.
+<https://doi.org/10.1207/s15327752jpa6503_16>
 
 ## Examples
 

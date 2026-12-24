@@ -40,9 +40,9 @@ of trace that `print(model)` shows is \$\$\frac{d_j^2}{\sum_k d_k^2}\$\$
 ## Examples
 
 ``` r
-model <- MASS::lda(case ~ ., data = infert)
+model <- MASS::lda(formula = case ~ ., data = infert)
 result <- report_lda(model = model)
 result <- report_lda(model = model, file = file.path(tempdir(), "lda"))
-model <- MASS::lda(Species ~ ., data = iris)
+model <- MASS::lda(formula = Species ~ ., data = iris)
 result <- report_lda(model = model, file = file.path(tempdir(), "lda"))
 ```

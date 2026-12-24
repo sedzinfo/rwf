@@ -50,9 +50,9 @@
     <li><a class="dropdown-item" href="../articles/GLM_EFA.html">Exploratory factor analysis</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_FRIEDMAN.html">Friedman test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_HLR.html">Hierarchical linear regression</a></li>
-    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_T.html">Thurstonian item response theory</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_IRT_U.html">Unidimensional IRT from scratch</a></li>
+    <li><a class="dropdown-item" href="../articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_KRUSKAL_WALLIS.html">Kruskal–Wallis test</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LINEAR_REGRESSION.html">Linear regression</a></li>
     <li><a class="dropdown-item" href="../articles/GLM_LOGISTIC_REGRESSION.html">Logistic regression</a></li>
@@ -223,29 +223,29 @@ numeric.</p>
 <code class="sourceCode R"><span><span class="va">model</span><span class="op">&lt;-</span><span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html" class="external-link">fa</a></span><span class="op">(</span><span class="va">mtcars</span>,nfactors<span class="op">=</span><span class="fl">2</span>,rotate<span class="op">=</span><span class="st">"oblimin"</span>,fm<span class="op">=</span><span class="st">"pa"</span>,oblique.scores<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/model_loadings.html">model_loadings</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model</span>,cut<span class="op">=</span><span class="cn">NULL</span>,matrix_type<span class="op">=</span><span class="st">"pattern"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##       Matrix variable   PA2  PA1</span></span>
-<span><span class="co">## qsec Pattern     qsec -0.92     </span></span>
-<span><span class="co">## hp   Pattern       hp  0.89     </span></span>
-<span><span class="co">## carb Pattern     carb  0.85     </span></span>
-<span><span class="co">## vs   Pattern       vs  -0.8     </span></span>
-<span><span class="co">## cyl  Pattern      cyl           </span></span>
-<span><span class="co">## mpg  Pattern      mpg           </span></span>
-<span><span class="co">## am   Pattern       am       0.93</span></span>
-<span><span class="co">## gear Pattern     gear       0.93</span></span>
-<span><span class="co">## drat Pattern     drat       0.78</span></span>
-<span><span class="co">## wt   Pattern       wt           </span></span>
-<span><span class="co">## disp Pattern     disp</span></span></code></pre>
+<span><span class="co">## qsec Pattern     qsec -0.92   NA</span></span>
+<span><span class="co">## hp   Pattern       hp  0.89   NA</span></span>
+<span><span class="co">## carb Pattern     carb  0.85   NA</span></span>
+<span><span class="co">## vs   Pattern       vs -0.80   NA</span></span>
+<span><span class="co">## cyl  Pattern      cyl    NA   NA</span></span>
+<span><span class="co">## mpg  Pattern      mpg    NA   NA</span></span>
+<span><span class="co">## am   Pattern       am    NA 0.93</span></span>
+<span><span class="co">## gear Pattern     gear    NA 0.93</span></span>
+<span><span class="co">## drat Pattern     drat    NA 0.78</span></span>
+<span><span class="co">## wt   Pattern       wt    NA   NA</span></span>
+<span><span class="co">## disp Pattern     disp    NA   NA</span></span></code></pre>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/model_loadings.html">model_loadings</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model</span>,cut<span class="op">=</span><span class="fl">0.4</span>,matrix_type<span class="op">=</span><span class="st">"structure"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##         Matrix variable   PA2   PA1</span></span>
-<span><span class="co">## hp   Structure       hp  0.93      </span></span>
+<span><span class="co">## hp   Structure       hp  0.93    NA</span></span>
 <span><span class="co">## cyl  Structure      cyl  0.85 -0.68</span></span>
-<span><span class="co">## vs   Structure       vs -0.83      </span></span>
-<span><span class="co">## qsec Structure     qsec -0.82      </span></span>
-<span><span class="co">## carb Structure     carb  0.78      </span></span>
+<span><span class="co">## vs   Structure       vs -0.83    NA</span></span>
+<span><span class="co">## qsec Structure     qsec -0.82    NA</span></span>
+<span><span class="co">## carb Structure     carb  0.78    NA</span></span>
 <span><span class="co">## mpg  Structure      mpg -0.76  0.72</span></span>
-<span><span class="co">## am   Structure       am        0.89</span></span>
-<span><span class="co">## gear Structure     gear        0.87</span></span>
-<span><span class="co">## drat Structure     drat        0.83</span></span>
+<span><span class="co">## am   Structure       am    NA  0.89</span></span>
+<span><span class="co">## gear Structure     gear    NA  0.87</span></span>
+<span><span class="co">## drat Structure     drat    NA  0.83</span></span>
 <span><span class="co">## wt   Structure       wt  0.61 -0.81</span></span>
 <span><span class="co">## disp Structure     disp  0.75 -0.77</span></span></code></pre>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
@@ -253,26 +253,26 @@ numeric.</p>
 <pre><code><span><span class="co">##       Matrix variable   PA2   PA1</span></span>
 <span><span class="co">## 1    Pattern      mpg -0.61  0.55</span></span>
 <span><span class="co">## 2    Pattern      cyl  0.71 -0.48</span></span>
-<span><span class="co">## 3    Pattern     disp  0.58  -0.6</span></span>
-<span><span class="co">## 4    Pattern       hp  0.89      </span></span>
-<span><span class="co">## 5    Pattern     drat        0.78</span></span>
-<span><span class="co">## 6    Pattern       wt  0.42  -0.7</span></span>
-<span><span class="co">## 7    Pattern     qsec -0.92      </span></span>
-<span><span class="co">## 8    Pattern       vs  -0.8      </span></span>
-<span><span class="co">## 9    Pattern       am        0.93</span></span>
-<span><span class="co">## 10   Pattern     gear        0.93</span></span>
-<span><span class="co">## 11   Pattern     carb  0.85      </span></span>
+<span><span class="co">## 3    Pattern     disp  0.58 -0.60</span></span>
+<span><span class="co">## 4    Pattern       hp  0.89    NA</span></span>
+<span><span class="co">## 5    Pattern     drat    NA  0.78</span></span>
+<span><span class="co">## 6    Pattern       wt  0.42 -0.70</span></span>
+<span><span class="co">## 7    Pattern     qsec -0.92    NA</span></span>
+<span><span class="co">## 8    Pattern       vs -0.80    NA</span></span>
+<span><span class="co">## 9    Pattern       am    NA  0.93</span></span>
+<span><span class="co">## 10   Pattern     gear    NA  0.93</span></span>
+<span><span class="co">## 11   Pattern     carb  0.85    NA</span></span>
 <span><span class="co">## 12 Structure      mpg -0.76  0.72</span></span>
 <span><span class="co">## 13 Structure      cyl  0.85 -0.68</span></span>
 <span><span class="co">## 14 Structure     disp  0.75 -0.77</span></span>
-<span><span class="co">## 15 Structure       hp  0.93      </span></span>
-<span><span class="co">## 16 Structure     drat        0.83</span></span>
+<span><span class="co">## 15 Structure       hp  0.93    NA</span></span>
+<span><span class="co">## 16 Structure     drat    NA  0.83</span></span>
 <span><span class="co">## 17 Structure       wt  0.61 -0.81</span></span>
-<span><span class="co">## 18 Structure     qsec -0.82      </span></span>
-<span><span class="co">## 19 Structure       vs -0.83      </span></span>
-<span><span class="co">## 20 Structure       am        0.89</span></span>
-<span><span class="co">## 21 Structure     gear        0.87</span></span>
-<span><span class="co">## 22 Structure     carb  0.78</span></span></code></pre>
+<span><span class="co">## 18 Structure     qsec -0.82    NA</span></span>
+<span><span class="co">## 19 Structure       vs -0.83    NA</span></span>
+<span><span class="co">## 20 Structure       am    NA  0.89</span></span>
+<span><span class="co">## 21 Structure     gear    NA  0.87</span></span>
+<span><span class="co">## 22 Structure     carb  0.78    NA</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="compute-residual">Compute Residual<a class="anchor" aria-label="anchor" href="#compute-residual"></a>
@@ -398,12 +398,12 @@ more).</li>
 <code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">parallel_analysis</span></span></code></pre></div>
 <pre><code><span><span class="co">## $eigenvalues</span></span>
 <span><span class="co">##   number fa_observed    fa_random pc_observed pc_random</span></span>
-<span><span class="co">## 1      1   2.2651406  0.450840728   2.8870686 1.0393716</span></span>
-<span><span class="co">## 2      2   1.6793897  0.027235245   2.3024339 1.0227691</span></span>
-<span><span class="co">## 3      3  -0.4003329  0.017107928   0.2057256 1.0103771</span></span>
-<span><span class="co">## 4      4  -0.4066925  0.005899709   0.2052980 1.0019180</span></span>
-<span><span class="co">## 5      5  -0.4355337 -0.003129356   0.2010499 0.9864319</span></span>
-<span><span class="co">## 6      6  -0.4369059 -0.014734099   0.1984241 0.9751688</span></span>
+<span><span class="co">## 1      1   2.2651406  0.491528126   2.8870686 1.0543277</span></span>
+<span><span class="co">## 2      2   1.6793897  0.029711668   2.3024339 1.0259270</span></span>
+<span><span class="co">## 3      3  -0.4003329  0.020278581   0.2057256 1.0139572</span></span>
+<span><span class="co">## 4      4  -0.4066925  0.005004244   0.2052980 1.0006934</span></span>
+<span><span class="co">## 5      5  -0.4355337 -0.006083996   0.2010499 0.9905492</span></span>
+<span><span class="co">## 6      6  -0.4369059 -0.013550671   0.1984241 0.9737517</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## $factors</span></span>
 <span><span class="co">## [1] 2</span></span>

@@ -41,10 +41,10 @@ probability of a correct answer, one value for each theta
 
 ## Note
 
-when scaling constant=1 it has no effect in equation\
-when inattentiveness=1 and guessing=0 function computes a 2PL score\
-when inattentiveness=1 and guessing!=0 function computes a 3PL score\
-when inattentiveness!=1 and guessing!=0 function computes a 4PL score\
+when scaling constant=1 it has no effect in equation  
+when inattentiveness=1 and guessing=0 function computes a 2PL score  
+when inattentiveness=1 and guessing!=0 function computes a 3PL score  
+when inattentiveness!=1 and guessing!=0 function computes a 4PL score  
 
 ## Examples
 

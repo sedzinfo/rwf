@@ -48,7 +48,9 @@ adapt_control_random<-caret::trainControl(method="adaptive_cv",number=CV_folds,r
 # GRID SEARCH
 ##########################################################################################
 XGBoost_Linear_grid<-expand.grid(nrounds=c(50,100,250,500),eta=c(0.01,0.1,1),lambda=c(0.1,0.5,1),alpha= c(0.1,0.5,1)) # L2 Regularization (Ridge Regression) # L1 Regularization (Lasso Regression)
+GS_T0 <- Sys.time()
 GS_XGBoost_Linear_model<-caret::train(Strength~.,data=training_set,method="xgbLinear",trControl=adapt_control_grid,verbose=FALSE,silent=1,tuneGrid=XGBoost_Linear_grid)
+GS_T1 <- Sys.time()
 saveRDS(object=GS_XGBoost_Linear_model,file="GS_XGBoost_Linear_model.rds")
 ##########################################################################################
 # 
@@ -65,7 +67,9 @@ grid.arrange(grobs=list(RMSE_plot_XGBoost_Linear,MAE_plot_XGBoost_Linear,Rsquare
 ##########################################################################################
 n_combinations<-nrow(XGBoost_Linear_grid)
 set.seed(1)
+RS_T0 <- Sys.time()
 RS_XGBoost_Linear_model<-caret::train(Strength~.,data=training_set,method="xgbLinear",trControl=adapt_control_random,verbose=FALSE,silent=1,tuneLength=n_combinations)
+RS_T1 <- Sys.time()
 saveRDS(object=RS_XGBoost_Linear_model,file="RS_XGBoost_Linear_model.rds")
 ##########################################################################################
 # GENETIC
@@ -83,11 +87,13 @@ eta_min_max<-c(-5,3)
 alpha_min_max<-c(-3,1)
 lambda_min_max<-c(-3,1)
 set.seed(1)
+GA_T0 <- Sys.time()
 GA_model_XGBoost_Linear<-GA::ga(type="real-valued",
                                 fitness=function(x) eval_function_XGBoost_Linear(x[1],x[2],x[3],x[4],data=training_set,train_settings=train_control),
                                 lower=c(nrounds_min_max[1],eta_min_max[1],alpha_min_max[1],lambda_min_max[1]),
                                 upper=c(nrounds_min_max[2],eta_min_max[2],alpha_min_max[2],lambda_min_max[2]),
                                 popSize=pop_size,maxiter=max_iter,pmutation=0.5,elitism=0.3,parallel=n_cores,optim=F,keepBest=T,seed=1)
+GA_T1 <- Sys.time()
 GA::plot.ga(GA_model_XGBoost_Linear,main="Genetic Algorithm: RMSE values at each iteration")
 GA_XGBoost_Linear_grid<-expand.grid(nrounds=round(GA_model_XGBoost_Linear@solution[1]),eta=10^GA_model_XGBoost_Linear@solution[2],alpha=10^GA_model_XGBoost_Linear@solution[3],lambda=10^GA_model_XGBoost_Linear@solution[4])
 GA_XGBoost_Linear_model<-caret::train(Strength ~.,data=training_set,method="xgbLinear",trControl=train_control,verbose=F,metric="RMSE",maximize=FALSE,silent=1,tuneGrid=GA_XGBoost_Linear_grid)
@@ -101,6 +107,7 @@ eval_function_XGBoost_Linear<-function(x,data,train_settings) {
   return(XGBoost_Linear_model$results$RMSE)
 }
 set.seed(1)
+DE_T0 <- Sys.time()
 DE_model_XGBoost_Linear<-DEoptim::DEoptim(fn=eval_function_XGBoost_Linear,
                                           lower=c(nrounds_min_max[1],eta_min_max[1],alpha_min_max[1],lambda_min_max[1]),
                                           upper=c(nrounds_min_max[2],eta_min_max[2],alpha_min_max[2],lambda_min_max[2]),
@@ -109,6 +116,7 @@ DE_model_XGBoost_Linear<-DEoptim::DEoptim(fn=eval_function_XGBoost_Linear,
                                                                   CR=0.5,
                                                                   storepopfreq=1,
                                                                   parallelType=1),data=training_set,train_settings=train_control)
+DE_T1 <- Sys.time()
 DE_solutions<-DE_model_XGBoost_Linear$optim$bestmem
 ggplot(mapping=aes(x=1:length(DE_model_XGBoost_Linear$member$bestvalit),y=DE_model_XGBoost_Linear$member$bestvalit))+
   geom_line(col="grey50")+ geom_point(col="grey50")+theme_bw()+theme(aspect.ratio=0.9)+labs(x="Iteration",y="RMSE",title="Best RMSE value at each iteration",subtitle="Results using Differential Evolution")+
@@ -116,8 +124,8 @@ ggplot(mapping=aes(x=1:length(DE_model_XGBoost_Linear$member$bestvalit),y=DE_mod
 DE_XGBoost_Linear_grid<-expand.grid(nrounds=round(DE_solutions[1]),eta=10^DE_solutions[2],alpha=10^DE_solutions[3],lambda=10^DE_solutions[4])
 set.seed(1)
 DE_XGBoost_Linear_model<-caret::train(Strength~.,data=training_set,method="xgbLinear",trControl=train_control,verbose=F,metric="RMSE",maximize=FALSE,silent=1,tuneGrid=DE_XGBoost_Linear_grid)
-saveRDS(object=DE_XGBoost_Linear_model,file=paste0("DE_XGBoost_Linear_model_PSO_",stringr::str_remove_all(Sys.time(),pattern=":"),".rds"))
-saveRDS(object=DE_XGBoost_Linear_model$finalModel,file=paste0("DE_XGBoost_Linear_model_PSO_",class(DE_XGBoost_Linear_model$finalModel)[1],"_",stringr::str_remove_all(Sys.time(),pattern=":"),".rds"))
+saveRDS(object = DE_XGBoost_Linear_model, file = paste0("DE_XGBoost_Linear_model_", stringr::str_remove_all(Sys.time(), pattern = ":"), ".rds"))
+saveRDS(object = DE_XGBoost_Linear_model$finalModel, file = paste0("DE_XGBoost_Linear_model_", class(DE_XGBoost_Linear_model$finalModel)[1], "_", stringr::str_remove_all(Sys.time(), pattern = ":"), ".rds"))
 ##########################################################################################
 # PARTICLE SWARM OPTIMIZATION
 ##########################################################################################
@@ -127,6 +135,7 @@ eval_function_XGBoost_Linear<-function(x,data,train_settings) {
   return(XGBoost_Linear_model$results$RMSE)
 }
 set.seed(1)
+PSO_T0 <- Sys.time()
 PSO_model_XGBoost_Linear<-pso::psoptim(par=rep(NA,4),
                                        fn=eval_function_XGBoost_Linear,
                                        lower=c(nrounds_min_max[1],eta_min_max[1],alpha_min_max[1],lambda_min_max[1]),
@@ -140,14 +149,15 @@ PSO_model_XGBoost_Linear<-pso::psoptim(par=rep(NA,4),
                                                     vectorize=T,
                                                     type="SPSO2011" # method used
                                        ),data=training_set,train_settings=train_control)
+PSO_T1 <- Sys.time()
 PSO_summary<-data.frame(Iteration=PSO_model_XGBoost_Linear$stats$it,Mean=PSO_model_XGBoost_Linear$stats$f %>% sapply(FUN=mean),Median=PSO_model_XGBoost_Linear$stats$f %>% sapply(FUN=median),Best=PSO_model_XGBoost_Linear$stats$error %>% sapply(FUN=min))
 PSO_summary %>% gather(key="Parameter",value="Value",- Iteration) %>% 
   ggplot(mapping=aes(x=Iteration,y=Value,col=Parameter))+geom_line()+geom_point()+theme_bw()+theme(aspect.ratio=0.9)+scale_x_continuous(breaks=PSO_model_XGBoost_Linear$stats$it,minor_breaks=NULL)+
   labs(x="Iteration",y="RMSE",title="RMSE values at each iteration",subtitle="Results using Particle Swarm Optimization")+scale_color_brewer(type="qual",palette="Set1")
 PSO_XGBoost_Linear_grid<-expand.grid(nrounds=round(PSO_model_XGBoost_Linear$par[1]), # number of boosting iterations
-                                     eta=PSO_model_XGBoost_Linear$par[2],# learning rate,low value means model is more robust to overfitting
-                                     alpha=PSO_model_XGBoost_Linear$par[3],# L2 Regularization (Ridge Regression)
-                                     lambda=PSO_model_XGBoost_Linear$par[4] # L1 Regularization (Lasso Regression)
+                                     eta = 10^PSO_model_XGBoost_Linear$par[2], # learning rate, low value means model is more robust to overfitting
+                                     alpha = 10^PSO_model_XGBoost_Linear$par[3], # L1 Regularization (Lasso Regression)
+                                     lambda = 10^PSO_model_XGBoost_Linear$par[4] # L2 Regularization (Ridge Regression)
 )
 set.seed(1)
 PSO_XGBoost_Linear_model<-caret::train(Strength ~.,data=training_set,method="xgbLinear",trControl=train_control,verbose=F,metric="RMSE",maximize=FALSE,silent=1,tuneGrid=PSO_XGBoost_Linear_grid)
@@ -160,9 +170,10 @@ Summary_Table_Training<-bind_rows(GS_XGBoost_Linear_model$results %>% arrange(RM
                                   GA_XGBoost_Linear_model$results %>% arrange(RMSE) %>% .[1,] %>% select(RMSE,MAE,Rsquared,nrounds,eta,lambda,alpha) %>% round(5),
                                   DE_XGBoost_Linear_model$results %>% arrange(RMSE) %>% .[1,] %>% select(RMSE,MAE,Rsquared,nrounds,eta,lambda,alpha) %>% round(5),
                                   PSO_XGBoost_Linear_model$results %>% arrange(RMSE) %>% .[1,] %>% select(RMSE,MAE,Rsquared,nrounds,eta,lambda,alpha) %>% round(5))
+processing_time <- c(GS_T1 - GS_T0, RS_T1 - RS_T0, GA_T1 - GA_T0, DE_T1 - DE_T0, PSO_T1 - PSO_T0)
 Summary_Table_Training<-Summary_Table_Training %>% 
   add_column(Method=c("Grid Search","Random Search","Genetic Algorithm","Differential Evolution","Particle Swarm Optimization"),.before=1) %>% 
-  add_column(`Processing Time`=round(c(GS_T1-GS_T0,RS_T1-RS_T0,GA_T1-GA_T0,DE_T1-GS_T0,PSO_T1-PSO_T0),0))
+  add_column(`Processing Time (s)` = round(as.numeric(processing_time, units = "secs"), 0))
 Summary_Table_Training %>% 
   kable(align="c",caption="Training Set Statistics and Hyperparameter Values of XGBoost Models.") %>% 
   kableExtra::kable_styling(bootstrap_options=c("striped","hover","condensed","responsive"),full_width=T,position="center") %>%
@@ -186,7 +197,7 @@ residuals_plot<-function(predicted_val,residual_val,model_name="",MAE,RMSE,...) 
 ### Grid Search (GS)
 test_set$XGBoost_Linear_GS<-predict(GS_XGBoost_Linear_model,test_set) # Make predictions on test set
 test_set$XGBoost_Linear_GS_residual<-test_set$Strength - test_set$XGBoost_Linear_GS # Calculate Residuals on test set
-R_squared<-round(cor(test_set$XGBoost_Linear_GS,test_set$Strength),4) # Calculate test set R-squared,RMSE,MAE
+R_squared <- round(cor(test_set$XGBoost_Linear_GS, test_set$Strength)^2, 4) # Calculate test set R-squared, RMSE, MAE
 RMSE<-signif(RMSE(pred=test_set$XGBoost_Linear_GS,obs=test_set$Strength,na.rm=T),6)
 MAE<-signif(MAE(pred=test_set$XGBoost_Linear_GS,obs=test_set$Strength),6)
 GS_Test_Set_Statistics<-c(RMSE,MAE,R_squared)
@@ -196,7 +207,7 @@ XGBoost_Linear_GS_residuals<-residuals_plot(predicted_val=test_set$XGBoost_Linea
 ### Random Search
 test_set$XGBoost_Linear_RS<-predict(RS_XGBoost_Linear_model,test_set) # Make predictions on test set
 test_set$XGBoost_Linear_RS_residual<-test_set$Strength - test_set$XGBoost_Linear_RS
-R_squared<-round(cor(test_set$XGBoost_Linear_RS,test_set$Strength),4)
+R_squared <- round(cor(test_set$XGBoost_Linear_RS, test_set$Strength)^2, 4)
 RMSE<-signif(RMSE(pred=test_set$XGBoost_Linear_RS,obs=test_set$Strength,na.rm=T),6)
 MAE<-signif(MAE(pred=test_set$XGBoost_Linear_RS,obs=test_set$Strength),6)
 RS_Test_Set_Statistics<-c(RMSE,MAE,R_squared)
@@ -205,7 +216,7 @@ XGBoost_Linear_RS_residuals<-residuals_plot(predicted_val=test_set$XGBoost_Linea
 ### Genetic Algorithm (GA)
 test_set$XGBoost_Linear_GA<-predict(GA_XGBoost_Linear_model,test_set)
 test_set$XGBoost_Linear_GA_residual<-test_set$Strength - test_set$XGBoost_Linear_GA
-R_squared<-round(cor(test_set$XGBoost_Linear_GA,test_set$Strength),4)
+R_squared <- round(cor(test_set$XGBoost_Linear_GA, test_set$Strength)^2, 4)
 RMSE<-signif(RMSE(pred=test_set$XGBoost_Linear_GA,obs=test_set$Strength,na.rm=T),6)
 MAE<-signif(MAE(pred=test_set$XGBoost_Linear_GA,obs=test_set$Strength),6)
 GA_Test_Set_Statistics<-c(RMSE,MAE,R_squared)
@@ -214,7 +225,7 @@ XGBoost_Linear_GA_residuals<-residuals_plot(predicted_val=test_set$XGBoost_Linea
 ### Differential evolution (DE)
 test_set$XGBoost_Linear_DE<-predict(DE_XGBoost_Linear_model,test_set)
 test_set$XGBoost_Linear_DE_residual<-test_set$Strength - test_set$XGBoost_Linear_DE
-R_squared<-round(cor(test_set$XGBoost_Linear_DE,test_set$Strength),4)
+R_squared <- round(cor(test_set$XGBoost_Linear_DE, test_set$Strength)^2, 4)
 RMSE<-signif(RMSE(pred=test_set$XGBoost_Linear_DE,obs=test_set$Strength,na.rm=T),6)
 MAE<-signif(MAE(pred=test_set$XGBoost_Linear_DE,obs=test_set$Strength),6)
 DE_Test_Set_Statistics<-c(RMSE,MAE,R_squared)
@@ -223,7 +234,7 @@ XGBoost_Linear_DE_residuals<-residuals_plot(predicted_val=test_set$XGBoost_Linea
 ### Particle Swarm Optimization (PSO)
 test_set$XGBoost_Linear_PSO<-predict(PSO_XGBoost_Linear_model,test_set)
 test_set$XGBoost_Linear_PSO_residual<-test_set$Strength - test_set$XGBoost_Linear_PSO
-R_squared<-round(cor(test_set$XGBoost_Linear_PSO,test_set$Strength),4)
+R_squared <- round(cor(test_set$XGBoost_Linear_PSO, test_set$Strength)^2, 4)
 RMSE<-signif(RMSE(pred=test_set$XGBoost_Linear_PSO,obs=test_set$Strength,na.rm=T),6)
 MAE<-signif(MAE(pred=test_set$XGBoost_Linear_PSO,obs=test_set$Strength),6)
 PSO_Test_Set_Statistics<-c(RMSE,MAE,R_squared)

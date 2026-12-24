@@ -54,7 +54,13 @@ that the two measurements, `bp_before` and `bp_after` the treatment,
 become the levels of a single `treatment` factor, and their values a
 single `blood_pressure` column, rather than separate columns.
 
-`df_blood_pressure_melt``<-``reshape2``::`[`melt`](https://rdrr.io/pkg/reshape2/man/melt.html)`(``df_blood_pressure``,`` `` variable.name``=``"treatment"``,`` `` value.name``=``"blood_pressure"``,`` `` id.vars``=`[`c`](https://rdrr.io/r/base/c.html)`(``"patient"``,``"sex"``,``"agegrp"``)``)`` `[`plot_oneway`](https://sedzinfo.github.io/rwf/reference/plot_oneway.md)`(``df``=``df_blood_pressure_melt``,dv``=``5``,iv``=``3``:``4``,type``=``"se"``)`
+``` r
+df_blood_pressure_melt<-reshape2::melt(df_blood_pressure,
+                                       variable.name="treatment",
+                                       value.name="blood_pressure",
+                                       id.vars=c("patient","sex","agegrp"))
+plot_oneway(df=df_blood_pressure_melt,dv=5,iv=3:4,type="se")
+```
 
 ![Mean blood pressure with standard error bars by age group: about 148
 for 30-45, 153 for 46-59 and 161 for
@@ -62,13 +68,17 @@ for 30-45, 153 for 46-59 and 161 for
 pressure with standard error bars by treatment: about 156.5 before and
 151.4 after.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-2.png)
 
-[`plot_oneway`](https://sedzinfo.github.io/rwf/reference/plot_oneway.md)`(``df``=``df_blood_pressure``,dv``=``5``,iv``=``2``,type``=``"ci"``)`
+``` r
+plot_oneway(df=df_blood_pressure,dv=5,iv=2,type="ci")
+```
 
 ![Mean bp_after with confidence intervals by sex: about 147 for females
 and 155.5 for
 males.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-3.png)
 
-[`plot_oneway`](https://sedzinfo.github.io/rwf/reference/plot_oneway.md)`(``df``=``df_blood_pressure``,dv``=``4``:``5``,iv``=``2``,type``=``"sd"``)`
+``` r
+plot_oneway(df=df_blood_pressure,dv=4:5,iv=2,type="sd")
+```
 
 ![Mean bp_before with standard deviation bars by sex: about 154 for
 females and 159 for males, with wide, overlapping
@@ -77,7 +87,9 @@ bp_after with standard deviation bars by sex: about 147 for females and
 155.5 for males, with wide, overlapping
 bars.](GLM_PLOT_ANOVA_files/figure-html/plot_oneway-5.png)
 
-[`plot_oneway`](https://sedzinfo.github.io/rwf/reference/plot_oneway.md)`(``df``=``df_blood_pressure``,dv``=``4``:``5``,iv``=``2``:``3``)`
+``` r
+plot_oneway(df=df_blood_pressure,dv=4:5,iv=2:3)
+```
 
 ![Mean bp_before with standard error bars by sex: about 154 for females
 and 159 for
@@ -115,7 +127,10 @@ The two calls demonstrate different contexts:
   make patterns in the interaction easier to read when factor levels
   have no natural order.
 
-[`plot_interaction`](https://sedzinfo.github.io/rwf/reference/plot_interaction.md)`(``df``=``df_blood_pressure_melt``,`` `` dv``=``5``,iv``=``2``:``4``,base_size``=``20``,title``=``""``,type``=``"se"``)`
+``` r
+plot_interaction(df=df_blood_pressure_melt,
+                 dv=5,iv=2:4,base_size=20,title="",type="se")
+```
 
 ![Interaction plot of mean blood pressure with standard error bars by
 age group, one line for each sex: the means rise with age for both, and
@@ -137,7 +152,9 @@ blood pressure by age group, one line for each treatment: the means rise
 with age, and before is above after in every age
 group.](GLM_PLOT_ANOVA_files/figure-html/plot_interactions-6.png)
 
-[`plot_interaction`](https://sedzinfo.github.io/rwf/reference/plot_interaction.md)`(``df``=``df_crop_yield``,dv``=``3``,iv``=``1``:``2``,type``=``"se"``,order_factor``=``TRUE``)`
+``` r
+plot_interaction(df=df_crop_yield,dv=3,iv=1:2,type="se",order_factor=TRUE)
+```
 
 ![Mean crop yield by water, one line for each fertilizer: with
 fertilizer B the yield rises from about 24.5 with low water to 30 with
@@ -172,7 +189,9 @@ Here the blood pressure data is used in long format with blood pressure
 as the DV and sex, age group, and treatment as IVs, allowing diagnostics
 to be assessed across all three grouping factors simultaneously.
 
-[`plot_oneway_diagnostics`](https://sedzinfo.github.io/rwf/reference/plot_oneway_diagnostics.md)`(``df``=``df_blood_pressure_melt``,dv``=``5``,iv``=``2``:``4``,base_size``=``15``)`
+``` r
+plot_oneway_diagnostics(df=df_blood_pressure_melt,dv=5,iv=2:4,base_size=15)
+```
 
 ![Six diagnostic panels for blood pressure by sex: residuals against
 fitted values, normal Q-Q plot, scale-location, Cook's distance by

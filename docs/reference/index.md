@@ -223,7 +223,7 @@
 - [`str_aes()`](https://sedzinfo.github.io/rwf/reference/str_aes.md) :
   Clean and format string aesthetics
 - [`str_count()`](https://sedzinfo.github.io/rwf/reference/str_count.md)
-  : Count the number of pattern matches in a string
+  : Count the matches of a pattern
 - [`str_mgsub()`](https://sedzinfo.github.io/rwf/reference/str_mgsub.md)
   : Apply gsub for multiple patterns with a single replacement
 - [`str_pad()`](https://sedzinfo.github.io/rwf/reference/str_pad.md) :
@@ -240,7 +240,7 @@
   : Split a string column or row names in a data frame into separate
   columns
 - [`str_split_fixed()`](https://sedzinfo.github.io/rwf/reference/str_split_fixed.md)
-  : Split strings into a fixed-width matrix of pieces
+  : Split strings into a matrix of pieces
 - [`str_squish()`](https://sedzinfo.github.io/rwf/reference/str_squish.md)
   : Remove leading, trailing, and internal extra whitespace
 - [`str_sub()`](https://sedzinfo.github.io/rwf/reference/str_sub.md) :
@@ -318,7 +318,7 @@
 - [`drop_levels()`](https://sedzinfo.github.io/rwf/reference/drop_levels.md)
   : Drop unused factor levels and collapse rare levels into "Other"
 - [`dummy_arrange()`](https://sedzinfo.github.io/rwf/reference/dummy_arrange.md)
-  : Dummy-code a multiple response vector into a binary data frame
+  : Dummy-code multiple responses
 - [`environment_options()`](https://sedzinfo.github.io/rwf/reference/environment_options.md)
   : Load environment options
 - [`extract_components()`](https://sedzinfo.github.io/rwf/reference/extract_components.md)
@@ -443,6 +443,6 @@
 - [`df_responses_state`](https://sedzinfo.github.io/rwf/reference/df_responses_state.md)
   : Responses State Data
 - [`df_sexual_comp`](https://sedzinfo.github.io/rwf/reference/df_sexual_comp.md)
-  : Sexual Compatibility Data
+  : Sexual Compulsivity Scale Data
 - [`df_titanic`](https://sedzinfo.github.io/rwf/reference/df_titanic.md)
   : Titanic Dataset

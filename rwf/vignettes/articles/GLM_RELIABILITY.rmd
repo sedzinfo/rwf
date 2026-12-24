@@ -106,10 +106,10 @@ result <- report_alpha(df = df_items, key = key, check.keys = FALSE, n.iter = 2)
 
 ```{r report_alpha_output}
 result$result_total[, c("dimension", "items", "raw_alpha", "alpha_criterion")]
-result$result_item_statistics[, c("dimension", "question", "raw_alpha")]
+result$result_item_statistics[, c("dimension", "question", "scale_alpha")]
 ```
 
-The `alpha_criterion` column classifies each scale from "Unacceptable" (<0.60) through "Excellent" (>0.90), giving an immediate at-a-glance verdict alongside the numeric alpha.
+The `alpha_criterion` column classifies each scale from "Unacceptable" (below 0.50) through "Excellent" (0.90 or more), giving an immediate at-a-glance verdict alongside the numeric alpha.
 
 ## MTMM Matrix
 

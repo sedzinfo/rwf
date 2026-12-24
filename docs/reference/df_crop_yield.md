@@ -27,7 +27,9 @@ A data frame with 20 rows and 3 variables:
 
 ## Source
 
-researchpy repo (simulated data, not real)
+Simulated data (not real), made by Corey Bryant, the author of
+researchpy, in his Data-sets repository,
+<https://github.com/Corey-Bryant/Data-sets>. License: none stated.
 
 ## Examples
 

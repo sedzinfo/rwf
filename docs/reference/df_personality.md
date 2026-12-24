@@ -3,8 +3,9 @@
 Responses from 433 participants to the Big Five Inventory (BFI-44), a
 widely used measure of the five major dimensions of personality:
 Extraversion (E), Agreeableness (A), Conscientiousness (C), Neuroticism
-(N), and Openness to Experience (O). Items are rated on a 1-6 Likert
-scale. Reverse-scored items are marked with (R).
+(N), and Openness to Experience (O). Items are rated on a 1-5 Likert
+scale; pers03 holds one 6, outside the scale. Reverse-scored items are
+marked with (R): reverse them with 6 - x.
 
 ## Usage
 
@@ -14,7 +15,8 @@ df_personality
 
 ## Format
 
-A data frame with 433 rows and 44 variables:
+A data frame with 433 rows and 44 variables (the complete cases of 459
+respondents):
 
 - pers01:
 
@@ -192,12 +194,27 @@ A data frame with 433 rows and 44 variables:
 
   \[O\] Is sophisticated in art, music, or literature
 
+## Source
+
+Ken Butler, data file personality.txt of his course book Problems and
+Solutions in Applied Statistics (University of Toronto Scarborough),
+<https://ritsokiguess.site/datafiles/personality.txt>,
+<https://nxskok.github.io/pasias/>. rwf's copy keeps its 433 complete
+cases, without the id column and with the names in lowercase. The study
+that collected the data is unknown. License: none stated. The text of
+the BFI items is copyright 1991 by Oliver P. John, free for
+non-commercial research use.
+
 ## References
 
 John, O. P., & Srivastava, S. (1999). The Big Five trait taxonomy:
 History, measurement, and theoretical perspectives. In L. A. Pervin & O.
 P. John (Eds.), *Handbook of personality: Theory and research* (2nd ed.,
 pp. 102-138). Guilford Press.
+
+John, O. P., Donahue, E. M., & Kentle, R. L. (1991). *The Big Five
+Inventory: Versions 4a and 54*. University of California, Berkeley,
+Institute of Personality and Social Research.
 
 ## Examples
 

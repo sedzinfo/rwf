@@ -50,9 +50,9 @@
     <li><a class="dropdown-item" href="articles/GLM_EFA.html">Exploratory factor analysis</a></li>
     <li><a class="dropdown-item" href="articles/GLM_FRIEDMAN.html">Friedman test</a></li>
     <li><a class="dropdown-item" href="articles/GLM_HLR.html">Hierarchical linear regression</a></li>
-    <li><a class="dropdown-item" href="articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="articles/GLM_IRT_T.html">Thurstonian item response theory</a></li>
     <li><a class="dropdown-item" href="articles/GLM_IRT_U.html">Unidimensional IRT from scratch</a></li>
+    <li><a class="dropdown-item" href="articles/GLM_IRT.html">Item response theory reports</a></li>
     <li><a class="dropdown-item" href="articles/GLM_KRUSKAL_WALLIS.html">Kruskal–Wallis test</a></li>
     <li><a class="dropdown-item" href="articles/GLM_LINEAR_REGRESSION.html">Linear regression</a></li>
     <li><a class="dropdown-item" href="articles/GLM_LOGISTIC_REGRESSION.html">Logistic regression</a></li>
@@ -91,7 +91,7 @@
 <li>Statistical reporting for ANOVA, regression, t-tests, and more.</li>
 <li>Intuitive visualizations: ROC curves, histograms, scatterplots, and interaction plots.</li>
 <li>Support for advanced modeling: CFA, IRT models, Thurstonian scales.</li>
-<li>Simulated datasets for practice and demonstration.</li>
+<li>Example data sets for practice and demonstration, some real and some simulated.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -168,6 +168,44 @@
 <span><span class="fu"><a href="reference/report_correlation.html">report_correlation</a></span><span class="op">(</span><span class="va">x</span>, scatterplot <span class="op">=</span> <span class="cn">FALSE</span>, file <span class="op">=</span> <span class="st">"correlations"</span><span class="op">)</span></span>
 <span><span class="co"># saves the tables in correlations.xlsx and the plot in correlations_corrplot.pdf</span></span></code></pre></div>
 <p>Most <code>report_*</code> functions take a <code>file</code> argument in the same way. Every function has a <a href="https://sedzinfo.github.io/rwf/reference/">help page</a> with examples, and the <a href="https://sedzinfo.github.io/rwf/articles/">articles</a> work through each method with its output.</p>
+</div>
+<div class="section level2">
+<h2 id="acknowledgments">Acknowledgments<a class="anchor" aria-label="anchor" href="#acknowledgments"></a>
+</h2>
+<p>The example data sets come from the people and groups below. The help page of each data set gives its source and license.</p>
+<ul>
+<li>
+<code>df_admission</code>: the UCLA Statistical Consulting Group, which made up these data for its <a href="https://stats.oarc.ucla.edu/r/dae/logit-regression/" class="external-link">example of logistic regression</a>.</li>
+<li>
+<code>df_automotive_data</code>: Jeffrey Schlimmer, for the <a href="https://doi.org/10.24432/C5B01C" class="external-link">Automobile</a> data of the UCI Machine Learning Repository (CC BY 4.0).</li>
+<li>
+<code>df_blood_pressure</code>: StataCorp, for <code>bpwide.dta</code>, fictional data of the Stata manuals.</li>
+<li>
+<code>df_co2</code>: Potvin, Lechowicz and Tardif (1990), through R’s <code><a href="https://rdrr.io/r/datasets/zCO2.html" class="external-link">datasets::CO2</a></code>.</li>
+<li>
+<code>df_crop_yield</code> and <code>df_responses_state</code>: Corey Bryant, who made them up. Nine of the data sets were downloaded from his <a href="https://github.com/Corey-Bryant/Data-sets" class="external-link">Data-sets</a> repository.</li>
+<li>
+<code>df_difficile</code>: Andy Field, Jeremy Miles and Zoë Field, for the Viagra example of <em>Discovering Statistics Using R</em> (2012), also in Andy Field’s <a href="https://github.com/profandyfield/discovr" class="external-link">discovr</a> package (GPL-3).</li>
+<li>
+<code>df_insurance</code>: Brett Lantz, for the simulated data of <em>Machine Learning with R</em> (2013).</li>
+<li>
+<code>df_ocean</code> and <code>df_sexual_comp</code>: the <a href="https://openpsychometrics.org/_rawdata/" class="external-link">Open-Source Psychometrics Project</a>, and for the items of <code>df_ocean</code>, the <a href="https://ipip.ori.org/" class="external-link">International Personality Item Pool</a>.</li>
+<li>
+<code>df_personality</code>: Ken Butler, for the data of his book <a href="https://nxskok.github.io/pasias/" class="external-link">Problems and Solutions in Applied Statistics</a>, and Oliver P. John, for the Big Five Inventory.</li>
+<li>
+<code>df_responses</code>: Miroslav Sabo, for the <a href="https://www.kaggle.com/datasets/miroslavsabo/young-people-survey" class="external-link">Young People Survey</a> (CC0).</li>
+<li>
+<code>df_titanic</code>: Thomas E. Cason, for titanic3. Data obtained from <a href="http://hbiostat.org/data" class="external-link uri">http://hbiostat.org/data</a> courtesy of the Vanderbilt University Department of Biostatistics.</li>
+</ul>
+<p>Some working examples outside the package adapt the code of others:</p>
+<ul>
+<li>
+<code>working_examples/illustrations/ILLUSIONS.R</code>: Kohske Takahashi’s <a href="https://rpubs.com/kohske/R-de-illusion" class="external-link">Illusions in R</a>, with illusions designed by <a href="https://www.ritsumei.ac.jp/~akitaoka/index-e.html" class="external-link">Akiyoshi Kitaoka</a>, and the lilac chaser example of Yihui Xie’s <a href="https://cran.r-project.org/package=animation" class="external-link">animation</a> package.</li>
+<li>
+<code>working_examples/illustrations/COLOR PALETTES.R</code>: Earl F. Glynn’s <a href="https://github.com/EarlGlynn/colorchart" class="external-link">ColorChart.R</a>.</li>
+<li>
+<code>working_examples/ROCINFO.R</code>: Ethen Liu’s ROC code from <a href="https://github.com/ethen8181/machine-learning" class="external-link">machine-learning</a> (MIT license).</li>
+</ul>
 <hr>
 <p><a href="https://sedzinfo.r-universe.dev/rwf" class="external-link"><img src="https://sedzinfo.r-universe.dev/rwf/badges/version" alt="R-universe"></a> <img src="https://img.shields.io/github/stars/sedzinfo/rwf" alt="Stars"><img src="https://img.shields.io/github/watchers/sedzinfo/rwf" alt="Watchers"><img src="https://img.shields.io/github/repo-size/sedzinfo/rwf" alt="Repo Size"><img src="https://img.shields.io/github/issues/sedzinfo/rwf" alt="Open Issues"><img src="https://img.shields.io/github/forks/sedzinfo/rwf" alt="Forks"><img src="https://img.shields.io/github/last-commit/sedzinfo/rwf" alt="Last Commit"><img src="https://img.shields.io/github/contributors/sedzinfo/rwf" alt="Contributors"><img src="https://img.shields.io/github/license/sedzinfo/rwf" alt="License"><img src="https://img.shields.io/github/actions/workflow/status/sedzinfo/rwf/build-tarball.yml" alt="Workflow Status"><img src="https://github.com/sedzinfo/rwf/actions/workflows/r.yml/badge.svg" alt="R-CMD-check"></p>
 </div>

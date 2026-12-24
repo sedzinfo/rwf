@@ -24,7 +24,10 @@ A data frame with 1010 rows and 2 variables:
 
 ## Source
 
-researchpy repo (simulated data, not real)
+Simulated data (not real), made by Corey Bryant, the author of
+researchpy, to pair with the responses data in examples of merging, in
+his Data-sets repository, <https://github.com/Corey-Bryant/Data-sets>.
+License: none stated.
 
 ## Examples
 

@@ -24,12 +24,12 @@ For an outcome y and a predictor x, with observation i in group j,
 [`nlme::gls()`](https://rdrr.io/pkg/nlme/man/gls.html) and the others
 with [`nlme::lme()`](https://rdrr.io/pkg/nlme/man/lme.html):
 
-| Model | Formula |
-|----|----|
-| `base` | y\_{ij}=\beta_0+e\_{ij} |
-| `random_intercept` | y\_{ij}=\beta_0+u\_{0j}+e\_{ij} |
-| `random_intercept_predictor` | y\_{ij}=\beta_0+\beta_1x\_{ij}+u\_{0j}+e\_{ij} |
-| `random_intercept_slope` | y\_{ij}=\beta_0+\beta_1x\_{ij}+u\_{0j}+u\_{1j}x\_{ij}+e\_{ij} |
+| Model                        | Formula                                                       |
+|------------------------------|---------------------------------------------------------------|
+| `base`                       | y\_{ij}=\beta_0+e\_{ij}                                       |
+| `random_intercept`           | y\_{ij}=\beta_0+u\_{0j}+e\_{ij}                               |
+| `random_intercept_predictor` | y\_{ij}=\beta_0+\beta_1x\_{ij}+u\_{0j}+e\_{ij}                |
+| `random_intercept_slope`     | y\_{ij}=\beta_0+\beta_1x\_{ij}+u\_{0j}+u\_{1j}x\_{ij}+e\_{ij} |
 
 The residuals e\_{ij} are normal with variance \sigma^2, and the group
 effects u\_{0j} (the intercept of each group) and u\_{1j} (the slope of
@@ -73,7 +73,13 @@ chicks. The outcome is `weight` (column 1), the predictor is `Time` in
 days, and the chicks are the groups, so `Chick` (column 3) is the random
 effect and is given in `factorlist` too.
 
-`result`` ``<-`` `[`report_hlr`](https://sedzinfo.github.io/rwf/reference/report_hlr.md)`(`` `` df ``=`` ``ChickWeight``, corlist ``=`` ``1``, factorlist ``=`` ``3``,`` `` predictor ``=`` ``"Time"``, random_effect ``=`` ``"Chick"`` ``)`` ``result``[``, `[`names`](https://rdrr.io/r/base/names.html)`(``result``)`` ``!=`` ``"call"``]`
+``` r
+result <- report_hlr(
+  df = ChickWeight, corlist = 1, factorlist = 3,
+  predictor = "Time", random_effect = "Chick"
+)
+result[, names(result) != "call"]
+```
 
     ##       dv                      model         fixed        random Model df      AIC      BIC    logLik   Test  L.Ratio       p.value
     ## 1 weight                       base    weight ~ 1          <NA>     1  2 6572.121 6580.840 -3284.061              NA            NA

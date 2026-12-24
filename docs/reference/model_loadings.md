@@ -44,9 +44,9 @@ loadings below `cut` are NA, so the table stays numeric
 Pattern matrix: the unique effect of each factor on the item, with the
 other factors held constant (regression weights). Use it to decide which
 factor an item belongs to. Values can exceed 1 when factors are strongly
-correlated.\
+correlated.  
 Structure matrix: the correlation of each item with each factor (the
-pattern matrix multiplied by the factor correlations, `model$Phi`).\
+pattern matrix multiplied by the factor correlations, `model$Phi`).  
 Both are computed after rotation. With an orthogonal rotation (e.g.
 varimax) the factors are uncorrelated and the two matrices are
 identical.
@@ -56,7 +56,7 @@ identical.
 ``` r
 model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
 model_loadings(model = model, cut = NULL, matrix_type = "pattern")
-#>       Matrix variable   PA1  PA2
+#>       Matrix variable   PA2  PA1
 #> qsec Pattern     qsec -0.92   NA
 #> hp   Pattern       hp  0.89   NA
 #> carb Pattern     carb  0.85   NA
@@ -69,7 +69,7 @@ model_loadings(model = model, cut = NULL, matrix_type = "pattern")
 #> wt   Pattern       wt    NA   NA
 #> disp Pattern     disp    NA   NA
 model_loadings(model = model, cut = 0.4, matrix_type = "structure")
-#>         Matrix variable   PA1   PA2
+#>         Matrix variable   PA2   PA1
 #> hp   Structure       hp  0.93    NA
 #> cyl  Structure      cyl  0.85 -0.68
 #> vs   Structure       vs -0.83    NA
@@ -82,7 +82,7 @@ model_loadings(model = model, cut = 0.4, matrix_type = "structure")
 #> wt   Structure       wt  0.61 -0.81
 #> disp Structure     disp  0.75 -0.77
 model_loadings(model = model, cut = 0.4, matrix_type = "all", sort = FALSE)
-#>       Matrix variable   PA1   PA2
+#>       Matrix variable   PA2   PA1
 #> 1    Pattern      mpg -0.61  0.55
 #> 2    Pattern      cyl  0.71 -0.48
 #> 3    Pattern     disp  0.58 -0.60

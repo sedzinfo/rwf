@@ -1,5 +1,8 @@
+# Old note, kept for reference: an early copy of plot_scatterplot(), with the argument
+# string_aes (now str_aes) and doSNOW for parallel plots. The current version is in
+# working_functions/GLM_LINEAR_REGRESSION.R. Sourcing this file masks the rwf version.
 #########################################################################################
-SCATTERPLOT
+# SCATTERPLOT
 #########################################################################################
 #' @title Plot plot_scatterplot
 #' @param df dataframe if dataframe consists of 2 collumns the second collumn is the outcome and the first collumn is the predictor

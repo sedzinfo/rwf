@@ -62,9 +62,16 @@ collection.
 rectangles, observed variables as light rectangles, and edges labeled
 with loadings.
 
-`model_syntax`` ``<-`` ``"LATENT1=~X1+X2+X3`` `` LATENT2=~X4+X5+X6"`` ``df_cfa`` ``<-`` ``lavaan``::`[`simulateData`](https://rdrr.io/pkg/lavaan/man/simulateData.html)`(``model ``=`` ``model_syntax``, model.type ``=`` ``"cfa"``, return.type ``=`` ``"data.frame"``, sample.nobs ``=`` ``300``)`` ``fit`` ``<-`` ``lavaan``::`[`cfa`](https://rdrr.io/pkg/lavaan/man/cfa.html)`(``model_syntax``, data ``=`` ``df_cfa``)`
+``` r
+model_syntax <- "LATENT1=~X1+X2+X3
+                 LATENT2=~X4+X5+X6"
+df_cfa <- lavaan::simulateData(model = model_syntax, model.type = "cfa", return.type = "data.frame", sample.nobs = 300)
+fit <- lavaan::cfa(model_syntax, data = df_cfa)
+```
 
-[`plot_cfa_gg`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)`(``fit``, what ``=`` ``"std"``, layout ``=`` ``"tree"``)`
+``` r
+plot_cfa_gg(fit, what = "std", layout = "tree")
+```
 
 ![Path diagram in a tree layout: LATENT1 and LATENT2 at the top, each
 linked to its three observed variables below by paths labeled with
@@ -72,7 +79,9 @@ standardized loadings of about 0.7, and a dashed curve between the two
 latents labeled with their correlation, near
 0.](GLM_SEM_files/figure-html/plot_cfa_std-1.png)
 
-[`plot_cfa_gg`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)`(``fit``, what ``=`` ``"est"``, layout ``=`` ``"circle"``)`
+``` r
+plot_cfa_gg(fit, what = "est", layout = "circle")
+```
 
 ![The same model in a circle layout, with the six observed variables
 around the two latents and the paths labeled with unstandardized
@@ -92,7 +101,12 @@ loadings without a label show their estimate. It needs a model with
 labeled parameters. Here the loadings of X2 and X3 are constrained to be
 equal (`a`), and so are those of X5 and X6 (`b`):
 
-`model_eq`` ``<-`` ``"LATENT1=~X1+a*X2+a*X3`` `` LATENT2=~X4+b*X5+b*X6"`` ``fit_eq`` ``<-`` ``lavaan``::`[`cfa`](https://rdrr.io/pkg/lavaan/man/cfa.html)`(``model_eq``, data ``=`` ``df_cfa``)`` `[`plot_cfa_gg`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)`(``fit_eq``, what ``=`` ``"eq"``, layout ``=`` ``"spring"``)`
+``` r
+model_eq <- "LATENT1=~X1+a*X2+a*X3
+             LATENT2=~X4+b*X5+b*X6"
+fit_eq <- lavaan::cfa(model_eq, data = df_cfa)
+plot_cfa_gg(fit_eq, what = "eq", layout = "spring")
+```
 
 ![The model with equality constraints in a spring layout: the paths to
 X2 and X3 are labeled a, those to X5 and X6 are labeled b, and the first
@@ -105,7 +119,11 @@ path of each latent is labeled
 path labels; `color_latent` and `color_observed` set the fill color of
 the latent and observed nodes:
 
-[`plot_cfa_gg`](https://sedzinfo.github.io/rwf/reference/plot_cfa_gg.md)`(``fit``, what ``=`` ``"std"``, layout ``=`` ``"tree"``,`` `` label_size ``=`` ``4``, edge_label_size ``=`` ``3.5``,`` `` color_latent ``=`` ``"#2c3e50"``, color_observed ``=`` ``"#ecf0f1"``)`
+``` r
+plot_cfa_gg(fit, what = "std", layout = "tree",
+            label_size = 4, edge_label_size = 3.5,
+            color_latent = "#2c3e50", color_observed = "#ecf0f1")
+```
 
 ![The tree diagram of standardized estimates again, with dark blue
 latent nodes, light gray observed nodes and larger
@@ -119,13 +137,20 @@ picking the clearest arrangement for a report. The three `eq` diagrams
 are only produced for models with labeled parameters, so `fit` gives 6
 diagrams and `fit_eq` gives all 9:
 
-`all_plots`` ``<-`` `[`plot_cfa`](https://sedzinfo.github.io/rwf/reference/plot_cfa.md)`(``fit``)`` ``all_plots_eq`` ``<-`` `[`plot_cfa`](https://sedzinfo.github.io/rwf/reference/plot_cfa.md)`(``fit_eq``)`
+``` r
+all_plots <- plot_cfa(fit)
+all_plots_eq <- plot_cfa(fit_eq)
+```
 
-[`names`](https://rdrr.io/r/base/names.html)`(``all_plots``)`
+``` r
+names(all_plots)
+```
 
     ## [1] "circle_estimates"          "circle_standard_estimates" "tree_estimates"            "tree_standard_estimates"   "spring_estimates"          "spring_standard_estimates"
 
-[`names`](https://rdrr.io/r/base/names.html)`(``all_plots_eq``)`
+``` r
+names(all_plots_eq)
+```
 
     ## [1] "circle_estimates"                            "circle_standard_estimates"                   "circle_parameters_with_equality_constraints" "tree_estimates"                             
     ## [5] "tree_standard_estimates"                     "tree_parameters_with_equality_constraints"   "spring_estimates"                            "spring_standard_estimates"                  
@@ -133,7 +158,9 @@ diagrams and `fit_eq` gives all 9:
 
 Any diagram can be taken from the list by name:
 
-`all_plots``$``spring_standard_estimates`
+``` r
+all_plots$spring_standard_estimates
+```
 
 ![The diagram of standardized estimates in a spring layout, taken from
 the list that plot_cfa
@@ -146,7 +173,9 @@ returns.](GLM_SEM_files/figure-html/plot_cfa_batch_one-1.png)
 covariance, model-implied predicted scores, and the path diagrams into
 one structured report.
 
-`result`` ``<-`` `[`report_cfa`](https://sedzinfo.github.io/rwf/reference/report_cfa.md)`(``model ``=`` ``fit``)`
+``` r
+result <- report_cfa(model = fit)
+```
 
 ![Path diagram of the unstandardized estimates in a circle layout, the
 first of the six diagrams report_cfa
@@ -162,7 +191,9 @@ layout.](GLM_SEM_files/figure-html/report_cfa-5.png)![Path diagram of
 the standardized estimates in a spring
 layout.](GLM_SEM_files/figure-html/report_cfa-6.png)
 
-`result``$``fit_indices`
+``` r
+result$fit_indices
+```
 
     ##                                 fit
     ## npar                   1.300000e+01
@@ -216,7 +247,9 @@ layout.](GLM_SEM_files/figure-html/report_cfa-6.png)
     ## mfi                    9.992247e-01
     ## ecvi                   1.148846e-01
 
-`result``$``r_squared`
+``` r
+result$r_squared
+```
 
     ##    r_squared
     ## X1 0.5097622
@@ -226,7 +259,9 @@ layout.](GLM_SEM_files/figure-html/report_cfa-6.png)
     ## X5 0.5162224
     ## X6 0.4683997
 
-`result``$``parameters`
+``` r
+result$parameters
+```
 
     ##        lhs op     rhs exo         est         se          z       pvalue   ci.lower  ci.upper      std.lv     std.all
     ## 1  LATENT1 =~      X1   0  1.00000000 0.00000000         NA           NA  1.0000000 1.0000000  1.05053670  0.71397632
@@ -251,7 +286,9 @@ layout.](GLM_SEM_files/figure-html/report_cfa-6.png)
     ## 20      X5 r2      X5   0  0.51622239         NA         NA           NA         NA        NA          NA          NA
     ## 21      X6 r2      X6   0  0.46839967         NA         NA           NA         NA        NA          NA          NA
 
-`result``$``modification_indices``[`[`order`](https://rdrr.io/r/base/order.html)`(``-``result``$``modification_indices``$``mi``)``, ``]`
+``` r
+result$modification_indices[order(-result$modification_indices$mi), ]
+```
 
     ##        lhs op     rhs           mi           epc      sepc.all delta          ncp      power decision
     ## 35      X4 ~~      X6 3.394818e+00  5.166441e+00  5.036385e+00   0.1 0.0012718431 0.05014570      (i)
@@ -301,7 +338,9 @@ layout.](GLM_SEM_files/figure-html/report_cfa-6.png)
 
 The rest of the report holds the input data and model matrices:
 
-`result``$``sample_covariance`
+``` r
+result$sample_covariance
+```
 
     ##            X1          X2          X3          X4          X5          X6
     ## 1  2.16498482  1.15795978  1.00635404 -0.03586956 -0.11364379  0.04557297
@@ -311,7 +350,9 @@ The rest of the report holds the input data and model matrices:
     ## 5 -0.11364379 -0.09721179 -0.13486048  0.84878467  1.74258736  0.86323231
     ## 6  0.04557297 -0.01665839  0.10953145  0.81857306  0.86323231  1.77117744
 
-`result``$``standardized_estimates`
+``` r
+result$standardized_estimates
+```
 
     ## $lambda
     ##    LATENT1 LATENT2
@@ -336,7 +377,9 @@ The rest of the report holds the input data and model matrices:
     ## LATENT1   1.000        
     ## LATENT2  -0.024   1.000
 
-[`head`](https://rdrr.io/r/utils/head.html)`(``result``$``predict``)`
+``` r
+head(result$predict)
+```
 
     ##           X1         X2         X3         X4         X5         X6    LATENT1    LATENT2
     ## 1 -1.9067342 -0.8628151 -0.2705948  1.3446878 -0.9457707 -0.6144465 -0.7639561 -0.1515991
@@ -346,7 +389,9 @@ The rest of the report holds the input data and model matrices:
     ## 5  0.7261056  0.3029449 -0.4017335 -0.6748330 -0.6954542 -1.6117709  0.1929808 -0.7195893
     ## 6  1.0277574 -0.5210594 -1.2306230  1.8513064  1.7918047  2.6459962 -0.1920262  1.4678569
 
-`result``$``call`
+``` r
+result$call
+```
 
     ##                                                                call
     ## 1   lavaan::lavaan(model=model_syntax,data=df_cfa,model.type="cfa",
@@ -376,38 +421,38 @@ better” indices are for comparing models fitted to the same data. The
 `_nomean` variants ignore the mean structure, so they equal the plain
 index when the model has no means, as here.
 
-| Row in `fit_indices` | Index | Good fit | Reference |
-|----|----|----|----|
-| `npar` | Number of free parameters | — | — |
-| `fmin` | Minimum of the fit function, \chi^2/(2N) | — | Jöreskog (1969) |
-| `chisq`, `df`, `pvalue` | \chi^2 test of exact fit | p \> .05 | Jöreskog (1969) |
-| `baseline.chisq`, `baseline.df`, `baseline.pvalue` | \chi^2 test of the baseline (independence) model, used by the incremental indices | — | Bentler & Bonett (1980) |
-| `cfi` | Comparative Fit Index | \geq .95 | Bentler (1990); Hu & Bentler (1999) |
-| `tli`, `nnfi` | Tucker-Lewis Index / Non-Normed Fit Index (same value) | \geq .95 | Tucker & Lewis (1973); Bentler & Bonett (1980); Hu & Bentler (1999) |
-| `rfi` | Relative Fit Index | close to 1 | Bollen (1986) |
-| `nfi` | Normed Fit Index | \geq .90 | Bentler & Bonett (1980) |
-| `pnfi` | Parsimony Normed Fit Index | higher is better | James et al. (1982) |
-| `ifi` | Incremental Fit Index | close to 1 | Bollen (1989a) |
-| `rni` | Relative Noncentrality Index | \geq .95 | McDonald & Marsh (1990); Hu & Bentler (1999) |
-| `logl`, `unrestricted.logl` | Log-likelihood of the model and of the saturated model | — | Jöreskog (1969) |
-| `aic` | Akaike Information Criterion | lower is better | Akaike (1974) |
-| `bic` | Bayesian Information Criterion | lower is better | Schwarz (1978) |
-| `ntotal` | Total sample size | — | — |
-| `bic2` | Sample-size adjusted BIC | lower is better | Sclove (1987) |
-| `rmsea` | Root Mean Square Error of Approximation | \leq .06 | Steiger & Lind (1980); Steiger (1990); Hu & Bentler (1999) |
-| `rmsea.ci.lower`, `rmsea.ci.upper`, `rmsea.ci.level` | 90% confidence interval of RMSEA | — | Browne & Cudeck (1992) |
-| `rmsea.pvalue`, `rmsea.close.h0` | Test of close fit, H_0: RMSEA \leq .05 | p \> .05 | Browne & Cudeck (1992) |
-| `rmsea.notclose.pvalue`, `rmsea.notclose.h0` | Test of not-close fit, H_0: RMSEA \geq .08 | p \< .05 | MacCallum et al. (1996) |
-| `rmr`, `rmr_nomean` | Root Mean Square Residual (unstandardized, depends on the scale of the variables) | — | Jöreskog & Sörbom (1981) |
-| `srmr`, `srmr_bentler`, `srmr_bentler_nomean` | Standardized Root Mean Square Residual | \leq .08 | Bentler (1995); Hu & Bentler (1999) |
-| `crmr`, `crmr_nomean` | Correlation Root Mean Square Residual (residual correlations, diagonal excluded) | — | Bollen (1989b) |
-| `srmr_mplus`, `srmr_mplus_nomean` | SRMR as computed by Mplus | \leq .08 | Asparouhov & Muthén (2018) |
-| `gfi`, `gfi.ci.lower`, `gfi.ci.upper`, `gfi.ci.level` | Goodness of Fit Index, with confidence interval | close to 1 | Jöreskog & Sörbom (1981) |
-| `cn_05`, `cn_01` | Hoelter’s critical N at \alpha = .05 and .01 | \> 200 | Hoelter (1983) |
-| `gfi_lisrel`, `agfi_lisrel` | GFI and Adjusted GFI as computed by LISREL | close to 1 | Jöreskog & Sörbom (1981) |
-| `pgfi` | Parsimony Goodness of Fit Index | higher is better | Mulaik et al. (1989) |
-| `mfi` | McDonald’s Fit Index | close to 1 | McDonald (1989) |
-| `ecvi` | Expected Cross-Validation Index | lower is better | Browne & Cudeck (1989) |
+| Row in `fit_indices`                                  | Index                                                                             | Good fit         | Reference                                                           |
+|-------------------------------------------------------|-----------------------------------------------------------------------------------|------------------|---------------------------------------------------------------------|
+| `npar`                                                | Number of free parameters                                                         | —                | —                                                                   |
+| `fmin`                                                | Minimum of the fit function, \chi^2/(2N)                                          | —                | Jöreskog (1969)                                                     |
+| `chisq`, `df`, `pvalue`                               | \chi^2 test of exact fit                                                          | p \> .05         | Jöreskog (1969)                                                     |
+| `baseline.chisq`, `baseline.df`, `baseline.pvalue`    | \chi^2 test of the baseline (independence) model, used by the incremental indices | —                | Bentler & Bonett (1980)                                             |
+| `cfi`                                                 | Comparative Fit Index                                                             | \geq .95         | Bentler (1990); Hu & Bentler (1999)                                 |
+| `tli`, `nnfi`                                         | Tucker-Lewis Index / Non-Normed Fit Index (same value)                            | \geq .95         | Tucker & Lewis (1973); Bentler & Bonett (1980); Hu & Bentler (1999) |
+| `rfi`                                                 | Relative Fit Index                                                                | close to 1       | Bollen (1986)                                                       |
+| `nfi`                                                 | Normed Fit Index                                                                  | \geq .90         | Bentler & Bonett (1980)                                             |
+| `pnfi`                                                | Parsimony Normed Fit Index                                                        | higher is better | James et al. (1982)                                                 |
+| `ifi`                                                 | Incremental Fit Index                                                             | close to 1       | Bollen (1989a)                                                      |
+| `rni`                                                 | Relative Noncentrality Index                                                      | \geq .95         | McDonald & Marsh (1990); Hu & Bentler (1999)                        |
+| `logl`, `unrestricted.logl`                           | Log-likelihood of the model and of the saturated model                            | —                | Jöreskog (1969)                                                     |
+| `aic`                                                 | Akaike Information Criterion                                                      | lower is better  | Akaike (1974)                                                       |
+| `bic`                                                 | Bayesian Information Criterion                                                    | lower is better  | Schwarz (1978)                                                      |
+| `ntotal`                                              | Total sample size                                                                 | —                | —                                                                   |
+| `bic2`                                                | Sample-size adjusted BIC                                                          | lower is better  | Sclove (1987)                                                       |
+| `rmsea`                                               | Root Mean Square Error of Approximation                                           | \leq .06         | Steiger & Lind (1980); Steiger (1990); Hu & Bentler (1999)          |
+| `rmsea.ci.lower`, `rmsea.ci.upper`, `rmsea.ci.level`  | 90% confidence interval of RMSEA                                                  | —                | Browne & Cudeck (1992)                                              |
+| `rmsea.pvalue`, `rmsea.close.h0`                      | Test of close fit, H_0: RMSEA \leq .05                                            | p \> .05         | Browne & Cudeck (1992)                                              |
+| `rmsea.notclose.pvalue`, `rmsea.notclose.h0`          | Test of not-close fit, H_0: RMSEA \geq .08                                        | p \< .05         | MacCallum et al. (1996)                                             |
+| `rmr`, `rmr_nomean`                                   | Root Mean Square Residual (unstandardized, depends on the scale of the variables) | —                | Jöreskog & Sörbom (1981)                                            |
+| `srmr`, `srmr_bentler`, `srmr_bentler_nomean`         | Standardized Root Mean Square Residual                                            | \leq .08         | Bentler (1995); Hu & Bentler (1999)                                 |
+| `crmr`, `crmr_nomean`                                 | Correlation Root Mean Square Residual (residual correlations, diagonal excluded)  | —                | Bollen (1989b)                                                      |
+| `srmr_mplus`, `srmr_mplus_nomean`                     | SRMR as computed by Mplus                                                         | \leq .08         | Asparouhov & Muthén (2018)                                          |
+| `gfi`, `gfi.ci.lower`, `gfi.ci.upper`, `gfi.ci.level` | Goodness of Fit Index, with confidence interval                                   | close to 1       | Jöreskog & Sörbom (1981)                                            |
+| `cn_05`, `cn_01`                                      | Hoelter’s critical N at \alpha = .05 and .01                                      | \> 200           | Hoelter (1983)                                                      |
+| `gfi_lisrel`, `agfi_lisrel`                           | GFI and Adjusted GFI as computed by LISREL                                        | close to 1       | Jöreskog & Sörbom (1981)                                            |
+| `pgfi`                                                | Parsimony Goodness of Fit Index                                                   | higher is better | Mulaik et al. (1989)                                                |
+| `mfi`                                                 | McDonald’s Fit Index                                                              | close to 1       | McDonald (1989)                                                     |
+| `ecvi`                                                | Expected Cross-Validation Index                                                   | lower is better  | Browne & Cudeck (1989)                                              |
 
 ### Multi-group models
 
@@ -422,7 +467,11 @@ sample sizes, in parallel, and returns fit indices at each size — either
 generating data from known population parameters (`model_sim`) or
 resampling from an observed dataset’s correlation structure (`df`).
 
-`model_sim`` ``<-`` ``"LATENT =~ 1*X1 + 0.5*X2 + 1.5*X3 + 1.5*X4 + X5"`` ``model_est`` ``<-`` ``"LATENT =~ X1 + X2 + X3 + X4 + X5"`` ``result_sim`` ``<-`` `[`simulate_cfa_fit`](https://sedzinfo.github.io/rwf/reference/simulate_cfa_fit.md)`(``model_sim ``=`` ``model_sim``, model ``=`` ``model_est``, minnobs ``=`` ``50``, maxnobs ``=`` ``10000``, stepping ``=`` ``100``)`
+``` r
+model_sim <- "LATENT =~ 1*X1 + 0.5*X2 + 1.5*X3 + 1.5*X4 + X5"
+model_est <- "LATENT =~ X1 + X2 + X3 + X4 + X5"
+result_sim <- simulate_cfa_fit(model_sim = model_sim, model = model_est, minnobs = 50, maxnobs = 10000, stepping = 100)
+```
 
 ![Scatterplot of one fit measure against sample size, from 50 to about
 10,000, with a regression line and histograms on the margins;
@@ -600,7 +649,9 @@ reports.](GLM_SEM_files/figure-html/simulate_cfa_fit-43.png)
 The first element is a table with one row per sample size and one column
 per fit index; the second is a named list of plots, one per fit index:
 
-[`head`](https://rdrr.io/r/utils/head.html)`(``result_sim``[[``1``]``]``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"observations"``, ``"cfi"``, ``"tli"``, ``"rmsea"``, ``"srmr"``)``]``)`
+``` r
+head(result_sim[[1]][, c("observations", "cfi", "tli", "rmsea", "srmr")])
+```
 
     ##   observations       cfi       tli      rmsea        srmr
     ## 1           50 0.9944520 0.9889041 0.03458957 0.049146723
@@ -610,7 +661,11 @@ per fit index; the second is a named list of plots, one per fit index:
     ## 5          450 1.0000000 1.0092607 0.00000000 0.008447864
     ## 6          550 1.0000000 1.0025621 0.00000000 0.010802308
 
-[`plot_multiplot`](https://sedzinfo.github.io/rwf/reference/plot_multiplot.md)`(``plotlist ``=`` ``result_sim``[[``2``]``]``[`[`c`](https://rdrr.io/r/base/c.html)`(``"observations_cfi"``, ``"observations_tli"``,`` `` ``"observations_rmsea"``, ``"observations_srmr"``)``]``,`` `` cols ``=`` ``2``)`
+``` r
+plot_multiplot(plotlist = result_sim[[2]][c("observations_cfi", "observations_tli",
+                                            "observations_rmsea", "observations_srmr")],
+               cols = 2)
+```
 
 ![Four scatterplots of fit indices against sample size from 50 to
 10,000: CFI and TLI stay close to 1, and RMSEA and SRMR fall toward 0

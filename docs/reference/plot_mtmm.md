@@ -85,10 +85,10 @@ population_model <- "t1=~x1+.9*x2+.9*x3
                      t2=~x4+.9*x5+.9*x6
                      t3=~x7+.9*x8+.9*x9"
 model_data <- lavaan::simulateData(model = population_model, sample.nobs = 1000)
-model_data <- model_data[sample(1:1000, 1000, TRUE), ]
+model_data <- model_data[sample(x = 1:1000, size = 1000, replace = TRUE), ]
 model_data <- rbind(model_data, model_data, model_data)
-model_data$method <- c(rep("m1", 1000), rep("m2", 1000), rep("m3", 1000))
-model_data$id <- rep(1:1000, 3)
+model_data$method <- rep(x = c("m1", "m2", "m3"), each = 1000)
+model_data$id <- rep(x = 1:1000, times = 3)
 key <- list(t1 = paste0("x", 1:3), t2 = paste0("x", 4:6), t3 = paste0("x", 7:9))
 plot_mtmm(df = model_data, key = key, method = "method", subject = "id")
 ```

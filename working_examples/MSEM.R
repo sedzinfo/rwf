@@ -1,9 +1,14 @@
 #############################################################################################################################################################################################################
 # 
 #############################################################################################################################################################################################################
+# Multilevel CFA with lavaan, after Francis L. Huang (2017), "Conducting multilevel confirmatory
+# factor analysis using R", https://github.com/flh3/mcfa/blob/main/MCFAinRHUANG.pdf
+# (doi:10.13140/RG.2.2.12391.34724). The models below are those of his note. His mcfa.input()
+# (mcfa2.R) and his school engagement data (raw.csv: 3,894 respondents in 254 schools) come
+# from his repository https://github.com/flh3/mcfa, which states no license.
 library(semPlot)
-source("http://faculty.missouri.edu/huangf/data/mcfa/mcfa.R")
-raw<-read.csv("http://faculty.missouri.edu/huangf/data/mcfa/raw.csv")
+source("https://raw.githubusercontent.com/flh3/mcfa/main/02_syntax/mcfa2.R")
+raw <- read.csv("https://raw.githubusercontent.com/flh3/mcfa/main/01_data/raw.csv")
 x<-mcfa.input("sid",raw)
 #############################################################################################################################################################################################################
 # INITIAL MODEL

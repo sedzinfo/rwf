@@ -25,11 +25,11 @@ str_split_df(df, split = "/", type = "row", index, ...)
 
   `"row"`
 
-  : Splits the row names of `df`.
+  :   Splits the row names of `df`.
 
   `"column"`
 
-  : Splits the column specified by `index`.
+  :   Splits the column specified by `index`.
 
   Default is `"row"`.
 
