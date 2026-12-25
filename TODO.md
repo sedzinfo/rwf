@@ -1840,6 +1840,10 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 - **Output** `report_regression()`, lines 255-256: the Durbin-Watson instruction has a line break
   and 24 spaces inside the string, so the log and the Excel title show
   "residuals.\n                        \nA value". Fix: join the two lines of the string.
+- **Output** `report_regression()`, line 270: `deparse(model$terms)` gives two strings for a long
+  formula, and the caption of the diagnostics plot shows only the first: "eval ~ female +
+  minority + non_native + age + tenure_track +" in the vignettes' EXAMPLE_HIERARCHICAL_REGRESSION.
+  Fix: `paste(deparse(model$terms), collapse = "")`.
 - **Docs** `plot_scatterplot()`, line 27: `@param all_orders` doesn't say that it is ignored when
   `combinations` is given (line 128). Fix: say so.
 - **Docs** `report_regression()`, lines 165 and 171: `@param model` reads "object ml" (an `lm`);
