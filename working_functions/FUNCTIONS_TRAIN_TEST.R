@@ -37,7 +37,10 @@
 #' df1 <- data.frame(matrix(0.999, ncol = 2, nrow = 2))
 #' correlation_matrix <- as.matrix(df1)
 #' diag(correlation_matrix) <- 1
-#' df1 <- generate_correlation_matrix(correlation_matrix = correlation_matrix, nrows = 1000)
+#' df1 <- generate_correlation_matrix(
+#'   correlation_matrix = correlation_matrix,
+#'   nrows = 1000
+#' )
 #' df1$X1 <- ifelse(abs(df1$X1) < 1, 0, 1)
 #' df1$X2 <- abs(df1$X2)
 #' df1$X2 <- (df1$X2 - min(df1$X2)) / (max(df1$X2) - min(df1$X2))
@@ -245,7 +248,9 @@ result_confusion_performance <- function(observed, predicted, step = .1, base_si
 #' result <- k_fold(infert, k = 10, model_formula = infert_formula)
 #'
 #' # Example with the 'mtcars' dataset
-#' model_formula <- as.formula(mpg ~ cyl + disp + hp + drat + wt + qsec + vs + am + gear + carb)
+#' model_formula <- as.formula(
+#'   mpg ~ cyl + disp + hp + drat + wt + qsec + vs + am + gear + carb
+#' )
 #' result <- k_fold(mtcars, k = 2, model_formula = model_formula)
 k_fold <- function(df, model_formula, k = 10) {
   variable_names <- names(stats::get_all_vars(model_formula, data = df))
@@ -325,7 +330,9 @@ k_fold <- function(df, model_formula, k = 10) {
 #' result <- k_sample(df = infert, k = 10, model_formula = infert_formula)
 #'
 #' # Example with the 'mtcars' dataset
-#' model_formula <- formula(mpg ~ cyl + disp + hp + drat + wt + qsec + vs + am + gear + carb)
+#' model_formula <- formula(
+#'   mpg ~ cyl + disp + hp + drat + wt + qsec + vs + am + gear + carb
+#' )
 #' result <- k_sample(df = mtcars, k = 10, model_formula = model_formula)
 k_sample <- function(df, model_formula, k = 1) {
   sv <- function(vector) {
@@ -490,7 +497,10 @@ recode_scale_dummy <- function(df, categories = 10) {
 #' from \code{irr::kappa2()}, which orders the classes as text, so the classes 1, 2 and 10 come in the order 1, 10, 2.
 #' @examples
 #' # Example with numeric observed and predicted values
-#' compute_proportion_accurate(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
+#' compute_proportion_accurate(
+#'   observed = c(1, 2, 3, 4, 5, 10),
+#'   predicted = c(1, 2, 3, 4, 5, 11)
+#' )
 compute_proportion_accurate <- function(observed, predicted) {
   cmatrix <- confusion(observed = observed, predicted = predicted)
   train_test <- data.frame(observed = observed, predicted = predicted)
@@ -592,10 +602,16 @@ confusion <- function(observed, predicted) {
 #' }
 #' @examples
 #' # Example with numeric observed and predicted values
-#' confusion_matrix_percent(observed = c(1, 2, 3, 4, 5, 10), predicted = c(1, 2, 3, 4, 5, 11))
+#' confusion_matrix_percent(
+#'   observed = c(1, 2, 3, 4, 5, 10),
+#'   predicted = c(1, 2, 3, 4, 5, 11)
+#' )
 #'
 #' # Example with repeated observed and predicted values
-#' confusion_matrix_percent(observed = c(1, 2, 2, 2, 2), predicted = c(1, 1, 2, 2, 2))
+#' confusion_matrix_percent(
+#'   observed = c(1, 2, 2, 2, 2),
+#'   predicted = c(1, 1, 2, 2, 2)
+#' )
 #'
 #' # Example with random observed and predicted values
 #' observed <- factor(round(rnorm(10000, m = 10, sd = 1)))
@@ -642,7 +658,10 @@ confusion_matrix_percent <- function(observed, predicted) {
 #' weights and with squared weights.
 #' @examples
 #' # Example with numeric class labels
-#' plot_confusion(observed = c(1, 2, 3, 1, 2, 3), predicted = c(1, 2, 3, 1, 2, 3))
+#' plot_confusion(
+#'   observed = c(1, 2, 3, 1, 2, 3),
+#'   predicted = c(1, 2, 3, 1, 2, 3)
+#' )
 #'
 #' # Example with factor class labels
 #' observed <- c(rep("male", 10), rep("female", 10), "male", "male")

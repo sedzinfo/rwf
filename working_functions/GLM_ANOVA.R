@@ -100,7 +100,11 @@
 #' )
 #' compute_kruskal_wallis_test(formula = form, df = df_blood_pressure)
 #' set.seed(1)
-#' compute_kruskal_wallis_test(formula = form, df = df_blood_pressure, ci = TRUE)
+#' compute_kruskal_wallis_test(
+#'   formula = form,
+#'   df = df_blood_pressure,
+#'   ci = TRUE
+#' )
 compute_kruskal_wallis_test <- function(formula, df, ci = FALSE, conf.level = 0.95, nboot = 1000) {
   df <- stats::na.omit(df[, all.vars(formula)])
   x <- df[, all.vars(formula)[1]]
@@ -383,10 +387,21 @@ compute_friedman_test <- function(formula, df, ci = FALSE, conf.level = 0.95, nb
 #' oneway.test(formula = form, data = df_blood_pressure, var.equal = FALSE)
 #' car::Anova(aov(form, data = df_blood_pressure), type = 2)
 #' lsr::etaSquared(aov(form, data = df_blood_pressure), type = 3, anova = TRUE)
-#' effectsize::omega_squared(aov(form, data = df_blood_pressure), partial = FALSE)
+#' effectsize::omega_squared(
+#'   aov(form, data = df_blood_pressure),
+#'   partial = FALSE
+#' )
 #' sjstats::anova_stats(lm(form, data = df_blood_pressure), digits = 22)
-#' compute_one_way_test(formula = form, df = df_blood_pressure, var.equal = TRUE)
-#' compute_one_way_test(formula = form, df = df_blood_pressure, var.equal = FALSE)
+#' compute_one_way_test(
+#'   formula = form,
+#'   df = df_blood_pressure,
+#'   var.equal = TRUE
+#' )
+#' compute_one_way_test(
+#'   formula = form,
+#'   df = df_blood_pressure,
+#'   var.equal = FALSE
+#' )
 compute_one_way_test <- function(formula, df, var.equal = TRUE) {
   df <- stats::na.omit(df[, all.vars(formula)])
   y <- df[, all.vars(formula)[1]]
@@ -576,10 +591,19 @@ compute_one_way_test <- function(formula, df, var.equal = TRUE) {
 #'   df = mtcars, dv = 2:4, iv = 9:10,
 #'   file = file.path(tempdir(), "anova_oneway_two_factor")
 #' )
-#' report_oneway(df = mtcars, dv = 2:4, iv = 9, file = file.path(tempdir(), "anova_oneway_one_factor"))
 #' report_oneway(
-#'   df = mtcars, dv = 2:4, iv = 9, file = file.path(tempdir(), "anova_oneway_one_factor"),
-#'   plot_means = TRUE, plot_diagnostics = TRUE
+#'   df = mtcars,
+#'   dv = 2:4,
+#'   iv = 9,
+#'   file = file.path(tempdir(), "anova_oneway_one_factor")
+#' )
+#' report_oneway(
+#'   df = mtcars,
+#'   dv = 2:4,
+#'   iv = 9,
+#'   file = file.path(tempdir(), "anova_oneway_one_factor"),
+#'   plot_means = TRUE,
+#'   plot_diagnostics = TRUE
 #' )
 report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 10, note = "", title = "", type = "ci", plot_means = FALSE, plot_diagnostics = FALSE, pb = FALSE) {
   instruction <- list(
@@ -918,7 +942,9 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
 #' names(dvs) <- paste0("DV", 1:4)
 #' df <- data.frame(df, dvs)
 #' # DV1 differs across the levels of W1 and B1
-#' df$DV1 <- df$DV1 + match(df$W1, c("A", "B", "C")) + match(df$B1, c("G", "H", "I"))
+#' df$DV1 <- df$DV1 +
+#'   match(df$W1, c("A", "B", "C")) +
+#'   match(df$B1, c("G", "H", "I"))
 #' # within-subjects design
 #' r1 <- report_factorial_anova(
 #'   df = df, wid = "id", dv = c("DV1", "DV2"),
@@ -946,7 +972,8 @@ report_oneway <- function(df, dv, iv, file = NULL, w = 10, h = 10, base_size = 1
 #'   within_covariates = c("DV3", "DV4"),
 #'   file = file.path(tempdir(), "anova_within_cov")
 #' )
-#' # the difference between the levels E and D of W2, and how it changes across W1
+#' # the difference between the levels E and D of W2,
+#' # and how it changes across W1
 #' r5 <- report_factorial_anova(
 #'   df = df[df$W2 %in% c("D", "E"), ], wid = "id", dv = "DV1",
 #'   within = "W1", diff = "W2"
@@ -1205,7 +1232,10 @@ report_factorial_anova <- function(df, dv, wid, within = NULL, within_full = NUL
 #' @examples
 #' ## Set orthogonal contrasts.
 #' op <- options(contrasts = c("contr.helmert", "contr.poly"))
-#' model_mixed <- manova(cbind(yield, foo) ~ N * P * K, within(npk, foo <- rnorm(24)))
+#' model_mixed <- manova(
+#'   cbind(yield, foo) ~ N * P * K,
+#'   within(npk, foo <- rnorm(24))
+#' )
 #' model_between <- manova(cbind(rnorm(24), rnorm(24)) ~
 #'   round(rnorm(24), 0) * round(rnorm(24), 0))
 #' report_manova(model = model_mixed)
@@ -1380,7 +1410,10 @@ report_manova <- function(model, file = NULL) {
 #' compute_aov_es(model = factorial_between, ss = "II")
 #' compute_aov_es(model = factorial_between, ss = "III")
 #' sjstats::anova_stats(car::Anova(factorial_between, type = 3), digits = 10)
-#' effectsize::omega_squared(car::Anova(factorial_between, type = 3), partial = TRUE)
+#' effectsize::omega_squared(
+#'   car::Anova(factorial_between, type = 3),
+#'   partial = TRUE
+#' )
 #' options(old_contrasts)
 compute_aov_es <- function(model, ss = "I") {
   ss <- match.arg(ss, c("I", "II", "III"))
@@ -1529,8 +1562,14 @@ compute_aov_es <- function(model, ss = "I") {
 #' @examples
 #' TukeyHSD(aov(bp_before ~ agegrp, data = df_blood_pressure))
 #' rstatix::games_howell_test(df_blood_pressure, bp_before ~ agegrp)
-#' compute_posthoc(y = df_blood_pressure$bp_before, x = df_blood_pressure$agegrp)
-#' compute_posthoc(y = df_blood_pressure$bp_after, x = df_blood_pressure$agegrp)
+#' compute_posthoc(
+#'   y = df_blood_pressure$bp_before,
+#'   x = df_blood_pressure$agegrp
+#' )
+#' compute_posthoc(
+#'   y = df_blood_pressure$bp_after,
+#'   x = df_blood_pressure$agegrp
+#' )
 compute_posthoc <- function(y, x) {
   res <- list(input = list(x = x, y = y))
   res$intermediate <- list(x = factor(x[complete.cases(x, y)]), y = y[complete.cases(x, y)])

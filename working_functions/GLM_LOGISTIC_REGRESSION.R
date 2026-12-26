@@ -80,10 +80,26 @@ plot_logistic_model <- function(df, outcome = "outcome", title = "", base_size =
 #' @keywords logistic regression
 #' @export
 #' @examples
-#' modelcategoricalpredictor <- glm(case ~ education, data = infert, family = binomial)
-#' modelcontinuouspredictor <- glm(case ~ age, data = infert, family = binomial)
-#' modeltwopredictors <- glm(case ~ education * age, data = infert, family = binomial)
-#' modelmultiple <- glm(case ~ education * age * parity, data = infert, family = binomial)
+#' modelcategoricalpredictor <- glm(
+#'   case ~ education,
+#'   data = infert,
+#'   family = binomial
+#' )
+#' modelcontinuouspredictor <- glm(
+#'   case ~ age,
+#'   data = infert,
+#'   family = binomial
+#' )
+#' modeltwopredictors <- glm(
+#'   case ~ education * age,
+#'   data = infert,
+#'   family = binomial
+#' )
+#' modelmultiple <- glm(
+#'   case ~ education * age * parity,
+#'   data = infert,
+#'   family = binomial
+#' )
 #' anova(modelcategoricalpredictor, modelcontinuouspredictor)
 #' output_compare_model_logistic(
 #'   model1 = modelcategoricalpredictor,
@@ -152,23 +168,91 @@ output_compare_model_logistic <- function(model1, model2) {
 #' @keywords logistic regression
 #' @export
 #' @examples
-#' modelcategoricalpredictor0 <- glm(case ~ education, data = infert, family = binomial)
-#' modelcategoricalpredictor1 <- glm(case ~ education, data = infert, family = gaussian)
-#' # modelcategoricalpredictor2<-glm(case ~ education, data = infert, family = Gamma)
-#' # modelcategoricalpredictor3<-glm(case ~ education, data = infert, family = inverse.gaussian)
-#' modelcategoricalpredictor4 <- glm(case ~ education, data = infert, family = poisson)
-#' modelcategoricalpredictor5 <- glm(case ~ education, data = infert, family = quasi)
-#' modelcategoricalpredictor6 <- glm(case ~ education, data = infert, family = quasibinomial)
-#' modelcategoricalpredictor7 <- glm(case ~ education, data = infert, family = quasipoisson)
-#' modelcontinuouspredictor0 <- glm(case ~ stratum, data = infert, family = binomial)
-#' modeltwopredictors0 <- glm(case ~ education + stratum, data = infert, family = binomial)
-#' modeltwopredictors1 <- glm(case ~ education + stratum, data = infert, family = gaussian)
-#' # modeltwopredictors2<-glm(case ~ education + stratum, data = infert, family = Gamma)
-#' # modeltwopredictors3<-glm(case ~ education + stratum, data = infert, family = inverse.gaussian)
-#' modeltwopredictors4 <- glm(case ~ education + stratum, data = infert, family = poisson)
-#' modeltwopredictors5 <- glm(case ~ education + stratum, data = infert, family = quasi)
-#' modeltwopredictors6 <- glm(case ~ education + stratum, data = infert, family = quasibinomial)
-#' modeltwopredictors7 <- glm(case ~ education + stratum, data = infert, family = quasipoisson)
+#' modelcategoricalpredictor0 <- glm(
+#'   case ~ education,
+#'   data = infert,
+#'   family = binomial
+#' )
+#' modelcategoricalpredictor1 <- glm(
+#'   case ~ education,
+#'   data = infert,
+#'   family = gaussian
+#' )
+#' # modelcategoricalpredictor2 <- glm(
+#' #   case ~ education,
+#' #   data = infert,
+#' #   family = Gamma
+#' # )
+#' # modelcategoricalpredictor3 <- glm(
+#' #   case ~ education,
+#' #   data = infert,
+#' #   family = inverse.gaussian
+#' # )
+#' modelcategoricalpredictor4 <- glm(
+#'   case ~ education,
+#'   data = infert,
+#'   family = poisson
+#' )
+#' modelcategoricalpredictor5 <- glm(
+#'   case ~ education,
+#'   data = infert,
+#'   family = quasi
+#' )
+#' modelcategoricalpredictor6 <- glm(
+#'   case ~ education,
+#'   data = infert,
+#'   family = quasibinomial
+#' )
+#' modelcategoricalpredictor7 <- glm(
+#'   case ~ education,
+#'   data = infert,
+#'   family = quasipoisson
+#' )
+#' modelcontinuouspredictor0 <- glm(
+#'   case ~ stratum,
+#'   data = infert,
+#'   family = binomial
+#' )
+#' modeltwopredictors0 <- glm(
+#'   case ~ education + stratum,
+#'   data = infert,
+#'   family = binomial
+#' )
+#' modeltwopredictors1 <- glm(
+#'   case ~ education + stratum,
+#'   data = infert,
+#'   family = gaussian
+#' )
+#' # modeltwopredictors2 <- glm(
+#' #   case ~ education + stratum,
+#' #   data = infert,
+#' #   family = Gamma
+#' # )
+#' # modeltwopredictors3 <- glm(
+#' #   case ~ education + stratum,
+#' #   data = infert,
+#' #   family = inverse.gaussian
+#' # )
+#' modeltwopredictors4 <- glm(
+#'   case ~ education + stratum,
+#'   data = infert,
+#'   family = poisson
+#' )
+#' modeltwopredictors5 <- glm(
+#'   case ~ education + stratum,
+#'   data = infert,
+#'   family = quasi
+#' )
+#' modeltwopredictors6 <- glm(
+#'   case ~ education + stratum,
+#'   data = infert,
+#'   family = quasibinomial
+#' )
+#' modeltwopredictors7 <- glm(
+#'   case ~ education + stratum,
+#'   data = infert,
+#'   family = quasipoisson
+#' )
 #' report_logistic(model = modelcategoricalpredictor0)
 #' report_logistic(model = modelcategoricalpredictor1)
 #' # report_logistic(model=modelcategoricalpredictor2)

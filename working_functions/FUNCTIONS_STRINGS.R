@@ -13,7 +13,12 @@
 #' @keywords strings
 #' @export
 #' @examples
-#' str_mgsub(mydata = "#$%^&*_+", pattern = c("%", "*"), "REPLACE", fixed = TRUE)
+#' str_mgsub(
+#'   mydata = "#$%^&*_+",
+#'   pattern = c("%", "*"),
+#'   "REPLACE",
+#'   fixed = TRUE
+#' )
 str_mgsub <- function(mydata, pattern, replacement, ...) {
   for (i in 1:length(pattern)) {
     mydata <- gsub(pattern[i], replacement, mydata, ...)
@@ -236,7 +241,12 @@ call_to_string <- function(model) {
 #' @keywords strings
 #' @export
 #' @examples
-#' output_separator(string = "TEST", output = "TEST", instruction = "TEST", length = 100)
+#' output_separator(
+#'   string = "TEST",
+#'   output = "TEST",
+#'   instruction = "TEST",
+#'   length = 100
+#' )
 #' output_separator(string = "TEST", instruction = "TEST", length = 100)
 #' output_separator(string = "TEST", output = "TEST", length = 100)
 #' output_separator(string = "TEST")
@@ -440,7 +450,10 @@ str_split_fixed <- function(string, pattern, n) {
 #' str_count(string = c("banana", "apple", "cherry"), pattern = "[aeiou]")
 #'
 #' # count literal semicolons, as in delimited data
-#' str_count(string = c("a;b;c", "x;y", "z", NA), pattern = fixed(pattern = ";"))
+#' str_count(
+#'   string = c("a;b;c", "x;y", "z", NA),
+#'   pattern = fixed(pattern = ";")
+#' )
 #'
 #' # count digits
 #' str_count(string = c("abc123", "99bottles", "none"), pattern = "[0-9]")

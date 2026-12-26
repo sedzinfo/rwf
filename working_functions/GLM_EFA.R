@@ -18,7 +18,13 @@
 #' @keywords EFA
 #' @export
 #' @examples
-#' model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+#' model <- psych::fa(
+#'   mtcars,
+#'   nfactors = 2,
+#'   rotate = "oblimin",
+#'   fm = "pa",
+#'   oblique.scores = TRUE
+#' )
 #' plot_loadings(model = model, matrix_type = "structure")
 #' plot_loadings(model = model, matrix_type = "pattern")
 #' cm <- matrix(
@@ -33,7 +39,13 @@
 #'   ncol = 6, nrow = 6
 #' )
 #' df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
-#' model1 <- psych::fa(df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+#' model1 <- psych::fa(
+#'   df1,
+#'   nfactors = 2,
+#'   rotate = "oblimin",
+#'   fm = "pa",
+#'   oblique.scores = TRUE
+#' )
 #' plot_loadings(model = model1, matrix_type = "pattern", base_size = 30)
 #' cm <- matrix(
 #'   c(
@@ -47,7 +59,13 @@
 #'   ncol = 6, nrow = 6
 #' )
 #' df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
-#' model2 <- psych::fa(df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+#' model2 <- psych::fa(
+#'   df1,
+#'   nfactors = 2,
+#'   rotate = "oblimin",
+#'   fm = "pa",
+#'   oblique.scores = TRUE
+#' )
 #' plot_loadings(model = model2, matrix_type = "pattern", base_size = 30)
 #' cm <- matrix(
 #'   c(
@@ -61,7 +79,13 @@
 #'   ncol = 6, nrow = 6
 #' )
 #' df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
-#' model3 <- psych::fa(df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+#' model3 <- psych::fa(
+#'   df1,
+#'   nfactors = 2,
+#'   rotate = "oblimin",
+#'   fm = "pa",
+#'   oblique.scores = TRUE
+#' )
 #' plot_loadings(model = model3, matrix_type = "pattern", base_size = 10)
 plot_loadings <- function(model, matrix_type = NULL, title = "", base_size = 10, color = c("#5E912C", "white", "#5F2C91"), sort = TRUE, print_plot = TRUE) {
   ncolours <- 30
@@ -148,7 +172,10 @@ plot_loadings <- function(model, matrix_type = NULL, title = "", base_size = 10,
 #' @export
 #' @examples
 #' plot_scree(df = mtcars, title = "", base_size = 15)
-#' plot_scree(correlation = stats::cor(mtcars, method = "spearman"), title = "(Spearman)")
+#' plot_scree(
+#'   correlation = stats::cor(mtcars, method = "spearman"),
+#'   title = "(Spearman)"
+#' )
 plot_scree <- function(df, base_size = 15, title = "", color = c("#5F2C91", "#5E912C"), correlation = NULL) {
   x <- eigenvalue <- NULL
   if (is.null(correlation)) {
@@ -225,7 +252,13 @@ compute_critical_loading <- function(n) {
 #' @keywords EFA
 #' @export
 #' @examples
-#' model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+#' model <- psych::fa(
+#'   mtcars,
+#'   nfactors = 2,
+#'   rotate = "oblimin",
+#'   fm = "pa",
+#'   oblique.scores = TRUE
+#' )
 #' model_loadings(model = model, cut = NULL, matrix_type = "pattern")
 #' model_loadings(model = model, cut = 0.4, matrix_type = "structure")
 #' model_loadings(model = model, cut = 0.4, matrix_type = "all", sort = FALSE)
@@ -282,7 +315,13 @@ model_loadings <- function(model, cut = NULL, matrix_type = "pattern", sort = TR
 #' @keywords EFA
 #' @export
 #' @examples
-#' model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
+#' model <- psych::fa(
+#'   mtcars,
+#'   nfactors = 2,
+#'   rotate = "oblimin",
+#'   fm = "pa",
+#'   oblique.scores = TRUE
+#' )
 #' compute_residual_stats(model)
 compute_residual_stats <- function(model, data = NULL) {
   if (!is.null(data)) {
@@ -406,7 +445,12 @@ plot_parallel_analysis <- function(parallel_analysis, base_size = 10, title = ""
 #' @keywords EFA
 #' @export
 #' @examples
-#' model <- psych::fa(psych::bfi[, 1:25], nfactors = 5, rotate = "oblimin", fm = "minres")
+#' model <- psych::fa(
+#'   psych::bfi[, 1:25],
+#'   nfactors = 5,
+#'   rotate = "oblimin",
+#'   fm = "minres"
+#' )
 #' compute_item_checks(model = model)
 #' compute_item_checks(model = model, cut = 0.4, residual_cut = 0.1)
 compute_item_checks <- function(model, cut = NULL, residual_cut = 0.05) {
@@ -477,7 +521,12 @@ compute_item_checks <- function(model, cut = NULL, residual_cut = 0.05) {
 #' @keywords EFA
 #' @export
 #' @examples
-#' model <- psych::fa(psych::bfi[, 1:25], nfactors = 5, rotate = "oblimin", fm = "minres")
+#' model <- psych::fa(
+#'   psych::bfi[, 1:25],
+#'   nfactors = 5,
+#'   rotate = "oblimin",
+#'   fm = "minres"
+#' )
 #' compute_factor_reliability(model = model)
 #' compute_factor_reliability(model = model, cut = 0.4)
 compute_factor_reliability <- function(model, cut = NULL) {
@@ -544,8 +593,18 @@ compute_factor_reliability <- function(model, cut = NULL) {
 #' @keywords EFA
 #' @export
 #' @examples
-#' model <- psych::fa(mtcars, nfactors = 2, rotate = "oblimin", fm = "minres", oblique.scores = TRUE)
-#' efa <- report_efa(model = model, df = mtcars, file = file.path(tempdir(), "efa"))
+#' model <- psych::fa(
+#'   mtcars,
+#'   nfactors = 2,
+#'   rotate = "oblimin",
+#'   fm = "minres",
+#'   oblique.scores = TRUE
+#' )
+#' efa <- report_efa(
+#'   model = model,
+#'   df = mtcars,
+#'   file = file.path(tempdir(), "efa")
+#' )
 #' efa$item_checks
 #' model <- psych::fa(mtcars, nfactors = 2, rotate = "varimax", fm = "ml")
 #' efa <- report_efa(model = model, df = mtcars)

@@ -15,7 +15,13 @@
 #' @examples
 #' plot_corrplot(mydata = stats::cor(mtcars), title = "Correlation")
 #' plot_corrplot(mydata = stats::cor(mtcars), base_size = 20)
-#' plot_corrplot(mydata = stats::cor(mtcars[, c("mpg", "hp", "wt")], mtcars[, c("cyl", "gear")]), title = "x by y")
+#' plot_corrplot(
+#'   mydata = stats::cor(
+#'     mtcars[, c("mpg", "hp", "wt")],
+#'     mtcars[, c("cyl", "gear")]
+#'   ),
+#'   title = "x by y"
+#' )
 plot_corrplot <- function(mydata, title = "", base_size = 10, fill_limits = c(-1, 0, 1)) {
   var1 <- var2 <- value <- NULL
   cells <- round(as.matrix(mydata), 2)
@@ -62,7 +68,12 @@ plot_corrplot <- function(mydata, title = "", base_size = 10, fill_limits = c(-1
 #' @keywords correlation
 #' @export
 #' @examples
-#' compute_power_r(n = 100, r = .5, sig.level = .05, alternative = c("two.sided"))
+#' compute_power_r(
+#'   n = 100,
+#'   r = .5,
+#'   sig.level = .05,
+#'   alternative = c("two.sided")
+#' )
 compute_power_r <- function(n = 100, r = NULL, sig.level = 0.05, alternative = c("two.sided", "less", "greater"), title = "", base_size = 10) {
   power <- NULL
   df_power <- data.frame()
@@ -95,7 +106,10 @@ compute_power_r <- function(n = 100, r = NULL, sig.level = 0.05, alternative = c
 #' @keywords correlation
 #' @export
 #' @examples
-#' compute_power_r_matrix(m = stats::cor(mtcars, use = "pairwise.complete.obs"), n = 100)
+#' compute_power_r_matrix(
+#'   m = stats::cor(mtcars, use = "pairwise.complete.obs"),
+#'   n = 100
+#' )
 compute_power_r_matrix <- function(m, ...) {
   diag(m) <- NA
   minimum <- compute_power_r(r = min(abs(m), na.rm = TRUE), title = "Min absolute r in Correlation Matrix", ...)
@@ -143,7 +157,10 @@ compute_power_r_matrix <- function(m, ...) {
 #'   x = generate_missing(mtcars[, 1:3], 10),
 #'   file = file.path(tempdir(), "correlation"), scatterplot = TRUE
 #' )
-#' report_correlation(x = mtcars[, 1:3], file = file.path(tempdir(), "correlation"))
+#' report_correlation(
+#'   x = mtcars[, 1:3],
+#'   file = file.path(tempdir(), "correlation")
+#' )
 report_correlation <- function(x, y = NULL, use = "pairwise", method = "pearson", adjust = "holm", alpha = .05, ci = TRUE, file = NULL, w = 10, h = 10, base_size = 20, scatterplot = TRUE) {
   function_arguments <- c("Use", "Method", "Adjustment for Probability values", "Alpha", "Confidence Interval")
   function_values <- c(use, method, adjust, alpha, ci)

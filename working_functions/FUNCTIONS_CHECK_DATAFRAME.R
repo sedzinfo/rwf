@@ -68,7 +68,11 @@
 #' @examples
 #' # cdf(df = mtcars, parallel = TRUE)
 #' cdf(df = change_data_type(df = mtcars, type = "factor"), nuniques = 3)
-#' cdf(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
+#' cdf(
+#'   df = data.frame(t(mtcars)),
+#'   file = file.path(tempdir(), "mtcars"),
+#'   nuniques = 10
+#' )
 #' cdf(df = mtcars)
 #' cdf(df = generate_missing(df = mtcars))
 #' cdf(df = infert, nuniques = 10)
@@ -207,7 +211,11 @@ cdf <- function(df, name_length = (getOption("width") / 3), digits = 2, nuniques
 #' @examples
 #' # cdff(df = mtcars, parallel = TRUE)
 #' cdff(df = change_data_type(df = mtcars, type = "factor"), nuniques = 3)
-#' cdff(df = data.frame(t(mtcars)), file = file.path(tempdir(), "mtcars"), nuniques = 10)
+#' cdff(
+#'   df = data.frame(t(mtcars)),
+#'   file = file.path(tempdir(), "mtcars"),
+#'   nuniques = 10
+#' )
 #' cdff(df = mtcars)
 #' cdff(df = generate_missing(df = mtcars))
 #' cdff(df = infert, nuniques = 10)

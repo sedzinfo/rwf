@@ -46,7 +46,12 @@
 #' @keywords regression
 #' @export
 #' @examples
-#' result <- plot_scatterplot(df = mtcars, title = "", coord_equal = TRUE, base_size = 10)
+#' result <- plot_scatterplot(
+#'   df = mtcars,
+#'   title = "",
+#'   coord_equal = TRUE,
+#'   base_size = 10
+#' )
 #' plot_multiplot(plotlist = result[1:12], cols = 4)
 #'
 #' # Two-column data frame: first column = predictor, second = outcome
@@ -67,7 +72,11 @@
 #' # Simulated near-perfect correlation
 #' x <- rnorm(1000)
 #' y <- x + rnorm(x, sd = .1)
-#' plot_scatterplot(df = data.frame(x, y), title = "Random Simulation", coord_equal = TRUE)
+#' plot_scatterplot(
+#'   df = data.frame(x, y),
+#'   title = "Random Simulation",
+#'   coord_equal = TRUE
+#' )
 plot_scatterplot <- function(df, method = lm, formula = y ~ x, base_size = 10, coord_equal = FALSE, all_orders = FALSE, title = "", combinations = NULL, str_aes = TRUE) {
   output_plot <- function(i) {
     tempdata <- data.frame(df[, combinations[i, 1]], df[, combinations[i, 2]])
@@ -232,7 +241,10 @@ plot_scatterplot <- function(df, method = lm, formula = y ~ x, base_size = 10, c
 #' multipleregressionmodel <- lm(mpg ~ qsec * hp * wt * drat, data = mtcars)
 #' res <- report_regression(model = regressionmodel, plot_diagnostics = TRUE)
 #' res <- report_regression(model = multipleregressionmodel)
-#' res <- report_regression(model = regressionmodel, file = file.path(tempdir(), "regression"))
+#' res <- report_regression(
+#'   model = regressionmodel,
+#'   file = file.path(tempdir(), "regression")
+#' )
 #' res <- report_regression(
 #'   model = multipleregressionmodel,
 #'   file = file.path(tempdir(), "regression"),

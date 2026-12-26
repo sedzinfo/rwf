@@ -15,13 +15,40 @@
 #' @keywords IRT
 #' @export
 #' @examples
-#' cormatrix <- psych::sim.rasch(nvar = 5, n = 50000, low = -4, high = 4, d = NULL, a = 1, mu = 0, sd = 1)$items
+#' cormatrix <- psych::sim.rasch(
+#'   nvar = 5,
+#'   n = 50000,
+#'   low = -4,
+#'   high = 4,
+#'   d = NULL,
+#'   a = 1,
+#'   mu = 0,
+#'   sd = 1
+#' )$items
 #' model <- mirt::mirt(cormatrix, 1, empiricalhist = TRUE, calcNull = TRUE)
 #' plot_irt_onefactor(model = model, base_size = 10, title = "Normal Test")
-#' cormatrix <- psych::sim.rasch(nvar = 5, n = 50000, low = -6, high = -4, d = NULL, a = 1, mu = 0, sd = 1)$items
+#' cormatrix <- psych::sim.rasch(
+#'   nvar = 5,
+#'   n = 50000,
+#'   low = -6,
+#'   high = -4,
+#'   d = NULL,
+#'   a = 1,
+#'   mu = 0,
+#'   sd = 1
+#' )$items
 #' model <- mirt::mirt(cormatrix, 1, empiricalhist = TRUE, calcNull = TRUE)
 #' plot_irt_onefactor(model = model, base_size = 10, title = "Easy Items")
-#' cormatrix <- psych::sim.rasch(nvar = 5, n = 50000, low = 4, high = 6, d = NULL, a = 1, mu = 0, sd = 1)$items
+#' cormatrix <- psych::sim.rasch(
+#'   nvar = 5,
+#'   n = 50000,
+#'   low = 4,
+#'   high = 6,
+#'   d = NULL,
+#'   a = 1,
+#'   mu = 0,
+#'   sd = 1
+#' )$items
 #' model <- mirt::mirt(cormatrix, 1, empiricalhist = TRUE, calcNull = TRUE)
 #' plot_irt_onefactor(model = model, base_size = 10, title = "Difficult Items")
 #' cormatrix <- psych::sim.rasch(
@@ -29,7 +56,11 @@
 #'   mu = 0, sd = 1
 #' )$items
 #' model <- mirt::mirt(cormatrix, 1, empiricalhist = TRUE, calcNull = TRUE)
-#' plot_irt_onefactor(model = model, base_size = 10, title = "Low Discrimination")
+#' plot_irt_onefactor(
+#'   model = model,
+#'   base_size = 10,
+#'   title = "Low Discrimination"
+#' )
 #' cormatrix <- psych::sim.poly(
 #'   nvar = 5, n = 50000, low = -4, high = 4, a = 1, c = 0, z = 1, d = NULL,
 #'   mu = 0, sd = 1, cat = 5, mod = "logistic", theta = NULL
@@ -85,13 +116,46 @@ plot_irt_onefactor <- function(model, theta = seq(-6, 6, .1), title = "", base_s
 #' @export
 #' @examples
 #' set.seed(12345)
-#' cormatrix <- psych::sim.rasch(nvar = 5, n = 50000, low = -4, high = 4, d = NULL, a = 1, mu = 0, sd = 1)$items
-#' irt_onefactor <- mirt::mirt(cormatrix, 1, empiricalhist = TRUE, calcNull = TRUE)
-#' irt_twofactor <- mirt::mirt(cormatrix, 2, empiricalhist = TRUE, calcNull = TRUE)
-#' irt_threefactor <- mirt::mirt(cormatrix, 3, empiricalhist = TRUE, calcNull = TRUE)
-#' report_irt(model = irt_onefactor, file = file.path(tempdir(), "one_factor"))
-#' report_irt(model = irt_twofactor, file = file.path(tempdir(), "two_factors"))
-#' report_irt(model = irt_threefactor, file = file.path(tempdir(), "three_factors"))
+#' cormatrix <- psych::sim.rasch(
+#'   nvar = 5,
+#'   n = 50000,
+#'   low = -4,
+#'   high = 4,
+#'   d = NULL,
+#'   a = 1,
+#'   mu = 0,
+#'   sd = 1
+#' )$items
+#' irt_onefactor <- mirt::mirt(
+#'   cormatrix,
+#'   1,
+#'   empiricalhist = TRUE,
+#'   calcNull = TRUE
+#' )
+#' irt_twofactor <- mirt::mirt(
+#'   cormatrix,
+#'   2,
+#'   empiricalhist = TRUE,
+#'   calcNull = TRUE
+#' )
+#' irt_threefactor <- mirt::mirt(
+#'   cormatrix,
+#'   3,
+#'   empiricalhist = TRUE,
+#'   calcNull = TRUE
+#' )
+#' report_irt(
+#'   model = irt_onefactor,
+#'   file = file.path(tempdir(), "one_factor")
+#' )
+#' report_irt(
+#'   model = irt_twofactor,
+#'   file = file.path(tempdir(), "two_factors")
+#' )
+#' report_irt(
+#'   model = irt_threefactor,
+#'   file = file.path(tempdir(), "three_factors")
+#' )
 report_irt <- function(model, file = NULL) {
   comment <- list(
     a1 = "discrimination",

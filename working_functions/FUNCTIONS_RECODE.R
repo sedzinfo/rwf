@@ -104,8 +104,14 @@ dummy_arrange <- function(vector) {
 #' @keywords recode
 #' @export
 #' @examples
-#' factor1 <- factor(c(rep("A", 10), rep("B", 10)), levels = c("A", "B", "C", "D"))
-#' factor2 <- factor(c(rep("A", 10), rep("B", 10)), levels = c("A", "B", "C", "D"))
+#' factor1 <- factor(
+#'   c(rep("A", 10), rep("B", 10)),
+#'   levels = c("A", "B", "C", "D")
+#' )
+#' factor2 <- factor(
+#'   c(rep("A", 10), rep("B", 10)),
+#'   levels = c("A", "B", "C", "D")
+#' )
 #' numeric1 <- c(1:20)
 #' df <- data.frame(numeric1, factor1, factor2)
 #' df$factor1

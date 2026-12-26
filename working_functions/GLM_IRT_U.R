@@ -19,18 +19,66 @@
 #' @examples
 #' compute_unidimensional_theta(a = 10, b = 0)
 #' x <- seq(-3, 3, by = .01)
-#' plot(compute_unidimensional_theta(a = 5, b = 0, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 5, b = -1, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 5, b = 1, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 0, b = 0, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 1, b = 0, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 10, b = 0, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 10, b = 0, g = 0, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 10, b = 0, g = .1, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 10, b = 0, g = .5, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 10, b = 0, g = 0, i = 1, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 10, b = 0, g = 0, i = .9, theta = x), x = x, ylim = c(0, 1))
-#' plot(compute_unidimensional_theta(a = 10, b = 0, g = 0, i = .5, theta = x), x = x, ylim = c(0, 1))
+#' plot(
+#'   compute_unidimensional_theta(a = 5, b = 0, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 5, b = -1, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 5, b = 1, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 0, b = 0, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 1, b = 0, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 10, b = 0, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 10, b = 0, g = 0, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 10, b = 0, g = .1, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 10, b = 0, g = .5, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 10, b = 0, g = 0, i = 1, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 10, b = 0, g = 0, i = .9, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
+#' plot(
+#'   compute_unidimensional_theta(a = 10, b = 0, g = 0, i = .5, theta = x),
+#'   x = x,
+#'   ylim = c(0, 1)
+#' )
 compute_unidimensional_theta <- function(a, b = 0, g = 0, i = 1, d = 1.702, theta = 0) {
   e <- exp(-a * d * (theta - b))
   denom <- 1 + e
@@ -65,7 +113,9 @@ compute_unidimensional_theta <- function(a, b = 0, g = 0, i = 1, d = 1.702, thet
 #' # SHOULD RETURN 1.04621621510192
 #' compute_unidimensional_ability(a = a, b = b, u = u, d = 1.7, g = NULL)
 #' a <- c(0.41, 0.32, 0.33, 1.2, 0.63, 0.62, 0.7, 0.61, 0.38, 0.53, 0.6, 1.16)
-#' b <- c(-1.4, -1.3, -1.17, 0.2, 0.71, 0.86, -0.12, 0.12, 2.06, 1.38, 1.18, -0.33)
+#' b <- c(
+#'   -1.4, -1.3, -1.17, 0.2, 0.71, 0.86, -0.12, 0.12, 2.06, 1.38, 1.18, -0.33
+#' )
 #' u <- c(1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0)
 #' # SHOULD RETURN 0.0860506282671103
 #' compute_unidimensional_ability(a = a, b = b, u = u, d = 1.7, g = NULL)
@@ -140,7 +190,8 @@ compute_unidimensional_ability <- function(a, b, g = NULL, d = 1.702, u, lim_the
 #' compute_info_1pl(b = 1, theta = 1)
 #' compute_info_1pl(b = 1, theta = 2)
 #' compute_info_1pl(b = 1, theta = 3)
-#' ti <- compute_info_1pl(b = 1, theta = seq(-6, 6, by = .01)) # test information
+#' # test information
+#' ti <- compute_info_1pl(b = 1, theta = seq(-6, 6, by = .01))
 #' plot(ti, x = seq(-6, 6, by = .01))
 compute_info_1pl <- function(b, theta) {
   p_theta <- 1 / (1 + exp(-(theta - b)))
@@ -167,11 +218,14 @@ compute_info_1pl <- function(b, theta) {
 #' compute_info_2pl(a = 1.5, b = 1, theta = 1)
 #' compute_info_2pl(a = 1.5, b = 1, theta = 2)
 #' compute_info_2pl(a = 1.5, b = 1, theta = 3)
-#' ti <- compute_info_2pl(a = 1, b = -2, theta = seq(-6, 6, by = .01)) # test information
+#' # test information
+#' ti <- compute_info_2pl(a = 1, b = -2, theta = seq(-6, 6, by = .01))
 #' plot(ti, x = seq(-6, 6, by = .01))
-#' ti <- compute_info_2pl(a = 2, b = 0, theta = seq(-6, 6, by = .01)) # test information
+#' # test information
+#' ti <- compute_info_2pl(a = 2, b = 0, theta = seq(-6, 6, by = .01))
 #' plot(ti, x = seq(-6, 6, by = .01))
-#' ti <- compute_info_2pl(a = 3, b = 2, theta = seq(-6, 6, by = .01)) # test information
+#' # test information
+#' ti <- compute_info_2pl(a = 3, b = 2, theta = seq(-6, 6, by = .01))
 #' plot(ti, x = seq(-6, 6, by = .01))
 compute_info_2pl <- function(a, b, theta) {
   p_theta <- 1 / (1 + exp(-a * (theta - b)))
@@ -199,7 +253,8 @@ compute_info_2pl <- function(a, b, theta) {
 #' compute_info_3pl(a = 1.5, b = 1, g = .2, theta = 1)
 #' compute_info_3pl(a = 1.5, b = 1, g = .2, theta = 2)
 #' compute_info_3pl(a = 1.5, b = 1, g = .2, theta = 3)
-#' ti <- compute_info_3pl(a = 1.5, b = 1, g = .2, theta = seq(-6, 6, by = .01)) # test information
+#' # test information
+#' ti <- compute_info_3pl(a = 1.5, b = 1, g = .2, theta = seq(-6, 6, by = .01))
 #' plot(ti, x = seq(-6, 6, by = .01))
 compute_info_3pl <- function(a, b, g, theta) {
   p_theta <- g + (1 - g) * (1 / (1 + exp(-a * (theta - b))))
@@ -218,7 +273,8 @@ compute_info_3pl <- function(a, b, g, theta) {
 #' @export
 #' @examples
 #' compute_se_theta(1)
-#' ti <- compute_info_2pl(a = 10, b = 0, theta = seq(-3, 3, by = .01)) # test information
+#' # test information
+#' ti <- compute_info_2pl(a = 10, b = 0, theta = seq(-3, 3, by = .01))
 #' plot(compute_se_theta(ti), x = seq(-3, 3, by = .01))
 compute_se_theta <- function(info) {
   result <- 1 / (sqrt(info))

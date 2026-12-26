@@ -19,7 +19,10 @@
 #' @importFrom grDevices recordPlot
 #' @export
 #' @examples
-#' p1 <- ggplot(ChickWeight, aes(x = Time, y = weight, colour = Diet, group = Chick)) +
+#' p1 <- ggplot(
+#'   ChickWeight,
+#'   aes(x = Time, y = weight, colour = Diet, group = Chick)
+#' ) +
 #'   geom_line() +
 #'   ggtitle("Growth curve for individual chicks") +
 #'   theme_bw()
@@ -28,7 +31,10 @@
 #'   geom_smooth(alpha = .2, size = 1, method = "loess", formula = "y~x") +
 #'   ggtitle("Fitted growth curve per diet") +
 #'   theme_bw()
-#' p3 <- ggplot(subset(ChickWeight, Time == 21), aes(x = weight, colour = Diet)) +
+#' p3 <- ggplot(
+#'   subset(ChickWeight, Time == 21),
+#'   aes(x = weight, colour = Diet)
+#' ) +
 #'   geom_density() +
 #'   ggtitle("Final weight, by diet") +
 #'   theme_bw()
@@ -44,7 +50,10 @@
 #'   plotlist = plot_histogram(mtcars[, 1:4]),
 #'   layout = matrix(1:4, ncol = 2, byrow = TRUE)
 #' )
-#' plot_multiplot(plotlist = cars_plot, layout = matrix(1:2, ncol = 2, byrow = TRUE))
+#' plot_multiplot(
+#'   plotlist = cars_plot,
+#'   layout = matrix(1:2, ncol = 2, byrow = TRUE)
+#' )
 #' plot_multiplot(plotlist = cars_plot, cols = 3)
 plot_multiplot <- function(..., plotlist = NULL, cols = 2, layout = NULL) {
   p <- list()
@@ -124,7 +133,10 @@ plot_hinvert_title_grob <- function(grob) {
 #' @keywords functions plot
 #' @export
 #' @examples
-#' p1 <- ggplot(ChickWeight, aes(x = Time, y = weight, colour = Diet, group = Chick)) +
+#' p1 <- ggplot(
+#'   ChickWeight,
+#'   aes(x = Time, y = weight, colour = Diet, group = Chick)
+#' ) +
 #'   geom_line() +
 #'   ggtitle("Growth curve for individual chicks")
 #' plot_duplicate_y_axis(p1 = p1, p2 = p1)
@@ -183,7 +195,10 @@ plot_duplicate_y_axis <- function(p1, p2) {
 #' @export
 #' @examples
 #' file <- file.path(tempdir(), "report")
-#' p1 <- ggplot(ChickWeight, aes(x = Time, y = weight, colour = Diet, group = Chick)) +
+#' p1 <- ggplot(
+#'   ChickWeight,
+#'   aes(x = Time, y = weight, colour = Diet, group = Chick)
+#' ) +
 #'   geom_line() +
 #'   ggtitle("Growth curve for individual chicks") +
 #'   theme_bw()
@@ -192,7 +207,10 @@ plot_duplicate_y_axis <- function(p1, p2) {
 #'   geom_smooth(alpha = .2, size = 1, method = "loess", formula = "y~x") +
 #'   ggtitle("Fitted growth curve per diet") +
 #'   theme_bw()
-#' cars_plot_multiplot <- plot_multiplot(plotlist = plot_histogram(mtcars[, 1:2]), cols = 2)
+#' cars_plot_multiplot <- plot_multiplot(
+#'   plotlist = plot_histogram(mtcars[, 1:2]),
+#'   cols = 2
+#' )
 #' cars_plot_base <- plot_normality_diagnostics(mtcars[, 1:2])
 #' report_pdf(p1, p2, print_plot = TRUE)
 #' report_pdf(p1, p2, file = file, print_plot = FALSE)

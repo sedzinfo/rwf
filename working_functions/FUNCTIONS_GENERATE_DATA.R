@@ -59,10 +59,30 @@ generate_data <- function(nrows = 10, ncols = 5, mean = 0, sd = 1, min = 1, max 
 #' @keywords generate
 #' @export
 #' @examples
-#' generate_factor(vector = LETTERS[1:5], ncols = 5, nrows = 10, type = "random")
-#' generate_factor(vector = LETTERS[1:5], ncols = 5, nrows = 10, type = "balanced")
-#' generate_factor(vector = LETTERS[1:5], ncols = 1, nrows = 10, type = "balanced")
-#' generate_factor(vector = LETTERS[1:5], ncols = 1, nrows = 10, type = "random")
+#' generate_factor(
+#'   vector = LETTERS[1:5],
+#'   ncols = 5,
+#'   nrows = 10,
+#'   type = "random"
+#' )
+#' generate_factor(
+#'   vector = LETTERS[1:5],
+#'   ncols = 5,
+#'   nrows = 10,
+#'   type = "balanced"
+#' )
+#' generate_factor(
+#'   vector = LETTERS[1:5],
+#'   ncols = 1,
+#'   nrows = 10,
+#'   type = "balanced"
+#' )
+#' generate_factor(
+#'   vector = LETTERS[1:5],
+#'   ncols = 1,
+#'   nrows = 10,
+#'   type = "random"
+#' )
 generate_factor <- function(vector = LETTERS[1:5], nrows = 2, ncols = 10, type = "random") {
   df <- data.frame(matrix(NA, ncol = ncols, nrow = nrows))
   result <- data.frame(sapply(df, function(x) {
@@ -128,7 +148,11 @@ generate_string <- function(vector = c(LETTERS, letters, 0:9), vector_length = 1
 #'   comma-separated string of sampled response categories.
 #' @export
 #' @examples
-#' generate_multiple_response_vector(responses = 1:4, responded = 1:4, length = 10)
+#' generate_multiple_response_vector(
+#'   responses = 1:4,
+#'   responded = 1:4,
+#'   length = 10
+#' )
 generate_multiple_response_vector <- function(responses = 1:4, responded = 1:4, length = 10) {
   result <- c()
   for (i in 1:length) {
@@ -200,7 +224,9 @@ generate_correlation_matrix <- function(correlation_matrix, nrows = 10) {
 #' @examples
 #' correlation_matrix <- generate_correlation_matrix()
 #' stats::cor(correlation_matrix)
-#' stats::cor(simulate_correlation_from_sample(correlation_matrix, nrows = 1000))
+#' stats::cor(
+#'   simulate_correlation_from_sample(correlation_matrix, nrows = 1000)
+#' )
 simulate_correlation_from_sample <- function(cordata, nrows = 10) {
   cordata_cov <- cov(cordata, use = "pairwise.complete.obs")
   cordata_means <- colMeans(cordata, na.rm = TRUE)

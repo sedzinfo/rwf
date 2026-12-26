@@ -61,8 +61,20 @@
 #' plot_oneway(df = mtcars, dv = 2:3, iv = 9:10, type = "")
 #'
 #' # Factor ordering
-#' plot_oneway(df = mtcars, dv = 2:3, iv = 9:10, type = "", order_factor = FALSE)
-#' plot_oneway(df = mtcars, dv = 2:3, iv = 9:10, type = "", order_factor = TRUE)
+#' plot_oneway(
+#'   df = mtcars,
+#'   dv = 2:3,
+#'   iv = 9:10,
+#'   type = "",
+#'   order_factor = FALSE
+#' )
+#' plot_oneway(
+#'   df = mtcars,
+#'   dv = 2:3,
+#'   iv = 9:10,
+#'   type = "",
+#'   order_factor = TRUE
+#' )
 plot_oneway <- function(df, dv, iv, base_size = 20, type = "se", order_factor = TRUE, title = "", note = "", width = 60) {
   se <- ci <- NULL
   output_data <- function(i) {
@@ -184,10 +196,22 @@ plot_oneway <- function(df, dv, iv, base_size = 20, type = "se", order_factor = 
 #' @export
 #' @examples
 #' # Single DV, two IVs
-#' plot_interaction(df = mtcars, dv = 2, iv = 8:9, base_size = 20, type = "se")
+#' plot_interaction(
+#'   df = mtcars,
+#'   dv = 2,
+#'   iv = 8:9,
+#'   base_size = 20,
+#'   type = "se"
+#' )
 #'
 #' # Multiple DVs, two IVs
-#' plot_interaction(df = mtcars, dv = 2:3, iv = 8:9, base_size = 20, type = "se")
+#' plot_interaction(
+#'   df = mtcars,
+#'   dv = 2:3,
+#'   iv = 8:9,
+#'   base_size = 20,
+#'   type = "se"
+#' )
 #'
 #' # No error bars, unordered factor axis
 #' plot_interaction(

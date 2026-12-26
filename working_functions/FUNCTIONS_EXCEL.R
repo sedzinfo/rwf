@@ -57,8 +57,20 @@
 #' wb <- openxlsx::createWorkbook()
 #' openxlsx::addWorksheet(wb, "sheet")
 #' openxlsx::addWorksheet(wb, "correlation")
-#' openxlsx::writeData(wb, sheet = "sheet", x = mtcars, colNames = TRUE, rowNames = TRUE)
-#' openxlsx::writeData(wb, sheet = "correlation", x = mtcor, colNames = TRUE, rowNames = TRUE)
+#' openxlsx::writeData(
+#'   wb,
+#'   sheet = "sheet",
+#'   x = mtcars,
+#'   colNames = TRUE,
+#'   rowNames = TRUE
+#' )
+#' openxlsx::writeData(
+#'   wb,
+#'   sheet = "correlation",
+#'   x = mtcor,
+#'   colNames = TRUE,
+#'   rowNames = TRUE
+#' )
 #' excel_generic_format(
 #'   df = mtcars, workbook = wb, sheet = "sheet", title = "test",
 #'   comment = comment, numFmt = "#0.00"
@@ -451,8 +463,12 @@ excel_confusion_matrix <- function(df, workbook, title = "Rows: predicted class.
 #'   gear = "Number of forward gears",
 #'   carb = "Number of carburetors"
 #' )
-#' report_dataframe(mtcars,
-#'   sheet = "report", file = file.path(tempdir(), "mtcars"), comment = comment, numFmt = "#0.00",
+#' report_dataframe(
+#'   mtcars,
+#'   sheet = "report",
+#'   file = file.path(tempdir(), "mtcars"),
+#'   comment = comment,
+#'   numFmt = "#0.00",
 #'   critical = list(am = "<0.05")
 #' )
 #' report_dataframe(mtcars,

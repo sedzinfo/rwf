@@ -1,7 +1,9 @@
 # TODO
 
-What is left to do in rwf. Line numbers are those of 2026-12-24 (commit 458ed600), except in the
-working_examples files fixed later that day, where they are those of the fixed files.
+What is left to do in rwf. Line numbers are those of 2026-12-24 (commit 458ed600), except in
+`working_functions`, where they are those of 2026-12-26, after the long lines of the examples were
+broken, and in the working_examples files fixed on 2026-12-24, where they are those of the fixed
+files.
 
 - **Worst first** ranks the worst items. **Package** covers the whole package. **Code** has one
   part per file of `working_functions`, with the folders IRR/, OTHER/ and ENVIRONMENT/ last. Then
@@ -143,7 +145,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `compute_proportion_accurate()`, and `getfwp()`, which rwf no longer has. No page calls either.
   Fix: update the copies when you ask (ENVIRONMENT/ENVIRONMENT.R lines 14-16 once wrote them).
 - **gtools**: only `cdf()` uses it now, for MIN and MAX of columns that are not double (see
-  FUNCTIONS_CHECK_DATAFRAME.R, lines 104-105, for the dates it sorts wrong). With
+  FUNCTIONS_CHECK_DATAFRAME.R, lines 108-109, for the dates it sorts wrong). With
   `sort_labels()` there, gtools leaves Imports. Two tests use gtools: line 118 of
   test-FUNCTIONS_CHECK_DATAFRAME.R checks `gtools::mixedsort()` itself, and line 254 of
   test-GLM_IRT_T.R uses `gtools::permutations(3, 3)`. Fix: drop the first test; move gtools to
@@ -183,10 +185,12 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   (renamed `compute_proportion_accurate()`). Fix: rebuild with
   `~/GitHub/shell_scripts/r/r_pkgdown_all.sh rwf`, which deletes stale caches first; delete
   the two proportion_accurate pages (your call).
+- **Help pages**: the long example lines of 77 help pages were broken in `working_functions` on
+  2026-12-26, but `rwf/R` and `rwf/man` still have them. Fix: run `generate_package.R`.
 - **`file.remove()` before saving**: 17 functions remove an existing workbook before
   `openxlsx::saveWorkbook(overwrite = TRUE)`, which replaces it anyway, so the tests can't tell
-  whether the line is there (for example GLM_LDA.R line 36, ML_XGBOOST.R line 389).
-  `report_efa()` needs its own (GLM_EFA.R line 902): its `saveWorkbook()` at line 951 has no
+  whether the line is there (for example GLM_LDA.R line 36, ML_XGBOOST.R line 400).
+  `report_efa()` needs its own (GLM_EFA.R line 961): its `saveWorkbook()` at line 1010 has no
   `overwrite = TRUE`, and without the removal it stops with "File already exists!". Fix: delete
   the 17 lines and add `overwrite = TRUE` in `report_efa()` (your call).
 - **CI** (`.github/workflows/r.yml`): Ubuntu only, and no `workflow_dispatch`. Windows is checked
@@ -200,7 +204,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   of them pass now: test-FUNCTIONS_MATRIX.R:88 and test-FUNCTIONS_ENVIRONMENT.R:373 (see those
   files). Fix: once a bug is fixed, delete its `skip()` line, and the test then checks the fix.
 - **Docs** DESCRIPTION says `R (>= 3.5)` and both READMEs "R 3.5 or newer", but
-  `trimws(whitespace = )` (FUNCTIONS.R lines 84 and 87) needs R 3.6, and today's Imports need
+  `trimws(whitespace = )` (FUNCTIONS.R lines 90 and 93) needs R 3.6, and today's Imports need
   more: MASS 7.3-66 R 4.4.0, xgboost R 4.3.0, ggplot2, ggpubr, mirt and others R 4.1. Fix: raise
   both to the R that today's Imports need (4.4 with this MASS).
 - **Docs** the examples of 15 help pages use Suggests packages without
@@ -212,6 +216,13 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   thurstonianIRT (`extract_tirt_params`, `score_tirt`, `score_tirt_pattern`). The code itself
   calls no Suggests package. Fix: wrap those lines in
   `if (requireNamespace("pkg", quietly = TRUE))`.
+- **Docs** PDF manual: 29 lines outside the examples run past the right margin, because LaTeX
+  breaks code only at a space and a formula only where it is told to. The worst are the usage of
+  `excel_confusion_matrix()` (135 points; the default of `title` is one long string, which
+  `R CMD check --as-cran` notes too), @return of `plot_cfa()` (126), the formulas of the fit
+  indices in @details of `report_efa()` (82), `@param reverse` of `report_alpha()` and
+  @description of `str_split_fixed()` (72 each). Fix: reword them, and put such a formula on two
+  lines.
 - **Docs** READMEs: the first line is `# rwf`, where AGENTS.md wants `# rwf: what it is`. Fix:
   `# rwf: statistical reporting and visualization for common methods`; change both READMEs.
 - **Docs** DESCRIPTION: AGENTS.md gives the role `ctb` to the people thanked in the
@@ -263,14 +274,14 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [EXPLORE_ASSUMPTIONS.R](working_functions/EXPLORE_ASSUMPTIONS.R)
 
-- **Calculation** `outlier_summary()`, line 546: z uses the sample's own mean and SD, so |z| <=
+- **Calculation** `outlier_summary()`, line 549: z uses the sample's own mean and SD, so |z| <=
   (n-1)/sqrt(n). 3.29 can't be reached for n <= 12, 2.58 for n <= 8, 1.96 for n <= 5.
   `c(rep(0, 9), 100)` gives 0% beyond 3.29 (z = 2.85). Fix: say so in @details (Shiffler,
   1988), or return NA for the unreachable columns.
 - **Failure** `plot_normality_diagnostics()`, line 85, with `file`: the plots are kept with
   `recordPlot()`, which records nothing when the display list of the device is off, as with
   `pdf()` and the default device of Rscript. `report_pdf()`
-  ([FUNCTIONS_PLOT.R](working_functions/FUNCTIONS_PLOT.R), line 212) then writes 1 blank page
+  ([FUNCTIONS_PLOT.R](working_functions/FUNCTIONS_PLOT.R), line 230) then writes 1 blank page
   in place of 3 for mtcars[, 1:3]; `dev.control("enable")` before the call gives the 3 pages.
   Test: test-EXPLORE_ASSUMPTIONS.R:68, skipped until the fix (run by hand, it finds 1 blank
   page); :56 passes on that blank page, as it checks only the page size. Fix: call
@@ -280,17 +291,17 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   The replay also restores the recorded `par(mfrow = c(2, 2), adj = .01)`, even where the display
   list is off, so line 92 is undone: after a call made under `par(mfrow = c(1, 3))` the device
   stays 2 x 2. Fix: pass `print_plot = FALSE` and restore the caller's `par()` with `on.exit()`.
-- **Failure** `report_normality_tests()`, lines 433 and 474: a factor column stops it with
+- **Failure** `report_normality_tests()`, lines 436 and 477: a factor column stops it with
   "Calling var(x) on a factor x is defunct". A character column is not dropped either: it warns
   "NAs introduced by coercion" and is reported as "OUT OF BOUNDS SAMPLE SIZE". A Date column
   stops it too ("is.numeric(x) is not TRUE"), and so do numbers stored as text. Fix:
   `df <- df[, sapply(df, is.numeric), drop = FALSE]`, as `plot_boxplot()` does.
-- **Failure** `report_normality_tests()`, line 515: when every column is skipped
+- **Failure** `report_normality_tests()`, line 518: when every column is skipped
   (`data.frame(a = 1:5)`) and `file` is given, it fails with "undefined columns selected" in
-  `excel_critical_value()`. A constant column is reported as a sample-size problem (line 490),
+  `excel_critical_value()`. A constant column is reported as a sample-size problem (line 493),
   and so in `plot_normality_diagnostics()` (line 87). Fix: write the xlsx only when rows exist;
   give zero variance its own message.
-- **Failure** `plot_outlier()`, lines 161-185: an unknown `method` ("iqr") stops with "object
+- **Failure** `plot_outlier()`, lines 164-188: an unknown `method` ("iqr") stops with "object
   'df_outlier' not found". Fix: `method <- match.arg(method, c("mean", "median", "boxplot"))`.
 - **Failure** `plot_normality_diagnostics()`, lines 45-93, with `file`: the PDF pages are replays
   of the plots drawn first on the current device, so a device under about 3.1 in tall or 2.1 in
@@ -300,42 +311,42 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `cairo_pdf(width = w, height = h)` before the loop and draw each page there, which also ends
   the blank and repeated pages above; or say in @details how large the current device must be.
 - **Failure** `plot_normality_diagnostics()`, `plot_outlier()`, `plot_qq()`, `plot_boxplot()`
-  (lines 50 and 56, 142 and 149, 313 and 318, 378 and 384): a vector given as an expression that
+  (lines 50 and 56, 145 and 152, 316 and 321, 381 and 387): a vector given as an expression that
   `deparse()` splits in two, such as `df$reaction_time_ms[df$condition == "incongruent" &
   df$age > 18]`, stops with "'names' attribute [2] must be the same length as the vector [1]".
   The items below that copy this pattern into `plot_histogram()` and `report_normality_tests()`
   would copy the bug. Fix: `data_name <- paste(deparse(substitute(df)), collapse = " ")`
   (`deparse1()` needs R 4.0, and DESCRIPTION says R >= 3.5).
-- **Output** `plot_histogram()`, line 282, always prints its plots, and so do `plot_outlier()`
-  (line 209) and `plot_qq()` (line 351). `report_efa()` lets `plot_histogram()` draw on a null
-  device ([GLM_EFA.R](working_functions/GLM_EFA.R), lines 834-838). Fix (your call): a
+- **Output** `plot_histogram()`, line 285, always prints its plots, and so do `plot_outlier()`
+  (line 212) and `plot_qq()` (line 354). `report_efa()` lets `plot_histogram()` draw on a null
+  device ([GLM_EFA.R](working_functions/GLM_EFA.R), lines 893-897). Fix (your call): a
   `print_plot` argument, as in `plot_loadings()`.
-- **Output** `plot_histogram()`, lines 257-260: with `pb = TRUE`, the maximum of the progress bar
+- **Output** `plot_histogram()`, lines 260-263: with `pb = TRUE`, the maximum of the progress bar
   counts the id column that the function adds, but the loop stops before it, so with 3 variables
   the bar ends at 75%. Test: test-EXPLORE_ASSUMPTIONS.R:233, skipped until the fix (its body
   still ends at 75%). Fix: `max = length(df) - 1`.
-- **Output** `plot_boxplot()`, line 390: the caption "Observations=" is `nrow(df)`, NAs
+- **Output** `plot_boxplot()`, line 393: the caption "Observations=" is `nrow(df)`, NAs
   included. rnorm(40) plus 10 NAs gives 50. Fix (your call): show the non-missing count of each
   variable.
-- **Output** `report_normality_tests()`, line 515: the xlsx shows p with 2 decimals. mtcars hp:
+- **Output** `report_normality_tests()`, line 518: the xlsx shows p with 2 decimals. mtcars hp:
   Shapiro-Wilk .0488 shows "0.05" in red, Shapiro-Francia .0548 "0.05" uncolored. Fix (your
   call): format p as `"0.000"`.
-- **Output** `report_normality_tests()`, line 433: a vector input is labeled "df" in all 7 rows.
+- **Output** `report_normality_tests()`, line 436: a vector input is labeled "df" in all 7 rows.
   Fix (your call): use the `data_name` / `is_vector` pattern of the plot functions.
-- **Output** `plot_histogram()`, lines 253-255: with one numeric column the name is set to "",
+- **Output** `plot_histogram()`, lines 256-258: with one numeric column the name is set to "",
   so the x label and the list name are empty (`mtcars[, "mpg", drop = FALSE]`, vectors). Fix
   (your call): remove `names(df)[1] <- ""` and use the `plot_qq()` pattern for vectors.
 - **Output** `report_normality_tests()`, `plot_normality_diagnostics()`, `plot_outlier()`,
-  `plot_qq()`, `plot_boxplot()` (lines 433, 53, 145, 316, 381): `data.frame(df)` renames
+  `plot_qq()`, `plot_boxplot()` (lines 436, 53, 148, 319, 384): `data.frame(df)` renames
   columns, so "my var" shows as "my.var", "b-c" as "b.c" and a duplicated "a" as "a.1";
   `plot_histogram()` keeps "my var" (`check.names = FALSE`). Fix (your call): add
   `check.names = FALSE` to the five calls.
-- **Output** `plot_outlier()`, lines 147 and 186: the row names go on the "Observation ID" axis
+- **Output** `plot_outlier()`, lines 150 and 189: the row names go on the "Observation ID" axis
   as text, so they are sorted as strings: `plot_outlier(c(1:11, 30))` shows 1, 10, 11, 12, 2,
   3, ... Fix (your call): `id <- factor(row.names(df), levels = row.names(df))`.
-- **Output** `report_normality_tests()`, line 518: it always returns invisible NULL, never the
+- **Output** `report_normality_tests()`, line 521: it always returns invisible NULL, never the
   results. Fix (your call): return `invisible(list(result = result_df))`, update @return (line
-  418), and in pwf's make_reference.R take `result` from it in place of the body trick.
+  421), and in pwf's make_reference.R take `result` from it in place of the body trick.
 - **Output** `plot_normality_diagnostics()`, lines 45 and 74-84: the title and the summary lines
   (Variable=, Observations=, ...) are drawn in the outer margin with `line = -1`, but
   `par("oma")` is 0, so "Variable=" sits on the bottom edge of the Boxplot panel, where its
@@ -346,7 +357,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   mgp = c(2.2, 0.8, 0))`, then `title(main = title, outer = TRUE, line = 0.5)` and the summary
   with `mtext(..., side = 1, line = 0:4, outer = TRUE, adj = 0.01)`.
 - **Output** `plot_normality_diagnostics()`, lines 79-81, and the captions of `plot_outlier()`
-  (lines 196-198), `plot_histogram()` (272-274) and `plot_qq()` (343-345): mean, SD and median
+  (lines 199-201), `plot_histogram()` (275-277) and `plot_qq()` (346-348): mean, SD and median
   are rounded to 2 decimals, so a variable on a small scale shows "Mean=0", "SD=0", "Median=0"
   (`rnorm(50, 0.003, 0.0005)`), though columns with zero variance are not drawn (line 68). Fix:
   `signif(x, 3)`.
@@ -354,47 +365,47 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   column name: BMI shows as "Bmi", HbA1c as "Hba1c", and x_1 and x.1 both as "X 1". `plot_qq()`
   and `plot_histogram()` show the name as it is, so the article labels one variable
   "heavy_tails" and "Heavy tails". Fix (your call): `"\nVariable=", i`, as `plot_qq()` does.
-- **Output** `plot_outlier()`, line 188: `geom_text_repel()` gets only the outlier rows and no
+- **Output** `plot_outlier()`, line 191: `geom_text_repel()` gets only the outlier rows and no
   seed, so the labels avoid only each other, move at each print, and can sit by the wrong point
   or across the dashed lines, with no segment to their point (mtcars with method "median":
   "Honda Civic" by the Fiat X1-9 point; the article's plot_outlier-4.png). Fix: label every row,
   with "" for the others, and `ggrepel::geom_text_repel(aes(label = label), seed = 1,
   direction = "x", min.segment.length = 0, max.overlaps = Inf, size = 2.8)`.
-- **Output** `plot_outlier()`, lines 147, 186 and 201-202: the "Observation ID" axis has a label
+- **Output** `plot_outlier()`, lines 150, 189 and 204-205: the "Observation ID" axis has a label
   and a grid line for every row, so above about 30 rows (at 7 x 5 in) the labels overlap, and at
   150 rows (iris) they merge into a dark bar on a grey panel; the article's 100 rows overlap too.
   Fix: above about 30 rows, drop that axis's text, ticks and grid lines, and let the labels name
   the outliers.
-- **Output** `plot_outlier()`, lines 187 and 202-205: the points take ggplot2's default colors
+- **Output** `plot_outlier()`, lines 190 and 205-208: the points take ggplot2's default colors
   with the legend removed: ordinary points red and outliers teal (2.69:1 and 2.27:1 against
   white), so with no outliers every point is red. The center line and both cut-offs are the same
   black dashed line, with no key. Fix: `scale_colour_manual(values = c("FALSE" = "grey55",
   "TRUE" = "red3"))`, and name the lines in the caption ("Lines:mean, mean +/- 2 SD", ...).
-- **Output** `plot_qq()`, line 335: `stat_qq(alpha = .1)` draws the points in #E5E5E5 (1.25:1
+- **Output** `plot_qq()`, line 338: `stat_qq(alpha = .1)` draws the points in #E5E5E5 (1.25:1
   against white), so the lone tail points, which show non-normality, are the faintest marks, and
   8 points are hard to find. Fix: drop `alpha` (or use 0.5 to show ties).
-- **Output** `plot_qq()`, lines 334-347: the axis titles are ggplot2's fallback "theoretical" and
+- **Output** `plot_qq()`, lines 337-350: the axis titles are ggplot2's fallback "theoretical" and
   "sample", and the variable is named only in the caption, while `plot_histogram()` and
   `plot_outlier()` put it on the value axis. Fix (your call):
   `labs(x = "Theoretical quantiles", y = names(df)[i])`, and drop "Variable=" from the caption.
-- **Output** `plot_histogram()`, lines 263 and 277-279: with `xlims`, `lims()` centers the first
+- **Output** `plot_histogram()`, lines 266 and 280-282: with `xlims`, `lims()` centers the first
   and last bins on the limits, so those two bars stick out and are dropped with the values inside
   the limits that they hold. The article's call (`bins = 20`, `xlims = c(0, 60)`) draws 18 bars
   and loses a bar of 52 values, though @param `xlims` says only values outside are dropped and the
   alt text (EXPLORE_ASSUMPTIONS.rmd:80) says 20 bars. Fix:
   `breaks = seq(xlims[1], xlims[2], length.out = bins + 1)` when `xlims` is given; update
   @param `xlims` and the alt text.
-- **Output** `plot_histogram()`, lines 262-269: the count axis gets fractional breaks for small
+- **Output** `plot_histogram()`, lines 265-272: the count axis gets fractional breaks for small
   counts (0.25, 0.50, 0.75 for n = 8; 2.5 and 7.5 for n = 100). Fix (your call):
   `scale_y_continuous(breaks = function(x) unique(floor(pretty(x))))`.
 - **Output** the captions of `plot_outlier()`, `plot_histogram()`, `plot_qq()` and
-  `plot_boxplot()` (lines 193-199, 270-275, 340-346, 390) write "Observations=" ("Observations=
+  `plot_boxplot()` (lines 196-202, 273-278, 343-349, 393) write "Observations=" ("Observations=
   32" in `plot_boxplot()`) and start with "\n", so their first line is empty and takes height
   from the panel (a Q-Q panel of a 2 x 2 `plot_multiplot()` at 7 x 5 in is 1.03 in tall next to
   a 0.77 in caption). rwf's other plots write "Observations:" with no leading newline. Fix:
   `paste0("Method:", method, "\nObservations:", ...)` and so on, without the leading "\n";
   update test-EXPLORE_ASSUMPTIONS.R:158-159 and :229.
-- **Output** `plot_boxplot()`, lines 386-392: all columns share one value axis, so a column with
+- **Output** `plot_boxplot()`, lines 389-395: all columns share one value axis, so a column with
   a small range shrinks to a sliver (mtcars: cyl, 4 to 8, next to disp, up to 472; at base_size
   14 a black bar). Fix (your call): a `scales` argument that draws one panel per column
   (`facet_wrap(~variable, scales = "free", ncol = 1)` without `coord_flip()`), or say in
@@ -404,13 +415,13 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `plot_qq()` (plotting positions and the line), `plot_normality_diagnostics()` (Sturges breaks,
   density bandwidth) and `plot_boxplot()` (fences). Fix: copy the formulas of
   EXPLORE_ASSUMPTIONS.rmd into @details.
-- **Warning** `report_normality_tests()`, line 479: on strongly skewed data `nortest::cvm.test()`
+- **Warning** `report_normality_tests()`, line 482: on strongly skewed data `nortest::cvm.test()`
   warns "p-value is smaller than 7.37e-10, cannot be computed more accurately" (the article's
   skewed variable, `rexp(300, .1)` after `set.seed(1)` and `rnorm(300)`), and the table shows
   p = 7.37e-10 as if exact. Fix: catch the warning and add "p < 7.37e-10" to the instruction.
-- **Code** `outlier_summary()`, lines 554-558: the first `result` (rows "|z-score| > 1.96" ...)
-  is overwritten at line 559 and never used. `remove_outliers()`: `@importFrom stats IQR`
-  (line 584) is no longer used. Fix: delete both (your call).
+- **Code** `outlier_summary()`, lines 557-561: the first `result` (rows "|z-score| > 1.96" ...)
+  is overwritten at line 562 and never used. `remove_outliers()`: `@importFrom stats IQR`
+  (line 587) is no longer used. Fix: delete both (your call).
 - **Not checked**: in RStudio itself. Its Plots pane was emulated with `png()` plus
   `dev.control("enable")` and with X11 under xvfb-run: `plot_normality_diagnostics()` with `file`
   then writes its 3 pages, with the problems listed above.
@@ -421,7 +432,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `mean(trim = .5)`, which is the median, so it repeats the median row (mtcars mpg by am: 17.3
   and 22.8; the 10% trimmed means are 17.12 and 24.38). The help (line 126) says 50% trimmed
   mean; `compute_descriptives()` uses 10%. `report_factorial_anova()` takes its descriptives
-  from it ([GLM_ANOVA.R](working_functions/GLM_ANOVA.R), line 1010). Fix: `trim = .1` and "10%
+  from it ([GLM_ANOVA.R](working_functions/GLM_ANOVA.R), line 1037). Fix: `trim = .1` and "10%
   trimmed mean" in the help, and change test-EXPLORE_DESCRIPTIVES.R:111, whose reference
   `mean(x, trim = .5)` repeats the bug (your call).
 - **Failure** `compute_descriptives()`, lines 77 and 89: a factor or text `dv` is described by
@@ -482,81 +493,81 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [EXPLORE_TIME_SERIES.R](working_functions/EXPLORE_TIME_SERIES.R)
 
-- **Calculation** `plot_acf()`, lines 90, 96, 102: `na.action = stats::na.exclude` deletes
+- **Calculation** `plot_acf()`, lines 91, 97, 103: `na.action = stats::na.exclude` deletes
   internal NAs and joins the neighbors, so lags across a gap shift.
   ts(c(1,5,2,6,3,7,NA,4,8,5,9,6,10,7,11)): ACF lags 1-4 .036, .714, -.134, .446 against .058,
   .673, .000, .279 with `stats::na.pass` (PACF .036, .714, -.340, -.046 against .058, .672,
-  -.094, -.312). Fix: use `stats::na.pass` in all three calls and in the help (line 55) say
+  -.094, -.312). Fix: use `stats::na.pass` in all three calls and in the help (line 56) say
   that NAs are skipped pairwise.
-- **Calculation** `ts_smoothing()`, line 226: for `type = "default"`, bandwidths below .5 round
+- **Calculation** `ts_smoothing()`, line 227: for `type = "default"`, bandwidths below .5 round
   to width 0 and `stats::filter()` returns all zeros, so flat lines at 0 are drawn (50 of 200
   widths in the examples' sweep; 99 more round to width 1 and redraw the raw series). Fix: draw
   only when `round(i) >= 2`, and say in the help that start and stop are window widths for
   "default".
-- **Failure** `compute_moving_average()`, line 286: on a tibble `df[rows, col]` is a tibble, so
+- **Failure** `compute_moving_average()`, line 287: on a tibble `df[rows, col]` is a tibble, so
   all cells come back `NA` with 5 warnings; a matrix comes back unchanged. One `NA` makes every
   window around it `NA` (c(1,2,NA,4,5,6,7), w = 1: 1.5 NA NA NA 5 6 6.5), not documented. Fix:
   use `df[[column_index]]` or `as.data.frame(df)`, and document the NA rule.
-- **Failure** `ts_smoothing()`, lines 222-224: `z` starts at 1 and is incremented before use, so
+- **Failure** `ts_smoothing()`, lines 223-225: `z` starts at 1 and is incremented before use, so
   colors run from `line.colors[2]` to `line.colors[n + 1]`; the last curve (bandwidth = stop)
   gets `NA` and is not drawn (start 1, stop 3, step 1: colors green, blue, NA). Fix: set
   `z <- 0`, or index colors with `seq_along(smoothing)`.
-- **Failure** `plot_acf()`, lines 112-128: a multivariate ts (`ts(cbind(a, b))`) stops with
+- **Failure** `plot_acf()`, lines 113-129: a multivariate ts (`ts(cbind(a, b))`) stops with
   "`geom_line()` requires the following missing aesthetics: y", since `acf()` returns a 3-d
-  array. `plot_ts()` (line 35) stacks the two series into one line of 60 points with
+  array. `plot_ts()` (line 36) stacks the two series into one line of 60 points with
   "Observations 60". Fix: stop with a message for more than one column, or loop over columns.
-- **Output** `plot_ts()`, line 40: the caption counts NAs (ts(c(1,2,NA,4,5,NA,7)) gives
+- **Output** `plot_ts()`, line 41: the caption counts NAs (ts(c(1,2,NA,4,5,NA,7)) gives
   "Observations 7", 5 observed), and the x axis says "Time index" but shows time;
-  `ts_smoothing()` (line 218) uses the same label. Fix (your call): `sum(!is.na(df$value))`,
+  `ts_smoothing()` (line 219) uses the same label. Fix (your call): `sum(!is.na(df$value))`,
   and label the axis "Time".
-- **Docs** `ts_smoothing()`: `start`, `stop` and `step` (lines 160-164) don't say their units,
+- **Docs** `ts_smoothing()`: `start`, `stop` and `step` (lines 161-165) don't say their units,
   which differ by `type`: the kernel bandwidth is in the time units of the series (years for
   monthly data, so 1/24 redraws the raw UKDriverDeaths series unchanged), lowess `f` is a share
   of the series, `spar` a penalty, and "default" a window width in observations. Fix: say so
   under `@param type`.
-- **Docs** `plot_ts()` example, line 25: `geom_vline(size = 1)` warns "Using `size` aesthetic
+- **Docs** `plot_ts()` example, line 26: `geom_vline(size = 1)` warns "Using `size` aesthetic
   for lines was deprecated in ggplot2 3.4.0". Fix: `linewidth = 1`.
 - **Docs** Help pages without a formula for what they compute: `plot_acf()` (the ACF,
   autocovariance and PACF; only the bounds have one), `ts_smoothing()` (the running mean and
   the trend models) and `compute_moving_average()`. Fix: add the formulas to @details.
-- **Code** `ts_smoothing()`, line 220: `stop <- n <- length(smoothing)` overwrites the argument
+- **Code** `ts_smoothing()`, line 221: `stop <- n <- length(smoothing)` overwrites the argument
   `stop`, which is not used again. Fix: `n <- length(smoothing)` (your call).
 - **Not checked**: the look of the plots (colors, legends, label placement) beyond their data.
 
 ### [FUNCTIONS.R](working_functions/FUNCTIONS.R)
 
-- **Calculation** `remove_nc()`, line 207: `apply()` runs on `as.matrix(df)`, so next to a text,
+- **Calculation** `remove_nc()`, line 213: `apply()` runs on `as.matrix(df)`, so next to a text,
   factor or Date column numbers are formatted to 7 digits. `n = c(1000000.1, 1000000.2,
   1000000.3)` (SD 0.1) next to a text column is dropped as zero variance; on its own it is kept.
-  The text "Inf" also becomes NA (lines 192-193). Fix: work column by column:
+  The text "Inf" also becomes NA (lines 198-199). Fix: work column by column:
   `vapply(df, function(x) length(unique(stats::na.omit(x))) > 1, logical(1))`.
-- **Failure** `change_data_type()`, line 87: `type = "numeric"` turns logical and Date columns
+- **Failure** `change_data_type()`, line 93: `type = "numeric"` turns logical and Date columns
   into all NA, with "NAs introduced by coercion", because `as.numeric("TRUE")` is NA.
-  `report_correlation()` calls it on x (GLM_CORRELATION.R:150), so a logical variable comes out
+  `report_correlation()` calls it on x (GLM_CORRELATION.R:167), so a logical variable comes out
   all NA (`data.frame(a = mtcars$am == 1, b = mtcars$mpg)`: r of a is NA). Fix: convert
   through text only for factors and character columns; use `as.numeric(x)` otherwise.
-- **Failure** `padNA()`, `c_bind()`, line 278: with `first = FALSE`, `rbind()` takes column types
+- **Failure** `padNA()`, `c_bind()`, line 284: with `first = FALSE`, `rbind()` takes column types
   from the all-NA padding, so a factor comes back as character and a Date as numbers (18262), with
   no warning. `first = TRUE` keeps them. Fix: build the padding from df:
   `pad <- df[rep(NA_integer_, rowsneeded - nrow(df)), , drop = FALSE]`.
-- **Failure** `rbind_all()`, lines 128-129: a factor or Date column that only df2 has comes back
+- **Failure** `rbind_all()`, lines 134-135: a factor or Date column that only df2 has comes back
   as character or numbers (18262), since `df1[, df2_diff] <- NA` adds logical columns;
   `plyr::rbind.fill()` keeps the factor and the Date. Same cause as `padNA()`. Fix: add the
   missing columns with the class of the other input's column, e.g.
   `df2[[col]][NA_integer_][seq_len(nrow(df1))]`, or use `plyr::rbind.fill()`.
-- **Failure** `min_max_index()`, lines 398-399: returns no indices when the vector has an NA:
+- **Failure** `min_max_index()`, lines 404-405: returns no indices when the vector has an NA:
   `c(1, NA, 3, 3, 0)` gives `integer(0)` for both, not max 3, 4 and min 5. Fix:
   `max(vector, na.rm = TRUE)` and `min(vector, na.rm = TRUE)`.
-- **Docs** `round_dataframe()`, lines 35-48: integer columns come back as double, though @return
+- **Docs** `round_dataframe()`, lines 41-54: integer columns come back as double, though @return
   says "the same structure as df"; `type = "Round"` or any unknown type returns df unrounded
-  without an error. `change_data_type(type = "Numeric")` (line 82) also returns df unchanged.
+  without an error. `change_data_type(type = "Numeric")` (line 88) also returns df unchanged.
   Fix: `type <- match.arg(type, ...)` in both, and keep integer columns or say in @return that
   they become double.
-- **Docs** `c_bind()`, lines 307-310: @return says single-column inputs are named
+- **Docs** `c_bind()`, lines 313-316: @return says single-column inputs are named
   `<object_name>`, but a one-column data frame gets the prefix: `one <- data.frame(v = 1:2)` gives
   "one_v". Fix: write "`<object_name>` for vectors and `<object_name>_<colname>` for the columns
   of data frames and matrices".
-- **Docs** `remove_nc()`, line 149: @param df says data frame, but GLM_IRT.R:126-127 passes
+- **Docs** `remove_nc()`, line 155: @param df says data frame, but GLM_IRT.R:190-191 passes
   vectors, where the replacement works (`c(1, NA, Inf, -Inf, NaN)` with `value = 0` gives
   1 0 0 0 0), while `remove_rows = TRUE` stops with "dim(X) must have a positive length" and
   `remove_cols = TRUE` with "'x' must be an array of at least two dimensions". Fix: say that
@@ -567,13 +578,13 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   These `get_script_directory()` tests (lines 364-402) belong to FUNCTIONS_ENVIRONMENT.R, whose
   own tests (test-FUNCTIONS_ENVIRONMENT.R:235-264) check the same. Fix: move or drop them
   (your call); build `expected` from an absolute `--file=` path.
-- **Code** `remove_nc()`, line 194: `df[df == NaN] <- value` never changes anything, since
-  `x == NaN` is always NA and line 189 has already replaced NaN; lines 190-191 and 206 are
+- **Code** `remove_nc()`, line 200: `df[df == NaN] <- value` never changes anything, since
+  `x == NaN` is always NA and line 195 has already replaced NaN; lines 196-197 and 212 are
   commented-out code. Fix: delete them (your call).
 
 ### [FUNCTIONS_CHECK_DATAFRAME.R](working_functions/FUNCTIONS_CHECK_DATAFRAME.R)
 
-- **Calculation** `cdf()`, lines 104-105: Date and POSIXct columns take the `is.double()` branch,
+- **Calculation** `cdf()`, lines 108-109: Date and POSIXct columns take the `is.double()` branch,
   and `rbind()` of the rows then gives MIN and MAX the class of the first row: after a numeric
   column they show as numbers (the help example gives 14610 and 18262 for 2010-01-01 and
   2020-01-01; a POSIXct gives 1577872800), and a POSIXct after a Date column loses its time
@@ -583,28 +594,28 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   factor column stops it with "character string is not in a standard unambiguous format". Fix:
   format Date and POSIXt as text before `is.double()`, as `cdff()` does. One internal helper
   that returns MIN and MAX as text fixes this item and the next two.
-- **Calculation** `cdf()`, lines 104-105: `gtools::mixedsort()` reads "-12" as minus twelve, so
+- **Calculation** `cdf()`, lines 108-109: `gtools::mixedsort()` reads "-12" as minus twelve, so
   for the text column c("2026-01-05", "2026-12-22", "2025-07-01") MAX is 2026-01-05.
   `sort_labels()` (FUNCTIONS.R) sorts them right. Fix: use `sort_labels()` and update @note
   (lines 56-58); gtools then leaves Imports (`@importFrom`, line 62; see **gtools** under
   Package).
-- **Calculation** `cdf()`, `cdff()`, lines 158-160 (cdff 333-335): `substr(MIN, 1, name_length)`
+- **Calculation** `cdf()`, `cdff()`, lines 162-164 (cdff 341-343): `substr(MIN, 1, name_length)`
   cuts numbers as text. With `name_length = 8`, 1.234567e-10 shows as "1.234567" and 123456789 as
   "12345678". The Excel file is right. Fix: cut only text MIN and MAX; format numbers with
   `signif()` or `format(digits = )`; never `substr()` a number.
-- **Failure** `cdf()`, line 105: a column without any value that is not double (all-NA logical
+- **Failure** `cdf()`, line 109: a column without any value that is not double (all-NA logical
   or text, or any text column of a 0-row data frame) stops the function with "arguments imply
   differing number of rows: 1, 0", since indexing by `length(...)` = 0 gives `character(0)`.
   `read.csv()` reads an empty column as logical NA, so `cdf(read.csv(...))` fails on such files.
   `cdff()` gives NA. Fix: `labels <- sort_labels(unique(y))`, then `labels[1]` and
   `rev(labels)[1]`, which are NA when there is no value; `utils::tail(x, 1)` alone doesn't help,
   since `tail(character(0), 1)` is still `character(0)`.
-- **Failure** `cdf()`, line 141: with `nuniques > 0`, a list column stops it with "'x' must be
-  atomic" (`sort()` of a list). `cdff()` sorts the values as text. Fix: as in `cdff()` (line 290).
-- **Output** `cdf()`, `cdff()`, lines 141 and 290: UNIQUES of a POSIXct column prints a time at
+- **Failure** `cdf()`, line 145: with `nuniques > 0`, a list column stops it with "'x' must be
+  atomic" (`sort()` of a list). `cdff()` sorts the values as text. Fix: as in `cdff()` (line 298).
+- **Output** `cdf()`, `cdff()`, lines 145 and 298: UNIQUES of a POSIXct column prints a time at
   midnight as a bare date: "2020-01-01 10:00:00, 2020-01-02". Fix: format POSIXt values with
-  "%Y-%m-%d %H:%M:%S", as cdff does for MIN and MAX (lines 258-259).
-- **Output** `cdf()`, `cdff()`, lines 154-155 (cdff 328-329):
+  "%Y-%m-%d %H:%M:%S", as cdff does for MIN and MAX (lines 266-267).
+- **Output** `cdf()`, `cdff()`, lines 158-159 (cdff 336-337):
   `excel_critical_value(numFmt = "#0.00")` puts "#0.00" on MIN and MAX, so MIN 0.001 and MAX 0.004
   show as 0.00 in Excel. Fix: use the "General" format for MIN and MAX.
 - **Docs** `cdf()`, `cdff()`, lines 20-27 and 39-42: "na: Count of NA values" also counts NaN
@@ -612,7 +623,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   but not text; RANGE is the number of distinct values, NA and NaN included; the "N Uniques" count
   includes NA: c(1, 2, NA) with `nuniques = 2` gives "3 Uniques". Fix: describe each column as
   computed (or rename RANGE to N_DISTINCT, your call).
-- **Warning** `cdf()`, lines 101-105: an all-NA numeric column prints "no non-missing arguments to
+- **Warning** `cdf()`, lines 105-109: an all-NA numeric column prints "no non-missing arguments to
   min; returning Inf" and the same for max, and shows MEAN NaN, MIN Inf and MAX -Inf. `cdff()`
   gives NA without warnings. Fix: return NA for MEAN, MIN and MAX of empty columns, as `cdff()`.
 - **Not checked** `cdf()` and `cdff()` with `parallel = TRUE`: not run (it starts a worker per
@@ -620,7 +631,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [FUNCTIONS_ENVIRONMENT.R](working_functions/FUNCTIONS_ENVIRONMENT.R)
 
-- **Failure** `get_script_directory()`, line 302: a relative `--file=` path is resolved against
+- **Failure** `get_script_directory()`, line 310: a relative `--file=` path is resolved against
   the current working directory, so in a script started as `Rscript gsd/s.R` that calls
   `setwd(tempdir())` first, it returns "gsd/" and `normalizePath()` warns "No such file or
   directory". The test at test-FUNCTIONS.R:376-390 hits this under `Rscript script.R`. The `~+~`
@@ -631,8 +642,8 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   the .log: `write_txt({print(1); stop("boom")}, file = f)` leaves 1 output sink and message
   connection 3 (stderr is 2), and the console stays silent. Fix: `on.exit()` with both `sink()`
   calls right after opening them.
-- **Failure** `get_script_directory()`, line 302: Rscript passes the spaces of the script's path
-  as `~+~`. `get_fwd()` turns them back into spaces (line 247), `get_script_directory()` doesn't,
+- **Failure** `get_script_directory()`, line 310: Rscript passes the spaces of the script's path
+  as `~+~`. `get_fwd()` turns them back into spaces (line 255), `get_script_directory()` doesn't,
   so for "a b/s.R" it returns ".../a~+~b/", which doesn't exist, and `normalizePath()` warns.
   Fix: the `gsub("~+~", " ", ..., fixed = TRUE)` of `get_fwd()`; then the skip() at
   test-FUNCTIONS_ENVIRONMENT.R:268 can go.
@@ -644,11 +655,11 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 - **Docs** `remove_user_packages()`, lines 84-87: the help says it returns a named list
   invisibly; `sapply()` returns it visibly, and every element is NULL, so the console prints one
   `$pkg NULL` per package. Fix: `invisible(names(remove_packages))`, or describe what it returns.
-- **Docs** `combine_files()`, lines 185-192: every line of the example is commented out, so the
+- **Docs** `combine_files()`, lines 185-200: every line of the example is commented out, so the
   help page has no example that runs (AGENTS.md asks for one). Fix: uncomment it; it writes only
   to `tempdir()`.
 - **Code** test-FUNCTIONS_ENVIRONMENT.R:373: `combine_files()` now writes an empty file when
-  nothing matches (line 210), and the test passes without its skip(). Fix: delete the skip()
+  nothing matches (line 218), and the test passes without its skip(). Fix: delete the skip()
   line.
 - **Not checked**: `install_all_packages()` and `remove_user_packages()` were read, not run:
   they install and remove packages. `environment_options()` was not run (it changes the
@@ -656,100 +667,100 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [FUNCTIONS_EXCEL.R](working_functions/FUNCTIONS_EXCEL.R)
 
-- **Calculation** `excel_generic_format()`, lines 80, 91, 94: with duplicated column names,
+- **Calculation** `excel_generic_format()`, lines 92, 103, 106: with duplicated column names,
   `which(names(df) == i)` styles every column of that name and "#0" wins: in
   `data.frame(a = c(1.25, 2.75), a = c(1, 2), check.names = FALSE)` 1.25 shows as 1 and 2.75 as 3
   (LibreOffice, values as shown), and one comment covers B1 and C1. No caller with duplicated
   names is known. Fix: loop over column positions.
-- **Calculation** `excel_critical_value()`, lines 281-282 and 288: openxlsx ties a rule to its cell
+- **Calculation** `excel_critical_value()`, lines 293-294 and 300: openxlsx ties a rule to its cell
   only if its first two characters have no capital letter, so "=TRUE" stays the formula `=TRUE`
-  and highlights every non-NA cell, while "=2" becomes `B2=2`. GLM_EFA.R:931-932 works around it
+  and highlights every non-NA cell, while "=2" becomes `B2=2`. GLM_EFA.R:990-991 works around it
   with "<>FALSE". Fix: build the reference in rwf with `openxlsx::int2col()`, or document the
   limit in `@param critical`.
-- **Failure** `excel_generic_format()`, lines 83-84 and 94: columns that are not numeric count as
+- **Failure** `excel_generic_format()`, lines 95-96 and 106: columns that are not numeric count as
   whole numbers (`all(NULL)` is TRUE), so Date and POSIXct columns get the "#0" format, which
   replaces the date format of `writeData()`. 2026-01-05 and 2026-12-22 show as 46027 and 46378
   (LibreOffice, values as shown); `writeData()` alone shows "yyyy/mm/dd hh:mm:ss". Fix: apply "#0"
   and `numFmt` only to `is.numeric()` columns.
-- **Failure** `excel_critical_value()`, lines 269-272: a matrix `df` is not turned into a data
+- **Failure** `excel_critical_value()`, lines 281-284: a matrix `df` is not turned into a data
   frame, so no data cell is formatted, header styles go on columns 1-7 of a 3x2 matrix, comments
   are dropped, and it warns 15 times ("NAs introduced by coercion to integer range", "no
   non-missing arguments to min"). `excel_generic_format()`'s `@param df` says a matrix is fine.
   `report_lda()` passes matrices (GLM_LDA.R:38 and 41). Fix:
-  `df <- data.frame(df, check.names = FALSE)` at the top, as `excel_matrix()` does (line 178).
-- **Failure** `excel_critical_value()`, lines 279 and 286: a `critical` name that matches no
+  `df <- data.frame(df, check.names = FALSE)` at the top, as `excel_matrix()` does (line 190).
+- **Failure** `excel_critical_value()`, lines 291 and 298: a `critical` name that matches no
   column stops with "undefined columns selected", while unmatched `comment` names are skipped
-  (line 72). Fix: `critical <- critical[intersect(names(critical), names(df))]`.
-- **Failure** `report_dataframe()`, lines 467-473: an unknown `type` ("Matrix") writes a workbook
+  (line 84). Fix: `critical <- critical[intersect(names(critical), names(df))]`.
+- **Failure** `report_dataframe()`, lines 483-489: an unknown `type` ("Matrix") writes a workbook
   with one empty sheet, "Sheet 1", and only the openxlsx warning "Workbook does not contain any
   worksheets". Fix: `type <- match.arg(type, c("critical_value", "matrix"))`.
-- **Output** `excel_matrix()`, lines 183 and 189: the diagonal style is added with
+- **Output** `excel_matrix()`, lines 195 and 201: the diagonal style is added with
   `stack = FALSE`, so diagonal cells lose their border and number format: in
   `mtcars[1:3, c("mpg", "wt", "qsec")]` the diagonal shows 21, 2.875 and 18.61 next to 21.00 and
   2.62; a correlation diagonal shows 1 next to 0.90. With `conditional_formatting = TRUE` the
   color scale covers the diagonal too (B2:E5), so the red fill doesn't show (LibreOffice draws it
   green) and the 1s set the green end. Fix: `stack = TRUE`; leave the diagonal out of the color
   scale (your call).
-- **Docs** `report_dataframe()`, lines 433 and 463: ".xlsx" is always added to `file`, so
+- **Docs** `report_dataframe()`, lines 445 and 479: ".xlsx" is always added to `file`, so
   `file = "out.xlsx"` writes out.xlsx.xlsx. `@param file` doesn't say so. Fix: say "file name
   without extension", or add ".xlsx" only when missing.
-- **Code** `excel_confusion_matrix()`, line 419: the color scale covers A1:D4 (header row and row
+- **Code** `excel_confusion_matrix()`, line 431: the color scale covers A1:D4 (header row and row
   names included) instead of the counts B2:D4 (skip at test-FUNCTIONS_EXCEL.R:312). Users see no
   difference, since text cells take no color. Fix: `cols = 2:(ncol(df) - 1), rows =
   2:(nrow(df) - 1)`, then delete the skip.
-- **Code** `data_frame_index()`, line 491: `m` is never used. Lines 294-386 are an older
+- **Code** `data_frame_index()`, line 507: `m` is never used. Lines 306-398 are an older
   `excel_critical_value()`, commented out. Fix: delete them (your call).
 - **Code** `excel_generic_format()`, `excel_critical_value()` and `excel_confusion_matrix()`
-  (lines 74-99, 277-288 and 413-421) call openxlsx's `createComment()`, `writeComment()`,
+  (lines 86-111, 289-300 and 425-433) call openxlsx's `createComment()`, `writeComment()`,
   `freezePane()`, `modifyBaseFont()`, `createStyle()`, `addStyle()`, `setColWidths()` and
   `conditionalFormatting()` without `openxlsx::`, which AGENTS.md asks for. In the package
   `@importFrom` covers them, but with the working_functions sourced on their own,
   `report_xgboost()` stops with 'could not find function "freezePane"'. Fix: write `openxlsx::`
   before each call.
-- **Not checked**: how Excel draws the comments (width 5 and the height formula of lines 74 and
-  79): no Excel here, and LibreOffice doesn't draw hidden comments. Whether any report function
+- **Not checked**: how Excel draws the comments (width 5 and the height formula of lines 86 and
+  91): no Excel here, and LibreOffice doesn't draw hidden comments. Whether any report function
   writes duplicated column names: the about 170 calls were not traced.
 
 ### [FUNCTIONS_GENERATE_DATA.R](working_functions/FUNCTIONS_GENERATE_DATA.R)
 
-- **Calculation** `generate_correlation_matrix()`, line 169: the default target is all 0.1 off the
+- **Calculation** `generate_correlation_matrix()`, line 193: the default target is all 0.1 off the
   diagonal, because `generate_data(min = 0.1, max = 1, type = "uniform")` draws from 0.1:1, which
   is just 0.1 (skip at test-FUNCTIONS_GENERATE_DATA.R:186). The fix the test expects
   (off-diagonals from U(0.1, 1)) cannot work: such matrices pass `chol()` in 79% of draws at 3x3,
-  13% at 5x5 and 0% at 8x8 and 10x10. The target is nrows x nrows, not documented. Line 174 is
+  13% at 5x5 and 0% at 8x8 and 10x10. The target is nrows x nrows, not documented. Line 198 is
   dead. Fix: `cov2cor(crossprod(matrix(stats::rnorm(k * k * 2), ncol = k)))`; add an argument for
   the number of variables; test positive-definiteness.
 - **Calculation** `generate_data(type = "uniform")`, line 33: with `min == max`,
   `sample(min:max, ...)` is `sample(5, ...)`, which draws from 1:5. `min = 5, max = 5` gives the
   values 1 to 5 (47, 40, 34, 39, 40 of 200); `min = 3, max = 3` gives 1 to 3. Fix:
   `rep(min, nrows)` when `min == max`, or `(min:max)[sample.int(length(min:max), nrows, TRUE)]`.
-- **Failure** `simulate_correlation_from_sample()`, line 207: `nrows = 1` returns a 3 x 1 data
+- **Failure** `simulate_correlation_from_sample()`, line 233: `nrows = 1` returns a 3 x 1 data
   frame with the variables as rows and a mangled column name, because `MASS::mvrnorm()` returns a
   vector. Fix: `data.frame(matrix(MASS::mvrnorm(...), nrow = nrows, dimnames = list(NULL,
   colnames(cordata_cov))))`.
-- **Failure** `generate_missing()`, line 232: a matrix gets no NAs, because `names()` of a matrix is
+- **Failure** `generate_missing()`, line 258: a matrix gets no NAs, because `names()` of a matrix is
   NULL and `for (i in names(df))` never runs. Fix: loop over `seq_len(ncol(df))`, or stop on a
   matrix.
-- **Failure** `generate_factor()`, line 72: `type = "balanced"` with nrows = 10 and 3 levels returns
+- **Failure** `generate_factor()`, line 92: `type = "balanced"` with nrows = 10 and 3 levels returns
   9 rows without a warning. The balanced columns are identical and sorted (A A A B B B ...), not
   sampled. An unknown type ("Random") returns a data frame with 0 rows. Fix: stop when
   `nrows %% length(vector) != 0`, or fill the rest; shuffle each column, or say they are sorted;
   `match.arg(type)`.
-- **Failure** `generate_string()`, line 105, and `generate_multiple_response_vector()`, line 134:
+- **Failure** `generate_string()`, line 125, and `generate_multiple_response_vector()`, line 158:
   `for (i in 1:n)` runs for n = 0, so `vector_length = 0` gives one string and `length = 0` gives
   two answers instead of `character(0)`. Fix: `seq_len()`, or `vapply()` over `seq_len(n)`.
 - **Docs** `generate_data()`, lines 13-18 and 33: "uniform" draws from the sequence min:max:
   `min = 0.5, max = 3` gives only 0.5, 1.5, 2.5, and `min = 0.1, max = 1` only 0.1, the cause of
   the `generate_correlation_matrix()` skip. `type = "Normal"` returns all NA. Fix: say
   "random integers from min:max" or add `stats::runif()`; use `match.arg(type)`.
-- **Docs** `simulate_correlation_from_sample()`, lines 186-188 and 205: the help says missing
+- **Docs** `simulate_correlation_from_sample()`, lines 210-212 and 231: the help says missing
   values are handled pairwise, but a pairwise covariance matrix need not be positive definite,
   and then `MASS::mvrnorm()` stops with "'Sigma' is not positive definite". Three 12-row columns
   with NAs in different rows give pairwise r of 1.17, 1.17 and -1.17 (eigenvalues 3.10, 3.10,
   -1.90). Fix: say so in `@param cordata`, or use complete cases or a nearest positive-definite
   matrix.
-- **Code** `generate_factor()`, line 74: `result <- factor(df, levels = vector)` is overwritten at
-  line 79 before use. Fix: delete line 74 (your call).
+- **Code** `generate_factor()`, line 94: `result <- factor(df, levels = vector)` is overwritten at
+  line 99 before use. Fix: delete line 94 (your call).
 
 ### [FUNCTIONS_KEYS.R](working_functions/FUNCTIONS_KEYS.R)
 
@@ -766,14 +777,14 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [FUNCTIONS_MATRIX.R](working_functions/FUNCTIONS_MATRIX.R)
 
-- **Failure** `display_upper_lower_triangle()`, lines 87-92: with data frames and
+- **Failure** `display_upper_lower_triangle()`, lines 95-100: with data frames and
   `diagonal = "upper"` or `"lower"` it stops with "'list' object cannot be coerced to type
   'double'" (`diag()` on a data frame). `diagonal = c(1, NA, 3)` fails with "the condition has
-  length > 1" (line 87). Fix: `diag(as.matrix(m_upper))`; test the keywords with
+  length > 1" (line 95). Fix: `diag(as.matrix(m_upper))`; test the keywords with
   `is.character(diagonal) && length(diagonal) == 1`.
 - **Failure** `matrix_triangle()`, `symmetric_matrix()`: a misspelled `type = "Lower"` stops
   with "object 'md' not found" (line 46); `duplicate = "Lower"` returns the matrix unchanged,
-  not symmetric, without a message (lines 129-134). Fix: `match.arg()` for both.
+  not symmetric, without a message (lines 145-150). Fix: `match.arg()` for both.
 - **Code** `matrix_triangle()`, line 48: never runs, because `as.matrix()` always gives `dim`.
   Fix: delete the `if` and its `else` (your call).
 - **Code** test-FUNCTIONS_MATRIX.R, line 88: the bug of this `skip()` is fixed (dimnames such as
@@ -782,49 +793,49 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [FUNCTIONS_PLOT.R](working_functions/FUNCTIONS_PLOT.R)
 
-- **Failure** `plot_multiplot()`, line 78: the loop already draws every page; line 78 prints them
+- **Failure** `plot_multiplot()`, line 87: the loop already draws every page; line 87 prints them
   all again. On screen and devices with a display list, 4 plots with cols = 2 give 2 pages instead
   of 1 (`png()` with `dev.control("enable")`: 2 files; without: 1). Callers include
-  GLM_CORRELATION.R:106. Fix: delete line 78.
-- **Failure** `plot_multiplot()`, line 75: `recordPlot()` records nothing when the display list
+  GLM_CORRELATION.R:120. Fix: delete line 87.
+- **Failure** `plot_multiplot()`, line 84: `recordPlot()` records nothing when the display list
   is off, as with `pdf()` and the default device of Rscript. There the returned pages are empty
   (display list length 0), and `report_pdf(plotlist = plot_multiplot(...), file = )` writes a
   blank page. Same cause as the `plot_normality_diagnostics()` item of
   EXPLORE_ASSUMPTIONS.R. Fix: `grDevices::dev.control("enable")` before drawing, or return grobs
   (`gridExtra::arrangeGrob()`).
-- **Failure** `plot_multiplot()`, line 62: a layout with NA for an empty cell, such as
+- **Failure** `plot_multiplot()`, line 71: a layout with NA for an empty cell, such as
   `matrix(c(1, NA, 2, 3), 2)`, stops with "NA/NaN argument". Fix: `max(layout, na.rm = TRUE)`, or
   say in `@param layout` that empty cells need a number above the plot count.
-- **Failure** `plot_duplicate_y_axis()`, lines 135-147: it stops when the y title is blank
+- **Failure** `plot_duplicate_y_axis()`, lines 147-159: it stops when the y title is blank
   (`theme(axis.title.y = element_blank())`: "invalid argument to unary operator") and on faceted
   plots (`facet_wrap(~am)`: "`pos` must be a whole number, not an empty numeric vector"). Fix:
   skip the title when it is a zeroGrob; take the rightmost panel column (`max(pp$r)`), or say
   in the help that facets are not supported.
-- **Failure** `report_pdf()`, lines 211-216: `grDevices::dev.off()` makes the next open device
+- **Failure** `report_pdf()`, lines 229-234: `grDevices::dev.off()` makes the next open device
   current, not the one that was current before the call. With two devices open and the higher
   one current (RStudio's pane as device 2 and the user's own `pdf()` as 3), the replays (lines
-  218-222) draw on device 2, and the user's next `dev.off()` closes the pane, not their file.
+  236-240) draw on device 2, and the user's next `dev.off()` closes the pane, not their file.
   With `plot_normality_diagnostics()` device 2 is also left at 2 x 2, and empty recordings clear
-  the plot it showed. Callers that pass `file` include GLM_ANOVA.R:668, GLM_CORRELATION.R:171,
-  GLM_EFA.R:843 and GLM_LINEAR_REGRESSION.R:274. Fix: `old_device <- grDevices::dev.cur()`
+  the plot it showed. Callers that pass `file` include GLM_ANOVA.R:692, GLM_CORRELATION.R:188,
+  GLM_EFA.R:902 and GLM_LINEAR_REGRESSION.R:286. Fix: `old_device <- grDevices::dev.cur()`
   before `cairo_pdf()`, and after `dev.off()` `if (old_device > 1) grDevices::dev.set(old_device)`,
-  both in `on.exit()`, as GLM_EFA.R:834-841 does.
-- **Docs** `report_pdf()`, line 180: `@return` says NULL, but with `print_plot = TRUE` the
-  `purrr::walk()` at lines 219-221 returns the plot list invisibly. Fix: end with
+  both in `on.exit()`, as GLM_EFA.R:893-900 does.
+- **Docs** `report_pdf()`, line 192: `@return` says NULL, but with `print_plot = TRUE` the
+  `purrr::walk()` at lines 237-239 returns the plot list invisibly. Fix: end with
   `return(invisible(NULL))`, or document the list.
-- **Warning** the examples of `plot_multiplot()` (line 28) and `report_pdf()` (line 192) use
+- **Warning** the examples of `plot_multiplot()` (line 31) and `report_pdf()` (line 207) use
   `geom_smooth(size = 1)`: ggplot2 warns "Using `size` aesthetic for lines was deprecated". Fix:
   `linewidth = 1`.
 
 ### [FUNCTIONS_RECODE.R](working_functions/FUNCTIONS_RECODE.R)
 
-- **Failure** `dummy_arrange()`, line 78: pieces are not trimmed, so `c("A,B", "B", "A, B")` gives
+- **Failure** `dummy_arrange()`, line 71: pieces are not trimmed, so `c("A,B", "B", "A, B")` gives
   separate " B" and "B" columns. Raw output of `generate_multiple_response_vector()` (", "
   separators) splits every answer this way; the examples hide it with `gsub()`. Fix:
   `pieces[] <- trimws(pieces)` right after the split, before `remove_nc()`: trimming after it
   stops on "A, " (the blank piece becomes a column named ""), and splitting on `"\\s*,\\s*"`
   keeps the outer spaces of " A , B ".
-- **Failure** `dummy_arrange()`, lines 89-92: the columns are text "1" and "0", though @return
+- **Failure** `dummy_arrange()`, lines 83-86: the columns are text "1" and "0", though @return
   says 1 and 0 (skip at test-FUNCTIONS_RECODE.R:113); with one distinct response,
   `c("A", "A", NA)` returns the text vector "1" "1" "0", not a data frame (skip at line 119). Fix:
   `mydata[] <- lapply(mydata, function(x) as.numeric(!is.na(x)))` and
@@ -856,36 +867,36 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [FUNCTIONS_STATISTICAL.R](working_functions/FUNCTIONS_STATISTICAL.R)
 
-- **Calculation** `compute_confidence_interval()`, line 299: the 95% half-width uses
+- **Calculation** `compute_confidence_interval()`, line 316: the 95% half-width uses
   `qnorm(0.975)` with an estimated SD. Coverage is 87.8% for n = 5, 91.8% for n = 10, 94.0% for
   n = 30; n = 5 gives 0.942 against `t.test()` 1.335. Fix: `qt(0.975, df = n - 1) * s / sqrt(n)`,
-  change the help (lines 286, 288) to "t distribution with n - 1 df", and update
+  change the help (lines 303, 305) to "t distribution with n - 1 df", and update
   test-FUNCTIONS_STATISTICAL.R:255-262 and the article (lines 173-186).
-- **Calculation** `compute_standard()`, lines 91, 99-102: `round()` rounds half to even, so band
+- **Calculation** `compute_standard()`, lines 96, 104-107: `round()` rounds half to even, so band
   boundaries are treated unevenly. Sten gives 2, 4, 6, 8 at z = -1.5, -0.5, 0.5, 1.5 (should be
   3, 5, 7, 9) but goes up at -1, 0, 1; stanine gives 2, 2, 4, 4, 6, 6, 8, 8 at z = -1.75, -1.25,
   ..., 1.75 (should be 2, 3, ..., 9). Fix: `pmin(pmax(floor(2 * z + 6), 1), 10)` and
   `pmin(pmax(floor(2 * z + 5.5), 1), 9)`; update test-FUNCTIONS_STATISTICAL.R:51-54 and the
   article (lines 23, 58-59).
-- **Calculation** `compute_standard(type = "percent")`, line 111: divides by the maximum whatever
+- **Calculation** `compute_standard(type = "percent")`, line 116: divides by the maximum whatever
   its sign. `c(-4, -2, -1)` gives 400, 200, 100; `c(-2, 1, 4)` gives -50, 25, 100. `type = "all"`
   with `input = "standard"` fills the percent column from z-scores (-100 at z = -6). Fix: return
   NA (or stop) when any value is negative, and say in `@param type` that it needs a ratio scale
   (your call).
-- **Failure** `compute_standard()`, lines 78-83 and 84-139: `input` and `type` are not checked.
+- **Failure** `compute_standard()`, lines 83-88 and 89-144: `input` and `type` are not checked.
   An unknown `input` leaves `z` undefined, so R takes a `z` from the caller's workspace: with
   `z <- c(100, 200, 300)` in the global environment, `compute_standard(1:3, input = "raw")`
   returns 100 200 300 with no error. An unknown `type` stops with "object 'result' not found".
   Fix: `type <- match.arg(type, c("z", "uz", ...))` and `input <- match.arg(input, ...)`.
-- **Docs** `compute_disattenuation()`, lines 192-194: `@details` says reliability is true-score
-  variance over "total observed variance", var(T + E); the code (lines 205-206) uses var(T) /
+- **Docs** `compute_disattenuation()`, lines 209-211: `@details` says reliability is true-score
+  variance over "total observed variance", var(T + E); the code (lines 222-223) uses var(T) /
   (var(T) + var(E)), leaving out cov(T, E). Help example: .348 and .583 against .542 and .539;
   result .131 against .109. Fix: align the text or the code; say it needs simulated true scores,
   or accept r, rxx and ryy.
-- **Docs** `compute_standard()`, line 124: `type = "cumulative_density"` is `cumsum()`; the example
-  (lines 71-74) calls it `cdf`, but on seq(-6, 6, .01) it is 50.2 at z = 0 and ends at 100. Fix:
+- **Docs** `compute_standard()`, line 129: `type = "cumulative_density"` is `cumsum()`; the example
+  (lines 71-79) calls it `cdf`, but on seq(-6, 6, .01) it is 50.2 at z = 0 and ends at 100. Fix:
   multiply by the step (.01) in the example, and say so in `@param type` (line 49).
-- **Docs** `compute_skewness()`, `compute_kurtosis()`, lines 222, 250: the notes say the results
+- **Docs** `compute_skewness()`, `compute_kurtosis()`, lines 239, 267: the notes say the results
   match e1071 `type = 2`; they match type 3 and `psych::describe()` (mtcars hp: .7260 and -.1356;
   type 2 gives .7994 and .2752). The article already says type 3. Fix: write "type = 3", in pwf
   too.
@@ -895,38 +906,38 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [FUNCTIONS_STRINGS.R](working_functions/FUNCTIONS_STRINGS.R)
 
-- **Calculation** `str_wrap()`, line 373: `strwrap(width = w)` keeps lines shorter than w, while
+- **Calculation** `str_wrap()`, line 383: `strwrap(width = w)` keeps lines shorter than w, while
   `stringr::str_wrap()`, which it replaces, allows w characters. "aaaa bbbb cccc" with width 14:
   rwf wraps it, stringr keeps one line; width 9 gives three lines against stringr's two. Fix:
   `strwrap(x, width = width + 1)`.
-- **Failure** `str_split()`, line 47: the matrix gets as many columns as the first string has
+- **Failure** `str_split()`, line 52: the matrix gets as many columns as the first string has
   parts, so other strings shift. `c("a/b", "c/d/e/f")` gives three rows (a b, c d, e f) with no
   warning; `c("a/b/c", "d/e")` recycles "a" into row 2; `c("a/b", NA)` gives a row NA, "a". The
   help only says it "assumes" equal parts; `decompose_datetime()` calls it
-  (FUNCTIONS_UNIX_TIME.R:68). Fix: pad each row with NA to the longest, as
+  (FUNCTIONS_UNIX_TIME.R:66). Fix: pad each row with NA to the longest, as
   `stringr::str_split_fixed()` does.
-- **Failure** `str_split_df()`, line 92: on a tibble, `df[, index]` is a tibble and
+- **Failure** `str_split_df()`, line 97: on a tibble, `df[, index]` is a tibble and
   `as.character()` deparses it: `tibble(x = c("1/a", "2/b"))` gives the columns
   `c("1 a", "2 b")` and 1/a in place of 1 and a. Fix: `df[[index]]`.
-- **Failure** `call_to_string()`, lines 212-218: it reads `$call` and `$Call`, so a call object
+- **Failure** `call_to_string()`, lines 217-223: it reads `$call` and `$Call`, so a call object
   (or any object without them) gives the string "NULL". `report_irt()` passes `model@Call`
-  (GLM_IRT.R:140), so its `model_call` is always "NULL". Fix: `if (is.call(model))
+  (GLM_IRT.R:204), so its `model_call` is always "NULL". Fix: `if (is.call(model))
   deparse(model)`, and stop when no call is found; update test-FUNCTIONS_STRINGS.R:205.
-- **Failure** `str_sub()` (line 111) and `str_split_df()` (line 86): a `type` they don't know,
+- **Failure** `str_sub()` (line 116) and `str_split_df()` (line 91): a `type` they don't know,
   such as "middle" or "col", stops with "object 'result' not found". Fix: `match.arg(type)`.
-- **Failure** `str_aes()`, line 185: the list has "&nbsp" without ";", so the HTML entity
+- **Failure** `str_aes()`, line 190: the list has "&nbsp" without ";", so the HTML entity
   "&nbsp;" leaves a ";": "x&nbsp;y" gives "X ;y". Fix: put "&nbsp;" before "&nbsp" in the list.
-- **Output** `call_to_string()`, line 213: `toString(deparse())` joins the lines of a long call
+- **Output** `call_to_string()`, line 218: `toString(deparse())` joins the lines of a long call
   with ", ", so `report_logistic()`'s Call sheet shows
   "glm(formula=case~education+stratum,family=binomial,,data=infert)". `report_efa()` and
   `report_irt()` use it too. Fix: `paste(deparse(model$call), collapse = "")`.
-- **Output** `output_separator()`, lines 247 and 250: `print()` shows `[1] "..."` with
+- **Output** `output_separator()`, lines 257 and 260: `print()` shows `[1] "..."` with
   quotes, on the console and in the .log, and long text is not wrapped. A `\n` in the text
   shows as a literal `\n`: the Durbin-Watson instruction of `report_regression()` has one by
   accident (see GLM_LINEAR_REGRESSION.R). Fix:
   `cat(strwrap(instruction, width = getOption("width")), sep = "\n")` for instruction and
   string.
-- **Docs** `str_pad()`, line 468: the default is `side = "right"`; stringr's, which these
+- **Docs** `str_pad()`, line 492: the default is `side = "right"`; stringr's, which these
   functions replace, is "left". With rwf attached after stringr, `str_pad("7", 2, pad = "0")`
   gives "70" in place of "07", and "1" with width 3 gives "100". Fix: default "left", as stringr
   (your call), or warn in @param side.
@@ -936,7 +947,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [FUNCTIONS_TRAIN_TEST.R](working_functions/FUNCTIONS_TRAIN_TEST.R)
 
-- **Calculation** `compute_proportion_accurate()`, lines 510-512: `irr::kappa2(sort.levels = TRUE)`
+- **Calculation** `compute_proportion_accurate()`, lines 520-522: `irr::kappa2(sort.levels = TRUE)`
   sorts labels as text, so the weighted kappas are wrong. Codes -2..2, 200 pairs: linear .670,
   squared .811 against .748, .902 (`psych::cohen.kappa()`); 1-10 ratings: .381/.419 against
   .678/.898; ordered low < medium < high and the help example also differ. Numeric against factor
@@ -944,126 +955,126 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `factor(c(1, 10, 10, 1, 2, 2, 10, 2))` gives unweighted .127 (right: .442). Fix: integer codes in
   `confusion()` order with `sort.levels = FALSE`, or kappas from `cmatrix`; delete the skip() at
   test-FUNCTIONS_TRAIN_TEST.R:231.
-- **Calculation** `result_confusion_performance()`, lines 181-182 and 192-193:
+- **Calculation** `result_confusion_performance()`, lines 184-185 and 195-196:
   `ifelse(predicted > i, 1, 0)` assumes the outcome is coded 0/1. Coded 1/2, `confusion()` builds a
   3x3 table, Overall (.48) counts only label 1 and Mean_proportion is .245; no/yes gives all zeros;
   observed all 1 gives a "0" class. No warning. Fix: `lv <- sort(unique(observed))`, stop unless 2
   levels, predict `lv[2]`/`lv[1]`; document that the second level is the positive class.
-- **Calculation** `result_confusion_performance()`, lines 190-193: the cut is picked on proportions
+- **Calculation** `result_confusion_performance()`, lines 193-196: the cut is picked on proportions
   rounded to 2 decimals, so ties are common. `pr <- runif(1000); ob <- rbinom(1000, 1, pr)`, step
   .01, seeds 1-15: 5 seeds gave several cuts (seed 4: 6 cuts, a caption of 6 strings, six
   vertical lines). The final matrix uses `mean()` of the tied cuts (.4652 in seed 4), while the
   unrounded best is .4702. infert `glm(case ~ spontaneous + induced)`: 8 tied cuts. Fix: unrounded
   proportions and one cut, `cut_points[which.max(mean_proportion)]`.
-- **Calculation** `compute_proportion_accurate()`, line 498 (your call): "one class away" uses only
+- **Calculation** `compute_proportion_accurate()`, line 508 (your call): "one class away" uses only
   the levels that occur. Observed `c(1, 2, 4, 4, 2, 1)`, predicted `c(2, 4, 4, 2, 2, 1)`: no 3, so 2
   and 4 count as adjacent and `cm_off_diagonal` is 1.00 against .667 within one scale point. The
   help page says so. Fix: a `levels` argument passed to `confusion()` and the kappa weights.
-- **Calculation** `confusion_matrix_percent()`, lines 611-618: the loop runs over the sum row too,
-  so the p cells of the sum row and column always read 1.00. Line 618 turns NaN into 0: observed
+- **Calculation** `confusion_matrix_percent()`, lines 627-634: the loop runs over the sum row too,
+  so the p cells of the sum row and column always read 1.00. Line 634 turns NaN into 0: observed
   `c(1, 2, 3, 3)`, predicted `c(1, 2, 2, 2)`: class 3 (never predicted) gets precision 0.00
   instead of undefined. Fix: loop to `dimensions[1] - 1`, put NA in the sum cells, keep NA.
-- **Failure** `plot_confusion_extended()`, lines 746-757: one NA makes TP, FP, Precision,
+- **Failure** `plot_confusion_extended()`, lines 765-776: one NA makes TP, FP, Precision,
   Sensitivity, Specificity, Accuracy and Prevalence NA, and the caption reads "Observations: NA".
   Observed `c(0, 1, 1, 0, NA, 1)`: only FN, TN and NPV get values. Fix: drop incomplete pairs at
   the top.
-- **Failure** `plot_confusion_extended()`, lines 748-751: `sort()` orders the labels as text, so for
+- **Failure** `plot_confusion_extended()`, lines 767-770: `sort()` orders the labels as text, so for
   9 and 10 the default positive class is 9, not 10 as `confusion()` orders them (skip() at
   test-FUNCTIONS_TRAIN_TEST.R:332). A `positive` that is not in the data (`positive = 2` with 0/1)
   stops with "`breaks` and `labels` must have the same length." Fix: `sort_labels()`, and
   `stop()` unless `positive %in% lvls`; then delete the skip().
-- **Failure** `k_fold()`, `k_sample()`, lines 263-266 and 358-364: a factor outcome (iris
+- **Failure** `k_fold()`, `k_sample()`, lines 268-271 and 365-371: a factor outcome (iris
   Species) stops with "'label' must be a numeric variable"; a single factor predictor (infert
   `case ~ education`) stops with "'data' has class 'character'". One numeric predictor gives an
   `x_test` vector without a column name. Fix: `train[, predictors, drop = FALSE]` everywhere, and
   `label = as.numeric(outcome) - 1` for factors or a clear `stop()`.
-- **Failure** `k_fold()`, `k_sample()`, lines 256 and 343: `mpg ~ .` stops with "undefined columns
+- **Failure** `k_fold()`, `k_sample()`, lines 261 and 350: `mpg ~ .` stops with "undefined columns
   selected", because `all.vars(model_formula[[3]])` is ".". Fix:
   `predictors <- setdiff(all.vars(stats::reformulate(attr(stats::terms(model_formula, data = df),
   "term.labels"))), outcome)`; `setdiff(names(df), outcome)` would keep subtracted terms
   (`mpg ~ . - cyl` would keep cyl).
-- **Failure** `k_fold()`, `k_sample()`, lines 265 and 362: an NA in the outcome stops in
+- **Failure** `k_fold()`, `k_sample()`, lines 270 and 369: an NA in the outcome stops in
   `xgb.DMatrix()` with "Label contains NaN" (mtcars with 3 mpg set to NA). Fix: drop rows with a
   missing outcome first, with a message, or `stop()` with a clear text.
-- **Failure** `k_sample()`, lines 347-351: a fold of 1 or 2 rows stops with "subscript out of
+- **Failure** `k_sample()`, lines 354-358: a fold of 1 or 2 rows stops with "subscript out of
   bounds" (`k_sample(mtcars[1:6, ], mpg ~ wt + hp, k = 3)`), because `sv()` of one row returns one
   group; and `sample(which(index == i))` permutes `1:n` when a fold has one row. `k_fold()` with
-  `k` above the rows (`k_fold(mtcars[1:5, ], mpg ~ wt, k = 10)`, line 252) makes empty folds and
+  `k` above the rows (`k_fold(mtcars[1:5, ], mpg ~ wt, k = 10)`, line 257) makes empty folds and
   stops in xgboost ("Input pointer misalignment"). Fix: `stop()` unless every fold has 4 or more
   rows (`k_sample()`) or `k <= nrow(df)` (`k_fold()`).
-- **Failure** `confusion_matrix_percent()`, lines 607-608: with one class
+- **Failure** `confusion_matrix_percent()`, lines 623-624: with one class
   (`observed = predicted = c(1, 1, 1)`) it stops with "dim(X) must have a positive length", and so
   does `plot_confusion()`. Fix: `rowSums()`/`colSums()` or `drop = FALSE`.
-- **Failure** `recode_scale_dummy()`, lines 435-451: four bugs that tests skip
+- **Failure** `recode_scale_dummy()`, lines 442-458: four bugs that tests skip
   (test-FUNCTIONS_TRAIN_TEST.R:708, 715, 722, 729): two factors with the same number of levels stop
   with "second argument must be a list"; one qualifying factor among several dummy codes each
-  element; `&&`/`|` precedence on line 442 dummy codes any lone factor whatever `categories`; a lone
+  element; `&&`/`|` precedence on line 449 dummy codes any lone factor whatever `categories`; a lone
   numeric column is lost. A tibble stops with "(subscript) logical subscript too long". Fix: index
   with `drop = FALSE` and `lapply()`, `(a && b) || c` written out; then delete the four skip()s.
-- **Failure** `plot_separability()`, lines 117 and 123: rows with an NA class are drawn as a third,
+- **Failure** `plot_separability()`, lines 120 and 126: rows with an NA class are drawn as a third,
   gray density with an NA legend entry, and "Observations" is `nrow(df)`, so it counts them (40
   complete rows and 6 NA classes: three curves, "Observations:46"). Fix: keep
   `stats::complete.cases(observed, predicted)` rows, as `plot_roc()` does.
-- **Output** `result_confusion_performance()`, lines 183-184: the column names are reversed.
+- **Output** `result_confusion_performance()`, lines 186-187: the column names are reversed.
   Column_Observed.* is the precision of the predicted rows (NPV, PPV) and Row_Predicted.* is the
   recall of the observed columns (specificity, sensitivity). infert
   `glm(case ~ spontaneous + induced)`, step .01: Column_Observed.1 .80 = 113/141 (row 0),
   Row_Predicted.1 .68 = 113/165 (column 0). Same in the plot legend and in the test's
   `reference_cut_performance()` (lines 485-488). Fix: names like `precision_<level>` and
   `recall_<level>`, update the test (your call).
-- **Output** `result_confusion_performance()`, line 180: the cut points run from the lowest to the
+- **Output** `result_confusion_performance()`, line 183: the cut points run from the lowest to the
   highest prediction by `step`, so predictions that span less than `step` give one cut point.
   `glm(case ~ education, family = binomial, data = infert)` predicts .3333 to .3362: with
   `report_logistic()`'s step .01 the table has one row, the plot has no lines, and ggplot2 warns
   "Each group consists of only one observation" (14 times in `report_logistic()`'s help examples).
   Fix: use `sort(unique(predicted))` as cut points, or `seq(0, 1, by = step)` for probabilities.
-- **Output** `compute_proportion_accurate()`, line 515: the column name `cm_off_diagonal` and the
-  caption "Accuracy with off diagonals" of `plot_confusion()` (line 680) say "off-diagonal", but
+- **Output** `compute_proportion_accurate()`, line 525: the column name `cm_off_diagonal` and the
+  caption "Accuracy with off diagonals" of `plot_confusion()` (line 699) say "off-diagonal", but
   the value is the share on or next to the diagonal (.75 = `mean(abs(o - p) <= 1)`; the
   off-diagonal share is .667). Fix: rename the column `cm_adjacent` and the caption "Adjacent
   accuracy" (your call; pwf follows).
-- **Output** `result_confusion_performance()`, lines 200-201: the caption "Observations:" is
+- **Output** `result_confusion_performance()`, lines 203-204: the caption "Observations:" is
   `nrow(df_cut_performance)`, the number of cut points (60 for infert's 248 rows; skip() at
   test-FUNCTIONS_TRAIN_TEST.R:516). The y axis says "Proportion Correct" for lines that are
   accuracy, precision and recall. Fix: count complete pairs; label the axis "Proportion"; then
   delete the skip() (your call).
-- **Output** `recode_scale_dummy()`, line 444 (your call): with one factor the dummy columns carry
+- **Output** `recode_scale_dummy()`, line 451 (your call): with one factor the dummy columns carry
   only the mangled level: infert's education gives `X6.11yrs`, `X12..yrs`, `X0.5yrs`, not
   `education.0-5yrs`, while two or more factors give `f.A`, `g.x`. Fix: prefix the variable name
   in the one-factor branch too.
-- **Docs** `result_confusion_performance()`, lines 136-142 and 147-160: the cut maximizes the mean
+- **Docs** `result_confusion_performance()`, lines 139-145 and 150-163: the cut maximizes the mean
   of the four class-wise precision and recall values (Mean_proportion), not the proportion correct
-  that `@return` names, and that mean is not plotted (melted at line 189, before it is added at
-  line 190). `@details` says the caption shows the number of observations. Fix: say so in
+  that `@return` names, and that mean is not plotted (melted at line 192, before it is added at
+  line 193). `@details` says the caption shows the number of observations. Fix: say so in
   `@return` and `@details`, and plot Mean_proportion or name the criterion in the caption.
-- **Docs** `confusion_matrix_percent()`, lines 563-564: `@title` and `@description` promise row
+- **Docs** `confusion_matrix_percent()`, lines 573-574: `@title` and `@description` promise row
   and column percentages; the cells stay counts, with only a p column (precision) and p row
-  (recall). The `@note` (lines 568-579) lists 11 binary measures the function doesn't return.
+  (recall). The `@note` (lines 578-589) lists 11 binary measures the function doesn't return.
   Fix: title "Confusion matrix with sums, precision and recall"; move the `@note` to
   `plot_confusion_extended()` (your call).
-- **Docs** `recode_scale_dummy()`, lines 406-407: `@return` doesn't say that factors with
+- **Docs** `recode_scale_dummy()`, lines 413-414: `@return` doesn't say that factors with
   `categories` or more levels and logical columns are dropped (`l = c(TRUE, FALSE, TRUE, TRUE)`
-  vanishes), and a constant numeric column becomes NaN (0/0 at line 451). `@param categories` says
+  vanishes), and a constant numeric column becomes NaN (0/0 at line 458). `@param categories` says
   "must have" where the code needs fewer than `categories`. Fix: document the dropped columns (or
   keep them) and set constant columns to 0 or warn.
 - **Docs** Help pages without a formula for what they compute (AGENTS.md asks for formula,
   `@return` and example): `result_confusion_performance()` (precision, recall, Mean_proportion),
   `confusion_matrix_percent()` (the p row, p column and accuracy), `recode_scale_dummy()`
   ((x - min) / (max - min)). Fix: add them.
-- **Warning** `result_confusion_performance()`, lines 195-196: `geom_line(size = 1)` and
+- **Warning** `result_confusion_performance()`, lines 198-199: `geom_line(size = 1)` and
   `geom_vline(size = 1)` warn "Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0"
   on every call, also inside `report_xgboost()` and `report_logistic()`. Fix: `linewidth = 1`.
-- **Warning** `k_fold()`, `k_sample()`, lines 275-282 and 376-386: every call prints one line per
+- **Warning** `k_fold()`, `k_sample()`, lines 280-287 and 383-393: every call prints one line per
   fold with `cat()`, which `suppressMessages()` can't silence; the help pages don't say so. Fix:
   `message()`, or a `verbose = FALSE` argument (your call).
-- **Code** `plot_confusion()`, line 653: `cmatrixp` is computed and never used, and with one class
+- **Code** `plot_confusion()`, line 672: `cmatrixp` is computed and never used, and with one class
   it is what makes the plot stop. `result_confusion_performance()`: the `confusion()` call on line
-  181 is thrown away, `cmatrix` on line 192 is never used, and `theme(legend.title = ...)` on line
-  203 is undone by `theme_bw()` on line 206. Fix: delete them (your call).
+  184 is thrown away, `cmatrix` on line 195 is never used, and `theme(legend.title = ...)` on line
+  206 is undone by `theme_bw()` on line 209. Fix: delete them (your call).
 
 ### [FUNCTIONS_UNIX_TIME.R](working_functions/FUNCTIONS_UNIX_TIME.R)
 
-- **Calculation** `decompose_datetime()`, lines 59-61: MILLISECOND holds the digits after the
+- **Calculation** `decompose_datetime()`, lines 57-59: MILLISECOND holds the digits after the
   decimal point as text: 15.05 s gives "05" (should be 50), 15.5 s gives "5" (500). @return
   doesn't name the column. Fix: `round((as.numeric(dt) %% 1) * 1000)`, or rename it
   FRACTION_SECOND (your call); document it.
@@ -1071,39 +1082,39 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   system (25569) but writes them in the 1904 system (24107), so the two results don't convert
   back to each other: Unix 0 gives 24107, not 25569 (skip at test-FUNCTIONS_UNIX_TIME.R:32). The
   help page says so. Fix: use 25569 in both, or add an argument for the date system (your call).
-- **Failure** `decompose_datetime()`, line 60: the default `format = ""` goes to `as.POSIXct()`,
+- **Failure** `decompose_datetime()`, line 58: the default `format = ""` goes to `as.POSIXct()`,
   so character input such as "2020-03-01 08:15:00" or "2026-01-15" becomes today's date with no
   time columns, and numeric input counts from today, not from `origin`: 1e9 gives 2058-09-01, not
   2001-09-09 (skip at test-FUNCTIONS_UNIX_TIME.R:102). No warning. Fix: pass `format` only when
   `nzchar(format)`; add a test with an ISO date-time.
-- **Failure** `decompose_datetime()`, line 60: a Date is turned into midnight UTC and then shown
+- **Failure** `decompose_datetime()`, line 58: a Date is turned into midnight UTC and then shown
   in `tz`: `as.Date("2026-01-15")` with `tz = "America/New_York"` gives 2026-01-14 19:00, and
   with `tz = "Europe/Athens"` adds the time 02:00. Fix: for Date input use
   `as.POSIXct(format(x), tz = tz)`.
-- **Failure** `decompose_datetime()`, lines 61-68: the parts come from `as.character()` of each
+- **Failure** `decompose_datetime()`, lines 59-66: the parts come from `as.character()` of each
   value, which leaves out 00:00:00 and fractions of a second when a value has none, so a vector
   that mixes them is split into misaligned columns, with a recycling warning: midnight next to
   13:45:30 gives HOUR "2020" (skip at test-FUNCTIONS_UNIX_TIME.R:111); 13:45:16 next to
   13:45:15.5 gives MILLISECOND "2020". Fix: take the parts with `format(dt, "%Y")` and so on.
-- **Failure** `decompose_datetime()`, lines 63-67: missing values become blank strings, so
+- **Failure** `decompose_datetime()`, lines 61-65: missing values become blank strings, so
   FULL_DATE is "-  -  " (skip at test-FUNCTIONS_UNIX_TIME.R:127). Fix: give NA parts.
-- **Failure** `decompose_datetime()`, line 76: the hour comes from `as.character(dt)`, which has
+- **Failure** `decompose_datetime()`, line 81: the hour comes from `as.character(dt)`, which has
   no time at midnight, so DAY_PERIOD is NA for every Date, as the help example
   `decompose_datetime(x = d1, extended = TRUE)` shows (skip at test-FUNCTIONS_UNIX_TIME.R:170).
   Fix: `as.integer(format(dt, "%H"))`.
 - **Docs** `decompose_datetime()`, lines 21-30: MONTH and WEEKDAY follow the LC_TIME locale (in
   el_GR: "Ιανουαρίου", "Πέμπτη") while QUARTER and DAY_PERIOD stay English; every column is text
-  (MONTH_NUMERIC is "01"); `format` does nothing for Date input, yet the examples at lines 49-56
+  (MONTH_NUMERIC is "01"); `format` does nothing for Date input, yet the examples at lines 48-55
   pass it with Dates. Fix: say so in @return and @param format; drop `format` from those
   examples.
 - **Docs** `convert_excel_unix_timestamp()`: the help page gives no formula (AGENTS.md asks for
   one). Fix: add `\deqn{u = (e - 25569) \times 86400}` and the formula of the other direction.
-- **Code** `decompose_datetime()`, lines 60-61: `na.rm = TRUE` is passed to `as.POSIXct()`, which
+- **Code** `decompose_datetime()`, lines 58-59: `na.rm = TRUE` is passed to `as.POSIXct()`, which
   ignores it, and the pattern lists "." twice. Fix: delete both (your call).
 
 ### [GLM_ANOVA.R](working_functions/GLM_ANOVA.R)
 
-- **Calculation** `report_factorial_anova()`, line 1062: for within and mixed designs
+- **Calculation** `report_factorial_anova()`, line 1089: for within and mixed designs
   `sjstats::anova_stats()` uses the last stratum's residual as the error of every term. Help
   example data, dv DV2, within W1 and W2: W1 partial.etasq .008 vs .013
   (`effectsize::eta_squared()`), cohens.f .091 vs .117; W2 .017 vs .042. Mixed design (DV1, W1
@@ -1112,103 +1123,103 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   take the effect sizes from ez's own table (run it with `detailed = TRUE`), which pairs each
   effect with its stratum's error: pes = SSn / (SSn + SSd), f = sqrt(pes / (1 - pes)), power with
   ncp = f^2 (DFn + DFd + 1), as sjstats does; drop the Residuals and (Intercept) rows.
-- **Calculation** `compute_one_way_test()`, lines 391-393 (also 105-107 and 237-240 in
+- **Calculation** `compute_one_way_test()`, lines 406-408 (also 109-111 and 241-244 in
   `compute_kruskal_wallis_test()` and `compute_friedman_test()`): `all.vars()` drops
   transformations. `log(mpg) ~ factor(cyl)` gives F 39.698 (raw mpg); `oneway.test()` on log(mpg)
   gives F 39.312, p 5.52e-09. `mpg ~ interaction(cyl, am)` tests cyl alone: Kruskal H 25.75, df 2,
   while `kruskal.test()` gives H 26.18, df 5, p 8.2e-05. The formula column still shows the
   formula as given. Fix: build the data with `stats::model.frame()`, or `stop()` on function
   calls in the formula.
-- **Calculation** `compute_one_way_test()`, lines 428-430: Welch's power uses lambda = f^2 N with
+- **Calculation** `compute_one_way_test()`, lines 443-445: Welch's power uses lambda = f^2 N with
   f from Welch's F and df, which is F df1 N / df_error; with Welch's small df_error this
   overstates it. Three groups of 5, 8 and 12 with SDs 1, 3, 0.5 (`set.seed(1)`): F 8.24, df 2
   and 8.08, p .011, power .9997 (lambda 51.0); lambda = F df1 = 16.5 gives .855. With no effect,
   samples with .04 < p < .06 get mean power .965 (Welch) against .645 (Fisher). Fix: lambda =
   `statistic * df_effect` for Welch, or leave power out of the Welch row (your call).
-- **Calculation** `compute_kruskal_wallis_test()`, lines 127-136, and `compute_friedman_test()`,
-  lines 266-268: the percentile bootstrap intervals of epsilonsq and kendall_w never include 0,
+- **Calculation** `compute_kruskal_wallis_test()`, lines 131-140, and `compute_friedman_test()`,
+  lines 270-272: the percentile bootstrap intervals of epsilonsq and kendall_w never include 0,
   since the statistic can't be negative (rstatix's percentile intervals do the same). With no
   effect (3 groups of 15; 12 blocks of 4) the lower limit was above 0 in 200 of 200 samples,
   while p < .05 in 4% and 5.5%. One sample: p .49, epsilonsq .032, CI [.002, .240];
   `effectsize::rank_epsilon_squared()` gives [0, 1]. Fix: a one-sided interval as effectsize
   gives, or a sentence on the help pages (your call).
 - **Calculation** `report_factorial_anova()`, `within_covariates`: the data are averaged per
-  participant and cell (line 1008) before ez, so each participant's covariate slope is fit on 9
+  participant and cell (line 1035) before ez, so each participant's covariate slope is fit on 9
   cell means that carry the IV1 effect. In the GLM_ANOVA article (r4), covariates unrelated to
   DV1 (r = .000 and .012) cut the IV1 SS from 500.7 to 296.7 and raise its error SS from 17.9 to
   52.0; ez on the raw rows gives 476.6. The help page describes the method but not this. Fix: a
   pooled within-cell slope, or a warning on the help page (your call).
 - **Failure** `compute_friedman_test()`, `compute_kruskal_wallis_test()`,
-  `compute_one_way_test()`, `report_oneway()`, lines 105-107, 238-243, 391-393, 607-609: a
+  `compute_one_way_test()`, `report_oneway()`, lines 109-111, 242-247, 406-408, 631-633: a
   tibble fails with "cannot xtfrm data frames". `readxl::read_excel()` returns tibbles. Fix:
   `df <- as.data.frame(df)` first, or take columns with `df[[name]]`.
-- **Failure** `compute_posthoc()`, lines 1536-1541: `tapply()` uses the raw x and y, not the
-  complete cases of line 1536. One NA in bp_before (df_blood_pressure, by agegrp) makes every
+- **Failure** `compute_posthoc()`, lines 1575-1580: `tapply()` uses the raw x and y, not the
+  complete cases of line 1575. One NA in bp_before (df_blood_pressure, by agegrp) makes every
   Tukey t and p NA, df 117; right: df 116, p .370, 4.7e-05, .0054. An unused factor level fails
   ("length of 'dimnames' [1] not equal to array extent"). Fix: `cc <- complete.cases(x, y)`,
   `x <- droplevels(factor(x[cc]))`, `y <- y[cc]`, use them in every `tapply()`, and drop the
-  "Missing values are not removed" paragraph of the help page (lines 1503-1505).
-- **Failure** `report_oneway()`, lines 646-647: when every combination is skipped,
+  "Missing values are not removed" paragraph of the help page (lines 1536-1538).
+- **Failure** `report_oneway()`, lines 670-671: when every combination is skipped,
   `df_fisher$bonferroni_p <- adjustment` fails with "replacement has 1 row, data has 0"
   (`cbind(mtcars, id = 1:32)`, dv = 1, iv = 12). Fix: if `nrow(df_fisher) == 0`, stop with a
   clear message.
-- **Failure** `compute_one_way_test()`, line 405: with `var.equal = TRUE` a group of one gives
+- **Failure** `compute_one_way_test()`, line 420: with `var.equal = TRUE` a group of one gives
   ss_error, F and p NA (0 * NA). y = 1,2,3 | 4,6,7 | 9,10 | 12: `aov()` gives F 25.31, p .00189.
   `report_oneway()` filters such groups. Fix: `ss_error <- sum((y - ave(y, g))^2)`, or stop when
   any n < 2.
-- **Failure** `report_oneway()`, line 611: `formula(paste0(cors, "~", factors))` breaks on names
+- **Failure** `report_oneway()`, line 635: `formula(paste0(cors, "~", factors))` breaks on names
   that are not syntactic. A dv named "blood pressure" stops with "unexpected symbol"; "bp-before"
   stops with "undefined columns selected". `compute_one_way_test()` itself takes
   `` `bp-before` ~ age `` (F 22.79). Fix: `stats::reformulate(paste0("`", factors, "`"),
   response = as.name(cors))` or backticks in the pasted text.
-- **Failure** `report_factorial_anova()`, lines 1031-1048: the ez call is pasted as text with
+- **Failure** `report_factorial_anova()`, lines 1058-1075: the ez call is pasted as text with
   bare names, so a dv "DV-1" stops with '"DV" is not a variable in the data frame provided', and
   a factor "W 1" with "unexpected numeric constant". Fix: rename the columns with `make.names()`
   before ez and back in the tables, or stop with a clear message.
-- **Failure** `compute_aov_es()`, line 1407: with an aliased term, Type II and III tables have
+- **Failure** `compute_aov_es()`, line 1440: with an aliased term, Type II and III tables have
   rows with Df 0 and NA sums of squares, so `ss_total` is NA and etasq, omegasq and epsilonsq are
   NA for every term. `aov(mpg ~ cyl + cyl2 + am)` with cyl2 a copy of cyl, `ss = "II"`: am etasq
   NA, partial_etasq .122. Type I drops the aliased term and works. Fix: drop the Df 0 rows
   first, or `sum(..., na.rm = TRUE)`.
-- **Failure** `compute_kruskal_wallis_test()`, lines 115-119, and `compute_one_way_test()`, line
-  394: one group gives H 0, df 0, p 1 (Kruskal) and F NaN with a `qf()` "NaNs produced" warning
+- **Failure** `compute_kruskal_wallis_test()`, lines 119-123, and `compute_one_way_test()`, line
+  409: one group gives H 0, df 0, p 1 (Kruskal) and F NaN with a `qf()` "NaNs produced" warning
   (one-way); `kruskal.test()` and `oneway.test()` stop ("all observations are in the same group",
   "not enough groups"). Fix: `if (k < 2) stop("need at least two groups")`.
-- **Output** `report_factorial_anova()`, line 955: the default `white.adjust = TRUE` removes ges
+- **Output** `report_factorial_anova()`, line 982: the default `white.adjust = TRUE` removes ges
   in within and mixed designs too (and SSn, SSd in between designs), so `observed` has no effect
   then. The help page says so. With `white.adjust = FALSE` ges matches `afex::aov_ez()` (mixed
   design, observed B1: W1 .402, B1 .600). Fix: pass `white.adjust = TRUE` to ez only when every
   factor is between-subjects, so that within and mixed designs keep ges (your call).
-- **Output** `report_oneway()`, line 615: Levene uses `center = mean`. Exponential data, equal
+- **Output** `report_oneway()`, line 639: Levene uses `center = mean`. Exponential data, equal
   variances, 3 x 20: false alarms .18 (mean Levene), .04 (median). The help page and the sheet
-  note warn about it. Fix: `center = median`, and update the notes at lines 512-515, 591 and
-  718 (your call).
-- **Output** `report_oneway()`, lines 737-766: p cells are red at p < .05, but significant uses
+  note warn about it. Fix: `center = median`, and update the notes at lines 527-530, 615 and
+  742 (your call).
+- **Output** `report_oneway()`, lines 761-790: p cells are red at p < .05, but significant uses
   the Bonferroni cut-off. mtcars dv mpg, disp, iv gear, carb (cut-off .0125): Fisher disp ~ carb
   p .0257 is red with significant FALSE. The help page and the column notes say so. Fix:
   `critical = list(p = paste0("<", adjustment))`, or shade the significant column (your call).
-- **Output** `report_oneway()`, lines 638-639 (`compute_posthoc()`, lines 1548-1549 and
-  1560-1561): Tukey and Games-Howell sheets give |t| with no direction and no mean difference
+- **Output** `report_oneway()`, lines 662-663 (`compute_posthoc()`, lines 1587-1588 and
+  1599-1600): Tukey and Games-Howell sheets give |t| with no direction and no mean difference
   (30-45:60+ t 4.63, matches `TukeyHSD()`). The help page and the t note say so. Fix: add diff
   and signed t, and name the direction ("60+ - 30-45") (your call).
-- **Output** `report_factorial_anova()`, line 1051: Levene's test (median-centered, one test over
+- **Output** `report_factorial_anova()`, line 1078: Levene's test (median-centered, one test over
   all cells) is copied to every row of the ANOVA table. The help page and the column notes say
   so. Fix: show it once (your call).
-- **Output** `report_manova()`, line 1217: the column `Group` holds model terms ((Intercept),
+- **Output** `report_manova()`, line 1247: the column `Group` holds model terms ((Intercept),
   cyl, am, cyl:am, Residuals). The help page and the sheet note say so. Fix: rename it `term`
   (your call).
-- **Docs** `report_manova()`, examples, lines 1206-1215: `model_between` has one predictor, not
+- **Docs** `report_manova()`, examples, lines 1233-1245: `model_between` has one predictor, not
   two and their interaction: the formula drops the second `round(rnorm(24), 0)` as a copy of the
   first. The data have no `set.seed()`, so the output changes on every run, and `model_mixed` has
   only between-subjects factors (npk's N, P and K). Fix: two named factors in a data frame, a
   seed, and a name such as `model_factorial`, as the GLM_ANOVA article has.
-- **Docs** `report_oneway()`, lines 666-673 and `@param` lines 472-473: `plot_means` and
+- **Docs** `report_oneway()`, lines 690-697 and `@param` lines 487-488: `plot_means` and
   `plot_diagnostics` say they write the plots to a PDF file; with `file = NULL` there is no file
   and the result has no plots. The plots are printed on the current device in any case, since
   `plot_oneway()` and `plot_oneway_diagnostics()` always print (mtcars, dv = 1, iv = 9:10: 4
   pages, with or without `file`). Fix: say that the PDFs need `file` and that the plots are also
   printed.
-- **Docs** `report_factorial_anova()`, lines 851-853: the help page doesn't say that the post hoc
+- **Docs** `report_factorial_anova()`, lines 875-877: the help page doesn't say that the post hoc
   tests of within-subjects factors use the pooled error of their stratum and so assume
   sphericity (help data, DV1, W1 within, B1 between: W1 SE .151, df 66; `afex` multivariate:
   SE .149-.154, df 33), that comparisons across strata use Satterthwaite df (98.7), or that the
@@ -1219,14 +1230,14 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `report_factorial_anova()` (the effect sizes of omnibus_effect_size, Mauchly's W and the
   Greenhouse-Geisser and Huynh-Feldt epsilons). Fix: add them to the details.
 - **Warning** `report_factorial_anova()`: every factorial call prints emmeans' "NOTE: Results may
-  be misleading due to involvement in interactions" once per main effect (line 1073), and
+  be misleading due to involvement in interactions" once per main effect (line 1100), and
   between designs ez's "Coefficient covariances computed by hccm()". The help examples r1, r3
-  and r4 (lines 923-948) pass `within_full` equal to `within`, so ez also warns "Collapsing data
+  and r4 (lines 949-974) pass `within_full` equal to `within`, so ez also warns "Collapsing data
   to cell means first using variables supplied to within_full"; without it the results are
   identical. Fix: drop `within_full` from those examples; wrap the emmeans call in
   `suppressMessages()` (your call).
-- **Code** `report_factorial_anova()`: `return_aov` (line 955) must be TRUE; FALSE stops with "no
-  applicable method for 'anova' applied to an object of class NULL". Lines 1079-1083 are a
+- **Code** `report_factorial_anova()`: `return_aov` (line 982) must be TRUE; FALSE stops with "no
+  applicable method for 'anova' applied to an object of class NULL". Lines 1106-1110 are a
   commented-out diagnostic plot. Fix: drop the argument and pass `return_aov = TRUE` to ez;
   delete the comment (your call).
 - **Not checked**: the Excel sheets beyond their names and the notes in the code (how the
@@ -1236,34 +1247,34 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [GLM_ANOVA_PLOT.R](working_functions/GLM_ANOVA_PLOT.R)
 
-- **Failure** `plot_interaction()`, line 298: a DV with fewer than two complete cases stops with
+- **Failure** `plot_interaction()`, line 322: a DV with fewer than two complete cases stops with
   "undefined columns selected" (mtcars with qsec all NA, dv = c(1, 7), iv = 8:9).
-  `plot_oneway()` handles it (lines 142-145). Fix: keep only names in `names(plot_data_df)`, as
+  `plot_oneway()` handles it (lines 154-157). Fix: keep only names in `names(plot_data_df)`, as
   `plot_oneway()` does.
-- **Failure** `plot_oneway()`, line 71: a tibble gives no plot and prints `NULL`: `tempdata[, iv]`
+- **Failure** `plot_oneway()`, line 83: a tibble gives no plot and prints `NULL`: `tempdata[, iv]`
   stays a one-column tibble, so `length(unique())` is 1 and every IV looks like one group
   (`plot_oneway(tibble::as_tibble(mtcars), dv = 1, iv = 9)`). `plot_oneway_diagnostics()` stops
-  on a tibble with "cannot xtfrm data frames" (lines 351-353). `readxl::read_excel()` returns
+  on a tibble with "cannot xtfrm data frames" (lines 375-377). `readxl::read_excel()` returns
   tibbles. Fix: `df <- as.data.frame(df)` at the start of all three functions.
 - **Failure** all three functions: a column name with a space stops them with "unexpected
   symbol" (mtcars with `names(df)[9] <- "trans mission"`, dv = 1, iv = 9). `Rmisc::summarySE()`
-  (lines 72, 204) and the formula of line 355 parse the names. Fix: work on `make.names()`
-  copies and put the original names back in the labels; backticks in line 355.
-- **Failure** `plot_interaction()`, lines 267 and 272: with one IV (`iv = 9`) it warns "provided
+  (lines 84, 228) and the formula of line 379 parse the names. Fix: work on `make.names()`
+  copies and put the original names back in the labels; backticks in line 379.
+- **Failure** `plot_interaction()`, lines 291 and 296: with one IV (`iv = 9`) it warns "provided
   32 variables to replace 1 variables" and returns empty lists, without saying that it needs two
   IVs. Fix: `stop()` with a message when `length(iv) < 2`.
-- **Output** `plot_oneway()` and `plot_oneway_diagnostics()`, lines 148 and 385: a pair that gives
+- **Output** `plot_oneway()` and `plot_oneway_diagnostics()`, lines 160 and 409: a pair that gives
   no plot (an IV with one level, a tibble) prints `NULL` in the console, from `print(NULL)`.
   Fix: print only the plots that are not `NULL` (your call).
-- **Output** `plot_interaction()`, line 229: the legend drops IV2 levels longer than 25
+- **Output** `plot_interaction()`, line 253: the legend drops IV2 levels longer than 25
   characters: colors map wrapped labels, but `breaks` lists unwrapped levels (IV2 levels "a very
-  long level name that is longer than 25" and "short": the legend shows only "short"). Line 239
+  long level name that is longer than 25" and "short": the legend shows only "short"). Line 263
   passes the data column to `labs(color =)`. Fix (your call): `breaks = str_wrap(levels(...),
   width = 25)`, or wrap via `labels =`; set the legend title once with `name =`.
-- **Output** `plot_interaction()`, lines 245, 250, 255: only the error bars are dodged
+- **Output** `plot_interaction()`, lines 269, 274, 279: only the error bars are dodged
   (`position_dodge(0.1)`), so they sit beside their points (x 0.975/1.025 vs 1). Fix (your call):
   dodge `geom_point()` and `geom_line()` the same way, or drop the dodge.
-- **Docs** `plot_oneway_diagnostics()`, lines 331-332: @return says "a named list of ggplot
+- **Docs** `plot_oneway_diagnostics()`, lines 355-356: @return says "a named list of ggplot
   objects"; the elements are ggfortify `ggmultiplot` S4 objects (6 panels in `@plots`), and
   `NULL` for a pair with fewer than two groups of two. `plot_oneway()` and `plot_interaction()`
   don't say that such pairs give `NULL` either. Fix: say so in the three @return sections.
@@ -1271,23 +1282,23 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   bars (se = sd / sqrt(N), ci = qt(0.975, N - 1) * se, from `Rmisc::summarySE()`), and
   `plot_oneway_diagnostics()` doesn't name its model, `lm(dv ~ factor(iv))`. All three have
   @return and examples. Fix: add them to @details.
-- **Warning** `plot_oneway()` and `plot_interaction()`, lines 72 and 204: `Rmisc::summarySE()`
+- **Warning** `plot_oneway()` and `plot_interaction()`, lines 84 and 228: `Rmisc::summarySE()`
   warns "NaNs produced" for every pair with a cell of one observation (`qt(0.975, df = 0)`); sd,
   se and ci of that cell are NA and it has no error bar. `plot_oneway(mtcars, dv = 1, iv = 11)`
   (carb 6 and 8 have one car each) warns once, `plot_interaction(mtcars, dv = 1, iv = c(2, 10))`
   twice. Fix: `suppressWarnings()` around the call, and name the cells without a bar in the
   caption, as `plot_oneway_diagnostics()` does.
-- **Code** Future plans: the three functions (lines 121-135, 276-291 and 370-381) set the plan to
+- **Code** Future plans: the three functions (lines 133-147, 300-315 and 394-405) set the plan to
   `sequential` afterwards instead of restoring the caller's, as `cdf()` and `cdff()` do (a
   caller's `plan(sequential, gc = TRUE)` comes back as `plan(sequential)`), and an error in a
   worker leaves the multisession plan running. They count workers with
   `parallel::detectCores()`, which ignores `options(mc.cores)`, and `parallel` is not in
   DESCRIPTION's Imports. The same holds for `plot_scatterplot()`
-  ([GLM_LINEAR_REGRESSION.R](working_functions/GLM_LINEAR_REGRESSION.R), lines 137-150) and
-  `simulate_cfa_fit()` ([GLM_SEM.R](working_functions/GLM_SEM.R), lines 452-464). Fix:
+  ([GLM_LINEAR_REGRESSION.R](working_functions/GLM_LINEAR_REGRESSION.R), lines 146-159) and
+  `simulate_cfa_fit()` ([GLM_SEM.R](working_functions/GLM_SEM.R), lines 451-463). Fix:
   `old_plan <- future::plan(...)`, `on.exit(future::plan(old_plan))`, and
   `parallelly::availableCores()`.
-- **Code** `plot_oneway()`, line 147: `plots = invisible(plots)` inside `list()` does nothing.
+- **Code** `plot_oneway()`, line 159: `plots = invisible(plots)` inside `list()` does nothing.
   Fix: `plots = plots` (your call).
 - **Not checked**: the parallel branches with more than one worker (they start
   `detectCores()` = 32 workers here); with one worker (`detectCores` mocked) they give the same
@@ -1295,52 +1306,52 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [GLM_CORRELATION.R](working_functions/GLM_CORRELATION.R)
 
-- **Calculation** `report_correlation(method = "kendall")`, line 151: `psych::corr.test()`
+- **Calculation** `report_correlation(method = "kendall")`, line 168: `psych::corr.test()`
   computes the p values, CI and se of Kendall's tau with Pearson's formulas (its default
   `normal = TRUE`). mtcars mpg and qsec: p = .079, while `cor.test(method = "kendall")` gives
   .012; mpg and drat .0074 against .00024. tau = .315: CI [-.037, .598], se .173; Fieller et al.
   (1957) [.081, .516]. Fix: `corr.test(normal = FALSE)` for p, and CI
   `tanh(atanh(tau) +/- z * sqrt(.437 / (n - 4)))`, or leave out CI, se and t for Kendall.
-- **Calculation** `report_correlation()`, line 162: with `y`, `p_lower_adjusted` shows unadjusted
+- **Calculation** `report_correlation()`, line 179: with `y`, `p_lower_adjusted` shows unadjusted
   p values of other pairs under wrong labels. mtcars[, 1:3] vs [, 4:6]: "wt-hp" = 1.29e-10, the
   unadjusted p of mpg-wt (Holm 1.04e-09 in `result$p.adj`); "wt-drat" = 1.22e-07, unadjusted
   cyl-wt (Holm 6.09e-07). `symmetric_matrix()` relabels the rows. Fix: with `y`, use
   `data.frame(result$p.adj)`.
-- **Failure** `report_correlation()`, lines 159-165: with `y`, every `*_lower` table keeps only
+- **Failure** `report_correlation()`, lines 176-182: with `y`, every `*_lower` table keeps only
   the lower triangle of the x-by-y matrix. mtcars[, 1:3] vs [, 4:6]: `r_lower` shows 3 of the 9
   correlations of `cor(x, y)`; the ci table has all 9. The scatterplots show x-x pairs only.
   When x and y have different numbers of columns, the report stops with "length of 'dimnames'
-  [1] not equal to array extent" in `symmetric_matrix()` (line 162). Fix: with `y`, keep the
+  [1] not equal to array extent" in `symmetric_matrix()` (line 179). Fix: with `y`, keep the
   full matrices, and draw x-y scatterplots or none; then delete the `skip()` lines 287 and 296
   of test-GLM_CORRELATION.R, whose tests still fail.
-- **Failure** `compute_power_r()`, line 69: `for (i in 10:n)` counts down when n < 10, so
+- **Failure** `compute_power_r()`, line 80: `for (i in 10:n)` counts down when n < 10, so
   `n = 5` gives the sample sizes 10, 9, ..., 5. `@param n` ("number of observations") doesn't
   say that n is the largest sample size of the curve. Fix: stop when n < 10, or use
   `seq(min(10, n), n)`; say in `@param n` what n is.
-- **Failure** `report_choric_serial()`, lines 239-250: an unknown `type`, such as
+- **Failure** `report_choric_serial()`, lines 256-267: an unknown `type`, such as
   "Polychoric", stops with "object 'result' not found". Fix:
   `type <- match.arg(type, c("tetrachoric", "polychoric", "polyserial", "biserial"))`.
-- **Output** `report_correlation()`, line 150: `data.frame()` changes names with spaces, so
+- **Output** `report_correlation()`, line 167: `data.frame()` changes names with spaces, so
   "blood pressure" comes back as `blood.pressure` in every table and sheet. Fix:
   `data.frame(..., check.names = FALSE)`.
-- **Output** `report_correlation()`, lines 181-187: every sheet gets the same red-yellow-green
+- **Output** `report_correlation()`, lines 198-204: every sheet gets the same red-yellow-green
   scale from its own minimum through median to maximum, with no legend. Red marks the most
   negative r on the r sheet, the weakest r² on r_squared, the smallest (most significant) p on
   p and p_adjusted, and the smallest n on N. Fix (your call): color r by |r| from a fixed scale,
   color p by a cut such as < .05, and leave t, N and SE plain.
-- **Output** `report_correlation()`, lines 183-184: the p and p_adjusted sheets use
+- **Output** `report_correlation()`, lines 200-201: the p and p_adjusted sheets use
   `numFmt = "#0.00"`, so p = 1.29e-10 reads 0.00. With `y`, the CI sheet gets a duplicate `r.1`
-  column from `result$ci.adj` (line 166). Fix (your call): `"0.000"` or `"0.00E+00"`; take only
+  column from `result$ci.adj` (line 183). Fix (your call): `"0.000"` or `"0.00E+00"`; take only
   `lower.adj` and `upper.adj` from `ci.adj`.
-- **Output** `compute_power_r()`, line 71: column `p` holds alpha (0.05 on every row; the help
-  page says so); `compute_power_r_matrix()` (line 105) has no column that says which of
+- **Output** `compute_power_r()`, line 82: column `p` holds alpha (0.05 on every row; the help
+  page says so); `compute_power_r_matrix()` (line 119) has no column that says which of
   min/max/mean/median a row belongs to. Fix (your call): rename it `sig_level`, add a
   `statistic` column.
-- **Docs** `report_correlation()`, `@return` (line 135): it doesn't say what the columns of `ci`
+- **Docs** `report_correlation()`, `@return` (line 149): it doesn't say what the columns of `ci`
   are (lower, r, upper, p, lower.adj, upper.adj), and `n_lower` is a single number `n` when all
-  pairs have the same n, not a lower triangle (lines 153-157). Fix: list the `ci` columns and
+  pairs have the same n, not a lower triangle (lines 170-174). Fix: list the `ci` columns and
   say when `n_lower` is one number.
-- **Docs** `report_choric_serial()`, example at line 222: 10 random 0/1 rows make
+- **Docs** `report_choric_serial()`, example at line 239: 10 random 0/1 rows make
   `psych::tetrachoric()` print "A cell entry of 0 was replaced with correct = 0.5" up to three
   times and warn "Matrix was not positive definite, smoothing was done". Fix:
   `generate_data(nrows = 200, ...)`, or use `psych::lsat6` as the article does.
@@ -1348,86 +1359,86 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   approximation of `pwr::pwr.r.test()`), `report_correlation()` (t, se and the Fisher z CI) and
   `report_choric_serial()` give no formula for what they compute. Fix: add the formulas to
   `@details` with `\deqn{}`.
-- **Code** `plot_corrplot()`, lines 40-43: `legend.position = "none"` hides the legend, so
+- **Code** `plot_corrplot()`, lines 46-49: `legend.position = "none"` hides the legend, so
   `legend.justification` and the whole `guides(fill = guide_colorbar(...))` do nothing.
-  `report_correlation()`, line 175: `results <- list(scatterplot, correlation_result)` is never
-  used. Lines 113-117, 197-199 and 276-279 are notes and old calls with no code behind them
+  `report_correlation()`, line 192: `results <- list(scatterplot, correlation_result)` is never
+  used. Lines 127-131, 214-216 and 293-296 are notes and old calls with no code behind them
   (partial and semi-partial correlation). Fix: delete them, or show the legend (your call).
 - **Not checked**: how Excel itself draws the color scales (only the XML rules were read).
 
 ### [GLM_EFA.R](working_functions/GLM_EFA.R)
 
-- **Calculation** `report_efa()`, lines 780-789: the score adequacy sheet uses psych's `model$R2`,
+- **Calculation** `report_efa()`, lines 839-848: the score adequacy sheet uses psych's `model$R2`,
   which is too low for oblique rotations (oblimin, psych's default). bfi[1:15], 3 oblimin factors:
   correlation .80 .84 .78, where sqrt(diag(S'R^-1 S)) gives .891 .868 .883; minimum_correlation
   .28 .40 .23 should be .59 .51 .56. Varimax is right. Fix: `S <- unclass(model$Structure)`;
   `r2 <- diag(t(S) %*% psych::Pinv(model$r) %*% S)`, as psych does (`solve()` stops when a
   pairwise r is not positive definite), then sqrt(r2) and 2 * r2 - 1. Update
   test-GLM_EFA.R:376-377, which checks `model$R2`.
-- **Calculation** `report_efa()`, lines 780-789: for `principal()` models the score adequacy sheet
+- **Calculation** `report_efa()`, lines 839-848: for `principal()` models the score adequacy sheet
   shows r2 below 1 and adequate FALSE (bfi[1:15], 3 oblimin components: correlation .89 .90 .87),
   but component scores are exact: diag(S'R^-1 S) = 1 1 1. Fix: the diag(S'R^-1 S) fix above gives
   1; or skip the sheet when `model$fm` is NULL.
-- **Calculation** `compute_residual_stats()`, lines 289-295: with two matrices, RMSR and the count
+- **Calculation** `compute_residual_stats()`, lines 328-334: with two matrices, RMSR and the count
   of large residuals use the full matrix, diagonal and both triangles, and the proportion divides
   by `nrow()`. mtcars[, 1:5], one factor: RMSR .1357 against psych's rms .0490; count 7 against 1;
   proportion 1.40 against .10. Fix: use `(model - data)[upper.tri(model)]` and `mean()`; delete
   the skip() at test-GLM_EFA.R:143, update lines 133-140, and drop "or covariance" from the help.
-- **Calculation** `model_loadings()`, lines 240-248: loadings are rounded to 2 decimals before the
+- **Calculation** `model_loadings()`, lines 273-281: loadings are rounded to 2 decimals before the
   cut. bfi[1:25], 5 varimax factors, cut = .30: C5 on MR2 is 0.296 and shows as 0.3, while
   `compute_item_checks()` calls it not salient. Through `compute_efa_cfa()` (cut = 0.001) every
   loading under 0.005 becomes NA (bfi[1:1000] E3 P2F1 is -0.0014 in psych). Fix: apply the cut
   to the unrounded values, then round; then delete the skip() at test-GLM_VALIDITY.R:314.
-- **Calculation** `report_efa()`, lines 792 and 797: complete_cases and missing_percent use every
+- **Calculation** `report_efa()`, lines 851 and 856: complete_cases and missing_percent use every
   column of `df`, not the items. `report_efa(model, df = psych::bfi)` for a bfi[, 1:15] model
   shows 2236 and 0.93%; the items have 2563 and 0.73%. Fix: use
   `df[, intersect(colnames(model$r), colnames(df)), drop = FALSE]`, or say `df` must hold only
   the items.
-- **Calculation** `report_efa()`, line 723: `principal()` stores no `nh`, so with missing data
+- **Calculation** `report_efa()`, line 782: `principal()` stores no `nh`, so with missing data
   harmonic_n and Bartlett's N are the row count. bfi[1:15]: 2800 and chi square 10631.24, where
   fa() gives 2762.26 and 10487.59. Fix: when `model$nh` is NULL,
   `np <- psych::pairwiseCount(df[, colnames(model$r)])`; `nh <- 1 / mean(1 / np)`.
-- **Calculation** `report_efa()`, lines 723-726 and 798: a model fitted with `covar = TRUE` keeps
+- **Calculation** `report_efa()`, lines 782-785 and 857: a model fitted with `covar = TRUE` keeps
   the covariances in `model$r`, and `psych::KMO()` and `cortest.bartlett()` then correlate the
   columns of that matrix. mtcars[, 1:6], 2 factors: every MSA is 0.5 (0.83 on the correlations),
   Bartlett's chi square NaN (207.1), the determinant 1466749 (0.00064), the mean communality 2940;
   psych prints "matrix is not invertible". Fix: `stats::cov2cor(as.matrix(model$r))` for the
   tests, or stop on covariance models.
-- **Calculation** `compute_factor_reliability()`, line 498: on a `principal()` model omega uses
+- **Calculation** `compute_factor_reliability()`, line 547: on a `principal()` model omega uses
   component loadings, which hold the unique variance too, so it comes out near 1. bfi C1-C5, one
   component: omega .9995, alpha .730, psych's omega total .731; four items correlated .3: exactly
   1. bfi[1:25], 5 varimax components: O .923 against alpha .608. `report_efa()` shows it in the
   reliability sheet. Fix: NA for models without `fm`, or omega from a one-factor `fa()`.
-- **Failure** `compute_item_checks()`, lines 433-435: fails for every `psych::fa(fm = "ols")`
+- **Failure** `compute_item_checks()`, lines 477-479: fails for every `psych::fa(fm = "ols")`
   model with "arguments imply differing number of rows: 0, 11" (mtcars, 2 factors), because psych
   leaves the factor columns of ols loadings unnamed, so `colnames(loadings)[primary]` is NULL.
   `report_efa()` stops on ols models for the same reason. pwf names the columns X1, X2, ....
   Fix: name unnamed columns `paste0("X", seq_len(ncol(loadings)))`; add a test.
-- **Failure** `plot_loadings()`, line 83: `sort = TRUE` has no effect. After melt, `variable` is
+- **Failure** `plot_loadings()`, line 107: `sort = TRUE` has no effect. After melt, `variable` is
   character, so the axis is alphabetical (A1 ... O5), not psych::fa.sort's N1 N2 N3 N5 N4 E2 ....
   Fix: `factor(loadings$variable, levels = rev(load$variable))`, and the same levels for variable
   and relation in the correlation heatmap.
-- **Failure** `plot_loadings()`, lines 75-76: `data.frame(model$r, ...)` runs check.names, so the
+- **Failure** `plot_loadings()`, lines 99-100: `data.frame(model$r, ...)` runs check.names, so the
   heatmap columns of items named "a-1", "a 2", "1a3" become a.1, a.2, X1a3 and are sorted by the
   changed names: the 1s leave the diagonal (1a3 is the first row and the last column). Fix:
   `check.names = FALSE`, and the same factor levels for relation and variable.
-- **Failure** `plot_loadings()`, lines 71-74: `matrix_type = "all"` is not refused; the bars then
+- **Failure** `plot_loadings()`, lines 95-98: `matrix_type = "all"` is not refused; the bars then
   stack each item's pattern and structure loading (mtcars[, 1:6], 2 factors: wt on MR1 is
   0.94 + 0.92 = 1.86) under the title "All Matrix". Fix: stop unless matrix_type is "pattern" or
   "structure".
-- **Failure** `report_efa()`, line 872: with `cut = NULL` and a model without `n.obs` (a
+- **Failure** `report_efa()`, line 931: with `cut = NULL` and a model without `n.obs` (a
   correlation matrix), `model_loadings(cut = NULL)` stops with "give cut", though the help says
   that the item checks then use .40. `cut = 0` runs. Fix: pass `if (is.null(cut)) 0 else cut`
   to `model_loadings()`, or say in @param that NULL needs a sample size.
-- **Output** `compute_factor_reliability()`, line 498: omega is (sum |pattern loading|)^2 / 1'R1,
+- **Output** `compute_factor_reliability()`, line 547: omega is (sum |pattern loading|)^2 / 1'R1,
   not McDonald's omega total (the help says so), and it falls below alpha: bfi[1:25], 5 oblimin
   factors, E: .554 against alpha .762 and psych's omega total .764. The .70 flag of
-  `report_efa()` (line 933) applies to it. Fix (your call):
+  `report_efa()` (line 992) applies to it. Fix (your call):
   `psych::omega(R_items, nfactors = 1)$omega.tot` per factor.
-- **Output** `report_efa()`, lines 866-870: `data.frame()` runs check.names, so item names with
+- **Output** `report_efa()`, lines 925-929: `data.frame()` runs check.names, so item names with
   spaces become a.1, a.2 ... in the columns of `correlations` and of the r sheet, while its rows
   keep "a 1", "a 2". Fix (your call): `check.names = FALSE` in the three `data.frame()` calls.
-- **Output** `report_efa()`, line 823: the parallel analysis title says "call set.seed() before
+- **Output** `report_efa()`, line 882: the parallel analysis title says "call set.seed() before
   report_efa() to repeat the results", but on Linux psych simulates with mclapply and set.seed()
   alone does not repeat them (mtcars, 2 factors: fa_random differs by up to about 0.1 between two
   runs with `set.seed(12345)`; identical with `RNGkind("L'Ecuyer-CMRG")` too). Fix (your call):
@@ -1436,15 +1447,15 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   residuals (the article has them), and `report_efa()` gives none for psych's TLI, which uses
   F/df: (M0 - Mm) / (M0 - 1/nm). Fix: add both formulas to @details.
 - **Code** leftovers, which may be notes: in `plot_loadings()`,
-  `ncolours`, `colfunc` and `palette_color_complementary` (lines 67-69) serve only the
-  commented-out line 106, `names_order` (line 81) only the commented-out line 86, and
-  `if (is.null(xlim))` (lines 87-89) never runs, because `xlim` is ggplot2's function. In
-  `report_efa()`, `instruction_kmo` (lines 710-715) is not used. The loadings sheet puts the
-  variance accounted labels in a column named `row.names.model.Vaccounted.` (line 874). Fix:
+  `ncolours`, `colfunc` and `palette_color_complementary` (lines 91-93) serve only the
+  commented-out line 130, `names_order` (line 105) only the commented-out line 110, and
+  `if (is.null(xlim))` (lines 111-113) never runs, because `xlim` is ggplot2's function. In
+  `report_efa()`, `instruction_kmo` (lines 769-774) is not used. The loadings sheet puts the
+  variance accounted labels in a column named `row.names.model.Vaccounted.` (line 933). Fix:
   delete the unused lines and give that column a plain name (your call).
-- **Code** `report_efa()`, line 902, needs its `file.remove()`: its `saveWorkbook()` at line 951
+- **Code** `report_efa()`, line 961, needs its `file.remove()`: its `saveWorkbook()` at line 1010
   has no `overwrite = TRUE`, and without the removal it stops with "File already exists!". Fix:
-  `overwrite = TRUE` at line 951, then the removal can go (your call).
+  `overwrite = TRUE` at line 1010, then the removal can go (your call).
 - **Code** test-GLM_EFA.R: the colors and `base_size` of the heatmap of `plot_loadings()` are not
   tested (lines 224-231 test the bar plot only): the heatmap comes inside a `ggpubr::ggarrange()`
   object, which ggplot2 4.0 can't take apart. Fix: return the heatmap on its own too, and test it.
@@ -1478,64 +1489,64 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [GLM_IRT.R](working_functions/GLM_IRT.R)
 
-- **Calculation** `report_irt()`, line 124: `residuals(model, type = "Q3")` without
+- **Calculation** `report_irt()`, line 188: `residuals(model, type = "Q3")` without
   `rotate = "none"` pairs oblimin-rotated EAP scores with unrotated slopes in models with more
   than one factor. 10 unidimensional 2PL items, N 1000, fitted with 2 factors: Item_2-Item_3
   Q3 = 0.61, mean 0.60; by hand from unrotated scores (and `rotate = "none"`) -0.087, mean -0.094.
   One-factor models are right. Fix: add `rotate = "none"` and a 2-factor test.
-- **Calculation** `plot_irt_onefactor()`, line 44: items are picked with `grep(i, model_names)`,
+- **Calculation** `plot_irt_onefactor()`, line 75: items are picked with `grep(i, model_names)`,
   so Item_1's information curve is the sum of Item_1 and Item_10 (0.50 against mirt's 0.34 at
   theta 0), and Q1's includes Q1a; names with regex characters can match anything. Fix:
   `which.items = match(i, model_names)`; then delete the skip at test-GLM_IRT.R:58.
-- **Failure** `report_irt()`, line 123: a `multipleGroup()` model stops with "replacement has
+- **Failure** `report_irt()`, line 187: a `multipleGroup()` model stops with "replacement has
   length zero", because `coef()` returns one list per group and `$items` is NULL. 10 items, two
   groups of 500. Fix: report each group (`coef(model)[[g]]$items`), or stop with a clear message
   that only single-group models are supported.
-- **Failure** `report_irt()`, line 140: `call_to_string(model@Call)` passes a call, which
+- **Failure** `report_irt()`, line 204: `call_to_string(model@Call)` passes a call, which
   `call_to_string()` can't read (see FUNCTIONS_STRINGS.R), so `model_call` is always the string
   "NULL"; `deparse(model@Call)` gives `mirt::mirt(data = d, model = 1, verbose = FALSE)`. Fix:
   `paste(deparse(model@Call), collapse = "")`, or let `call_to_string()` take calls.
-- **Output** `report_irt()`, line 98: the Excel comment calls `d` "difficulty", but in
+- **Output** `report_irt()`, line 162: the Excel comment calls `d` "difficulty", but in
   `coef(IRTpars = FALSE)` it is the intercept: higher d = easier item; b = -d/a1. mirt::LSAT7:
   cor(proportion correct, d) = +.97. Fix (your call): d = "intercept (easiness); difficulty
   b = -d/a1", or add a b column from `coef(IRTpars = TRUE)`.
-- **Output** `report_irt()`, line 101: the G2 sheet calls `model@Fit` G2 "PARSCALE's G^2", but it
+- **Output** `report_irt()`, line 165: the G2 sheet calls `model@Fit` G2 "PARSCALE's G^2", but it
   is the full-table likelihood ratio; PARSCALE's G2 is item fit. Its TLI, CFI and RMSEA get SEM
   cut-offs though the table is sparse: 12 items, N 1500 gives G2 1685, df 4071, p 1, RMSEA 0.
   Fix (your call): describe it as the LR G2 against the saturated pattern table, valid only for
   few items and large N; point to M2.
-- **Output** `report_irt()`, lines 125-131: Q3 "min"/"max" come from the lower triangle, so each
+- **Output** `report_irt()`, lines 189-195: Q3 "min"/"max" come from the lower triangle, so each
   row and column covers only part of an item's pairs, and Item_1's row is NA. 10 items: Item_2's
   row max is -0.063 against a full max of -0.026. GLM_IRT.rmd line 125 calls them "each item's
   min/max residual correlation with any other item". Fix (your call): extremes on the full matrix
   with the diagonal NA, one min/max per item; update test-GLM_IRT.R lines 118-139.
-- **Output** `report_irt()`, line 156: the M2 sheet title says "M2 ... when all data are
+- **Output** `report_irt()`, line 220: the M2 sheet title says "M2 ... when all data are
   dichotomous", but the sheet holds `M2*` and is written for polytomous data too. Fix (your call):
   "`M2*` (Cai & Hansen, 2013); equals M2 (Maydeu-Olivares & Joe, 2006) when all items are
   dichotomous. RMSEA_5 and RMSEA_95: 90% CI".
-- **Output** `report_irt()`, lines 103-118: comment keys AICc, DIC and "SRMR(SRMSR)" match no
+- **Output** `report_irt()`, lines 167-182: comment keys AICc, DIC and "SRMR(SRMSR)" match no
   column (the M2 column is SRMSR), and M2, p, RMSEA_5, RMSEA_95, HQ, logLik and the item fit
   columns (S_X2, df.S_X2, RMSEA.S_X2, p.S_X2) get no comment. The RMSEA key ("<0.07") also lands
   on the M2 sheet, whose RMSEA2 has its own cut-offs (.05 close, .089 adequate; Maydeu-Olivares &
   Joe, 2014). Fix (your call): key SRMSR; add keys for the missing columns; drop AICc and DIC.
-- **Output** `report_irt()`, line 100, `compute_unidimensional_theta()` @param i (GLM_IRT_U.R,
+- **Output** `report_irt()`, line 164, `compute_unidimensional_theta()` @param i (GLM_IRT_U.R,
   line 9) and GLM_IRT.rmd line 124: u is called "inattentiveness", but it is the upper asymptote;
   1 - u is the slip rate, so u = 1 means no inattention. Fix (your call): u = "upper asymptote
   (1 - u: probability of a slip)"; @param i "upper asymptote (1 = no inattention)".
-- **Output** `report_irt()`, line 158: the Q3 color scale (`excel_matrix()`,
-  FUNCTIONS_EXCEL.R line 183) runs red to green from min to max, so large positive Q3 (local
+- **Output** `report_irt()`, line 222: the Q3 color scale (`excel_matrix()`,
+  FUNCTIONS_EXCEL.R line 195) runs red to green from min to max, so large positive Q3 (local
   dependence) is green. The title calls Q3 a test with cut-offs ".7 to .1"; under local
   independence Q3 is about -1/(k-1). Fix (your call): reverse the colors; title "Yen's Q3 residual
   correlations; values .2 above the mean Q3 suggest local dependence (Christensen et al., 2017)".
-- **Output** `report_irt()`, line 121: the Coefficients sheet holds only `$items`, so the latent
+- **Output** `report_irt()`, line 185: the Coefficients sheet holds only `$items`, so the latent
   mean and variance are left out. For a Rasch model the variance is the scale (2.285 for 10
   items, N 1000); it shows only in Coefficients Oblimin, as row "12" with .id "cov". Fix (your
   call): add a GroupPars sheet from `coef(model, simplify = TRUE)[c("means", "cov")]`.
-- **Output** `report_irt()`, lines 132 and 134: `itemfit()` and `M2()` with `na.rm = TRUE` use only
+- **Output** `report_irt()`, lines 196 and 198: `itemfit()` and `M2()` with `na.rm = TRUE` use only
   complete rows, while the coefficients use all rows. 8 items, N 600, 8% NA: item fit and M2 use
   310 rows, and no sheet gives the N. Fix (your call): write the N in the sheet titles, or use
   `impute = 10` when the data have NAs.
-- **Output** `plot_irt_onefactor()`, line 41: `names(data.frame(...))` changes item names, so
+- **Output** `plot_irt_onefactor()`, line 72: `names(data.frame(...))` changes item names, so
   "item 1" shows as "item.1" in the legend. Fix (your call): `colnames(model@Data$data)`.
 - **Docs** `plot_irt_onefactor()`, line 4: the title "Return data for irt plots" is wrong: it
   returns a ggplot. The "total" facet puts test information and expected total score on one
@@ -1546,27 +1557,27 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   information, expected score as the sum of expected item scores) and `report_irt()` (Q3 as the
   correlation of the residuals u - P(theta)) give no formula. Both have @return and examples.
   Fix: add the formulas.
-- **Warning** `report_irt()`, lines 128-131: the Q3 column extremes of the last item have no
+- **Warning** `report_irt()`, lines 192-195: the Q3 column extremes of the last item have no
   values, so they get `Inf` and `-Inf` with 4 "no non-missing arguments" warnings per call (the
-  built GLM_IRT page shows them). Lines 126-127 clean the row extremes; the columns are not.
+  built GLM_IRT page shows them). Lines 190-191 clean the row extremes; the columns are not.
   Fix: wrap them in `remove_nc(..., value = NA)` as well, or compute extremes on the full matrix.
-- **Warning** `report_irt()`, line 134: `itemfit(model, na.rm = TRUE)` makes mirt print "Data does
+- **Warning** `report_irt()`, line 198: `itemfit(model, na.rm = TRUE)` makes mirt print "Data does
   not contain missing values. Continuing normally" and "Sample size after row-wise response data
   removal: 500" on every call, even without NAs. Fix: pass `na.rm = TRUE` only when
   `anyNA(model@Data$data)`.
-- **Warning** `report_irt()`, line 124: `residuals(type = "Q3")` prints mirt's "Q3 summary
+- **Warning** `report_irt()`, line 188: `residuals(type = "Q3")` prints mirt's "Q3 summary
   statistics" and the whole Q3 matrix on every call (10 lines for 5 items). Fix: add
   `verbose = FALSE`.
-- **Code** `report_irt()`, line 120: `options(fit.indices = ...)` changes the user's session and
+- **Code** `report_irt()`, line 184: `options(fit.indices = ...)` changes the user's session and
   is never restored; nothing reads it. Fix: remove the line.
-- **Code** lines 165-216: a block of commented notes and mirt slot names (`irt_onefactor@Call`
+- **Code** lines 229-280: a block of commented notes and mirt slot names (`irt_onefactor@Call`
   ...) with no code. Fix (your call): delete it.
 - **Not checked**: the M2 cut-offs (Maydeu-Olivares & Joe, 2014) and Christensen et al. (2017)
   are cited from memory (no network here).
 
 ### [GLM_IRT_T.R](working_functions/GLM_IRT_T.R)
 
-- **Calculation** `compute_ability()`, lines 507-523: with `plot = TRUE` the repeat loops multiply
+- **Calculation** `compute_ability()`, lines 537-553: with `plot = TRUE` the repeat loops multiply
   `product` and `product_map` by 10 until their maxima reach .1, and these scaled values are
   returned in `product` and `icc`. Help example, pattern c(1,0,1,0,1,0,1,0): max(product) is
   6.42e-4 with `plot = FALSE`, 0.642 with `plot = TRUE`; `icc$map` is multiplied by 1e4. The ML
@@ -1584,22 +1595,22 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `cfa_icc_index(nitems = 10, nfactors = 3)` returns 1, 4.33, 7.67, ... without a warning. Fix:
   `seq_len(nfactors)[-1]`, and `if (nitems %% nfactors != 0) stop("nitems must be a multiple of
   nfactors")`; then delete the skip() at test-GLM_IRT_T.R:303.
-- **Failure** `compute_scores()`, line 573: a row with an NA gives `which()` = integer(0), and `c()`
+- **Failure** `compute_scores()`, line 603: a row with an NA gives `which()` = integer(0), and `c()`
   drops it, so later scores shift up a row. Help example, 4 rows, row 2 with one NA: 3 scores,
   those of rows 1, 3 and 4. Tied maxima add values (zero loadings, flat prior: 2 rows give 242).
-  With `plot = TRUE` an NA stops at line 509. Fix: in `compute_ability()` sum the log-likelihood
+  With `plot = TRUE` an NA stops at line 539. Fix: in `compute_ability()` sum the log-likelihood
   over non-missing comparisons and use `which.max()`; return NA when none is answered; fill
   `rep(NA_real_, nrow(mydata))` by index.
-- **Failure** `compute_scores()`, line 572: `as.numeric()` turns factor columns into their codes,
+- **Failure** `compute_scores()`, line 602: `as.numeric()` turns factor columns into their codes,
   so 0/1 factors are scored as 1/2: rows all 0 and all 1 of the help example give 0.4 and 1.4 in
   place of -0.8 and 0.4. `compute_ability()` accepts any code (all 2s gives 1.4). Fix: convert
   with `as.numeric(as.character())` and stop when a response is not 0, 1 or NA.
-- **Failure** `compute_ability()`, lines 500-505 and 508-523: the likelihood is a plain product,
+- **Failure** `compute_ability()`, lines 530-535 and 538-553: the likelihood is a plain product,
   so in long tests it underflows to 0 at every grid point. 1,500 comparisons: `ability_ml` and
   `ability_map` hold all 121 grid values (600 comparisons still work, max 2.7e-193); with
   `plot = TRUE` the loop `product * 10` never ends. Fix: work with the sum of log-likelihoods and
   subtract its maximum before `exp()`.
-- **Failure** `compute_icc_thurstonian()`, line 456: the loop takes `gamma[i]` and `psi[i]` without
+- **Failure** `compute_icc_thurstonian()`, line 480: the loop takes `gamma[i]` and `psi[i]` without
   a length check. The help example's 12 gammas and psis with its 8 lambdas give 8 curves with the
   wrong thresholds for curves 3-8 (curve 3: 0.886 against 0.326 at eta 0), and no error.
   `compute_ability()` and `compute_scores()` pass it on. Fix:
@@ -1611,33 +1622,33 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 - **Failure** `rank_df_to_binary()`, lines 202-204: `blocks <- length(mydata) / items` is not
   checked, so 4 columns with `items = 3` give the 3 comparisons of the first block and column 4 is
   dropped without a warning. Fix: stop when `ncol(mydata) %% items != 0`.
-- **Failure** `compute_solve()`, line 917: the test `M[pivot, i] == 0` catches only exact zeros.
+- **Failure** `compute_solve()`, line 947: the test `M[pivot, i] == 0` catches only exact zeros.
   For `matrix(seq(.1, .9, .1), 3)`, `solve()` stops ("exactly singular"), but `compute_solve()`
-  returns an "inverse" with entries up to 2.4e16. @details (line 872) says it stops.
+  returns an "inverse" with entries up to 2.4e16. @details (line 902) says it stops.
   `score_tirt_pattern()` inverts Psi with it. Fix: stop when
   `abs(M[pivot, i]) < n * .Machine$double.eps * max(abs(a))`.
-- **Failure** `compute_solve()`, lines 932-933: `M[, (n + 1):ncol(M)]` drops dimensions, so a 1 x 1
-  `a` gives 0.25 in place of a 1 x 1 matrix and `b` 1 x 2 gives a vector; line 933 also turns a
+- **Failure** `compute_solve()`, lines 962-963: `M[, (n + 1):ncol(M)]` drops dimensions, so a 1 x 1
+  `a` gives 0.25 in place of a 1 x 1 matrix and `b` 1 x 2 gives a vector; line 963 also turns a
   one-column matrix `b` into a vector, while @return promises a matrix. Fix: `drop = FALSE`, and
   drop only when `b` was a vector; then delete the skip() at test-GLM_IRT_T.R:496.
-- **Failure** `score_tirt()`, lines 1028-1039: patterns are aligned to `lambda` by name, but `tau`,
+- **Failure** `score_tirt()`, lines 1060-1071: patterns are aligned to `lambda` by name, but `tau`,
   `theta_diag` and `nu` are used by position even when named (`score_tirt_pattern()` lines
-  806-807). A reversed named `tau` changes the scores by up to 0.56, with no warning. lavInspect()
+  836-837). A reversed named `tau` changes the scores by up to 0.56, with no warning. lavInspect()
   output comes in lambda's order, so only vectors the user builds are at risk. Fix: reorder named
   vectors with `[rownames(lambda)]`, and stop if a name is missing.
-- **Failure** `score_tirt()`, line 1048: with one trait, `apply()` returns a vector, `t()` makes it
+- **Failure** `score_tirt()`, line 1080: with one trait, `apply()` returns a vector, `t()` makes it
   1 x n, and `colnames(scores) <-` stops ("length of 'dimnames' [2] not equal to array extent").
   Fix: build the result with `do.call(rbind, lapply(...))`, then set the dimnames.
-- **Failure** `score_tirt_pattern()`, line 809: Psi is not checked. A Psi that is not positive
+- **Failure** `score_tirt_pattern()`, line 839: Psi is not checked. A Psi that is not positive
   definite (correlations -.88, -.98, .38; smallest eigenvalue -0.14) makes the prior unbounded,
   and the scores of the thurstonianIRT triplets data come out near 1e153 with no warning.
   @param Psi says "positive definite". Fix: stop when `chol(Psi)` fails.
-- **Failure** `extract_tirt_params()`, lines 694-721: a `family = "gaussian"` fit has no `tau`, so
+- **Failure** `extract_tirt_params()`, lines 724-751: a `family = "gaussian"` fit has no `tau`, so
   `tau` comes back as 12 NA (names NA) without a warning, and `score_tirt()` then stops with
   "initial value in 'vmmin' is not finite"; the scorer is probit only. On a multigroup fit,
   `lavInspect()` gives one list per group, and every element comes back NULL or empty. Fix: stop
   when `est$tau` is NULL or `est` has groups; say "binary, single-group fits" in the help.
-- **Failure** `check_heywood()`, lines 1166 and 1177: an NA `est.std` (a latent variance fixed or
+- **Failure** `check_heywood()`, lines 1198 and 1209: an NA `est.std` (a latent variance fixed or
   estimated below 0) gives NA in the logical index, so the tables get rows of NA. `f ~~ -0.3*f`
   with 4 loadings: 4 all-NA rows under "STANDARDIZED LOADINGS > 1" and "4 extreme standardized
   loading(s)", with no names. Fix: `which(abs(std$est.std) > 1)`, and list NA standardized values
@@ -1646,15 +1657,15 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   i12.1, i13.1, i23.1, ..., so they don't say which items they compare (6 items: i12.1 is i4 vs
   i5). Fix (your call): name them with the item numbers of the data, as `name_triplet_pairs()`
   does.
-- **Output** `check_heywood()`, line 1171: the header "STANDARDIZED LOADINGS > 1" also lists
+- **Output** `check_heywood()`, line 1203: the header "STANDARDIZED LOADINGS > 1" also lists
   loadings below -1 (`abs(est.std) > 1`). Fix (your call): print "OUTSIDE [-1, 1]".
-- **Docs** `score_tirt_pattern()`, line 792: the help example uses `as.numeric(triplets[1, ])`, in
+- **Docs** `score_tirt_pattern()`, line 822: the help example uses `as.numeric(triplets[1, ])`, in
   the data's column order (i1i2 i1i3 i2i3 ...), while `lambda` rows are in another order (i1i2
   i1i3 i4i5 ...). It gives (-0.26, 0.09, -0.66); the aligned pattern and `score_tirt()` row 1 give
   (0.30, -1.21, 0.14). Fix: `triplets[1, rownames(pars$lambda)]`, and reorder named patterns
   inside the function.
-- **Docs** `compute_ability()`, line 471 (also `compute_scores()` line 541, `icc_cfa()` line 388,
-  `compute_icc_thurstonian()` line 437): the "single dimension" score drops the -lambda_k * eta_b
+- **Docs** `compute_ability()`, line 495 (also `compute_scores()` line 571, `icc_cfa()` line 388,
+  `compute_icc_thurstonian()` line 449): the "single dimension" score drops the -lambda_k * eta_b
   term of the other trait in each pair, so it holds the other traits at 0, and it treats the
   comparisons of a block as independent. 8 triplets, 500 people, true parameters: against
   `score_tirt()` r = .97, largest difference 0.89, RMSE to the true traits .81 against .75. Fix:
@@ -1664,38 +1675,38 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   example's psi give item variance 1); thurstonianIRT's psi is an SD. lambda must be -lambda_k
   when the scored item is second in the pair. Fix: reword @param psi, lambda and gamma this way,
   and @return "one column per comparison".
-- **Docs** `compute_ability()`, line 505: when the likelihood is monotone, `ability_ml` is the end
+- **Docs** `compute_ability()`, line 535: when the likelihood is monotone, `ability_ml` is the end
   of the grid. Pattern c(1,1,0,0,1,1,1,1) gives 6 on seq(-6, 6, .1) and 10 on seq(-10, 10, .1).
   The help doesn't say estimates are grid values. Fix: return NA (or +-Inf with a warning) at a
   grid end; say in @param eta and @return that estimates are grid values.
-- **Docs** `score_tirt_pattern()`, `score_tirt()`, lines 752-755: the likelihood uses only
+- **Docs** `score_tirt_pattern()`, `score_tirt()`, lines 782-785: the likelihood uses only
   diag(Theta) and ignores the residual covariances of pairs in a block (largest 1.43). Scores
   match `predict(fit, local_independence = TRUE)` within 0.0003, but differ from default
-  `predict()` by up to 0.24. The comment at line 627 says it reproduces `predict()`. Fix: state
+  `predict()` by up to 0.24. The comment at line 657 says it reproduces `predict()`. Fix: state
   local independence in @details and the comment.
-- **Docs** `score_tirt_pattern()`, line 728: "binary / ordinal" is wrong; the likelihood is
+- **Docs** `score_tirt_pattern()`, line 758: "binary / ordinal" is wrong; the likelihood is
   Bernoulli 0/1. Other codes give scores with no warning: person 1 coded 1/2 gives (5.59, -4.89,
   -4.98) against (0.30, -1.21, 0.14) coded 0/1. Fix: say "binary (0/1)" and stop when a response
   is not 0, 1 or NA.
-- **Docs** `extract_tirt_params()`, line 655: the help says `Lambda` (lines 637-655, comment at
-  631), but the function returns `lambda` (line 721), so `pars$Lambda` is NULL. Fix: write
+- **Docs** `extract_tirt_params()`, line 685: the help says `Lambda` (lines 667-685, comment at
+  661), but the function returns `lambda` (line 751), so `pars$Lambda` is NULL. Fix: write
   `lambda` everywhere.
 - **Docs** `response_dimension()`, line 338: `dimensions` is the size of each group, not the number
   of dimensions. For blocks of 4 the call needs 6. Elements past the last full group are dropped:
   `response_dimension(1:10, 3, c(1, 2))` gives 1 2 4 5 7 8. Fix: @param dimensions "number of
   elements in each group, such as comparisons per block (3 for triplets, 6 for blocks of 4)";
   @param items "positions to pick within each group"; say the length must be a multiple.
-- **Docs** `check_heywood()`, line 1155: check 2 tests `~*~` rows, which in lavaan are scaling
+- **Docs** `check_heywood()`, line 1187: check 2 tests `~*~` rows, which in lavaan are scaling
   factors (i1i2 ~*~ i1i2 = 0.40), not residual variances (i1i2 ~~ i1i2 = 2.43). They can't be
-  negative, so the check never fires; check 1 already covers these. @details lines 1103-1104 are
-  wrong too. The "# Programmatic use" example (line 1133) repeats `verbose = TRUE`. Fix: remove
+  negative, so the check never fires; check 1 already covers these. @details lines 1135-1136 are
+  wrong too. The "# Programmatic use" example (line 1165) repeats `verbose = TRUE`. Fix: remove
   check 2 or relabel it, fix @details, and use `verbose = FALSE` in that example.
-- **Docs** `compute_solve()`, lines 886-900: the examples check the solution with `%%` (modulo).
+- **Docs** `compute_solve()`, lines 916-930: the examples check the solution with `%%` (modulo).
   `A %% x` gives [0.2 0.2; 0.4 0]; `A %*% x` gives b. Fix: write `\%*\%` in the roxygen.
-- **Docs** `compute_map()`, line 581: the title "Simulate prior distribution" is wrong: nothing is
+- **Docs** `compute_map()`, line 611: the title "Simulate prior distribution" is wrong: nothing is
   simulated; it returns normal prior weights on a grid. Fix: title "Compute normal prior weights
   on a grid".
-- **Docs** `score_tirt()`, lines 1009-1016: the example builds `triplets_long` a second time,
+- **Docs** `score_tirt()`, lines 1039-1046: the example builds `triplets_long` a second time,
   identical to the first and never used. Fix: delete these lines.
 - **Docs** help pages without a formula for what they compute (all have @return and an example):
   `icc_cfa()`, `compute_icc_thurstonian()`, `compute_ability()`, `compute_scores()`,
@@ -1704,45 +1715,45 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   normalized normal weights, and the log posterior that `score_tirt_pattern()` maximizes.
 - **Code** `name_triplet_pairs()`, line 286: `return(character(0))` never runs, because both kinds
   of input are cut to a multiple of 3 first. Fix (your call): delete lines 285-287.
-- **Code** `score_tirt_pattern()`, line 828: `hessian = TRUE` makes `optim()` compute a Hessian
-  for every person that is never used. Commented-out code: `get_mplus_thu_3t()` (lines 597-624),
-  `# iPsi<-solve(Psi)` (line 808) and `tirt_diagnose()` (lines 1051-1072). Fix (your call): drop
+- **Code** `score_tirt_pattern()`, line 858: `hessian = TRUE` makes `optim()` compute a Hessian
+  for every person that is never used. Commented-out code: `get_mplus_thu_3t()` (lines 627-654),
+  `# iPsi<-solve(Psi)` (line 838) and `tirt_diagnose()` (lines 1083-1104). Fix (your call): drop
   `hessian = TRUE` and delete the commented-out code.
 - **Not checked**: how the plots of `plot_icc_thurstonian()` and `compute_ability(plot = TRUE)`
   look (drawn on a null device only); `extract_tirt_params()` on Mplus or Stan fits.
 
 ### [GLM_IRT_U.R](working_functions/GLM_IRT_U.R)
 
-- **Calculation** `compute_unidimensional_ability()`, lines 87-116: Newton-Raphson takes full
+- **Calculation** `compute_unidimensional_ability()`, lines 137-166: Newton-Raphson takes full
   steps, and for the 3PL the second derivative of the log-likelihood can be positive, so it
   walks away from the maximum and stops at a limit of `lim_theta`, which looks like a valid
   estimate. 15 simulated 3PL items (seed 3): 37 of 192 patterns end more than .02 from the
   maximum, for example -6 where the maximum is at 1.31; with the 2PL none of 183. Fix: Fisher
   scoring (expected information) with step halving, or `optimize()` over `lim_theta`.
-- **Calculation** `compute_unidimensional_ability()`, lines 106-114: perfect and zero scores have
+- **Calculation** `compute_unidimensional_ability()`, lines 156-164: perfect and zero scores have
   no finite estimate and get the limits of `lim_theta` with a = 1, but not always. The loop stops
   after 9 steps, so 3 items with a = 2 give ±3.86 in place of ±6. With a = 300 the probabilities
   underflow, the step is NaN, and the loop stops at its start value 0 (or 1 with
   `lim_theta = c(1, 2)`). Fix: return the limits for all-0 and all-1 patterns up front; then
   delete the skip at test-GLM_IRT_U.R:167.
-- **Calculation** `compute_unidimensional_ability()`, line 109: the loop breaks on |delta| < 1e-4
+- **Calculation** `compute_unidimensional_ability()`, line 159: the loop breaks on |delta| < 1e-4
   before applying the step, so the result lags by up to 1e-4. Example 1 says "SHOULD RETURN
   0.48402574" and returns 0.4840150; example 3 says 0.0860506 (the `optimize()` value) and
   returns 0.0861454. Fix: apply the step, then test, or correct the documented values.
-- **Failure** `compute_unidimensional_ability()`, lines 83-95: only `g = NULL` is expanded. With
+- **Failure** `compute_unidimensional_ability()`, lines 133-145: only `g = NULL` is expanded. With
   `g = .2` and 12 items `g[i]` is NA for i > 1; an unanswered item (`u` with an NA) or an `a`
-  shorter than `u` does the same. All stop at line 109 with "missing value where TRUE/FALSE
+  shorter than `u` does the same. All stop at line 159 with "missing value where TRUE/FALSE
   needed". Fix: `g <- if (is.null(g)) rep(0, length(u)) else rep_len(g, length(u))`, check the
   lengths of a and b, and drop items whose response is NA.
-- **Docs** `compute_info_1pl()`, `compute_info_2pl()`, `compute_info_3pl()`, lines 145-209: they
+- **Docs** `compute_info_1pl()`, `compute_info_2pl()`, `compute_info_3pl()`, lines 196-264: they
   use D = 1 (equal to `mirt::iteminfo()`), while `compute_unidimensional_theta()` and
   `compute_unidimensional_ability()` default to d = 1.702. 2PL a = 1.5, b = 1 at theta 1: 0.5625,
   against 1.63 with D = 1.702 (SE 1.33 against 0.78). No help page says so. Fix: add `d = 1`, or
   state the metric in @param a.
 - **Docs** `compute_info_1pl()`, `compute_info_2pl()`, `compute_info_3pl()`,
-  `compute_se_theta()`, lines 143, 170, 172, 174, 202, 221: examples call one item's information
+  `compute_se_theta()`, lines 193, 221, 224, 227, 256, 276: examples call one item's information
   "# test information". Fix: "# item information", or sum items for test information.
-- **Docs** `compute_unidimensional_theta()` line 10 and `compute_unidimensional_ability()` line 50:
+- **Docs** `compute_unidimensional_theta()` line 10 and `compute_unidimensional_ability()` line 98:
   @param d names 1.749 and 1.702 without sources. 1.702 makes the logistic closest to the normal
   ogive in the largest difference (Haley, 1952); 1.749 minimizes the Kullback-Leibler divergence
   (Savalei, 2006; numerically 1.7488). Fix: name both, with the references.
@@ -1751,9 +1762,9 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `compute_info_1pl()`, `compute_info_2pl()` and `compute_info_3pl()` give no formula;
   `compute_se_theta()` gives it in words. All have @return and examples. Fix: add the formulas
   (GLM_IRT_U.rmd has them).
-- **Code** `compute_unidimensional_theta()`, line 38: `denom[denom == 0] <- 1e-22` never runs,
-  because `1 + exp(x)` is at least 1. `compute_unidimensional_ability()`, line 74:
-  `computations` is never used; lines 96-102 are the commented-out code that filled it. Fix (your
+- **Code** `compute_unidimensional_theta()`, line 86: `denom[denom == 0] <- 1e-22` never runs,
+  because `1 + exp(x)` is at least 1. `compute_unidimensional_ability()`, line 124:
+  `computations` is never used; lines 146-152 are the commented-out code that filled it. Fix (your
   call): delete them.
 - **Not checked**: the Savalei (2006) reference is cited from memory (no network here); the 1.7488
   was computed.
@@ -1777,103 +1788,103 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [GLM_LINEAR_REGRESSION.R](working_functions/GLM_LINEAR_REGRESSION.R)
 
-- **Failure** `plot_scatterplot()`, lines 137-146: on a machine with one core, `1 * 4` is below
+- **Failure** `plot_scatterplot()`, lines 146-155: on a machine with one core, `1 * 4` is below
   the number of plots, so the parallel branch runs with `multisession` and 1 worker, which future
-  runs in the main session; each `pdf(NULL)` (line 145) stays open. One `simulate_cfa_fit()` call
+  runs in the main session; each `pdf(NULL)` (line 154) stays open. One `simulate_cfa_fit()` call
   (42 plots) leaves 43 devices open; the second call, and the `simulate_cfa_fit()` help example,
   stop with "too many open devices". It also prints "Parallel processing with 1 workers for 42
   plots". Fix: use the parallel branch only with 2 or more workers, and close the device in the
   worker (`on.exit(grDevices::dev.off())`).
-- **Failure** `report_regression()`, line 315: the coefficient table takes `summary(model)[[4]]`,
+- **Failure** `report_regression()`, line 327: the coefficient table takes `summary(model)[[4]]`,
   which is the weights for a weighted `lm`. `lm(mpg ~ wt + qsec, weights = cyl)` stops
   ("differing number of rows: 32, 3"); `lm(mpg ~ wt, weights = cyl)` silently gives a 33-row table
   of residuals and recycled CIs. An aliased coefficient stops it too ("3, 4"): `confint()` keeps the
   NA row. Fix: `coef(summary(model))`, and drop NA rows of `confint()`.
-- **Failure** `report_regression()`, line 282: the VIF sheet disappears without a message for any
+- **Failure** `report_regression()`, line 294: the VIF sheet disappears without a message for any
   model with a factor or an interaction. `car::vif(type = "predictor")` then returns a GVIF table,
   `1 / vif_result` fails inside `try(silent = TRUE)`. `lm(mpg ~ factor(cyl) + wt)` and
   `lm(mpg ~ qsec * hp)` give 0 rows; `car::vif()` works (GVIF 2.58 for cyl and wt). Fix: report
   GVIF, Df and GVIF^(1/(2*Df)) (compare with sqrt(10)), and `message()` when VIF fails.
-- **Failure** `report_regression()`, line 278: fails for an `lm` fitted with
+- **Failure** `report_regression()`, line 290: fails for an `lm` fitted with
   `na.action = na.exclude` on data with NAs ("residuals include missing values" in
   `durbinWatsonTest`). Fix: if `inherits(model$na.action, "exclude")`, refit with
   `stats::update(model, na.action = stats::na.omit)`.
-- **Failure** `report_regression()`, line 340: the Call sheet pastes the call element by element.
+- **Failure** `report_regression()`, line 352: the Call sheet pastes the call element by element.
   `data = mtcars[mtcars$am == 1, ]` gives 4 rows starting "lm(mpg ~ wt,data=[)"; `subset = am == 1`
   and `weights` are lost (shows data=mtcars, though 13 of 32 rows were used). Fix:
   `paste(deparse(model$call), collapse = " ")`.
-- **Failure** `plot_scatterplot()`, line 114: the y = 0 line is drawn when x spans 0, not y, so
+- **Failure** `plot_scatterplot()`, line 123: the y = 0 line is drawn when x spans 0, not y, so
   with x in [-2, 2] and y near 10 the y axis runs from -0.52 to 11 and squashes the points
-  (9.3 to 10.5). Fix: test `tempdata[, 2]` on line 114.
-- **Failure** `plot_scatterplot()`, lines 82-87: a constant predictor stops it with "missing
+  (9.3 to 10.5). Fix: test `tempdata[, 2]` on line 123.
+- **Failure** `plot_scatterplot()`, lines 91-96: a constant predictor stops it with "missing
   value where TRUE/FALSE needed": the slope is NA, so `degrees > 180` is NA
   (`data.frame(x = rep(1, 10), y = 1:10)`). With `method = "loess"` it runs, but the caption still
-  gives the equation and angle of a straight line that the plot doesn't draw (lines 88-96 check
+  gives the equation and angle of a straight line that the plot doesn't draw (lines 97-105 check
   only `formula`). Fix: leave out the slope, equation and angle when the slope is NA or `method`
   is not `lm`.
-- **Failure** `plot_scatterplot()`, lines 117-123: with `coord_equal = TRUE` the scale limits are
+- **Failure** `plot_scatterplot()`, lines 126-132: with `coord_equal = TRUE` the scale limits are
   the data range, so ggplot2 drops the parts of the line and band outside it. Six points
   (x = 1:6, y = 1, 5, 2, 6, 3, 6): 29 of 80 lower and 46 upper band ends are dropped. In the
   article's first figure (mpg, cyl) the line stops at mpg 28.5 of 33.9. Fix: pass the limits to
   `coord_equal(xlim = , ylim = )` in place of `scale_*_continuous(limits = )`.
-- **Failure** `plot_scatterplot()`, line 134: pairs are named `x_y` through row names, so
+- **Failure** `plot_scatterplot()`, line 143: pairs are named `x_y` through row names, so
   columns `a_b`, `c`, `a`, `b_c` give "a_b_c" twice and it stops ("duplicate 'row.names' are not
   allowed"). Fix: name the list with `make.unique()`, or use `paste(x, y, sep = " ~ ")`.
-- **Output** `report_regression()`, line 319: for a model without an intercept `r_squared` is
+- **Output** `report_regression()`, line 331: for a model without an intercept `r_squared` is
   `summary.lm()`'s uncentered R2, and nothing says so: `lm(mpg ~ 0 + wt + qsec)` gives .979, while
   1 - RSS / sum((y - mean(y))^2) is .742. Its VIF table is also empty. Fix (your call): add a note
   to the r sheet and help page when the model has no intercept.
-- **Output** `report_regression()`, line 319: the overall F(3, 28) = 47.15, p = 4.5e-11 of
+- **Output** `report_regression()`, line 331: the overall F(3, 28) = 47.15, p = 4.5e-11 of
   `lm(mpg ~ qsec + hp + wt)` is in no sheet nor `result$r`. Fix (your call): add the overall F,
   df and p to `result$r`.
-- **Output** `report_regression()`, line 283: the VIF table has rows 1..k, no predictor names,
+- **Output** `report_regression()`, line 295: the VIF table has rows 1..k, no predictor names,
   because `car::vif(type = "predictor")` returns an unnamed vector. With 10 mtcars predictors,
   nothing shows that row 2 (VIF 21.6) is disp. Fix (your call): use `car::vif(model)`, or set the
   row names to the term labels.
-- **Output** `report_regression()`, line 302: the Diagnostics column "effects" is
+- **Output** `report_regression()`, line 314: the Diagnostics column "effects" is
   `model$effects` (Q'y), not a per-case value: the intercept's -113.65 sits on the row Mazda RX4.
   Fix (your call): drop it from the diagnostics; return it on its own if wanted.
-- **Output** `report_regression()`, line 421: standardized residuals beyond +-1.96 are still
+- **Output** `report_regression()`, line 433: standardized residuals beyond +-1.96 are still
   highlighted, though about 5% of cases fall there in a correct model (5.2% in a simulation,
   n = 1000); the help and the cell comment now say so. Fix (your call): highlight at +-3.29
   (Field et al., 2012).
-- **Output** `report_regression()`, lines 255-256: the Durbin-Watson instruction has a line break
+- **Output** `report_regression()`, lines 267-268: the Durbin-Watson instruction has a line break
   and 24 spaces inside the string, so the log and the Excel title show
   "residuals.\n                        \nA value". Fix: join the two lines of the string.
-- **Output** `report_regression()`, line 270: `deparse(model$terms)` gives two strings for a long
+- **Output** `report_regression()`, line 282: `deparse(model$terms)` gives two strings for a long
   formula, and the caption of the diagnostics plot shows only the first: "eval ~ female +
   minority + non_native + age + tenure_track +" in the vignettes' EXAMPLE_HIERARCHICAL_REGRESSION.
   Fix: `paste(deparse(model$terms), collapse = "")`.
 - **Docs** `plot_scatterplot()`, line 27: `@param all_orders` doesn't say that it is ignored when
-  `combinations` is given (line 128). Fix: say so.
-- **Docs** `report_regression()`, lines 165 and 171: `@param model` reads "object ml" (an `lm`);
+  `combinations` is given (line 137). Fix: say so.
+- **Docs** `report_regression()`, lines 174 and 180: `@param model` reads "object ml" (an `lm`);
   `@param file` doesn't say that it writes file.log, file.xlsx and the PDF. Fix: reword.
 - **Docs**: the help pages of `plot_scatterplot()` (Pearson r, R2, line equation, angle =
   atan(b) in degrees) and `report_regression()` (standardized b = b sd(x) / sd(y), tolerance,
   Durbin-Watson) give no formula. Both have `@return` and examples. Fix: add `@details` formulas.
-- **Warning** `report_regression()`, line 282: every call with two or more predictors prints car's
+- **Warning** `report_regression()`, line 294: every call with two or more predictors prints car's
   "VIFs computed for predictors" ("GVIFs computed for predictors" with a factor); a weighted model
   also warns "type = 'predictor' is available only for unweighted linear models", and a model
   without an intercept "No intercept: (G)VIFs may not be sensible". Fix: `suppressMessages()`
   around `car::vif()`, and check weights and intercept first.
-- **Warning** `plot_scatterplot()`, line 104: `geom_rug(size = 0.1)` warns that ggplot2 wants
+- **Warning** `plot_scatterplot()`, line 113: `geom_rug(size = 0.1)` warns that ggplot2 wants
   `linewidth`. `report_correlation()` calls it too. Fix: `linewidth = 0.1`.
-- **Warning** the parallel branch of `plot_scatterplot()` (line 145) leaves graphics devices open
+- **Warning** the parallel branch of `plot_scatterplot()` (line 154) leaves graphics devices open
   in the workers: future warns that the futures "added, removed, or modified devices". It also
-  sets the plan to `sequential` afterwards (line 150) instead of restoring the caller's, counts
-  workers with `parallel::detectCores()` (line 137), which ignores `options(mc.cores)`, and
+  sets the plan to `sequential` afterwards (line 159) instead of restoring the caller's, counts
+  workers with `parallel::detectCores()` (line 146), which ignores `options(mc.cores)`, and
   `parallel` is not in DESCRIPTION's Imports. Fix: `dev.off()` in the worker, `on.exit()` to
   restore the old plan, as `cdf()` does.
-- **Code** `plot_scatterplot()`, lines 85-87: the `degrees > 180` branch never runs, since
-  `atan()` lies in (-90, 90). `report_regression()`: `anova <- NULL` (line 242) and the
-  commented-out Deviance sheet (line 388); lines 429-437 are commented-out polynomial regression
+- **Code** `plot_scatterplot()`, lines 94-96: the `degrees > 180` branch never runs, since
+  `atan()` lies in (-90, 90). `report_regression()`: `anova <- NULL` (line 254) and the
+  commented-out Deviance sheet (line 400); lines 441-449 are commented-out polynomial regression
   notes. Fix (your call): delete them.
 - **Not checked**: the parallel branch of `plot_scatterplot()` was read, not run (it starts one
   worker per core when there are more than 4 pairs per core, with no argument to turn it off).
 
 ### [GLM_LOGISTIC_REGRESSION.R](working_functions/GLM_LOGISTIC_REGRESSION.R)
 
-- **Calculation** `report_logistic()`, lines 282 and 285: with a factor outcome,
+- **Calculation** `report_logistic()`, lines 366 and 369: with a factor outcome,
   `as.numeric(model$model[, 1])` gives 1/2 against predicted 0/1, so every classification table
   is wrong. infert `case_f ~ age + parity + spontaneous`: a 3x3 Confusion Matrix, accuracy 0.66;
   the 0/1 outcome gives [138 35; 27 48], accuracy 0.75. The validation path fails the same way.
@@ -1881,42 +1892,42 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `stats::model.response(stats::model.frame(model$terms, validation_data))`, which keeps
   transformations such as `factor(case)` that `get_all_vars()` skips, and count every level but
   the first level of the training outcome as 1, as `glm()` does.
-- **Calculation** `report_logistic()`, lines 216-217, 282 and 299: the Cox-Snell and Nagelkerke
+- **Calculation** `report_logistic()`, lines 300-301, 366 and 383: the Cox-Snell and Nagelkerke
   R2 use n = number of rows, and the classification counts rows, so frequency weights are lost.
   infert `case ~ spontaneous + induced` as 248 rows: .137/.190 (as DescTools), accuracy .68; as
   16 rows with `weights = n` (same coefficients): .898/.898, a 16-case table, accuracy .50. Fix:
   `n <- sum(model$prior.weights)` (or `DescTools::PseudoR2()`), and weight the tables.
-- **Calculation** `output_compare_model_logistic()`, line 101: no check that both models use the
+- **Calculation** `output_compare_model_logistic()`, line 117: no check that both models use the
   same cases. infert with `spontaneous[1:30] = NA`, `case ~ age` (248) against
   `case ~ age + spontaneous` (218): X^2 = 104.97, df = 31, p = 5.7e-10; `anova()` stops. Fix: stop
   when `nobs(model1) != nobs(model2)`, or use `anova(model1, model2, test = "Chisq")`.
-- **Calculation** `report_logistic()`, line 285: with `validation_data`, `get_all_vars()[, 1]`
+- **Calculation** `report_logistic()`, line 369: with `validation_data`, `get_all_vars()[, 1]`
   reads the raw variable, not the response. `I(mpg > 20) ~ wt` gives a 29x29 Confusion Matrix of
   mpg values. Fix: `model.response(model.frame(formula(model), validation_data))`, then 0/1.
-- **Calculation** `report_logistic()`, line 291: with `validation_data`, the cut-off is tuned on
+- **Calculation** `report_logistic()`, line 375: with `validation_data`, the cut-off is tuned on
   the validation data itself, so the held-out results are optimistic. infert 124/124 split
   (`set.seed(1)`), four predictors: the training cut is .637, rwf's is .364; validation accuracy
   .685 against .742. Fix: choose the cut on the training data and apply it to the validation
   data.
-- **Failure** `output_compare_model_logistic()`, lines 102-103: model1 must be the smaller nested
+- **Failure** `output_compare_model_logistic()`, lines 118-119: model1 must be the smaller nested
   model, and the help doesn't say so. Reversed order gives X^2 = -37.13, df = -2, p = NaN
   (`anova()`: 37.13, df 2, p = 8.65e-09). The help example compares the non-nested `case ~ age`
-  and `case ~ education` (X^2 = -0.0008, p = 1). `1 - pchisq()` underflows to 0, also at line 207
+  and `case ~ education` (X^2 = -0.0008, p = 1). `1 - pchisq()` underflows to 0, also at line 291
   of `report_logistic()`. Fix: order the models or stop when df <= 0, use
   `pchisq(lower.tail = FALSE)`, and use a nested example.
-- **Failure** `report_logistic()`, line 253: an aliased coefficient makes it stop ("differing
+- **Failure** `report_logistic()`, line 337: an aliased coefficient makes it stop ("differing
   number of rows: 3, 4"): `summary()` drops aliased terms, `exp(coef())` keeps them as NA. Fix:
   `"Odds Ratio" = exp(model_summary$coefficients[, "Estimate"])`.
-- **Failure** `report_logistic()`, line 282: a `cbind(successes, failures)` outcome makes it stop
+- **Failure** `report_logistic()`, line 366: a `cbind(successes, failures)` outcome makes it stop
   ("all arguments must have the same length"). Fix: stop with a clear message for non-binary
   responses, or expand grouped data to cases.
-- **Failure** `report_logistic()`, line 232: a model fitted with `na.action = na.exclude` makes it
+- **Failure** `report_logistic()`, line 316: a model fitted with `na.action = na.exclude` makes it
   stop ("differing number of rows: 243, 248"): the residuals are padded to 248 rows. Fix: build
   scores from unpadded values, or pad `model$model` the same way.
-- **Failure** `report_logistic()`, lines 156-179: the description now says it is meant for
+- **Failure** `report_logistic()`, lines 176-263: the description now says it is meant for
   binomial logit models, but the examples still pass gaussian, poisson and quasi models, whose
   output is labeled "Odds Ratio" and logistic pseudo R2. With `file`, gaussian and quasi models
-  stop ("undefined columns selected": the p column is `Pr(>|t|)`, line 320). For quasipoisson the
+  stop ("undefined columns selected": the p column is `Pr(>|t|)`, line 404). For quasipoisson the
   model chi-square ignores the dispersion: InsectSprays `count ~ spray` 310.7, p = 0, where
   `anova(test = "F")` gives F = 41.2 (dispersion 1.51). Fix (your call): stop unless binomial
   with the logit link, and drop those examples.
@@ -1924,17 +1935,17 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   discrete axis: `stat_smooth()` fits "no" (coded 1) as a flat line at the "no" row and fails for
   "yes" with only the warning "Failed to fit group 2 ... y values must be 0 <= y <= 1", so no
   logistic curve is drawn. Fix: turn the outcome into 0/1 (second level = 1) before `melt()`.
-- **Output** `report_logistic()`, line 242: the dfbeta columns are unstandardized `dfbeta()` (max
+- **Output** `report_logistic()`, line 326: the dfbeta columns are unstandardized `dfbeta()` (max
   .340 against dfbetas .514 on infert `case ~ age + parity + spontaneous + induced`); the help
   now says the cut-off of 1 doesn't apply to them. Fix (your call): report `dfbetas()`.
-- **Output** `report_logistic()`, lines 237 and 239: "residuals" are working residuals, not
+- **Output** `report_logistic()`, lines 321 and 323: "residuals" are working residuals, not
   y - p, and "effects" is Q'y, not a per-case value (the help now says so). Fix (your call):
   rename to working_residuals or use response residuals, and drop effects.
-- **Output** `report_logistic()`, lines 276 and 330: with a factor predictor `car::vif()` gives
+- **Output** `report_logistic()`, lines 360 and 414: with a factor predictor `car::vif()` gives
   GVIF, so the VIF sheet has columns VIF.GVIF, VIF.Df and VIF.GVIF^(1/(2*Df)) under the title
   "VIFs over 10 are problematic"; for the last column the matching cut is sqrt(10) = 3.16. Fix:
   name the columns GVIF, Df, GVIF^(1/(2*Df)) and give both cut-offs in the title.
-- **Docs** `report_logistic()`, line 119: `@param fast` says it "will not output individual
+- **Docs** `report_logistic()`, line 135: `@param fast` says it "will not output individual
   scores and residuals", but it only skips the "scores residuals" sheet: `result$scores` is still
   computed and returned (248 rows), and without `file` it changes nothing. Fix: say so.
 - **Docs** `plot_logistic_model()`, line 42: each curve is a separate one-predictor logistic
@@ -1948,134 +1959,134 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   prints "using formula = 'y ~ x'". The help example's data (lines 52-58) separate the outcome
   completely, so `glm()` also warns "fitted probabilities numerically 0 or 1 occurred". Fix:
   `formula = y ~ x`; use example data that overlap.
-- **Warning** `report_logistic()`, lines 226-229: `try()` is not silent and the check counts
+- **Warning** `report_logistic()`, lines 310-313: `try()` is not silent and the check counts
   columns of `model$model`, which include `(weights)`: a weighted one-predictor model prints
   "Error in vif.default(model) : model contains fewer than 2 terms", and an aliased model "there
   are aliased coefficients". Fix: `length(attr(terms(model), "term.labels")) > 1` and
   `try(silent = TRUE)`.
-- **Code** `report_logistic()`, line 198: `rstandard <- rstudent <- dfbeta <- dffits <- hatvalues
-  <- NULL` serves nothing (calls skip non-functions); line 254 is a commented-out `confint()`;
-  lines 337-414 are commented-out notes. Fix (your call): delete them.
+- **Code** `report_logistic()`, line 282: `rstandard <- rstudent <- dfbeta <- dffits <- hatvalues
+  <- NULL` serves nothing (calls skip non-functions); line 338 is a commented-out `confint()`;
+  lines 421-498 are commented-out notes. Fix (your call): delete them.
 
 ### [GLM_MEANS.R](working_functions/GLM_MEANS.R)
 
-- **Calculation** `compute_wilcoxon_effect_size()`, line 338, and its copy in `report_wtests()`,
-  lines 515-519: Z comes from the p value of `wilcox.test()`, which keeps `exact = NULL`. Since R
+- **Calculation** `compute_wilcoxon_effect_size()`, line 363, and its copy in `report_wtests()`,
+  lines 540-544: Z comes from the p value of `wilcox.test()`, which keeps `exact = NULL`. Since R
   4.6.0 the test is exact for n < 50 with ties too, so r = |Z| / sqrt(N) is off and can exceed 1.
   y = 1:12 vs 101:112: both give r = 1.011, `rstatix::wilcox_effsize()` .849. Ties, 35 vs 40
   values of 1-5 (`set.seed(2)`): .0782 with either `correct`, rstatix .0786. Fix: call
   `wilcox.test(exact = FALSE, correct = FALSE)` for Z, and let `report_wtests()` call the fixed
   function.
-- **Calculation** `report_ttests()`, line 269: the formula for `r` gives the point-biserial r only
-  when `d` uses the n-weighted pooled SD, but `d` uses `sqrt((sd1^2 + sd2^2) / 2)` (line 244).
+- **Calculation** `report_ttests()`, line 289: the formula for `r` gives the point-biserial r only
+  when `d` uses the n-weighted pooled SD, but `d` uses `sqrt((sd1^2 + sd2^2) / 2)` (line 264).
   With unequal groups `r` is off: 10 vs 40 cases (`set.seed(1)`, `rnorm(10)` vs
   `rnorm(40, .3, 2)`) give r = .108, while the correlation of the outcome with the group is .091.
   Fix: compute r from the pooled SD, or as `t / sqrt(t^2 + df)` from the Student t (.091), not
   from `ttest$statistic`, which is Welch's. Add the 10 vs 40 case to test-GLM_MEANS.R:181, which
   passes only because its groups are equal.
-- **Calculation** `compute_wilcoxon_effect_size()`, line 337: with `Pair(x, y) ~ 1` or `y ~ 1`,
+- **Calculation** `compute_wilcoxon_effect_size()`, line 362: with `Pair(x, y) ~ 1` or `y ~ 1`,
   `wilcox.test()` drops zero differences from Z, but n counts them. 20 pairs with 4 zero
   differences (`set.seed(4)`, see the repro): rwf .434 (Z 1.943 from 16 pairs over sqrt(20));
   rstatix (coin, Pratt) .382; Z over sqrt(16) .486. Fix: divide by the number of non-zero
   differences, or use coin's Pratt method (your call).
-- **Failure** `report_ttests()`, `report_wtests()`, lines 226 and 493: both fail on a tibble with
+- **Failure** `report_ttests()`, `report_wtests()`, lines 246 and 518: both fail on a tibble with
   "cannot xtfrm data frames", because `tempdata[, independent]` stays a tibble. A numeric iv on a
   data.frame works. Fix: `df <- as.data.frame(df)` at the start, or use
   `tempdata[[independent]]`.
-- **Failure** `report_ttests()`, `report_wtests()`, lines 234 and 501: column names with spaces
+- **Failure** `report_ttests()`, `report_wtests()`, lines 254 and 526: column names with spaces
   ("blood pressure", "age group") fail with "unexpected symbol" in the pasted formula. Fix: put
   the names in backticks, or use `stats::reformulate()`.
-- **Failure** `report_ttests()`, `report_wtests()`, lines 236-237 and 503-504: one pair that the
+- **Failure** `report_ttests()`, `report_wtests()`, lines 256-257 and 528-529: one pair that the
   test can't run stops the whole report, and no row comes back for the valid pairs. Groups of
   10, 12 and 1: "not enough 'y' observations" (Bartlett's "at least 2 observations" in
   `report_wtests()`); two constant groups next to a third: "data are essentially constant"; an
-  iv with one level: "n < m" from `combn()` (lines 228 and 495). Fix: skip such pairs with a
+  iv with one level: "n < m" from `combn()` (lines 248 and 520). Fix: skip such pairs with a
   message, or `tryCatch()` and write NA; stop with a clear message for one level.
-- **Failure** `compute_wilcoxon_effect_size()`, line 328: `subset` in `...` stops it with "..1
-  used in an incorrect context", and n (line 337) would ignore it anyway. `mtcars`,
+- **Failure** `compute_wilcoxon_effect_size()`, line 353: `subset` in `...` stops it with "..1
+  used in an incorrect context", and n (line 362) would ignore it anyway. `mtcars`,
   `mpg ~ am, subset = cyl != 6`: error; rstatix on the subset .594. Fix: subset `data` before
   the call, or say in `@param ...` that `subset` and `na.action` are not supported.
-- **Output** `compute_cohens_d()`, `report_ttests()`, `report_wtests()`, lines 57, 244, 511: the
+- **Output** `compute_cohens_d()`, `report_ttests()`, `report_wtests()`, lines 61, 264, 536: the
   column `sd_pooled` is `sqrt((sd1^2 + sd2^2) / 2)`, not the pooled SD, so d is d_av; the help
   pages and Excel comments say so, but the column is still named `sd_pooled`.
   `report_ttests(df_insurance, dv = 7, iv = 4)`, children 0/2/3 vs 5: rwf .401/.661/.720,
   pooled d .302/.503/.558. Fix (your call): use the n-weighted pooled SD (also fixes r), or
   rename the columns (sd_average, d_av).
-- **Output** `report_wtests()`, lines 529-530: the exact test gives CI_l and CI_u its own level
+- **Output** `report_wtests()`, lines 554-555: the exact test gives CI_l and CI_u its own level
   (98.1% on 30 vs 45 values with ties, `set.seed(3)`), and neither the level nor the
   Hodges-Lehmann estimate (-3) is in the table; only the help page says so. Fix (your call): add
   `estimate` and `conf_level` columns.
-- **Output** `report_ttests()`, `report_wtests()`, lines 280-282 and 550-552: `bonferroni_p`
+- **Output** `report_ttests()`, `report_wtests()`, lines 300-302 and 575-577: `bonferroni_p`
   holds the adjusted alpha 0.05 / k (0.00833 on every row of iris, 6 rows), not
   `p.adjust(p, "bonferroni")` (Sepal.Width versicolor-virginica: .0109). Fix (your call): rename
   it `bonferroni_alpha`, or add a `p_bonferroni` column.
-- **Docs** `compute_cohens_d()`, `compute_wilcoxon_effect_size()`, lines 15-17 and 298-300:
+- **Docs** `compute_cohens_d()`, `compute_wilcoxon_effect_size()`, lines 15-17 and 318-320:
   `@param formula` says paired tests are not supported, "as with" the formula methods of
   `t.test()` and `wilcox.test()`, but both take `Pair(x, y) ~ 1` in current R.
   `compute_wilcoxon_effect_size(Pair(x, y) ~ 1)` and `(y ~ 1)` work;
   `compute_cohens_d(Pair(mpg, qsec) ~ 1, mtcars)` stops with "subscript out of bounds". Fix:
   document the one-sample and paired formulas of `compute_wilcoxon_effect_size()`; make
   `compute_cohens_d()` stop with a clear message.
-- **Docs** `report_wtests()`, example at line 449: passes `var.equal = TRUE`, which
+- **Docs** `report_wtests()`, example at line 474: passes `var.equal = TRUE`, which
   `wilcox.test()` ignores without a word (the table is identical without it). Fix: drop it, or
   pass `exact = FALSE`.
-- **Docs** Formulas: `report_ttests()` gives no formula for `r` (line 106 says "derived from d
+- **Docs** Formulas: `report_ttests()` gives no formula for `r` (line 110 says "derived from d
   using the function formula"); `compute_cohens_d()`, `compute_wilcoxon_effect_size()` and the
   `sd_pooled` and `d` rows give theirs as plain text, not in `@details` with `\deqn{}`. Fix: add
   `\deqn{r = d / \sqrt{d^2 + (n_1 + n_2 - 2)(1/n_1 + 1/n_2)}}` and move the others to
   `@details`.
-- **Code** commented-out code in `report_ttests()` (lines 220, 224, 227, 235, 246-248, 279) and
-  `report_wtests()` (lines 487, 491, 494, 502, 514, 549): an old progress bar, old calls and a
+- **Code** commented-out code in `report_ttests()` (lines 240, 244, 247, 255, 266-268, 299) and
+  `report_wtests()` (lines 512, 516, 519, 527, 539, 574): an old progress bar, old calls and a
   Hedges' g formula. Fix: delete them (your call).
 - **Not checked**: the Wilcoxon CI bounds under the R 4.6 exact test with ties (only their level
   was checked): no reference implementation of the conditional exact CI is installed.
 
 ### [GLM_RELIABILITY.R](working_functions/GLM_RELIABILITY.R)
 
-- **Calculation** `compute_mean_sd_alpha()`, lines 247-248: with `divisor`,
+- **Calculation** `compute_mean_sd_alpha()`, lines 269-270: with `divisor`,
   `rowSums(na.rm = TRUE)` counts missing answers as 0 and an all-NA row as a score of 0. 6x3 data,
   one all-NA row, `divisor = 1`: Mean 10.5, SD 5.21 against 12.6 and 0.89 on complete cases. This
   branch also names the column "Mean", while `@return` says MEAN (skip at
   test-GLM_RELIABILITY.R:140). Fix: `rowMeans(df, na.rm = TRUE) * ncol(df) / divisor`, name the
   column MEAN, and delete the skip.
-- **Calculation** `extract_components()`, line 583: `vc_percent` uses `abs(VC)`, so negative
+- **Calculation** `extract_components()`, line 622: `vc_percent` uses `abs(VC)`, so negative
   variance estimates count as positive "Explained variance (%)". 3 times x 3 items x 8 persons,
   `set.seed(1)`, person effect plus noise: time -0.027 shows as 1.57%, and person as 39.5% (41.6%
   with negatives set to 0). Fix: `pmax(VC, 0) / sum(pmax(VC, 0), na.rm = TRUE) * 100`; keep VC
   signed in the table and say so.
-- **Calculation** `report_alpha()`, line 412: without both `mini` and `maxi`,
+- **Calculation** `report_alpha()`, line 447: without both `mini` and `maxi`,
   `psych::reverse.code()` reverses each item on its own observed range: a 1-5 item seen only from
   1 to 4 gets mean 2.27 instead of 3.27, and the scale mean is 2.795 instead of 3.128. `mini = 1`
   alone gives the same result. The help page says so. Fix (your call): warn when `reverse` is
   given without both `mini` and `maxi`.
-- **Calculation** `report_alpha()`, lines 415-419: when `eigen()` fails (a constant item), the
+- **Calculation** `report_alpha()`, lines 450-454: when `eigen()` fails (a constant item), the
   eigenvalues stay NA and `length(NA[NA > 1])` gives kaiser_criterion = 1; the `try()` also
   prints "infinite or missing values in 'x'". Fix: `try(..., silent = TRUE)` and
   `if (anyNA(eigenvalues)) NA else sum(eigenvalues > 1)`.
-- **Calculation** `compute_raw_alpha()`, line 163: k is `length(df)`, which is n * k for a matrix.
+- **Calculation** `compute_raw_alpha()`, line 176: k is `length(df)`, which is n * k for a matrix.
   bfi C1-C4, first 200 rows, complete cases: .180 on the data frame and on `psych::alpha()`, .136
-  on `as.matrix()`. `compute_alpha_diagnostics()` (lines 196-205) stops on a matrix with
+  on `as.matrix()`. `compute_alpha_diagnostics()` (lines 215-224) stops on a matrix with
   "incompatible dimensions". Fix: `ncol(df)` and `colnames()`, or `as.data.frame()` at the top.
-- **Calculation** `plot_mtmm()`, lines 63-64: trait and method are split at the first dot. With
+- **Calculation** `plot_mtmm()`, lines 69-70: trait and method are split at the first dot. With
   keys t.1, t.2, t.3 every trait becomes "t", and all 15 off-diagonal cells of 3 traits x 2
   methods are "validity" instead of 3/6/6. The plot is silently wrong. Fix: keep trait and method
   in a lookup table built in the loop instead of parsing the column names (splitting at the last
   dot breaks method names with a dot).
-- **Calculation** `plot_mtmm()`, lines 46-50: `subject` is not used to pair the methods, though
+- **Calculation** `plot_mtmm()`, lines 52-56: `subject` is not used to pair the methods, though
   `@param subject` says so; scores are paired by row position within each method. Two methods,
   same data plus noise: a.m1 with a.m2 is .984 with rows in id order, -.063 with the m2 rows
   shuffled; a subject missing in one method stops it ("replacement has 50 rows, data has 99").
   Skip at test-GLM_RELIABILITY.R:445 (.07 against .63). Fix: one data frame of scores per method
   with the subject column, `merge()` them by subject; delete the skip.
-- **Failure** `report_alpha()`, lines 458-469: when an item has more than 10 different answers,
+- **Failure** `report_alpha()`, lines 493-504: when an item has more than 10 different answers,
   `psych::alpha()` gives no response frequencies and the function stops with "arguments imply
   differing number of rows: 1, 3, 0". Items scored 0-10 fail; 1-10 works. Passing psych's
   `max = 20` doesn't help, because `max` partly matches `maxi`. Fix: add `result$response.freq`
   only when it is not NULL; name psych's `max` in the help page.
-- **Failure** `report_alpha()`, line 485: when no scale has 2 or more items, `result` is never
+- **Failure** `report_alpha()`, line 520: when no scale has 2 or more items, `result` is never
   made and the function stops with "object 'result' not found" (`key = list(a = "A1", b = "C1")`).
   Fix: stop with a clear message before the loop, or keep a has_boot flag.
-- **Failure** `report_alpha()`, line 411: a `reverse` whose names don't match the scale names is
+- **Failure** `report_alpha()`, line 446: a `reverse` whose names don't match the scale names is
   ignored without a word. With `key = NULL` the scale is named "dimension", so
   `reverse = list(c(-1, 1, 1, 1, 1))` reverses nothing: bfi A1-A5 (first 200 rows, complete
   cases) give alpha .457 instead of .715. Fix: stop when `names(reverse)` don't cover
@@ -2084,26 +2095,26 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   messages that don't say why ("non-numeric argument to binary operator" from psych;
   "is.numeric(x) || is.logical(x) is not TRUE"). Fix: check that the items are numeric and stop
   with a clear message.
-- **Failure** `plot_mtmm()`, lines 46-50: a tibble stops it with "replacement has 0 items, need
+- **Failure** `plot_mtmm()`, lines 52-56: a tibble stops it with "replacement has 0 items, need
   200", because `df[, subject]` and `df[, method]` stay tibbles. Fix: `df <- as.data.frame(df)`
   at the top.
-- **Failure** `key_to_cfa_model()`, lines 120-123: a factor name with a space gives syntax lavaan
+- **Failure** `key_to_cfa_model()`, lines 130-133: a factor name with a space gives syntax lavaan
   rejects ("f 2 =~ x3+x4"), and `gsub(",", "")` deletes commas inside item names ("a,b" becomes
   "ab"). Fix: build each line with `paste0(i, " =~ ", paste(key[[i]], collapse = " + "))` and
   join with "\n"; stop on names that are not syntactic, or quote them.
-- **Output** `report_alpha()`, lines 458-469: answer categories that one scale never uses but
+- **Output** `report_alpha()`, lines 493-504: answer categories that one scale never uses but
   another does are NA (blank in Excel), not 0. Help example: f2 shows NA for the answers 1 and 9,
   which no item of f2 got. Fix (your call): set the NA proportions of the frequency columns to 0.
-- **Output** `report_alpha()`, lines 402-408: the progress bar runs one scale ahead: `counter`
+- **Output** `report_alpha()`, lines 437-443: the progress bar runs one scale ahead: `counter`
   starts at 1 and is raised before the first update, so it sends 2 to n + 1 with max n. With 2
   scales the bar shows 100% before the second; with one scale (the default) it stays at 0%. Fix:
   start `counter` at 0.
-- **Output** `extract_components()`, line 593: the axis reads "Explained variance (%)", but the
+- **Output** `extract_components()`, line 632: the axis reads "Explained variance (%)", but the
   bars are each component's share of the total variance, Residuals included. Fix (your call):
   "Share of variance (%)".
 - **Docs** `report_alpha()`: `@return` doesn't say that the `ase` column of `result_boot` is
   psych's Q, not a standard error (help example: .186 to .250 against .015 in `result_total`; the
-  Excel comment at line 507 says so). Fix: say so in `@return`, or rename the column there.
+  Excel comment at line 542 says so). Fix: say so in `@return`, or rename the column there.
 - **Docs** `extract_components()`: on unbalanced data mixlm's expected mean squares use the mean
   group size, not the n0 of the ANOVA estimator. One-way, 10 persons with 2-8 answers,
   `set.seed(5)`: person VC 2.015 (mean n 4.4) against 2.061 (n0 4.30) and 1.927 from
@@ -2112,23 +2123,23 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 - **Docs** the help pages of `compute_mean_sd_alpha()` (mean and SD of the row means, or of the
   row sums / divisor) and `extract_components()` (vc_percent) give no formula. Fix: add them in
   `@details`.
-- **Code** `compute_raw_alpha()`, line 160: `diagonal` is not used; lines 154-159 are a
-  commented-out tetrachoric branch, and line 124 of `key_to_cfa_model()` a commented-out
-  `make.names()`. In `report_alpha()`, the comment keys `alpha_drop` and `scores` (lines 376 and
-  382) match no column. Fix (your call): delete them.
+- **Code** `compute_raw_alpha()`, line 173: `diagonal` is not used; lines 167-172 are a
+  commented-out tetrachoric branch, and line 134 of `key_to_cfa_model()` a commented-out
+  `make.names()`. In `report_alpha()`, the comment keys `alpha_drop` and `scores` (lines 411 and
+  417) match no column. Fix (your call): delete them.
 - **Not checked** how the `plot_mtmm()` and `extract_components()` plots look and the Excel colors
   of `report_alpha()` beyond what the tests check: no one viewed the images or the workbook.
 
 ### [GLM_SEM.R](working_functions/GLM_SEM.R)
 
-- **Failure** `report_cfa()`, line 361: a CFA fitted from `sample.cov` and `sample.nobs` stops at
+- **Failure** `report_cfa()`, line 360: a CFA fitted from `sample.cov` and `sample.nobs` stops at
   `lavaan::predict()` ("sample statistics were used for fitting and newdata is empty"), so nothing
   is returned. Fix: compute the scores only when `model@Data@data.type == "full"`; otherwise use
   an empty data frame and skip the Scores sheet.
-- **Failure** `simulate_cfa_fit()`, lines 460-461: one fit that does not converge stops the whole
+- **Failure** `simulate_cfa_fit()`, lines 459-460: one fit that does not converge stops the whole
   simulation: `lavaan::inspect(fit, "fit")` errors ("fit measures not available if model did not
   converge") and future_lapply passes it up. `F =~ 0.15*X1 + 0.15*X2 + 0.15*X3`, n = 50: 8 of 40
-  fits fail. The error also leaves the plan at multisession with all cores (line 452, no
+  fits fail. The error also leaves the plan at multisession with all cores (line 451, no
   `on.exit()`). Fix: wrap the fit in tryCatch; when it fails or `lavInspect(fit, "converged")` is
   FALSE, return NA indices and a converged column; restore the plan with `on.exit()`.
 - **Failure** `plot_cfa_gg()`, lines 123-127: `what = "eq"` stops for a model without labels
@@ -2146,22 +2157,22 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   group at the same place, so group 2's labels cover group 1's. HS, `group = "school"`: 18 labels
   for 9 loadings; visual-x1 shows .887 and .677 on top of each other. Fix: add a `group` argument
   (default 1) and filter `pe$group`, or stop with a message for multigroup fits.
-- **Output** `report_cfa()`, lines 361-365: the Scores sheet renames the items X1..Xp and numbers
+- **Output** `report_cfa()`, lines 360-364: the Scores sheet renames the items X1..Xp and numbers
   rows 1..n. After listwise deletion (10 NAs in 100 cases) row 3 holds case 4, and every row after
   is shifted; with groups the items are V1..V9 and rows are stacked by group. The @return says
   so. Fix (your call): name columns with `lavaan::lavNames(model, "ov")` and add a case column
   from `lavInspect(model, "case.idx")`.
-- **Output** `report_cfa()`, line 360: the Sample_Covariance sheet has columns X1..X5 and no item
+- **Output** `report_cfa()`, line 359: the Sample_Covariance sheet has columns X1..X5 and no item
   names; two groups sit side by side unlabeled (9 x 18, X1..X9, X1.1..X9.1); with
   `missing = "ML"` it is not the H1 matrix lavaan fits (ITEM1 variance 2.484 against 2.453). The
   @return says so. Fix (your call): use `lavaan::lavInspect(model, "sampstat")` and its `$cov`
   per group, with item names.
-- **Output** `report_cfa()`, line 359: `free.remove = FALSE` lists the 21 free parameters of the HS
+- **Output** `report_cfa()`, line 358: `free.remove = FALSE` lists the 21 free parameters of the HS
   model among the modification indices (75 rows against lavaan's 54), with mi below 1e-10,
   |sepc.all| up to 1 and decision "(i)". GLM_SEM.rmd line 127 shows them too, under "the largest
   values are the parameters most likely to improve fit if freed". Fix (your call): lavaan's
   default `free.remove = TRUE`.
-- **Output** `report_cfa()`, lines 391-398: every sheet uses numFmt "#0.00", so the HS chi-square
+- **Output** `report_cfa()`, lines 390-397: every sheet uses numFmt "#0.00", so the HS chi-square
   p = 8.5e-09 and rmsea.pvalue .00066 show as 0.00, RMSEA .092 as 0.09 and npar as 21.00. The
   stored values are exact. Fix (your call): numFmt "0.000", or a p value format for the pvalue
   columns.
@@ -2169,7 +2180,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   (HS model with labels a and b: the visual-textual arc shows "" for est 0.42), while loadings
   fall back to the estimate. Fix (your call): the same `ifelse(is.na(label) | label == "", ...)`
   fallback as lines 123-127.
-- **Warning** `report_cfa()`, lines 343-355: `lavaan::inspect()` gets `add.class`, `add.labels`,
+- **Warning** `report_cfa()`, lines 342-354: `lavaan::inspect()` gets `add.class`, `add.labels`,
   `drop.list.single.group` and `list.by.group`, which lavaan 0.7.4 reports as unknown: 16
   warnings per single-group call, 32 in the help example. Fix: `lavaan::lavInspect()`, which takes
   them.
@@ -2180,12 +2191,12 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 - **Warning** `plot_cfa_gg()`, lines 181 and 258: `geom_label(label.size = 0)` is deprecated
   since ggplot2 3.5.0 (`linewidth`). ggplot2 4.0.5 warns only when called from the global
   environment or tests, not from rwf. Fix: `linewidth = 0`.
-- **Warning** `simulate_cfa_fit()`, lines 452 and 464: it sets the plan to sequential afterwards
+- **Warning** `simulate_cfa_fit()`, lines 451 and 463: it sets the plan to sequential afterwards
   instead of restoring the caller's (a `multisession` plan with 2 workers is sequential after the
   call), and counts workers with `parallel::detectCores()`, which ignores `options(mc.cores)`.
   `parallel` is not in DESCRIPTION's Imports. Fix: `old <- future::plan(...)`,
   `on.exit(future::plan(old), add = TRUE)`, and `parallelly::availableCores()`.
-- **Code** `report_cfa()`, line 342: `options(fit = ...)` has no effect: lavaan never reads it, the
+- **Code** `report_cfa()`, line 341: `options(fit = ...)` has no effect: lavaan never reads it, the
   sheet holds all 50 `fitMeasures()`, AGFI, AICc and CAIC are not lavaan names, and the option
   stays set in the user's session. Fix: drop the line, then delete the skip at
   test-GLM_SEM.R:271; for a short list use `lavaan::fitMeasures(model, c("chisq", "df", ...))`.
@@ -2284,50 +2295,51 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 - **Code** the examples (lines 13-17, 39-43, 69-73, 101-105) have 12 Lorem Ipsum lines whose
   trailing spaces separate words inside a string. styler strips them on every run, which changes
   the text; the strings also hold a newline, so `compute_text_similarity()` gets tokens such as
-  "\nchunks". Fix: write each text on one line, or build it with `paste()`.
+  "\nchunks". Fix: build each text with `paste()`. That also shortens these 12 lines, the only
+  ones of rwf's examples that are still over 80 characters.
 
 ### [ML_XGBOOST.R](working_functions/ML_XGBOOST.R)
 
-- **Failure** `plot_trees_xgboost()`, line 63: the file is `paste0(getwd(), "/", file, ".html")`,
+- **Failure** `plot_trees_xgboost()`, line 69: the file is `paste0(getwd(), "/", file, ".html")`,
   so an absolute path, as in its own commented examples, fails in `saveWidget()` ("path[1]=
   \"<wd>//tmp/.../out\": No such file or directory"). Fix: `paste0(file, ".html")` as in
   `report_xgboost()`, and say "at <file>.html" in the help.
-- **Failure** `report_xgboost()`, lines 164 and 234: a model from `xgboost::xgboost()` (class
+- **Failure** `report_xgboost()`, lines 175 and 245: a model from `xgboost::xgboost()` (class
   "xgboost", "xgb.Booster") passes the check, then `predict()` stops: "Predictions on
   'xgb.DMatrix' objects are not supported with 'xgboost' class". Fix: reject that class in the
   check with a message pointing to `xgb.train()`.
-- **Failure** `report_xgboost()`, lines 232-240: with a tibble as `validation_data`,
+- **Failure** `report_xgboost()`, lines 243-251: with a tibble as `validation_data`,
   `validation_data[, label]` stays a tibble, `is.numeric()` is FALSE, and the validation metrics
   and the Confusion Matrix sheet are silently left out (infert fold 1: none, against N 62, AUC
   .596 with a data frame). A factor 0/1 outcome stops with "'x' must be numeric" in
-  `plot_scatterplot()` (line 236). Fix: `observed <- validation_data[[label]]`; turn a two-level
+  `plot_scatterplot()` (line 247). Fix: `observed <- validation_data[[label]]`; turn a two-level
   factor into 0/1 or `stop()` with a clear text.
-- **Failure** `report_xgboost()`, lines 185 and 251-269: multi-class objectives aren't handled.
+- **Failure** `report_xgboost()`, lines 196 and 262-280: multi-class objectives aren't handled.
   `multi:softmax` on iris (accuracy .987) gets a Confusion Matrix of `predicted > cut` against 3
   classes: accuracy .67, class 2 never predicted. `multi:softprob` returns a 150x3 matrix of
   predictions, no metrics and no confusion matrix, with no message. Fix: `stop()` for `multi:`
   objectives, or build the confusion matrix from the predicted class.
-- **Output** `report_xgboost()`, line 247 (your call): "R squared" is cor(observed, predicted)^2
+- **Output** `report_xgboost()`, line 258 (your call): "R squared" is cor(observed, predicted)^2
   (as `caret::postResample()` gives), so biased predictions keep it: Boston (300 rows) fold 1 .648
   against 1 - SSE/SST .632; with predictions + 10 still .648 against -.733. The help page says
   so, the sheet doesn't. Fix: compute 1 - SSE/SST, or name the row "Squared correlation".
-- **Output** `report_xgboost()`, lines 392-393: the Confusion Matrix sheet uses the cut that
+- **Output** `report_xgboost()`, lines 403-404: the Confusion Matrix sheet uses the cut that
   `result_confusion_performance()` picks (.630 on infert fold 1, accuracy .69 against .63 at 0.5),
   which the workbook never states (the help page says so). Fix: put the cut in the sheet title,
   or build the sheet at 0.5 like the Validation Metrics.
 - **Docs** `plot_trees_xgboost()`, line 6: "keeping the 10 most important features" is wrong;
   `features_keep` keeps up to 10 features at each node position, ranked by Gain. Fix: say so.
-- **Docs** `plot_trees_xgboost()`, lines 20-46: the example has no working call of the function
+- **Docs** `plot_trees_xgboost()`, lines 20-52: the example has no working call of the function
   (all three are commented out), passes `train = ...$xgb$f1`, a list, not a data set, and its
   `xgb.train()` calls give 5 warnings under xgboost 3.2 (`eta` and `nthread` as arguments,
   `watchlist` renamed `evals`, `objective` outside `params`) and use `nthread = 8`. Fix: write it
   like the `report_xgboost()` example, with `file = file.path(tempdir(), "trees")` after the
   line-63 fix.
-- **Warning** `report_xgboost()`, line 384: `plots$performance` and `plots$regression` are lists
+- **Warning** `report_xgboost()`, line 395: `plots$performance` and `plots$regression` are lists
   with tables as well as plots (the help page says so), and `report_pdf()` prints those tables to
   the console when `file` is given, twice: once for the PDF and once for `print_plot = TRUE`.
   Fix: store `perf_obj$plot_performance` and keep the tables in `result`.
-- **Code** `report_xgboost()`, line 118: it imports `xgboost::xgb.ggplot.importance` and
+- **Code** `report_xgboost()`, line 123: it imports `xgboost::xgb.ggplot.importance` and
   `xgboost::xgb.model.dt.tree` but uses neither. Fix: delete them (your call).
 - **Not checked** `report_xgboost()` and `plot_trees_xgboost()` with xgboost < 3: only xgboost
   3.2.1.1 is installed.
@@ -2430,20 +2442,20 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [OTHER/ML_BOOST.R](working_functions/OTHER/ML_BOOST.R)
 
-- **Failure** `report_boost()`, line 100 (also `report_nn()` ML_NN.R line 77 and
-  `report_tree_tree()` ML_TREE.R line 136): the PDF is always written, so `file = ""` (and
+- **Failure** `report_boost()`, line 102 (also `report_nn()` ML_NN.R line 77 and
+  `report_tree_tree()` ML_TREE.R line 138): the PDF is always written, so `file = ""` (and
   `file = NULL` for `report_nn()`) writes a hidden ".pdf" in the working directory. Fix: write
   the PDF only when `file` is given, as the Excel file.
-- **Output** `report_boost()`, line 68: `summary(model, plot = TRUE)` draws a bar plot on the
+- **Output** `report_boost()`, line 70: `summary(model, plot = TRUE)` draws a bar plot on the
   current device (Rplots.pdf under Rscript) besides the report. Fix: `plot = FALSE`.
-- **Output** `report_boost()`, line 59: the "Error" plot draws `oobag_improve`, an improvement
+- **Output** `report_boost()`, line 61: the "Error" plot draws `oobag_improve`, an improvement
   in deviance, on the same axis as the training error. Fix: plot it apart or drop it (your
   call).
-- **Warning** `report_boost()`, line 59: with the default `train.fraction = 1`, `valid.error` is
+- **Warning** `report_boost()`, line 61: with the default `train.fraction = 1`, `valid.error` is
   all NA, so ggplot2 warns "Removed 50 rows containing missing values" (50 trees). Fix: drop the
   column when it is all NA.
-- **Code** `report_boost()`: `variable_names` (line 55) is not used, and the importance of lines
-  56-57 is overwritten on line 68. Fix: delete them (your call).
+- **Code** `report_boost()`: `variable_names` (line 57) is not used, and the importance of lines
+  58-59 is overwritten on line 70. Fix: delete them (your call).
 
 ### [OTHER/ML_NN.R](working_functions/OTHER/ML_NN.R)
 
@@ -2453,43 +2465,43 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 ### [OTHER/ML_RANDOM_FOREST.R](working_functions/OTHER/ML_RANDOM_FOREST.R)
 
 - **Failure** `report_random_forest()`: it works only on forests fitted as in its example. A
-  default `randomForest()` stops at line 77 ("arguments imply differing number of rows: 4, 0";
-  regression 13, 0); a classification forest without `xtest` stops at line 108 ("1, 0"), one
-  without `proximity = TRUE` at line 110 ("no proximity measures available"), and one with
-  `xtest` but no `keep.forest = TRUE` at line 70 ("No forest component"). Fix: delete line 77
-  (overwritten on line 79), skip the Test rows and the outliers when they are missing, and say
+  default `randomForest()` stops at line 79 ("arguments imply differing number of rows: 4, 0";
+  regression 13, 0); a classification forest without `xtest` stops at line 110 ("1, 0"), one
+  without `proximity = TRUE` at line 112 ("no proximity measures available"), and one with
+  `xtest` but no `keep.forest = TRUE` at line 72 ("No forest component"). Fix: delete line 79
+  (overwritten on line 81), skip the Test rows and the outliers when they are missing, and say
   in `@param model` what the forest needs.
 
 ### [OTHER/ML_SVM.R](working_functions/OTHER/ML_SVM.R)
 
-- **Failure** `report_svm()`, line 36: a model fitted with `x` and `y` instead of a formula stops
+- **Failure** `report_svm()`, line 38: a model fitted with `x` and `y` instead of a formula stops
   with 'could not find function "svm.default"'. Fix: take the outcome from `model$terms` and
   stop with a clear message when there are none.
 - **Docs** `report_svm()`: `w`, `h` and `base_size` are documented as PDF settings, but no PDF
   is written. The example tunes 200 costs (7 s) and never uses the result, and makes
   `boston_formula` and `train_test_regression` without using them. Fix: drop the unused
   arguments (your call) and the unused example lines, or add the regression example.
-- **Code** `report_svm()`, line 46: `model_call` is not used. Fix: delete it or return it.
+- **Code** `report_svm()`, line 48: `model_call` is not used. Fix: delete it or return it.
 
 ### [OTHER/ML_TREE.R](working_functions/OTHER/ML_TREE.R)
 
-- **Failure** `report_tree_tree()`, line 133: with the outcome stored as a factor column
+- **Failure** `report_tree_tree()`, line 135: with the outcome stored as a factor column
   (`case ~ ...` on a factor `case`), `plot_scatterplot()` stops with "'x' must be numeric"; the
   example works only because it writes `factor(case)` in the formula. Fix: call
   `plot_scatterplot()` only for regression trees.
-- **Output** `report_tree_tree()`, lines 104-113: the confusion matrix stacks one block per class
+- **Output** `report_tree_tree()`, lines 106-115: the confusion matrix stacks one block per class
   (that class against the others, each with its own cut), but nothing says which block is which
   class: 8 rows labeled 0, 1, sum, p, 0, 1, sum, p for a 0/1 outcome. For classification the PDF
   also gets scatterplots of the class probabilities (observed_X0, X0_X1). Fix: add a class
   column; drop the scatterplots for classification.
-- **Output** `report_tree_tree()`, line 141: `print(plots)` prints the whole list to the
+- **Output** `report_tree_tree()`, line 143: `print(plots)` prints the whole list to the
   console, data frames included (84 lines for a 0/1 tree). Fix: print each plot.
 - **Docs** `report_tree_tree()`: `@param fast` says error values are not saved, but `fast` is
   not used, and `correlation` in @return is always an empty data frame. The example makes
   `train_test_classification` and `train_test_regression` twice (lines 39-48). Fix: drop
   `fast` and `correlation` (your call) and the repeated lines.
-- **Code** `report_tree_tree()`: `confusion`, `confusion_performance` (lines 94-95) and
-  `model_call` (line 98) are not used. Fix: delete them (your call).
+- **Code** `report_tree_tree()`: `confusion`, `confusion_performance` (lines 96-97) and
+  `model_call` (line 100) are not used. Fix: delete them (your call).
 
 ### [OTHER/ML_TREE_RPART.R](working_functions/OTHER/ML_TREE_RPART.R)
 
@@ -2554,7 +2566,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 - Line 188 says IQR is always Q0.75 - Q0.25, whatever `probs` is, and the formula at line 184
   uses it. `remove_outliers()` takes the fence width from the `probs` quantiles
-  (EXPLORE_ASSUMPTIONS.R, line 595): x = c(1:20, 40) with `probs = c(.1, .9)` has fences -21
+  (EXPLORE_ASSUMPTIONS.R, line 598): x = c(1:20, 40) with `probs = c(.1, .9)` has fences -21
   and 43 and keeps 40; the article's rule gives -12 and 34 and drops it. Fix: write
   IQR = Q_p2 - Q_p1, and say so in the help page of `remove_outliers()` too.
 - **Plots shown twice**: `plot_histogram()`, `plot_qq()` and `plot_outlier()` print each plot as
@@ -2703,7 +2715,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 - Lines 135 and 178: "All three match to at least 6 decimal places" and "validated exactly", but
   the built page (and today's code) prints match = 0 for examples 1 and 3 (0.4840150 against
-  0.4840257; 0.0861454 against 0.0860506); see the line 109 item of GLM_IRT_U.R. Fix: correct the
+  0.4840257; 0.0861454 against 0.0860506); see the line 159 item of GLM_IRT_U.R. Fix: correct the
   text, or fix the function and rebuild.
 - Line 157: guessing lowers information "because a nonzero floor ... makes wrong answers less
   diagnostic of low ability". It is the other way round: under the 3PL a wrong answer carries the

@@ -68,7 +68,12 @@ compute_adjustment <- function(a, ntests) {
 #' compute_standard(vector, type = "center_reversed")
 #' compute_standard(vector, type = "percent")
 #' compute_standard(vector, type = "scale_zero_one")
-#' ndf <- compute_standard(seq(-6, 6, .01), mean = 0, sd = 1, type = "normal_density")
+#' ndf <- compute_standard(
+#'   seq(-6, 6, .01),
+#'   mean = 0,
+#'   sd = 1,
+#'   type = "normal_density"
+#' )
 #' plot(ndf)
 #' cdf <- compute_standard(ndf, mean = 0, sd = 1, type = "cumulative_density")
 #' plot(cdf)
@@ -156,8 +161,20 @@ compute_standard <- function(vector, mean = 0, sd = 1, type = "z", input = "non_
 #' @keywords functions statistical
 #' @export
 #' @examples
-#' compute_scaling(x = c(1, 100, 564), min_input = 1, max_input = 564, min_output = 1, max_output = 10)
-#' compute_scaling(x = 1:5, min_input = 1, max_input = 5, min_output = 1, max_output = 10)
+#' compute_scaling(
+#'   x = c(1, 100, 564),
+#'   min_input = 1,
+#'   max_input = 564,
+#'   min_output = 1,
+#'   max_output = 10
+#' )
+#' compute_scaling(
+#'   x = 1:5,
+#'   min_input = 1,
+#'   max_input = 5,
+#'   min_output = 1,
+#'   max_output = 10
+#' )
 #' compute_scaling(x = c(3, 7, 12), min_output = 0, max_output = 100)
 compute_scaling <- function(x, min_input = min(x, na.rm = TRUE), max_input = max(x, na.rm = TRUE),
                             min_output = 1, max_output = 10) {

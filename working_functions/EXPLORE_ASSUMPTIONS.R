@@ -135,7 +135,10 @@ plot_normality_diagnostics <- function(df, breaks = NULL, title = "", file = NUL
 #' plot_outlier(df = df, method = "mean", title = "random vector")
 #' plot_outlier(df = df, method = "median")
 #' plot_outlier(df = df, method = "boxplot")
-#' plot_multiplot(plotlist = plot_outlier(df = mtcars[1:5, 2:3], method = "mean"), cols = 2)
+#' plot_multiplot(
+#'   plotlist = plot_outlier(df = mtcars[1:5, 2:3], method = "mean"),
+#'   cols = 2
+#' )
 plot_outlier <- function(df, method = "mean", title = "", base_size = 10, pb = FALSE) {
   obs <- Outlier <- NULL
   plot <- list()

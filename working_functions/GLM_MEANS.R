@@ -37,11 +37,15 @@
 #' @examples
 #' compute_cohens_d(
 #'   formula = bp_before ~ agegrp,
-#'   data = df_blood_pressure[df_blood_pressure$agegrp %in% c("30-45", "46-59"), ]
+#'   data = df_blood_pressure[
+#'     df_blood_pressure$agegrp %in% c("30-45", "46-59"),
+#'   ]
 #' )
 #' effectsize::cohens_d(
 #'   bp_before ~ agegrp,
-#'   data = df_blood_pressure[df_blood_pressure$agegrp %in% c("30-45", "46-59"), ],
+#'   data = df_blood_pressure[
+#'     df_blood_pressure$agegrp %in% c("30-45", "46-59"),
+#'   ],
 #'   pooled_sd = FALSE
 #' )
 compute_cohens_d <- function(formula, data) {
@@ -167,10 +171,26 @@ compute_cohens_d <- function(formula, data) {
 #'   var.equal = TRUE,
 #'   file = file.path(tempdir(), "ttest")
 #' )
-#' effectsize::cohens_d(bp_before ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
-#' effectsize::cohens_d(bp_after ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
-#' effectsize::hedges_g(bp_before ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
-#' effectsize::hedges_g(bp_after ~ sex, data = df_blood_pressure, pooled_sd = FALSE)
+#' effectsize::cohens_d(
+#'   bp_before ~ sex,
+#'   data = df_blood_pressure,
+#'   pooled_sd = FALSE
+#' )
+#' effectsize::cohens_d(
+#'   bp_after ~ sex,
+#'   data = df_blood_pressure,
+#'   pooled_sd = FALSE
+#' )
+#' effectsize::hedges_g(
+#'   bp_before ~ sex,
+#'   data = df_blood_pressure,
+#'   pooled_sd = FALSE
+#' )
+#' effectsize::hedges_g(
+#'   bp_after ~ sex,
+#'   data = df_blood_pressure,
+#'   pooled_sd = FALSE
+#' )
 #' report_ttests(
 #'   df = df_blood_pressure,
 #'   dv = which("bp_before" == names(df_blood_pressure)),
@@ -315,10 +335,15 @@ report_ttests <- function(df, dv, iv, file = NULL, ...) {
 #' @examples
 #' compute_wilcoxon_effect_size(
 #'   formula = bp_before ~ agegrp,
-#'   data = df_blood_pressure[df_blood_pressure$agegrp %in% c("30-45", "46-59"), ]
+#'   data = df_blood_pressure[
+#'     df_blood_pressure$agegrp %in% c("30-45", "46-59"),
+#'   ]
 #' )
-#' rstatix::wilcox_effsize(bp_before ~ agegrp,
-#'   data = df_blood_pressure[df_blood_pressure$agegrp %in% c("30-45", "46-59"), ]
+#' rstatix::wilcox_effsize(
+#'   bp_before ~ agegrp,
+#'   data = df_blood_pressure[
+#'     df_blood_pressure$agegrp %in% c("30-45", "46-59"),
+#'   ]
 #' )
 compute_wilcoxon_effect_size <- function(formula, data,
                                          mu = 0,

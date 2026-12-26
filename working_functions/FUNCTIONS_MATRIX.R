@@ -76,8 +76,16 @@ matrix_triangle <- function(m, off_diagonal = NA, diagonal = NULL, type = "lower
 #' display_upper_lower_triangle(m_upper = m1, m_lower = m2, diagonal = "lower")
 #' display_upper_lower_triangle(m_upper = m1, m_lower = m2, diagonal = NA)
 #' display_upper_lower_triangle(m_upper = m1, m_lower = m2, diagonal = 1)
-#' display_upper_lower_triangle(m_upper = m1, m_lower = m2, diagonal = c("X1", "X2", "X3"))
-#' display_upper_lower_triangle(m_upper = m1, m_lower = m2, diagonal = c(1, 2, 3))
+#' display_upper_lower_triangle(
+#'   m_upper = m1,
+#'   m_lower = m2,
+#'   diagonal = c("X1", "X2", "X3")
+#' )
+#' display_upper_lower_triangle(
+#'   m_upper = m1,
+#'   m_lower = m2,
+#'   diagonal = c(1, 2, 3)
+#' )
 #' display_upper_lower_triangle(m_upper = m1, m2)
 display_upper_lower_triangle <- function(m_upper, m_lower, diagonal = NA) {
   upper <- matrix_triangle(m_upper, diagonal = NULL, type = "upper")
@@ -118,8 +126,16 @@ display_upper_lower_triangle <- function(m_upper, m_lower, diagonal = NA) {
 #' @keywords functions matrix
 #' @export
 #' @examples
-#' m_lower <- matrix_triangle(matrix(1:9, nrow = 3, ncol = 3), type = "lower", diagonal = NA)
-#' m_upper <- matrix_triangle(matrix(11:19, nrow = 3, ncol = 3), type = "upper", diagonal = NA)
+#' m_lower <- matrix_triangle(
+#'   matrix(1:9, nrow = 3, ncol = 3),
+#'   type = "lower",
+#'   diagonal = NA
+#' )
+#' m_upper <- matrix_triangle(
+#'   matrix(11:19, nrow = 3, ncol = 3),
+#'   type = "upper",
+#'   diagonal = NA
+#' )
 #' symmetric_matrix(matrix = m_lower, duplicate = "lower", diagonal = NA)
 #' symmetric_matrix(matrix = m_upper, duplicate = "upper", diagonal = NA)
 symmetric_matrix <- function(matrix, duplicate = "lower", diagonal = NULL) {

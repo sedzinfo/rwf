@@ -33,12 +33,19 @@
 #' population_model <- "t1=~x1+.9*x2+.9*x3
 #'                      t2=~x4+.9*x5+.9*x6
 #'                      t3=~x7+.9*x8+.9*x9"
-#' model_data <- lavaan::simulateData(model = population_model, sample.nobs = 1000)
+#' model_data <- lavaan::simulateData(
+#'   model = population_model,
+#'   sample.nobs = 1000
+#' )
 #' model_data <- model_data[sample(x = 1:1000, size = 1000, replace = TRUE), ]
 #' model_data <- rbind(model_data, model_data, model_data)
 #' model_data$method <- rep(x = c("m1", "m2", "m3"), each = 1000)
 #' model_data$id <- rep(x = 1:1000, times = 3)
-#' key <- list(t1 = paste0("x", 1:3), t2 = paste0("x", 4:6), t3 = paste0("x", 7:9))
+#' key <- list(
+#'   t1 = paste0("x", 1:3),
+#'   t2 = paste0("x", 4:6),
+#'   t3 = paste0("x", 7:9)
+#' )
 #' plot_mtmm(df = model_data, key = key, method = "method", subject = "id")
 plot_mtmm <- function(df, key, method, subject, title = "") {
   trait_x <- trait_y <- type <- value <- NULL
@@ -111,7 +118,11 @@ plot_mtmm <- function(df, key, method, subject, title = "") {
 #'                      t2=~x4+.5*x5+.5*x6
 #'                      t3=~x7+.5*x8+.5*x9"
 #' model_data <- lavaan::simulateData(population_model, sample.nobs = 1000)
-#' key <- list(f1 = paste0("x", 1:3), f2 = paste0("x", 4:6), f3 = paste0("x", 7:9))
+#' key <- list(
+#'   f1 = paste0("x", 1:3),
+#'   f2 = paste0("x", 4:6),
+#'   f3 = paste0("x", 7:9)
+#' )
 #' model <- key_to_cfa_model(key)
 #' fit <- lavaan::cfa(model, model_data)
 key_to_cfa_model <- function(key) {
@@ -145,7 +156,10 @@ key_to_cfa_model <- function(key) {
 #' df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
 #' correlation_matrix <- as.matrix(df)
 #' diag(correlation_matrix) <- 1
-#' df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
+#' df <- round(
+#'   generate_correlation_matrix(correlation_matrix, nrows = 1000),
+#'   0
+#' ) + 5
 #' psych::alpha(df)
 #' compute_raw_alpha(df = df)
 compute_raw_alpha <- function(df) {
@@ -185,7 +199,13 @@ compute_raw_alpha <- function(df) {
 #' df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
 #' correlation_matrix <- as.matrix(df)
 #' diag(correlation_matrix) <- 1
-#' df <- round(generate_correlation_matrix(correlation_matrix = correlation_matrix, nrows = 1000), 0) + 5
+#' df <- round(
+#'   generate_correlation_matrix(
+#'     correlation_matrix = correlation_matrix,
+#'     nrows = 1000
+#'   ),
+#'   0
+#' ) + 5
 #' psych::alpha(df)
 #' compute_alpha_diagnostics(df = df)
 compute_alpha_diagnostics <- function(df) {
@@ -232,7 +252,10 @@ compute_alpha_diagnostics <- function(df) {
 #' df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
 #' correlation_matrix <- as.matrix(df)
 #' diag(correlation_matrix) <- 1
-#' df <- round(generate_correlation_matrix(correlation_matrix, nrows = 1000), 0) + 5
+#' df <- round(
+#'   generate_correlation_matrix(correlation_matrix, nrows = 1000),
+#'   0
+#' ) + 5
 #' compute_mean_sd_alpha(df)
 #' compute_mean_sd_alpha(df, divisor = 100)
 compute_mean_sd_alpha <- function(df, divisor = NULL) {
@@ -295,14 +318,21 @@ compute_mean_sd_alpha <- function(df, divisor = NULL) {
 #' @keywords reliability
 #' @export
 #' @examples
-#' # psych::alpha bootstraps (n.iter) with parallel::mclapply, which set.seed() alone
-#' # cannot make reproducible; on a single core the results depend only on the seed
+#' # psych::alpha bootstraps (n.iter) with parallel::mclapply, which
+#' # set.seed() alone cannot make reproducible; on a single core the
+#' # results depend only on the seed
 #' op <- options(mc.cores = 1)
 #' set.seed(12345)
 #' df <- data.frame(matrix(.5, ncol = 6, nrow = 6))
 #' correlation_matrix <- as.matrix(df)
 #' diag(correlation_matrix) <- 1
-#' df <- round(generate_correlation_matrix(correlation_matrix = correlation_matrix, nrows = 1000), 0) + 5
+#' df <- round(
+#'   generate_correlation_matrix(
+#'     correlation_matrix = correlation_matrix,
+#'     nrows = 1000
+#'   ),
+#'   0
+#' ) + 5
 #' key <- list(
 #'   f1 = c("X1", "X2", "X3"),
 #'   f2 = c("X4", "X5", "X6")
@@ -312,7 +342,13 @@ compute_mean_sd_alpha <- function(df, divisor = NULL) {
 #'   f2 = c(1, 1, 1)
 #' )
 #' report_alpha(df = df, key = key, cumulative = TRUE, n.iter = 1)
-#' report_alpha(df = df, key = key, reverse = reverse, check.keys = FALSE, n.iter = 2)
+#' report_alpha(
+#'   df = df,
+#'   key = key,
+#'   reverse = reverse,
+#'   check.keys = FALSE,
+#'   n.iter = 2
+#' )
 #' report_alpha(
 #'   df = df, key = key, check.keys = FALSE, n.iter = 2,
 #'   file = file.path(tempdir(), "alpha")
@@ -568,9 +604,13 @@ report_alpha <- function(df, key = NULL, questions = NULL, reverse = NULL, mini 
 #' @examples
 #' design <- expand.grid(time = 1:3, item = 1:3, person = 1:10)
 #' design <- change_data_type(design, type = "factor")
-#' design$response <- rowSums(change_data_type(design[, 1:2], type = "numeric")) +
-#'   rnorm(90, 0, 0.1)
-#' model <- mixlm::lm(response ~ r(time) * r(person) + r(item) * r(person) + r(time) * r(item), data = design)
+#' design$response <- rowSums(
+#'   change_data_type(design[, 1:2], type = "numeric")
+#' ) + rnorm(90, 0, 0.1)
+#' model <- mixlm::lm(
+#'   response ~ r(time) * r(person) + r(item) * r(person) + r(time) * r(item),
+#'   data = design
+#' )
 #' extract_components(model)
 extract_components <- function(model, title = "") {
   vc_percent <- NULL
@@ -653,14 +693,20 @@ extract_components <- function(model, title = "") {
 #' design$response <- response
 #' # all six effects: every pair of time, person and item crossed
 #' model <- mixlm::lm(
-#'   formula = response ~ r(time) * r(person) + r(item) * r(person) + r(time) * r(item),
+#'   formula = response ~
+#'     r(time) * r(person) + r(item) * r(person) + r(time) * r(item),
 #'   data = design
 #' )
 #' vc <- extract_components(model = model)$components
 #' v <- stats::setNames(object = vc$VC, nm = vc$component)
 #' compute_shrout(
-#'   sperson = v[["person"]], spersonitem = v[["person:item"]], stime = v[["time"]],
-#'   spersontime = v[["time:person"]], serror = v[["Residuals"]], m = 2, k = 3
+#'   sperson = v[["person"]],
+#'   spersonitem = v[["person:item"]],
+#'   stime = v[["time"]],
+#'   spersontime = v[["time:person"]],
+#'   serror = v[["Residuals"]],
+#'   m = 2,
+#'   k = 3
 #' )
 compute_shrout <- function(sperson, spersonitem, stime, spersontime, serror, m, k) {
   components <- list(sperson = sperson, spersonitem = spersonitem, stime = stime, spersontime = spersontime, serror = serror)

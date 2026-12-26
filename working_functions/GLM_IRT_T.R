@@ -412,13 +412,25 @@ icc_cfa <- function(eta, gamma, lambda, psi) {
 #' @keywords tirt irt
 #' @export
 #' @examples
-#' gamma <- c(0.556, -1.253, -1.729, 0.618, 0.937, 0.295, -0.672, -1.127, -0.446, 0.632, 1.147, 0.498)
-#' psi <- c(2.172, 1.883, 2.055, 1.869, 2.231, 2.100, 1.762, 1.803, 1.565, 1.892, 1.794, 1.686)
+#' gamma <- c(
+#'   0.556, -1.253, -1.729, 0.618, 0.937, 0.295,
+#'   -0.672, -1.127, -0.446, 0.632, 1.147, 0.498
+#' )
+#' psi <- c(
+#'   2.172, 1.883, 2.055, 1.869, 2.231, 2.100,
+#'   1.762, 1.803, 1.565, 1.892, 1.794, 1.686
+#' )
 #' lambda <- c(1.082, 1.082, -1.297, -1.297, 0.802, 0.802, 1.083, 1.083)
 #' gamma <- gamma[response_dimension(c(1:12), 3, c(1, 2))]
 #' psi <- psi[response_dimension(c(1:12), 3, c(1, 2))]
 #' eta <- seq(-6, 6, by = 1)
-#' result <- compute_icc_thurstonian(eta = eta, gamma = gamma, lambda = lambda, psi = psi, plot = TRUE)
+#' result <- compute_icc_thurstonian(
+#'   eta = eta,
+#'   gamma = gamma,
+#'   lambda = lambda,
+#'   psi = psi,
+#'   plot = TRUE
+#' )
 #' plot_icc_thurstonian(result$icc)
 plot_icc_thurstonian <- function(mydata, title = "Item Characteristic Curve") {
   value <- eta <- variable <- NULL
@@ -444,13 +456,25 @@ plot_icc_thurstonian <- function(mydata, title = "Item Characteristic Curve") {
 #' @keywords tirt irt
 #' @export
 #' @examples
-#' gamma <- c(0.556, -1.253, -1.729, 0.618, 0.937, 0.295, -0.672, -1.127, -0.446, 0.632, 1.147, 0.498)
-#' psi <- c(2.172, 1.883, 2.055, 1.869, 2.231, 2.100, 1.762, 1.803, 1.565, 1.892, 1.794, 1.686)
+#' gamma <- c(
+#'   0.556, -1.253, -1.729, 0.618, 0.937, 0.295,
+#'   -0.672, -1.127, -0.446, 0.632, 1.147, 0.498
+#' )
+#' psi <- c(
+#'   2.172, 1.883, 2.055, 1.869, 2.231, 2.100,
+#'   1.762, 1.803, 1.565, 1.892, 1.794, 1.686
+#' )
 #' lambda <- c(1.082, 1.082, -1.297, -1.297, 0.802, 0.802, 1.083, 1.083)
 #' gamma <- gamma[response_dimension(c(1:12), 3, c(1, 2))]
 #' psi <- psi[response_dimension(c(1:12), 3, c(1, 2))]
 #' eta <- seq(-6, 6, by = 0.01)
-#' compute_icc_thurstonian(eta = eta, gamma = gamma, lambda = lambda, psi = psi, plot = FALSE)
+#' compute_icc_thurstonian(
+#'   eta = eta,
+#'   gamma = gamma,
+#'   lambda = lambda,
+#'   psi = psi,
+#'   plot = FALSE
+#' )
 compute_icc_thurstonian <- function(eta, gamma, lambda, psi, plot = FALSE) {
   result <- data.frame(eta)
   for (i in 1:length(lambda)) {
@@ -480,8 +504,14 @@ compute_icc_thurstonian <- function(eta, gamma, lambda, psi, plot = FALSE) {
 #' @keywords tirt irt
 #' @export
 #' @examples
-#' gamma <- c(0.556, -1.253, -1.729, 0.618, 0.937, 0.295, -0.672, -1.127, -0.446, 0.632, 1.147, 0.498)
-#' psi <- c(2.172, 1.883, 2.055, 1.869, 2.231, 2.100, 1.762, 1.803, 1.565, 1.892, 1.794, 1.686)
+#' gamma <- c(
+#'   0.556, -1.253, -1.729, 0.618, 0.937, 0.295,
+#'   -0.672, -1.127, -0.446, 0.632, 1.147, 0.498
+#' )
+#' psi <- c(
+#'   2.172, 1.883, 2.055, 1.869, 2.231, 2.100,
+#'   1.762, 1.803, 1.565, 1.892, 1.794, 1.686
+#' )
 #' lambda <- c(1.082, 1.082, -1.297, -1.297, 0.802, 0.802, 1.083, 1.083)
 #' gamma <- gamma[response_dimension(c(1:12), 3, c(1, 2))]
 #' psi <- psi[response_dimension(c(1:12), 3, c(1, 2))]
@@ -1019,7 +1049,9 @@ compute_solve <- function(a, b) {
 #'   lambda = pars$lambda, theta_diag = pars$theta_diag,
 #'   tau = pars$tau, Psi = pars$Psi, nu = NULL
 #' )
-#' head(reshape2::recast(scores_thurstonianIRT, formula = id ~ trait, id.var = 1:2))
+#' head(
+#'   reshape2::recast(scores_thurstonianIRT, formula = id ~ trait, id.var = 1:2)
+#' )
 #' head(scores)
 score_tirt <- function(patterns, lambda, theta_diag, tau, Psi, nu = NULL) {
   patterns <- as.matrix(patterns)

@@ -183,13 +183,21 @@ write_txt <- function(input, file = NULL) {
 #' @export
 #' @examples
 #' # input_dir <- file.path(tempdir(), "combine_files_example")
-#' # dir.create(file.path(input_dir, "sub"), recursive = TRUE, showWarnings = FALSE)
+#' # dir.create(
+#' #   file.path(input_dir, "sub"),
+#' #   recursive = TRUE,
+#' #   showWarnings = FALSE
+#' # )
 #' # writeLines("a <- 1", file.path(input_dir, "a.R"))
 #' # writeLines("b <- 2", file.path(input_dir, "sub", "b.R"))
 #' # output_file <- file.path(tempdir(), "combined.R")
 #' # combine_files(input_dir = input_dir, output_file = output_file)
 #' # cat(readLines(output_file), sep = "\n")
-#' # combine_files(input_dir = input_dir, output_file = output_file, recursive = FALSE)
+#' # combine_files(
+#' #   input_dir = input_dir,
+#' #   output_file = output_file,
+#' #   recursive = FALSE
+#' # )
 combine_files <- function(input_dir = "working_functions",
                           output_file = "all_functions.R",
                           pattern = "\\.[Rr]$",
