@@ -446,9 +446,9 @@ check_posthoc(y = df_blood_pressure$bp_before, x = df_blood_pressure$agegrp)
 ```
 
     ##          pair tukey_t_emmeans tukey_df_emmeans tukey_p_TukeyHSD tukey_p_emmeans tukey_p_rstatix games_howell_t_welch games_howell_df_welch games_howell_p_rstatix
-    ## 1 30-45:46-59   -1.509903e-14                0     5.440093e-15    7.438494e-15    5.440093e-15         0.000000e+00          1.421085e-14                      0
-    ## 2   30-45:60+   -1.776357e-14                0     0.000000e+00    0.000000e+00    0.000000e+00         0.000000e+00         -4.263256e-14                      0
-    ## 3   46-59:60+   -1.332268e-15                0     0.000000e+00    2.220446e-16    0.000000e+00         8.881784e-16         -5.684342e-14                      0
+    ## 1 30-45:46-59   -7.105427e-15                0     5.551115e-15    3.330669e-15    5.551115e-15         0.000000e+00          1.421085e-14                      0
+    ## 2   30-45:60+   -8.881784e-15                0     0.000000e+00    0.000000e+00    0.000000e+00         0.000000e+00         -4.263256e-14                      0
+    ## 3   46-59:60+   -3.552714e-15                0    -1.110223e-16   -1.110223e-16   -1.110223e-16         8.881784e-16         -5.684342e-14                      0
 
 The same check on seven datasets with different numbers of groups, equal
 and unequal group sizes, and equal and unequal variances.
@@ -479,10 +479,10 @@ do.call(rbind, lapply(datasets, function(d) {
     ## 1     bp_before ~ agegrp 120 3     3       5.684342e-14
     ## 2      bp_after ~ agegrp 120 3     3       2.842171e-14
     ## 3          weight ~ feed  71 6    15       7.105427e-15
-    ## 4          count ~ spray  72 6    15       1.065814e-14
+    ## 4          count ~ spray  72 6    15       3.086420e-14
     ## 5         weight ~ group  30 3     3       1.065814e-14
-    ## 6 Sepal.Length ~ Species 150 3     3       3.552714e-15
-    ## 7             qsec ~ cyl  32 3     3       9.769963e-15
+    ## 6 Sepal.Length ~ Species 150 3     3       7.105427e-15
+    ## 7             qsec ~ cyl  32 3     3       5.329071e-15
 
 ## Family-wise error rate
 

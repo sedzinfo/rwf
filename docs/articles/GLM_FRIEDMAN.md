@@ -574,7 +574,7 @@ do.call(rbind, lapply(datasets, function(d) {
     ## 3           bp ~ time | patient 120  2  7.758621 0.06465517       0.000000e+00
     ## 4 decrease ~ treatment | rowpos   8  8 45.808670 0.81801196       7.105427e-15
     ## 5    circumference ~ age | Tree   5  7 29.913978 0.99713262       7.105427e-15
-    ## 6         conc ~ time | Subject   6 11 59.536826 0.99228044       2.131628e-14
+    ## 6         conc ~ time | Subject   6 11 59.536826 0.99228044       1.421085e-14
     ## 7           height ~ age | Seed  14  6 70.000000 1.00000000       0.000000e+00
 
 ### effectsize and row order
@@ -756,14 +756,14 @@ stats::friedman.test(tapply(df_missing$uptake, list(df_missing$Plant, df_missing
 check_friedman(formula = form, df = df_missing)
 ```
 
-    ##   statistic                   package          rwf        other   difference
-    ## 1         Q      stats::friedman.test 5.396078e+01 5.396078e+01 0.000000e+00
-    ## 2         Q       coin::friedman_test 5.396078e+01 5.396078e+01 2.131628e-14
-    ## 3         Q    rstatix::friedman_test 5.396078e+01 5.396078e+01 0.000000e+00
-    ## 4        df      stats::friedman.test 6.000000e+00 6.000000e+00 0.000000e+00
-    ## 5         p      stats::friedman.test 7.512708e-10 7.512708e-10 0.000000e+00
-    ## 6 kendall_w rstatix::friedman_effsize 8.175876e-01 8.175876e-01 0.000000e+00
-    ## 7 kendall_w    effectsize::kendalls_w 8.175876e-01 8.175876e-01 0.000000e+00
+    ##   statistic                   package          rwf        other    difference
+    ## 1         Q      stats::friedman.test 5.396078e+01 5.396078e+01  0.000000e+00
+    ## 2         Q       coin::friedman_test 5.396078e+01 5.396078e+01 -1.421085e-14
+    ## 3         Q    rstatix::friedman_test 5.396078e+01 5.396078e+01  0.000000e+00
+    ## 4        df      stats::friedman.test 6.000000e+00 6.000000e+00  0.000000e+00
+    ## 5         p      stats::friedman.test 7.512708e-10 7.512708e-10  0.000000e+00
+    ## 6 kendall_w rstatix::friedman_effsize 8.175876e-01 8.175876e-01  0.000000e+00
+    ## 7 kendall_w    effectsize::kendalls_w 8.175876e-01 8.175876e-01  0.000000e+00
 
 A block with two observations for the same group is an error, because
 the design is no longer an unreplicated complete block design:

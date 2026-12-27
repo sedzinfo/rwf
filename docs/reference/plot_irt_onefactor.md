@@ -37,6 +37,9 @@ and the test information and expected total score
 ``` r
 cormatrix <- psych::sim.rasch(nvar = 5, n = 50000, low = -4, high = 4, d = NULL, a = 1, mu = 0, sd = 1)$items
 model <- mirt::mirt(cormatrix, 1, empiricalhist = TRUE, calcNull = TRUE)
+#> Warning: Observed log-likelihood/log-posterior may still be increasing.
+#>   Final values were: 
+#>   -89759.902, -89759.901, -89759.9
 plot_irt_onefactor(model = model, base_size = 10, title = "Normal Test")
 
 cormatrix <- psych::sim.rasch(nvar = 5, n = 50000, low = -6, high = -4, d = NULL, a = 1, mu = 0, sd = 1)$items
@@ -54,7 +57,7 @@ cormatrix <- psych::sim.rasch(
 model <- mirt::mirt(cormatrix, 1, empiricalhist = TRUE, calcNull = TRUE)
 #> Warning: Observed log-likelihood/log-posterior may still be increasing.
 #>   Final values were: 
-#>   -173242.452, -173242.451, -173242.45
+#>   -173244.363, -173244.363, -173244.36
 plot_irt_onefactor(model = model, base_size = 10, title = "Low Discrimination")
 
 cormatrix <- psych::sim.poly(

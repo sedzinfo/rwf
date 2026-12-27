@@ -529,7 +529,7 @@ check_kruskal_wallis(formula = form, df = df_blood_pressure)
     ## 2          H               coin::kruskal_test 1.956442e+01 1.956442e+01 1.776357e-14
     ## 3         df              stats::kruskal.test 2.000000e+00 2.000000e+00 0.000000e+00
     ## 4          p              stats::kruskal.test 5.644699e-05 5.644699e-05 0.000000e+00
-    ## 5  epsilonsq                      lm on ranks 1.644069e-01 1.644069e-01 1.665335e-16
+    ## 5  epsilonsq                      lm on ranks 1.644069e-01 1.644069e-01 3.053113e-16
     ## 6  epsilonsq       rcompanion::epsilonSquared 1.644069e-01 1.644069e-01 1.110223e-16
     ## 7  epsilonsq         rstatix::kruskal_effsize 1.644069e-01 1.644069e-01 0.000000e+00
     ## 8  epsilonsq effectsize::rank_epsilon_squared 1.644069e-01 1.644069e-01 0.000000e+00
@@ -564,10 +564,10 @@ do.call(rbind, lapply(datasets, function(d) {
 
     ##              formula   n k         H     etasq epsilonsq max_abs_difference
     ## 1 bp_before ~ agegrp 120 3 19.564417 0.1501232 0.1644069       1.776357e-14
-    ## 2         qsec ~ cyl  32 3 10.155158 0.2812123 0.3275857       5.329071e-15
-    ## 3     weight ~ group  30 3  7.988229 0.2217862 0.2754562       1.421085e-14
-    ## 4      count ~ spray  72 6 54.691345 0.7528992 0.7703006       2.220446e-16
-    ## 5      weight ~ feed  71 6 37.342718 0.4975803 0.5334674       2.131628e-14
+    ## 2         qsec ~ cyl  32 3 10.155158 0.2812123 0.3275857       1.776357e-15
+    ## 3     weight ~ group  30 3  7.988229 0.2217862 0.2754562       1.598721e-14
+    ## 4      count ~ spray  72 6 54.691345 0.7528992 0.7703006       7.105427e-15
+    ## 5      weight ~ feed  71 6 37.342718 0.4975803 0.5334674       7.105427e-15
     ## 6         len ~ dose  60 3 40.668935 0.6784024 0.6893040       7.105427e-15
 
 ## Confidence intervals
@@ -755,7 +755,7 @@ check_kruskal_wallis(formula = form, df = df_missing)
 
     ##    statistic                          package          rwf        other    difference
     ## 1          H              stats::kruskal.test 1.780663e+01 1.780663e+01  0.000000e+00
-    ## 2          H               coin::kruskal_test 1.780663e+01 1.780663e+01 -7.105427e-15
+    ## 2          H               coin::kruskal_test 1.780663e+01 1.780663e+01  1.421085e-14
     ## 3         df              stats::kruskal.test 2.000000e+00 2.000000e+00  0.000000e+00
     ## 4          p              stats::kruskal.test 1.359376e-04 1.359376e-04  0.000000e+00
     ## 5  epsilonsq                      lm on ranks 1.521934e-01 1.521934e-01  1.110223e-16

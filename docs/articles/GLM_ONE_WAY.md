@@ -545,7 +545,7 @@ car::Anova(stats::aov(form, data = df_blood_pressure), type = 2)
     ## 
     ## Response: bp_before
     ##            Sum Sq  Df F value    Pr(>F)    
-    ## agegrp     2485.6   2  11.226 3.467e-05 ***
+    ## agegrp     2485.5   2  11.226 3.467e-05 ***
     ## Residuals 12952.2 117                      
     ## ---
     ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
@@ -699,17 +699,17 @@ check_one_way(formula = form, df = df_blood_pressure)
 ```
 
     ##      test       statistic                   package          rwf        other    difference
-    ## 1  Fisher       ss_effect                stats::aov 2.485550e+03 2.485550e+03 -1.818989e-11
-    ## 2  Fisher        ss_error                stats::aov 1.295215e+04 1.295215e+04 -1.455192e-11
+    ## 1  Fisher       ss_effect                stats::aov 2.485550e+03 2.485550e+03 -8.185452e-12
+    ## 2  Fisher        ss_error                stats::aov 1.295215e+04 1.295215e+04 -1.091394e-11
     ## 3  Fisher       statistic        stats::oneway.test 1.122630e+01 1.122630e+01  0.000000e+00
     ## 4  Fisher        df_error        stats::oneway.test 1.170000e+02 1.170000e+02  0.000000e+00
     ## 5  Fisher               p        stats::oneway.test 3.466707e-05 3.466707e-05  0.000000e+00
-    ## 6  Fisher           etasq   effectsize::eta_squared 1.610052e-01 1.610052e-01 -8.604228e-16
-    ## 7  Fisher         omegasq effectsize::omega_squared 1.456192e-01 1.456192e-01 -8.604228e-16
-    ## 8  Fisher partial.omegasq      sjstats::anova_stats 1.456192e-01 1.456192e-01 -8.881784e-16
-    ## 9  Fisher        cohens.f      effectsize::cohens_f 4.380668e-01 4.380668e-01 -1.443290e-15
-    ## 10 Fisher           power      sjstats::anova_stats 9.925726e-01 9.925726e-01 -3.330669e-16
-    ## 11 Fisher           etasq           lsr::etaSquared 1.610052e-01 1.610052e-01 -1.054712e-15
+    ## 6  Fisher           etasq   effectsize::eta_squared 1.610052e-01 1.610052e-01 -3.330669e-16
+    ## 7  Fisher         omegasq effectsize::omega_squared 1.456192e-01 1.456192e-01 -3.330669e-16
+    ## 8  Fisher partial.omegasq      sjstats::anova_stats 1.456192e-01 1.456192e-01 -3.608225e-16
+    ## 9  Fisher        cohens.f      effectsize::cohens_f 4.380668e-01 4.380668e-01 -5.551115e-16
+    ## 10 Fisher           power      sjstats::anova_stats 9.925726e-01 9.925726e-01 -1.110223e-16
+    ## 11 Fisher           etasq           lsr::etaSquared 1.610052e-01 1.610052e-01 -6.938894e-16
     ## 12  Welch       statistic        stats::oneway.test 1.189925e+01 1.189925e+01  0.000000e+00
     ## 13  Welch        df_error        stats::oneway.test 7.734665e+01 7.734665e+01  0.000000e+00
     ## 14  Welch               p        stats::oneway.test 3.121909e-05 3.121909e-05  0.000000e+00
@@ -748,13 +748,13 @@ do.call(rbind, lapply(datasets, function(d) {
 ```
 
     ##                  formula   N k   F_fisher    F_welch     etasq   omegasq max_abs_difference
-    ## 1     bp_before ~ agegrp 120 3  11.226296  11.899250 0.1610052 0.1456192       1.818989e-11
-    ## 2             qsec ~ cyl  32 3   7.793798   7.704359 0.3495949 0.2980547       8.526513e-14
-    ## 3         weight ~ group  30 3   4.846088   5.180972 0.2641483 0.2040788       1.243450e-14
-    ## 4          count ~ spray  72 6  34.702282  36.065444 0.7244390 0.7006379       4.547474e-13
-    ## 5          weight ~ feed  71 6  15.364800  19.661724 0.5416855 0.5028847       1.455192e-10
-    ## 6             len ~ dose  60 3  67.415738  68.400977 0.7028642 0.6888475       1.818989e-12
-    ## 7 Sepal.Length ~ Species 150 3 119.264502 138.908285 0.6187057 0.6119308       1.421085e-14
+    ## 1     bp_before ~ agegrp 120 3  11.226296  11.899250 0.1610052 0.1456192       1.091394e-11
+    ## 2             qsec ~ cyl  32 3   7.793798   7.704359 0.3495949 0.2980547       3.552714e-14
+    ## 3         weight ~ group  30 3   4.846088   5.180972 0.2641483 0.2040788       3.552714e-15
+    ## 4          count ~ spray  72 6  34.702282  36.065444 0.7244390 0.7006379       2.273737e-12
+    ## 5          weight ~ feed  71 6  15.364800  19.661724 0.5416855 0.5028847       2.037268e-10
+    ## 6             len ~ dose  60 3  67.415738  68.400977 0.7028642 0.6888475       9.094947e-13
+    ## 7 Sepal.Length ~ Species 150 3 119.264502 138.908285 0.6187057 0.6119308       2.131628e-14
 
 ## Fisher and Welch with unequal variances
 
@@ -868,24 +868,24 @@ stats::oneway.test(formula = form, data = df_missing, var.equal = TRUE)
 check_one_way(formula = form, df = df_missing)
 ```
 
-    ##      test       statistic                   package          rwf        other    difference
-    ## 1  Fisher       ss_effect                stats::aov 2.254774e+03 2.254774e+03  6.821210e-12
-    ## 2  Fisher        ss_error                stats::aov 1.281842e+04 1.281842e+04 -1.818989e-12
-    ## 3  Fisher       statistic        stats::oneway.test 1.011431e+01 1.011431e+01  0.000000e+00
-    ## 4  Fisher        df_error        stats::oneway.test 1.150000e+02 1.150000e+02  0.000000e+00
-    ## 5  Fisher               p        stats::oneway.test 8.988329e-05 8.988329e-05  0.000000e+00
-    ## 6  Fisher           etasq   effectsize::eta_squared 1.495884e-01 1.495884e-01  3.885781e-16
-    ## 7  Fisher         omegasq effectsize::omega_squared 1.338091e-01 1.338091e-01  3.885781e-16
-    ## 8  Fisher partial.omegasq      sjstats::anova_stats 1.338091e-01 1.338091e-01  4.163336e-16
-    ## 9  Fisher        cohens.f      effectsize::cohens_f 4.194057e-01 4.194057e-01  6.661338e-16
-    ## 10 Fisher           power      sjstats::anova_stats 9.860820e-01 9.860820e-01  2.220446e-16
-    ## 11 Fisher           etasq           lsr::etaSquared 1.495884e-01 1.495884e-01  4.996004e-16
-    ## 12  Welch       statistic        stats::oneway.test 1.066569e+01 1.066569e+01  0.000000e+00
-    ## 13  Welch        df_error        stats::oneway.test 7.616557e+01 7.616557e+01  0.000000e+00
-    ## 14  Welch               p        stats::oneway.test 8.246968e-05 8.246968e-05  0.000000e+00
-    ## 15  Welch           etasq     effectsize::F_to_eta2 2.187902e-01 2.187902e-01  0.000000e+00
-    ## 16  Welch         omegasq   effectsize::F_to_omega2 1.962637e-01 1.962637e-01  2.775558e-17
-    ## 17  Welch        cohens.f        effectsize::F_to_f 5.292125e-01 5.292125e-01  0.000000e+00
+    ##      test       statistic                   package          rwf        other   difference
+    ## 1  Fisher       ss_effect                stats::aov 2.254774e+03 2.254774e+03 5.002221e-12
+    ## 2  Fisher        ss_error                stats::aov 1.281842e+04 1.281842e+04 0.000000e+00
+    ## 3  Fisher       statistic        stats::oneway.test 1.011431e+01 1.011431e+01 0.000000e+00
+    ## 4  Fisher        df_error        stats::oneway.test 1.150000e+02 1.150000e+02 0.000000e+00
+    ## 5  Fisher               p        stats::oneway.test 8.988329e-05 8.988329e-05 0.000000e+00
+    ## 6  Fisher           etasq   effectsize::eta_squared 1.495884e-01 1.495884e-01 2.775558e-16
+    ## 7  Fisher         omegasq effectsize::omega_squared 1.338091e-01 1.338091e-01 2.775558e-16
+    ## 8  Fisher partial.omegasq      sjstats::anova_stats 1.338091e-01 1.338091e-01 2.775558e-16
+    ## 9  Fisher        cohens.f      effectsize::cohens_f 4.194057e-01 4.194057e-01 4.440892e-16
+    ## 10 Fisher           power      sjstats::anova_stats 9.860820e-01 9.860820e-01 2.220446e-16
+    ## 11 Fisher           etasq           lsr::etaSquared 1.495884e-01 1.495884e-01 3.885781e-16
+    ## 12  Welch       statistic        stats::oneway.test 1.066569e+01 1.066569e+01 0.000000e+00
+    ## 13  Welch        df_error        stats::oneway.test 7.616557e+01 7.616557e+01 0.000000e+00
+    ## 14  Welch               p        stats::oneway.test 8.246968e-05 8.246968e-05 0.000000e+00
+    ## 15  Welch           etasq     effectsize::F_to_eta2 2.187902e-01 2.187902e-01 0.000000e+00
+    ## 16  Welch         omegasq   effectsize::F_to_omega2 1.962637e-01 1.962637e-01 2.775558e-17
+    ## 17  Welch        cohens.f        effectsize::F_to_f 5.292125e-01 5.292125e-01 0.000000e+00
 
 ## References
 

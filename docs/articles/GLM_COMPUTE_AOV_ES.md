@@ -648,12 +648,12 @@ do.call(rbind, lapply(names(models), function(name) {
     ## 7    breaks ~ wool * tension   I     3       0.000000e+00
     ## 8    breaks ~ wool * tension  II     3       0.000000e+00
     ## 9    breaks ~ wool * tension III     3       0.000000e+00
-    ## 10 yield ~ block + N * P + K   I     5       0.000000e+00
-    ## 11 yield ~ block + N * P + K  II     5       0.000000e+00
-    ## 12 yield ~ block + N * P + K III     5       0.000000e+00
+    ## 10 yield ~ block + N * P + K   I     5       5.551115e-17
+    ## 11 yield ~ block + N * P + K  II     5       1.110223e-16
+    ## 12 yield ~ block + N * P + K III     5       1.110223e-16
     ## 13             weight ~ feed   I     1       1.110223e-16
-    ## 14             weight ~ feed  II     1       0.000000e+00
-    ## 15             weight ~ feed III     1       0.000000e+00
+    ## 14             weight ~ feed  II     1       1.110223e-16
+    ## 15             weight ~ feed III     1       1.110223e-16
 
 ## Bias of eta-squared
 
