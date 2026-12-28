@@ -228,14 +228,11 @@ size.</p>
 <p><code>compute_power_r_matrix</code> applies this to an entire
 correlation matrix at once, running the power sweep for the matrix’s
 minimum, maximum, mean, and median absolute correlation (off-diagonal),
-and arranging all four power curves in one multiplot — a quick way to
-see the range of power your dataset’s correlations imply.</p>
+and drawing all four power curves in one multiplot — a quick way to see
+the range of power your dataset’s correlations imply.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compute_power_r_matrix.html">compute_power_r_matrix</a></span><span class="op">(</span>m <span class="op">=</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">mtcars</span>, use <span class="op">=</span> <span class="st">"pairwise.complete.obs"</span><span class="op">)</span>, n <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></code></pre></div>
 <p><img src="GLM_CORRELATION_files/figure-html/compute_power_r_matrix-1.png" class="r-plt" alt="Four power curves, for the smallest, largest, mean and median absolute correlation of mtcars (r = 0.06, 0.9, 0.56 and 0.59): the smallest stays near 0.05 up to 100 observations, the others come close to 1 within 40." width="100%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result_matrix</span><span class="op">$</span><span class="va">plot</span></span></code></pre></div>
-<pre><code><span><span class="co">## [[1]]</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="full-correlation-report">Full Correlation Report<a class="anchor" aria-label="anchor" href="#full-correlation-report"></a>
@@ -243,12 +240,13 @@ see the range of power your dataset’s correlations imply.</p>
 <p><code>report_correlation</code> wraps <code><a href="https://rdrr.io/pkg/psych/man/corr.test.html" class="external-link">psych::corr.test</a></code>
 and returns every quantity you’d need for a correlation table in a
 paper: r, r², p (raw and adjusted), t, n, and SE — each as a
-lower-triangle matrix — plus confidence intervals and (optionally) all
-pairwise scatterplots.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+lower-triangle matrix (n as a single number when all pairs have the same
+n, as here) — plus confidence intervals. It also draws the heatmap and,
+optionally, all pairwise scatterplots.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_correlation.html">report_correlation</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">mtcars</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>, scatterplot <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="GLM_CORRELATION_files/figure-html/report_correlation-1.png" class="r-plt" alt="Heatmap of the Pearson correlations of mpg, cyl, disp, hp and drat, one triangle with the coefficients in the cells: mpg correlates negatively with cyl, disp and hp, which correlate positively with each other." width="100%" style="display: block; margin: auto;"><img src="GLM_CORRELATION_files/figure-html/report_correlation-2.png" class="r-plt" alt="Scatterplot of cyl against mpg with a regression line, its confidence band and histograms on the margins: r = -0.85." width="100%" style="display: block; margin: auto;"><img src="GLM_CORRELATION_files/figure-html/report_correlation-3.png" class="r-plt" alt="The same scatterplot for disp against mpg: r = -0.85." width="100%" style="display: block; margin: auto;"><img src="GLM_CORRELATION_files/figure-html/report_correlation-4.png" class="r-plt" alt="The same scatterplot for hp against mpg: r = -0.78." width="100%" style="display: block; margin: auto;"><img src="GLM_CORRELATION_files/figure-html/report_correlation-5.png" class="r-plt" alt="The same scatterplot for drat against mpg: r = 0.68." width="100%" style="display: block; margin: auto;"><img src="GLM_CORRELATION_files/figure-html/report_correlation-6.png" class="r-plt" alt="The same scatterplot for disp against cyl: r = 0.90." width="100%" style="display: block; margin: auto;"><img src="GLM_CORRELATION_files/figure-html/report_correlation-7.png" class="r-plt" alt="The same scatterplot for hp against cyl: r = 0.83." width="100%" style="display: block; margin: auto;"><img src="GLM_CORRELATION_files/figure-html/report_correlation-8.png" class="r-plt" alt="The same scatterplot for drat against cyl: r = -0.70." width="100%" style="display: block; margin: auto;"><img src="GLM_CORRELATION_files/figure-html/report_correlation-9.png" class="r-plt" alt="The same scatterplot for hp against disp: r = 0.79." width="100%" style="display: block; margin: auto;"><img src="GLM_CORRELATION_files/figure-html/report_correlation-10.png" class="r-plt" alt="The same scatterplot for drat against disp: r = -0.71." width="100%" style="display: block; margin: auto;"><img src="GLM_CORRELATION_files/figure-html/report_correlation-11.png" class="r-plt" alt="The same scatterplot for drat against hp: r = -0.45." width="100%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">r_lower</span></span></code></pre></div>
 <pre><code><span><span class="co">##             mpg        cyl       disp         hp drat</span></span>
 <span><span class="co">## mpg          NA         NA         NA         NA   NA</span></span>
@@ -256,7 +254,7 @@ pairwise scatterplots.</p>
 <span><span class="co">## disp -0.8475514  0.9020329         NA         NA   NA</span></span>
 <span><span class="co">## hp   -0.7761684  0.8324475  0.7909486         NA   NA</span></span>
 <span><span class="co">## drat  0.6811719 -0.6999381 -0.7102139 -0.4487591   NA</span></span></code></pre>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">p_lower</span></span></code></pre></div>
 <pre><code><span><span class="co">##               mpg          cyl         disp          hp drat</span></span>
 <span><span class="co">## mpg            NA           NA           NA          NA   NA</span></span>
@@ -264,7 +262,7 @@ pairwise scatterplots.</p>
 <span><span class="co">## disp 9.380327e-10 1.802838e-12           NA          NA   NA</span></span>
 <span><span class="co">## hp   1.787835e-07 3.477861e-09 7.142679e-08          NA   NA</span></span>
 <span><span class="co">## drat 1.776240e-05 8.244636e-06 5.282022e-06 0.009988772   NA</span></span></code></pre>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">p_lower_adjusted</span></span></code></pre></div>
 <pre><code><span><span class="co">##               mpg          cyl         disp          hp drat</span></span>
 <span><span class="co">## mpg            NA           NA           NA          NA   NA</span></span>
@@ -272,11 +270,11 @@ pairwise scatterplots.</p>
 <span><span class="co">## disp 7.504261e-09 1.802838e-11           NA          NA   NA</span></span>
 <span><span class="co">## hp   8.939176e-07 2.434502e-08 4.285607e-07          NA   NA</span></span>
 <span><span class="co">## drat 3.552480e-05 2.473391e-05 2.112809e-05 0.009988772   NA</span></span></code></pre>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">n_lower</span></span></code></pre></div>
 <pre><code><span><span class="co">##    n</span></span>
 <span><span class="co">## 1 32</span></span></code></pre>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">result</span><span class="op">$</span><span class="va">ci</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##               lower          r      upper            p  lower.adj  upper.adj</span></span>
 <span><span class="co">## mpg-cyl  -0.9257694 -0.8521620 -0.7163171 6.112687e-10 -0.9445783 -0.6345981</span></span>
@@ -286,7 +284,7 @@ pairwise scatterplots.</p>
 <span><span class="co">## cyl-disp  0.8072442  0.9020329  0.9514607 1.802838e-12  0.7450654  0.9643285</span></span>
 <span><span class="co">## cyl-hp    0.6816016  0.8324475  0.9154223 3.477861e-09  0.6021508  0.9348563</span></span></code></pre>
 <p>The <code>scatterplot</code> argument (when <code>TRUE</code>)
-additionally returns a full set of pairwise scatterplots (via
+additionally draws a full set of pairwise scatterplots (via
 <code>plot_scatterplot</code>), so you can visually confirm that a
 Pearson correlation is appropriate (i.e. the relationship looks linear,
 without strong outliers) before trusting the numeric table.</p>
@@ -306,13 +304,13 @@ on a six-point scale; A1 (“Am indifferent to the feelings of others”) is
 worded the other way round, so it correlates negatively with the rest.
 Each table is followed by the Pearson correlations of the same
 codes.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">binary_data</span> <span class="op">&lt;-</span> <span class="fu">psych</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/psych/man/bock.table.html" class="external-link">lsat6</a></span></span>
 <span><span class="va">ordinal_data</span> <span class="op">&lt;-</span> <span class="fu">psych</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/psych/man/bfi.html" class="external-link">bfi</a></span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A1"</span>, <span class="st">"A2"</span>, <span class="st">"A3"</span>, <span class="st">"A4"</span>, <span class="st">"A5"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_tetrachoric</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_choric_serial.html">report_choric_serial</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">binary_data</span>, type <span class="op">=</span> <span class="st">"tetrachoric"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="GLM_CORRELATION_files/figure-html/tetrachoric-1.png" class="r-plt" alt="Heatmap of the tetrachoric correlations of the five LSAT items Q1 to Q5, one triangle: all small and positive, from 0.07 to 0.23." width="100%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">result_tetrachoric</span><span class="op">$</span><span class="va">rho</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##      Q1   Q2   Q3   Q4   Q5</span></span>
 <span><span class="co">## Q1 1.00 0.17 0.23 0.11 0.07</span></span>
@@ -320,7 +318,7 @@ codes.</p>
 <span><span class="co">## Q3 0.23 0.19 1.00 0.19 0.11</span></span>
 <span><span class="co">## Q4 0.11 0.11 0.19 1.00 0.20</span></span>
 <span><span class="co">## Q5 0.07 0.17 0.11 0.20 1.00</span></span></code></pre>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">binary_data</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##      Q1   Q2   Q3   Q4   Q5</span></span>
 <span><span class="co">## Q1 1.00 0.07 0.10 0.04 0.02</span></span>
@@ -328,10 +326,10 @@ codes.</p>
 <span><span class="co">## Q3 0.10 0.11 1.00 0.11 0.05</span></span>
 <span><span class="co">## Q4 0.04 0.06 0.11 1.00 0.10</span></span>
 <span><span class="co">## Q5 0.02 0.09 0.05 0.10 1.00</span></span></code></pre>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_polychoric</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_choric_serial.html">report_choric_serial</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ordinal_data</span>, type <span class="op">=</span> <span class="st">"polychoric"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="GLM_CORRELATION_files/figure-html/polychoric-1.png" class="r-plt" alt="Heatmap of the polychoric correlations of the agreeableness items A1 to A5, one triangle: A1 correlates negatively with the others, -0.18 to -0.41, and A2 to A5 positively with each other, 0.36 to 0.57." width="100%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">result_polychoric</span><span class="op">$</span><span class="va">rho</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##       A1    A2    A3    A4    A5</span></span>
 <span><span class="co">## A1  1.00 -0.41 -0.32 -0.18 -0.23</span></span>
@@ -339,7 +337,7 @@ codes.</p>
 <span><span class="co">## A3 -0.32  0.56  1.00  0.41  0.57</span></span>
 <span><span class="co">## A4 -0.18  0.39  0.41  1.00  0.36</span></span>
 <span><span class="co">## A5 -0.23  0.45  0.57  0.36  1.00</span></span></code></pre>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">ordinal_data</span>, use <span class="op">=</span> <span class="st">"pairwise.complete.obs"</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##       A1    A2    A3    A4    A5</span></span>
 <span><span class="co">## A1  1.00 -0.34 -0.27 -0.15 -0.18</span></span>
@@ -353,19 +351,19 @@ codes.</p>
 <code>mtcars</code>, against its ordered <code>cyl</code>,
 <code>gear</code> and <code>carb</code>, and its binary <code>am</code>
 and <code>vs</code>.</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_polyserial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_choric_serial.html">report_choric_serial</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">mtcars</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mpg"</span>, <span class="st">"hp"</span>, <span class="st">"wt"</span><span class="op">)</span><span class="op">]</span>, y <span class="op">=</span> <span class="va">mtcars</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyl"</span>, <span class="st">"gear"</span>, <span class="st">"carb"</span><span class="op">)</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"polyserial"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="GLM_CORRELATION_files/figure-html/polyserial-1.png" class="r-plt" alt="Heatmap of the polyserial correlations of mpg, hp and wt with cyl, gear and carb, all nine cells: the strongest are those of cyl with mpg (-0.98), hp (0.96) and wt (0.90)." width="100%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_polyserial</span></span></code></pre></div>
 <pre><code><span><span class="co">##             mpg         hp         wt</span></span>
 <span><span class="co">## cyl  -0.9829243  0.9601846  0.9025680</span></span>
 <span><span class="co">## gear  0.5472949 -0.1432427 -0.6646682</span></span>
 <span><span class="co">## carb -0.6003962  0.8171430  0.4660035</span></span></code></pre>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_biserial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/report_choric_serial.html">report_choric_serial</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">mtcars</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mpg"</span>, <span class="st">"hp"</span>, <span class="st">"wt"</span><span class="op">)</span><span class="op">]</span>, y <span class="op">=</span> <span class="va">mtcars</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"am"</span>, <span class="st">"vs"</span><span class="op">)</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"biserial"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="GLM_CORRELATION_files/figure-html/biserial-1.png" class="r-plt" alt="Heatmap of the biserial correlations of mpg, hp and wt with am and vs, all six cells: from -0.90 for hp and vs to 0.82 for mpg and vs." width="100%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result_biserial</span></span></code></pre></div>
 <pre><code><span><span class="co">##         mpg         hp         wt</span></span>
 <span><span class="co">## am 0.747553 -0.3030981 -0.8630359</span></span>
@@ -379,6 +377,148 @@ inflation artifact.</p>
 <hr>
 </div>
 <div class="section level2">
+<h2 id="formulas">Formulas<a class="anchor" aria-label="anchor" href="#formulas"></a>
+</h2>
+<p><span class="math inline">x_i</span> and <span class="math inline">y_i</span> are the values of two variables in case
+<span class="math inline">i</span>, and <span class="math inline">n</span> is the number of cases that have both.
+<span class="math inline">m</span> is the number of correlations: <span class="math inline">k(k-1)/2</span> for <span class="math inline">k</span> variables. <span class="math inline">\alpha</span> is <code>alpha</code> in
+<code>report_correlation</code> and <code>sig.level</code> in
+<code>compute_power_r</code>. <span class="math inline">\Phi</span> and
+<span class="math inline">\varphi</span> are the standard normal CDF and
+density, and <span class="math inline">\Phi^{-1}</span> is the normal
+quantile function. <span class="math inline">T_{df}</span> follows the t
+distribution with <span class="math inline">df</span> degrees of
+freedom, and <span class="math inline">t_{q,\,df}</span> is its <span class="math inline">q</span> quantile.</p>
+<div class="section level3">
+<h3 id="report_correlation">report_correlation<a class="anchor" aria-label="anchor" href="#report_correlation"></a>
+</h3>
+<p><strong><code>r_lower</code></strong></p>
+<p>Pearson’s <span class="math inline">r</span> (Pearson, 1896) is under
+<a href="#pearson-spearman-and-kendall-correlation">Theoretical
+Background</a>. Spearman’s <span class="math inline">\rho</span> is the
+same formula on the ranks of <span class="math inline">x</span> and
+<span class="math inline">y</span>, with ties averaged (Spearman, 1904).
+Kendall’s <span class="math inline">\tau</span> is <span class="math inline">\tau_b</span>, which compares every pair of cases
+<span class="math inline">i&lt;j</span> and corrects for ties (Kendall,
+1945):</p>
+<p><span class="math display">\tau_b=\frac{\sum_{i&lt;j}\operatorname{sign}(x_i-x_j)\,\operatorname{sign}(y_i-y_j)}{\sqrt{\sum_{i&lt;j}\operatorname{sign}(x_i-x_j)^2}\sqrt{\sum_{i&lt;j}\operatorname{sign}(y_i-y_j)^2}}</span></p>
+<hr>
+<p><strong><code>r_squared_lower</code>, <code>se_lower</code>,
+<code>t_lower</code></strong></p>
+<p><span class="math display">r^2,\qquad
+se=\sqrt{\frac{1-r^2}{n-2}},\qquad
+t=\frac{r}{se}=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}}</span></p>
+<hr>
+<p><strong><code>p_lower</code></strong></p>
+<p><span class="math display">p=2\,P\left(T_{n-2}\ge\lvert
+t\rvert\right)</span></p>
+<hr>
+<p><strong><code>p_lower_adjusted</code></strong></p>
+<p>With the <span class="math inline">m</span> p values in order, <span class="math inline">p_{(1)}\le\dots\le p_{(m)}</span>, the default
+adjustment is that of Holm (1979):</p>
+<p><span class="math display">p^{\text{adj}}_{(i)}=\min\left\{1,\
+\max_{j\le i}\,(m-j+1)\,p_{(j)}\right\}</span></p>
+<p><code>adjust</code> also takes the other methods of
+<code><a href="https://rdrr.io/r/stats/p.adjust.html" class="external-link">stats::p.adjust()</a></code>, such as <code>"bonferroni"</code>: <span class="math inline">\min\{1,\,m\,p\}</span>.</p>
+<hr>
+<p><strong><code>n_lower</code></strong></p>
+<p><span class="math inline">n</span> for each pair, or a single number
+when all pairs have the same <span class="math inline">n</span>.</p>
+<hr>
+<p><strong><code>ci</code></strong></p>
+<p><code>lower</code> and <code>upper</code> are computed for Fisher’s
+<span class="math inline">z</span>, which is close to normal (Fisher,
+1921), and turned back into correlations with <span class="math inline">\tanh</span>:</p>
+<p><span class="math display">z=\operatorname{atanh}(r)=\frac{1}{2}\ln\frac{1+r}{1-r},\qquad
+SE_z=\frac{1}{\sqrt{n-3}}</span></p>
+<p><span class="math display">\left[\tanh\left(z-\Phi^{-1}(1-\alpha/2)\,SE_z\right),\
+\ \tanh\left(z+\Phi^{-1}(1-\alpha/2)\,SE_z\right)\right]</span></p>
+<p><code>lower.adj</code> and <code>upper.adj</code> use <span class="math inline">\alpha/R</span> in place of <span class="math inline">\alpha</span>. With Holm, <span class="math inline">R</span> is the rank of <span class="math inline">\lvert z\rvert</span> among the <span class="math inline">m</span> correlations, from 1 for the smallest to
+<span class="math inline">m</span> for the largest. With any other
+<code>adjust</code>, even <code>"none"</code>, <span class="math inline">R=m</span> (Bonferroni).</p>
+<hr>
+<p><code>se_lower</code>, <code>t_lower</code>, <code>p_lower</code> and
+<code>ci</code> use these formulas for every <code>method</code>. For
+Pearson’s <span class="math inline">r</span> they give the test and the
+interval of <code><a href="https://rdrr.io/r/stats/cor.test.html" class="external-link">stats::cor.test()</a></code>, and for Spearman’s <span class="math inline">\rho</span> they are an approximation. They do not
+hold for Kendall’s <span class="math inline">\tau</span>: for
+<code>mpg</code> and <code>qsec</code> of <code>mtcars</code> the p
+value is .079, but <code>cor.test(method = "kendall")</code> gives
+.012.</p>
+</div>
+<div class="section level3">
+<h3 id="compute_power_r">compute_power_r<a class="anchor" aria-label="anchor" href="#compute_power_r"></a>
+</h3>
+<p><strong><code>power</code></strong></p>
+<p>The power is an approximation on the scale of Fisher’s <span class="math inline">z</span> (Cohen, 1988). <span class="math inline">r^*</span> and the critical value <span class="math inline">t_c</span> depend on <code>alternative</code>, and
+<span class="math inline">r_c</span> is the smallest correlation that is
+significant with <span class="math inline">n</span> observations:</p>
+<p><span class="math display">r^*=\begin{cases}\lvert r\rvert &amp;
+\text{two.sided}\\ r &amp; \text{greater}\\ -r &amp;
+\text{less}\end{cases}\qquad\quad t_c=\begin{cases}t_{1-\alpha/2,\,n-2}
+&amp; \text{two.sided}\\ t_{1-\alpha,\,n-2} &amp; \text{greater,
+less}\end{cases}</span></p>
+<p><span class="math display">r_c=\sqrt{\frac{t_c^2}{t_c^2+n-2}},\qquad
+z_c=\operatorname{atanh}(r_c),\qquad
+z_r=\operatorname{atanh}(r^*)+\frac{r^*}{2(n-1)}</span></p>
+<p><span class="math display">\text{power}=\begin{cases}\Phi\left((z_r-z_c)\sqrt{n-3}\right)+\Phi\left((-z_r-z_c)\sqrt{n-3}\right)
+&amp; \text{two.sided}\\ \Phi\left((z_r-z_c)\sqrt{n-3}\right) &amp;
+\text{greater, less}\end{cases}</span></p>
+<p>The last term of <span class="math inline">z_r</span> corrects the
+bias of <span class="math inline">z</span>. Cohen (1988) adds it to
+<span class="math inline">z_c</span> too; <code><a href="https://rdrr.io/pkg/pwr/man/pwr.r.test.html" class="external-link">pwr::pwr.r.test</a></code>
+does not. The column <code>p</code> of <code>power_table</code> is <span class="math inline">\alpha</span>, not a p value.</p>
+</div>
+<div class="section level3">
+<h3 id="compute_power_r_matrix">compute_power_r_matrix<a class="anchor" aria-label="anchor" href="#compute_power_r_matrix"></a>
+</h3>
+<p>The same power, for four summaries of the correlations <span class="math inline">r_{ij}</span> of the matrix (<span class="math inline">i&lt;j</span>):</p>
+<p><span class="math display">\min\lvert r_{ij}\rvert,\qquad\max\lvert
+r_{ij}\rvert,\qquad\frac{1}{m}\sum_{i&lt;j}\lvert
+r_{ij}\rvert,\qquad\operatorname{median}\lvert r_{ij}\rvert</span></p>
+</div>
+<div class="section level3">
+<h3 id="report_choric_serial">report_choric_serial<a class="anchor" aria-label="anchor" href="#report_choric_serial"></a>
+</h3>
+<p>A discrete variable is taken as a normal variable that was cut into
+categories at the thresholds <span class="math inline">\tau_a</span>.
+With <span class="math inline">P_a</span> the proportion of answers in
+category <span class="math inline">a</span> or a lower one:</p>
+<p><span class="math display">\tau_a=\Phi^{-1}(P_a)</span></p>
+<hr>
+<p><strong><code>tetrachoric</code>,
+<code>polychoric</code></strong></p>
+<p>The thresholds (<code>tau</code>) come first, and then the
+correlation (<code>rho</code>) that makes the observed table most likely
+(Olsson, 1979). <span class="math inline">n_{ab}</span> is the number of
+cases in category <span class="math inline">a</span> of <span class="math inline">x</span> and <span class="math inline">b</span> of
+<span class="math inline">y</span>, <span class="math inline">\pi_{ab}</span> is the probability of that cell, and
+<span class="math inline">\Phi_2</span> is the CDF of two standard
+normal variables with correlation <span class="math inline">\rho</span>:</p>
+<p><span class="math display">\hat{\rho}=\underset{\rho}{\operatorname{arg\,max}}\
+\sum_a\sum_b n_{ab}\ln\pi_{ab}(\rho)</span></p>
+<p><span class="math display">\pi_{ab}(\rho)=\Phi_2(\tau^x_a,\tau^y_b)-\Phi_2(\tau^x_{a-1},\tau^y_b)-\Phi_2(\tau^x_a,\tau^y_{b-1})+\Phi_2(\tau^x_{a-1},\tau^y_{b-1})</span></p>
+<p>The lowest category starts at <span class="math inline">-\infty</span> and the highest ends at <span class="math inline">\infty</span>. The tetrachoric correlation (Pearson,
+1900) is the case of two categories in each variable, and an empty cell
+of its table counts as 0.5 cases. A matrix that is not positive definite
+is smoothed.</p>
+<hr>
+<p><strong><code>biserial</code></strong> (Pearson, 1909)</p>
+<p><span class="math display">r_{bis}=\frac{\bar{x}_1-\bar{x}_0}{s_x}\cdot\frac{p\,(1-p)}{\varphi\left(\Phi^{-1}(p)\right)}</span></p>
+<p><span class="math inline">\bar{x}_1</span> and <span class="math inline">\bar{x}_0</span> are the means of <span class="math inline">x</span> for the higher and the lower value of <span class="math inline">y</span>, <span class="math inline">p</span> is the
+proportion of cases with the higher value, and <span class="math inline">s_x</span> is the standard deviation of <span class="math inline">x</span>.</p>
+<hr>
+<p><strong><code>polyserial</code></strong> (Olsson et al., 1982)</p>
+<p><span class="math display">r_{ps}=r\,\frac{\sigma_y}{\sum_b\varphi(\tau_b)},\qquad\sigma_y=\sqrt{\frac{1}{n}\sum_i(y_i-\bar{y})^2}</span></p>
+<p><span class="math inline">r</span> is Pearson’s correlation of <span class="math inline">x</span> with the scores of <span class="math inline">y</span>. <span class="math inline">b</span> runs
+over the whole numbers from the lowest score of <span class="math inline">y</span> to one below its highest, even if no case
+has them: 4, 5, 6 and 7 for <code>cyl</code>.</p>
+<p>A biserial or polyserial correlation beyond 1 or -1 is set to 1 or
+-1.</p>
+<hr>
+</div>
+</div>
+<div class="section level2">
 <h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
 </h2>
 <p><code>plot_corrplot</code> gives a quick visual read of a correlation
@@ -389,6 +529,38 @@ publication-ready correlation table with multiple-comparison-adjusted
 significance; and <code>report_choric_serial</code> extends correlation
 analysis to dichotomous and ordinal variables via their appropriate
 latent-variable estimators.</p>
+</div>
+<div class="section level2">
+<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<p>Cohen, J. (1988). <em>Statistical power analysis for the behavioral
+sciences</em> (2nd ed.). Lawrence Erlbaum Associates.</p>
+<p>Fisher, R. A. (1921). On the “probable error” of a coefficient of
+correlation deduced from a small sample. <em>Metron, 1</em>, 3–32. <a href="https://hdl.handle.net/2440/15169" class="external-link uri">https://hdl.handle.net/2440/15169</a></p>
+<p>Holm, S. (1979). A simple sequentially rejective multiple test
+procedure. <em>Scandinavian Journal of Statistics, 6</em>(2), 65–70. <a href="https://www.jstor.org/stable/4615733" class="external-link uri">https://www.jstor.org/stable/4615733</a></p>
+<p>Kendall, M. G. (1945). The treatment of ties in ranking problems.
+<em>Biometrika, 33</em>(3), 239–251. <a href="https://doi.org/10.1093/biomet/33.3.239" class="external-link uri">https://doi.org/10.1093/biomet/33.3.239</a></p>
+<p>Olsson, U. (1979). Maximum likelihood estimation of the polychoric
+correlation coefficient. <em>Psychometrika, 44</em>(4), 443–460. <a href="https://doi.org/10.1007/BF02296207" class="external-link uri">https://doi.org/10.1007/BF02296207</a></p>
+<p>Olsson, U., Drasgow, F., &amp; Dorans, N. J. (1982). The polyserial
+correlation coefficient. <em>Psychometrika, 47</em>(3), 337–347. <a href="https://doi.org/10.1007/BF02294164" class="external-link uri">https://doi.org/10.1007/BF02294164</a></p>
+<p>Pearson, K. (1896). Mathematical contributions to the theory of
+evolution. III. Regression, heredity, and panmixia. <em>Philosophical
+Transactions of the Royal Society of London. Series A, 187</em>,
+253–318. <a href="https://doi.org/10.1098/rsta.1896.0007" class="external-link uri">https://doi.org/10.1098/rsta.1896.0007</a></p>
+<p>Pearson, K. (1900). Mathematical contributions to the theory of
+evolution. VII. On the correlation of characters not quantitatively
+measurable. <em>Philosophical Transactions of the Royal Society of
+London. Series A, 195</em>(262–273), 1–47. <a href="https://doi.org/10.1098/rsta.1900.0022" class="external-link uri">https://doi.org/10.1098/rsta.1900.0022</a></p>
+<p>Pearson, K. (1909). On a new method of determining correlation
+between a measured character A, and a character B, of which only the
+percentage of cases wherein B exceeds (or falls short of) a given
+intensity is recorded for each grade of A. <em>Biometrika, 7</em>(1–2),
+96–105. <a href="https://doi.org/10.1093/biomet/7.1-2.96" class="external-link uri">https://doi.org/10.1093/biomet/7.1-2.96</a></p>
+<p>Spearman, C. (1904). The proof and measurement of association between
+two things. <em>The American Journal of Psychology, 15</em>(1), 72–101.
+<a href="https://doi.org/10.2307/1412159" class="external-link uri">https://doi.org/10.2307/1412159</a></p>
 <hr>
 <p><em>Rendered with R 4.6.2</em></p>
 </div>

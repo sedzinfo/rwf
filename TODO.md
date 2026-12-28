@@ -19,8 +19,8 @@ files.
 
 ## Worst first
 
-The open Calculation and Failure items, ranked on 2026-12-24 by the harm they do. Of 301 items,
-3 have severity 5, 44 severity 4, 116 severity 3, 132 severity 2 and 6 severity 1. Output, Docs,
+The open Calculation and Failure items, ranked on 2026-12-24 by the harm they do. Of 302 items,
+3 have severity 5, 45 severity 4, 116 severity 3, 132 severity 2 and 6 severity 1. Output, Docs,
 Warning, Code and Not checked items are not ranked. Each line gives severity/reach, the size of
 the fix, and "checked" when the item was reproduced in R; the others were scored from their text.
 
@@ -65,69 +65,71 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
     first draws nothing and the second stops.
 15. `report_correlation()`, GLM_CORRELATION.R (4/3, small): with `y`, p_lower_adjusted shows the
     unadjusted p values of other pairs.
-16. `report_efa()`, GLM_EFA.R (4/3, small): for `principal()` models the score adequacy shows r2
+16. `report_correlation()`, GLM_CORRELATION.R (4/3, small, checked): with `use = "complete"`, n is
+    the smallest pairwise count, so p is too small (.019 instead of .120).
+17. `report_efa()`, GLM_EFA.R (4/3, small): for `principal()` models the score adequacy shows r2
     below 1, though component scores are exact. The fix of item 1 fixes it.
-17. `compute_factor_reliability()`, GLM_EFA.R (4/3, small): on a `principal()` model omega comes
+18. `compute_factor_reliability()`, GLM_EFA.R (4/3, small): on a `principal()` model omega comes
     out near 1 (.9995 against alpha .730).
-18. `report_irt()`, GLM_IRT.R (4/3, small): with more than one factor, Q3 pairs rotated scores
+19. `report_irt()`, GLM_IRT.R (4/3, small): with more than one factor, Q3 pairs rotated scores
     with unrotated slopes (0.61 instead of -0.09).
-19. `plot_irt_onefactor()`, GLM_IRT.R (4/3, small): with 10 or more items, Item_1's curve adds
+20. `plot_irt_onefactor()`, GLM_IRT.R (4/3, small): with 10 or more items, Item_1's curve adds
     Item_10's.
-20. `report_regression()`, GLM_LINEAR_REGRESSION.R (4/3, small): a weighted model stops or gets a
+21. `report_regression()`, GLM_LINEAR_REGRESSION.R (4/3, small): a weighted model stops or gets a
     garbage coefficient table, and an aliased coefficient stops it.
-21. `compute_wilcoxon_effect_size()`, `report_wtests()`, GLM_MEANS.R (4/3, small): Z comes from
+22. `compute_wilcoxon_effect_size()`, `report_wtests()`, GLM_MEANS.R (4/3, small): Z comes from
     the exact p below n = 50, so r is off and can pass 1.
-22. `report_ttests()`, GLM_MEANS.R (4/3, small, checked): r is wrong when group sizes and SDs
+23. `report_ttests()`, GLM_MEANS.R (4/3, small, checked): r is wrong when group sizes and SDs
     differ (.108 instead of .091).
-23. `report_ttests()`, `report_wtests()`, GLM_MEANS.R (4/3, small): a tibble stops them.
-24. `compute_mean_sd_alpha()`, GLM_RELIABILITY.R (4/3, small): with `divisor`, missing answers
+24. `report_ttests()`, `report_wtests()`, GLM_MEANS.R (4/3, small): a tibble stops them.
+25. `compute_mean_sd_alpha()`, GLM_RELIABILITY.R (4/3, small): with `divisor`, missing answers
     count as 0.
-25. `compute_raw_alpha()`, GLM_RELIABILITY.R (4/3, small): a matrix gives a wrong alpha (.136
+26. `compute_raw_alpha()`, GLM_RELIABILITY.R (4/3, small): a matrix gives a wrong alpha (.136
     instead of .180).
-26. `report_alpha()`, GLM_RELIABILITY.R (4/3, small): stops on an item with more than 10
+27. `report_alpha()`, GLM_RELIABILITY.R (4/3, small): stops on an item with more than 10
     different answers.
-27. `report_alpha()`, GLM_RELIABILITY.R (4/3, small): a `reverse` list whose names don't match the
+28. `report_alpha()`, GLM_RELIABILITY.R (4/3, small): a `reverse` list whose names don't match the
     scales reverses nothing (alpha .457 instead of .715).
-28. `clear_stopwords()`, ML_NLP.R (4/3, small): capitalized stopwords stay, and contractions leave
+29. `clear_stopwords()`, ML_NLP.R (4/3, small): capitalized stopwords stay, and contractions leave
     fragments.
-29. `compute_proportion_accurate()`, FUNCTIONS_TRAIN_TEST.R (4/3, medium): the weighted kappas
+30. `compute_proportion_accurate()`, FUNCTIONS_TRAIN_TEST.R (4/3, medium): the weighted kappas
     order the classes as text, so codes such as 1-10 give wrong kappas.
-30. `result_confusion_performance()`, FUNCTIONS_TRAIN_TEST.R (4/3, medium): an outcome not coded
+31. `result_confusion_performance()`, FUNCTIONS_TRAIN_TEST.R (4/3, medium): an outcome not coded
     0/1 gives wrong tables.
-31. `recode_scale_dummy()`, FUNCTIONS_TRAIN_TEST.R (4/3, medium): several ordinary layouts stop it
+32. `recode_scale_dummy()`, FUNCTIONS_TRAIN_TEST.R (4/3, medium): several ordinary layouts stop it
     or code it wrongly.
-32. `compute_one_way_test()`, `compute_kruskal_wallis_test()`, `compute_friedman_test()`,
+33. `compute_one_way_test()`, `compute_kruskal_wallis_test()`, `compute_friedman_test()`,
     GLM_ANOVA.R (4/3, medium): a transformation in the formula is dropped (`log(mpg) ~
     factor(cyl)` tests raw mpg).
-33. `report_factorial_anova()`, GLM_ANOVA.R (4/3, medium, your call): with `within_covariates`
+34. `report_factorial_anova()`, GLM_ANOVA.R (4/3, medium, your call): with `within_covariates`
     the covariates take the IV's effect (its SS drops from 500.7 to 296.7).
-34. `report_correlation()`, GLM_CORRELATION.R (4/3, medium): Kendall's p values, CI and se use
+35. `report_correlation()`, GLM_CORRELATION.R (4/3, medium): Kendall's p values, CI and se use
     Pearson's formulas (p .079 instead of .012).
-35. `report_regression()`, GLM_LINEAR_REGRESSION.R (4/3, medium): the VIF table is empty for any
+36. `report_regression()`, GLM_LINEAR_REGRESSION.R (4/3, medium): the VIF table is empty for any
     model with a factor or an interaction.
-36. `report_logistic()`, GLM_LOGISTIC_REGRESSION.R (4/3, medium): frequency weights give a wrong
+37. `report_logistic()`, GLM_LOGISTIC_REGRESSION.R (4/3, medium): frequency weights give a wrong
     pseudo R2 (.898 instead of .137) and wrong tables.
-37. `report_logistic()`, GLM_LOGISTIC_REGRESSION.R (4/3, medium): with `validation_data` the
+38. `report_logistic()`, GLM_LOGISTIC_REGRESSION.R (4/3, medium): with `validation_data` the
     cut-off is chosen on the validation data, so its accuracy is optimistic (.742 against .685).
-38. `plot_mtmm()`, GLM_RELIABILITY.R (4/3, medium): the methods' scores are paired by row, not by
+39. `plot_mtmm()`, GLM_RELIABILITY.R (4/3, medium): the methods' scores are paired by row, not by
     subject.
-39. `stat_word_char()`, ML_NLP.R (4/3, medium): contractions add words and false spelling errors,
+40. `stat_word_char()`, ML_NLP.R (4/3, medium): contractions add words and false spelling errors,
     and proper nouns count as misspelled.
-40. `decompose_datetime()`, FUNCTIONS_UNIX_TIME.R (4/2, small, checked): a date-time string
+41. `decompose_datetime()`, FUNCTIONS_UNIX_TIME.R (4/2, small, checked): a date-time string
     becomes today's date, and numbers are counted from today.
-41. `compute_residual_stats()`, GLM_EFA.R (4/2, small): with two matrices RMSR is .1357 instead of
+42. `compute_residual_stats()`, GLM_EFA.R (4/2, small): with two matrices RMSR is .1357 instead of
     .0490.
-42. `rank_to_binary()`, GLM_IRT_T.R (4/2, small): a missing rank counts as a lost comparison, text
+43. `rank_to_binary()`, GLM_IRT_T.R (4/2, small): a missing rank counts as a lost comparison, text
     is compared as strings, and factors give 0.
-43. `output_compare_model_logistic()`, GLM_LOGISTIC_REGRESSION.R (4/2, small): models fitted on
+44. `output_compare_model_logistic()`, GLM_LOGISTIC_REGRESSION.R (4/2, small): models fitted on
     different cases give a meaningless chi-square test.
-44. `compute_efa_cfa()`, GLM_VALIDITY.R (4/2, small): a reverse-keyed first item flips the sign of
+45. `compute_efa_cfa()`, GLM_VALIDITY.R (4/2, small): a reverse-keyed first item flips the sign of
     that dimension's CFA correlations.
-45. `report_xgboost()`, ML_XGBOOST.R (4/2, small): multi-class objectives get a wrong accuracy or
+46. `report_xgboost()`, ML_XGBOOST.R (4/2, small): multi-class objectives get a wrong accuracy or
     no metrics.
-46. `compute_scores()`, GLM_IRT_T.R (4/2, medium): a row with a missing response is dropped, so
+47. `compute_scores()`, GLM_IRT_T.R (4/2, medium): a row with a missing response is dropped, so
     the later scores go to the wrong respondents.
-47. `compute_unidimensional_ability()`, GLM_IRT_U.R (4/2, medium): for the 3PL, Newton-Raphson
+48. `compute_unidimensional_ability()`, GLM_IRT_U.R (4/2, medium): for the 3PL, Newton-Raphson
     can stop at the theta limit, which looks like a valid estimate.
 
 ## Package
@@ -178,15 +180,18 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   ML_NLP.R: `stat_word_char()`.
   Four more copy base R or a common shorthand, so they may be fine: `c_bind()` and `rbind_all()`
   (FUNCTIONS.R), `deg2rad()` and `rad2deg()` (FUNCTIONS_MATHEMATICAL.R).
-- **Site**: the site was rebuilt, but the knitr caches of 14 articles (163 files, NLP among them)
-  were kept, so those pages may show what older code printed: for example EXPLORE_ASSUMPTIONS.md
-  line 236 still shows `## NULL` after `report_normality_tests()`, which today returns
-  invisibly. `docs/reference/proportion_accurate.html` and `.md` have no function behind them
-  (renamed `compute_proportion_accurate()`). Fix: rebuild with
-  `~/GitHub/shell_scripts/r/r_pkgdown_all.sh rwf`, which deletes stale caches first; delete
-  the two proportion_accurate pages (your call).
-- **Help pages**: the long example lines of 77 help pages were broken in `working_functions` on
-  2026-12-26, but `rwf/R` and `rwf/man` still have them. Fix: run `generate_package.R`.
+- **Site**: `docs/reference/proportion_accurate.html` and `.md` have no function behind them
+  (renamed `compute_proportion_accurate()`), but `sitemap.xml` and `search.json` still list the
+  page. Fix: delete the two files (your call); the next site build, for example by
+  `generate_package.R`, takes the page out of both lists.
+- **Article caches**: knitr re-runs a cached chunk only when its own code changes, so after a change
+  in an early chunk, the later chunks that use its objects keep their old output at the next local
+  build. Most of the 23 articles have such chunks. Fix: `autodep = TRUE` after `cache = TRUE` in
+  the options chunk, as in GLM_EFA.rmd and GLM_ANOVA.rmd (tested in both); it also makes every
+  chunk run once more.
+- **Help pages**: `rwf/R` and `rwf/man` still have the old examples of 77 help pages, whose long
+  lines were broken in `working_functions` on 2026-12-26, and the old help page of
+  `remove_outliers()`, rewritten there on 2026-12-28. Fix: run `generate_package.R`.
 - **`file.remove()` before saving**: 17 functions remove an existing workbook before
   `openxlsx::saveWorkbook(overwrite = TRUE)`, which replaces it anyway, so the tests can't tell
   whether the line is there (for example GLM_LDA.R line 36, ML_XGBOOST.R line 400).
@@ -319,8 +324,10 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   (`deparse1()` needs R 4.0, and DESCRIPTION says R >= 3.5).
 - **Output** `plot_histogram()`, line 285, always prints its plots, and so do `plot_outlier()`
   (line 212) and `plot_qq()` (line 354). `report_efa()` lets `plot_histogram()` draw on a null
-  device ([GLM_EFA.R](working_functions/GLM_EFA.R), lines 893-897). Fix (your call): a
-  `print_plot` argument, as in `plot_loadings()`.
+  device ([GLM_EFA.R](working_functions/GLM_EFA.R), lines 893-897), and EXPLORE_ASSUMPTIONS.rmd
+  needs `fig.keep="last"` in four chunks to show each plot once. Fix (your call): a `print_plot`
+  argument, as in `plot_loadings()`; the article then needs neither `fig.keep` nor the sentence
+  that explains it (before the plot_histogram chunk).
 - **Output** `plot_histogram()`, lines 260-263: with `pb = TRUE`, the maximum of the progress bar
   counts the id column that the function adds, but the loop stops before it, so with 3 variables
   the bar ends at 75%. Test: test-EXPLORE_ASSUMPTIONS.R:233, skipped until the fix (its body
@@ -368,7 +375,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 - **Output** `plot_outlier()`, line 191: `geom_text_repel()` gets only the outlier rows and no
   seed, so the labels avoid only each other, move at each print, and can sit by the wrong point
   or across the dashed lines, with no segment to their point (mtcars with method "median":
-  "Honda Civic" by the Fiat X1-9 point; the article's plot_outlier-4.png). Fix: label every row,
+  "Honda Civic" by the Fiat X1-9 point; the article's plot_outlier-1.png). Fix: label every row,
   with "" for the others, and `ggrepel::geom_text_repel(aes(label = label), seed = 1,
   direction = "x", min.segment.length = 0, max.overlaps = Inf, size = 2.8)`.
 - **Output** `plot_outlier()`, lines 150, 189 and 204-205: the "Observation ID" axis has a label
@@ -391,10 +398,9 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 - **Output** `plot_histogram()`, lines 266 and 280-282: with `xlims`, `lims()` centers the first
   and last bins on the limits, so those two bars stick out and are dropped with the values inside
   the limits that they hold. The article's call (`bins = 20`, `xlims = c(0, 60)`) draws 18 bars
-  and loses a bar of 52 values, though @param `xlims` says only values outside are dropped and the
-  alt text (EXPLORE_ASSUMPTIONS.rmd:80) says 20 bars. Fix:
+  and loses a bar of 52 values, though @param `xlims` says only values outside are dropped. Fix:
   `breaks = seq(xlims[1], xlims[2], length.out = bins + 1)` when `xlims` is given; update
-  @param `xlims` and the alt text.
+  @param `xlims`.
 - **Output** `plot_histogram()`, lines 265-272: the count axis gets fractional breaks for small
   counts (0.25, 0.50, 0.75 for n = 8; 2.5 and 7.5 for n = 100). Fix (your call):
   `scale_y_continuous(breaks = function(x) unique(floor(pretty(x))))`.
@@ -421,7 +427,7 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   p = 7.37e-10 as if exact. Fix: catch the warning and add "p < 7.37e-10" to the instruction.
 - **Code** `outlier_summary()`, lines 557-561: the first `result` (rows "|z-score| > 1.96" ...)
   is overwritten at line 562 and never used. `remove_outliers()`: `@importFrom stats IQR`
-  (line 587) is no longer used. Fix: delete both (your call).
+  (line 586) is no longer used. Fix: delete both (your call).
 - **Not checked**: in RStudio itself. Its Plots pane was emulated with `png()` plus
   `dev.control("enable")` and with X11 under xvfb-run: `plot_normality_diagnostics()` with `file`
   then writes its 3 pages, with the problems listed above.
@@ -1057,6 +1063,13 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   vanishes), and a constant numeric column becomes NaN (0/0 at line 458). `@param categories` says
   "must have" where the code needs fewer than `categories`. Fix: document the dropped columns (or
   keep them) and set constant columns to 0 or warn.
+- **Docs** `k_sample()`, line 336: the mtcars example with `k = 10` makes folds of 3-4 rows, with
+  train sets of 1-2 rows. Fix: `k = 2`, as in FUNCTIONS_TRAIN_TEST.rmd.
+- **Docs** FUNCTIONS_TRAIN_TEST.rmd says what the functions do today:
+  `result_confusion_performance()` needs an outcome coded 0/1, rounds the proportions to two
+  decimals and calls the precision Column_Observed and the recall Row_Predicted, and the kappas
+  of `compute_proportion_accurate()` take the classes in text order. Fix: change these sentences
+  when the items above are fixed.
 - **Docs** Help pages without a formula for what they compute (AGENTS.md asks for formula,
   `@return` and example): `result_confusion_performance()` (precision, recall, Mean_proportion),
   `confusion_matrix_percent()` (the p row, p column and accuracy), `recode_scale_dummy()`
@@ -1145,10 +1158,13 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   gives, or a sentence on the help pages (your call).
 - **Calculation** `report_factorial_anova()`, `within_covariates`: the data are averaged per
   participant and cell (line 1035) before ez, so each participant's covariate slope is fit on 9
-  cell means that carry the IV1 effect. In the GLM_ANOVA article (r4), covariates unrelated to
-  DV1 (r = .000 and .012) cut the IV1 SS from 500.7 to 296.7 and raise its error SS from 17.9 to
+  cell means that carry the IV1 effect. With k cells, each covariate takes away 1/(k - 1) of the
+  effects on average, related to the DV or not (simulated: .51 of the effect is left with 3
+  cells, .65 with 4, .88 with 9). In the GLM_ANOVA article (r4), covariates unrelated to DV1
+  (r = .000 and .012) cut the IV1 SS from 500.7 to 296.7 and raise its error SS from 17.9 to
   52.0; ez on the raw rows gives 476.6. The help page describes the method but not this. Fix: a
-  pooled within-cell slope, or a warning on the help page (your call).
+  pooled within-cell slope, or a warning on the help page (your call). After a change in the
+  function, rewrite what the article says above r4.
 - **Failure** `compute_friedman_test()`, `compute_kruskal_wallis_test()`,
   `compute_one_way_test()`, `report_oneway()`, lines 109-111, 242-247, 406-408, 631-633: a
   tibble fails with "cannot xtfrm data frames". `readxl::read_excel()` returns tibbles. Fix:
@@ -1311,12 +1327,19 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `normal = TRUE`). mtcars mpg and qsec: p = .079, while `cor.test(method = "kendall")` gives
   .012; mpg and drat .0074 against .00024. tau = .315: CI [-.037, .598], se .173; Fieller et al.
   (1957) [.081, .516]. Fix: `corr.test(normal = FALSE)` for p, and CI
-  `tanh(atanh(tau) +/- z * sqrt(.437 / (n - 4)))`, or leave out CI, se and t for Kendall.
+  `tanh(atanh(tau) +/- z * sqrt(.437 / (n - 4)))`, or leave out CI, se and t for Kendall. Then
+  change what the Formulas of GLM_CORRELATION.rmd say about Kendall's tau.
 - **Calculation** `report_correlation()`, line 179: with `y`, `p_lower_adjusted` shows unadjusted
   p values of other pairs under wrong labels. mtcars[, 1:3] vs [, 4:6]: "wt-hp" = 1.29e-10, the
   unadjusted p of mpg-wt (Holm 1.04e-09 in `result$p.adj`); "wt-drat" = 1.22e-07, unadjusted
   cyl-wt (Holm 6.09e-07). `symmetric_matrix()` relabels the rows. Fix: with `y`, use
   `data.frame(result$p.adj)`.
+- **Calculation** `report_correlation(use = "complete")`, line 168: `psych::corr.test()` takes r
+  from the complete rows, but n from the smallest pairwise count, so t, p, se and the CI are those
+  of a larger sample. mtcars[, 1:5] with rows 1-4 missing in mpg, 5-8 in cyl, and so on, has 12
+  complete rows, but n = 24: mpg and drat p = .019, CI [.087, .736], while `cor.test()` on the 12
+  rows gives .120, [-.137, .824]. Fix: keep the complete rows of x (and y) before `corr.test()`,
+  and change the test that expects psych's n (test-GLM_CORRELATION.R, line 187).
 - **Failure** `report_correlation()`, lines 176-182: with `y`, every `*_lower` table keeps only
   the lower triangle of the x-by-y matrix. mtcars[, 1:3] vs [, 4:6]: `r_lower` shows 3 of the 9
   correlations of `cor(x, y)`; the ci table has all 9. The scatterplots show x-x pairs only.
@@ -1345,8 +1368,8 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   `lower.adj` and `upper.adj` from `ci.adj`.
 - **Output** `compute_power_r()`, line 82: column `p` holds alpha (0.05 on every row; the help
   page says so); `compute_power_r_matrix()` (line 119) has no column that says which of
-  min/max/mean/median a row belongs to. Fix (your call): rename it `sig_level`, add a
-  `statistic` column.
+  min/max/mean/median a row belongs to. Fix (your call): rename it `sig_level`, also in the
+  Formulas of GLM_CORRELATION.rmd, and add a `statistic` column.
 - **Docs** `report_correlation()`, `@return` (line 149): it doesn't say what the columns of `ci`
   are (lower, r, upper, p, lower.adj, upper.adj), and `n_lower` is a single number `n` when all
   pairs have the same n, not a lower triangle (lines 170-174). Fix: list the `ci` columns and
@@ -1358,7 +1381,8 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 - **Docs** Formulas: `compute_power_r()` and `compute_power_r_matrix()` (the arctanh
   approximation of `pwr::pwr.r.test()`), `report_correlation()` (t, se and the Fisher z CI) and
   `report_choric_serial()` give no formula for what they compute. Fix: add the formulas to
-  `@details` with `\deqn{}`.
+  `@details` with `\deqn{}`. The Formulas of GLM_CORRELATION.rmd have them all, checked against
+  the output.
 - **Code** `plot_corrplot()`, lines 46-49: `legend.position = "none"` hides the legend, so
   `legend.justification` and the whole `guides(fill = guide_colorbar(...))` do nothing.
   `report_correlation()`, line 192: `results <- list(scatterplot, correlation_result)` is never
@@ -2562,117 +2586,11 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ## Articles
 
-### [EXPLORE_ASSUMPTIONS.rmd](rwf/vignettes/articles/EXPLORE_ASSUMPTIONS.rmd)
-
-- Line 188 says IQR is always Q0.75 - Q0.25, whatever `probs` is, and the formula at line 184
-  uses it. `remove_outliers()` takes the fence width from the `probs` quantiles
-  (EXPLORE_ASSUMPTIONS.R, line 598): x = c(1:20, 40) with `probs = c(.1, .9)` has fences -21
-  and 43 and keeps 40; the article's rule gives -12 and 34 and drops it. Fix: write
-  IQR = Q_p2 - Q_p1, and say so in the help page of `remove_outliers()` too.
-- **Plots shown twice**: `plot_histogram()`, `plot_qq()` and `plot_outlier()` print each plot as
-  they make it (see `plot_histogram()` under EXPLORE_ASSUMPTIONS.R), so each plot appears alone
-  and again in the `plot_multiplot()` grid (chunks at lines 74, 88, 162), and
-  plot_histogram_options (line 80) shows the same histogram twice. Fix: `fig.keep = "last"` on
-  those chunks and shorter `fig.alt` lists to match.
-- The built page (docs/articles/EXPLORE_ASSUMPTIONS.md) is stale: report_normality_tests shows
-  8 tests per variable with the removed Kolmogorov-Smirnov row, an empty instruction line and
-  `## NULL`; today's code gives 7 tests and the "Significant values indicate ..." line. Fix:
-  rebuild with `r_pkgdown_all.ps1` (it clears the knitr cache).
-
 ### [FUNCTIONS_STATISTICAL.rmd](rwf/vignettes/articles/FUNCTIONS_STATISTICAL.rmd)
 
 - The article covers every function of the file but `compute_scaling()`; its description (line 3)
   and list of functions (line 15) leave it out too. Fix: add a section with its formula and a
   check against a hand computation (your call).
-
-### [FUNCTIONS_TRAIN_TEST.rmd](rwf/vignettes/articles/FUNCTIONS_TRAIN_TEST.rmd)
-
-- **No `set.seed()`**: the chunks plot_roc, plot_separability, plot_confusion_performance, kfold,
-  ksample and confusion_percent draw random data or folds without a seed, so their numbers change
-  at every build. Fix: `set.seed()` at the top of the options chunk.
-- Line 76: the second `result_confusion_performance()` example passes 3 classes (1, 2, 3), which
-  the function can't handle: the page shows a 4x4 table with an empty "0" class and accuracy .17.
-  Fix: delete the example, or give it a 0/1 outcome.
-- Lines 83 and 93: `factor(case) ~ ...` suggests that a factor outcome works; `get_all_vars()`
-  drops the `factor()` and the outcome stays numeric (a real factor stops, see `k_fold()` above).
-  Line 96, `k_sample(mtcars, k = 10)`, makes folds of 3-4 rows with train sets of 1-2 rows. Fix:
-  `case ~ ...`, and `k = 2` for mtcars.
-- Lines 3 and 15 call `k_sample()` cross-validation; its help page says it is not. Line 100,
-  "Scale all data between 0 and 1", leaves out that factors are dummy coded (education becomes
-  three columns). Line 63 says the function evaluates the proportion correct; the cut it picks
-  maximizes Mean_proportion. The Proportion Accurate chunk (line 115) shows the text-order kappas
-  (.929/.980 against .921/.976, see `compute_proportion_accurate()`). Fix: reword.
-
-### [GLM_ANOVA.rmd](rwf/vignettes/articles/GLM_ANOVA.rmd)
-
-- Line 16 says each section shows rwf output next to that of established packages; the sections
-  Report One-Way ANOVA, Report Factorial ANOVA, MANOVA and Post Hoc show rwf output only. Fix:
-  say which sections are checked, or add `TukeyHSD()`, `car::Anova()` and `ez::ezANOVA()`.
-- Line 51: "All should agree" holds for the Fisher row only. The Welch row
-  (`var.equal = FALSE`) has the F and p of `oneway.test()`, but its SS (32.28 against 34.61),
-  eta-squared (0.523 against 0.350 of `lsr` and `sjstats`) and power differ, by design (see
-  GLM_ONE_WAY, "Welch effect sizes"). Fix: say that the Welch effect sizes are converted from F.
-- Lines 92-93 and 126-143: r2 and r3 call IV1 and IV2 between-subjects factors, but every `id`
-  has all nine IV1 x IV2 cells. ez warns that the ids are not unique across the between factors
-  and makes each cell its own participant, so 80 participants become 720 (error df 711 on the
-  built page); the chunk hides the warning (`warning=FALSE`). Fix: give each id one cell for r2
-  and r3 (for example `id = seq_len(nrow(df))` before averaging), or call them what they are.
-- Lines 85 and 94, r4: covariates that are unrelated to DV1 (r = .000 and .012) cut the IV1 sum
-  of squares from 500.7 (r1) to 296.7, raise its error SS from 17.9 to 52.0 and the A - B
-  difference from -1.04 to -0.80. The page shows this without a word (see the
-  `within_covariates` item under GLM_ANOVA.R). Fix: explain it, or pick covariates that are
-  related to the DV.
-- The built page is older than the code: its report_oneway tables still have the method names
-  "Assuming homoscedasticity" and "Assuming heteroscedasticity" (now "... (Fisher)" and "Not
-  assuming homoscedasticity (Welch)") and the old homogeneity note ("Levene test depends on
-  normality"), and r4 shows r1's numbers (IV1 SSn 500.667; the **Site** item under Package).
-  Fix: rebuild the page.
-
-### [GLM_COMPUTE_AOV_ES.rmd](rwf/vignettes/articles/GLM_COMPUTE_AOV_ES.rmd)
-
-- Line 100: "Models with an `Error()` term have several error strata, and the function only reads
-  the first." `compute_aov_es()` stops on such a model: `aov(y ~ cond + Error(id/cond))` gives
-  "cannot coerce class 'c("summary.aov", "listof")' to a data.frame" with `ss = "I"` and "no
-  applicable method for 'vcov'" with "II" and "III". Fix: "The function does not take models
-  with an `Error()` term."
-
-### [GLM_COMPUTE_POSTHOC.rmd](rwf/vignettes/articles/GLM_COMPUTE_POSTHOC.rmd)
-
-- Line 187: `rstatix::tukey_hsd()` splits the comparison names at "-", so with the age groups
-  "30-45" and "46-59" its table shows the pairs as "59 - 46", "30 - 60+" and "46 - 60+" (with
-  the warning "Expected 2 pieces", hidden by `warning=FALSE`). The p values are right and match
-  rwf by row. Fix: say so under the chunk, or print only `p.adj`.
-
-### [GLM_CORRELATION.rmd](rwf/vignettes/articles/GLM_CORRELATION.rmd)
-
-- Line 101 says the `scatterplot` argument "additionally returns" the scatterplots, but
-  `report_correlation()` only draws them (or writes them to the PDF); its result has no plots.
-  Fix: "draws".
-- Line 82 prints `result_matrix$plot`, a list of recorded plots, so the built page shows a stray
-  `## [[1]]` after the figure, which `compute_power_r_matrix()` has already drawn. Fix: drop
-  line 82, or wrap it in `invisible()`.
-- The article has no Formulas and no References section, unlike GLM_MEANS: Pearson's r is the
-  only formula; the t, se, Fisher z CI, Holm adjustment, power approximation and the latent
-  correlations have none, and Holm (1979), Fisher (1921) and Olsson (1979) are not cited. Fix:
-  add both sections.
-
-### [GLM_EFA.rmd](rwf/vignettes/articles/GLM_EFA.rmd)
-
-- **Article** line 23: "`plot_loadings` produces a heatmap of factor loadings"; the heatmap shows
-  the correlations, and the loadings are bar charts. Fix: "a heatmap of the correlations next to
-  bar charts of the loadings".
-- **Article** line 35 (fig.alt): two alt texts say the bars run "from purple for negative to green
-  for positive loadings"; it is the reverse: a loading of -0.9 is green (#649433), +0.9 purple
-  (#653395). Fix: swap the colors in both alt texts.
-- **Article** no `set.seed()` in the plot_loadings chunk (line 35): its three
-  `generate_correlation_matrix()` data sets change at every build, so the alt texts give only
-  rough values. The report_efa chunk (line 122) has `set.seed(12345)`, but on Linux that does not
-  repeat the parallel analysis (built page fa_random 0.4508 for the first factor, today 0.5884),
-  though line 119 says it does. Fix: `set.seed()` in the plot_loadings chunk;
-  `RNGkind("L'Ecuyer-CMRG")` before `set.seed(12345)`, and say so at line 119.
-- **Article** the built page (docs/articles/GLM_EFA.md) shows empty strings for the loadings below
-  the cut in the three `model_loadings()` tables; today's code gives NA, as line 91 says. Fix:
-  rebuild.
 
 ### [GLM_FRIEDMAN.rmd](rwf/vignettes/articles/GLM_FRIEDMAN.rmd)
 
@@ -2739,11 +2657,6 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
 
 ### [GLM_LOGISTIC_REGRESSION.rmd](rwf/vignettes/articles/GLM_LOGISTIC_REGRESSION.rmd)
 
-- The built page is stale: its code fits `case ~ spontaneous`, but the printed
-  `result_X2_logistic`, `result_R2_logistic`, coefficients, VIF and `score_descriptives` are
-  those of the old `case ~ education` models (X^2 = 0.0023, p = .999, rows "Hosmer and Lemeshow
-  R^2" and education6-11yrs). Today's code gives X^2 = 32.41, p = 1.2e-08, McFadden .103, Cox-Snell
-  .123, Nagelkerke .170. Fix: rebuild with `r_pkgdown_all.ps1`, which clears the knitr caches.
 - Line 37 calls 1 - deviance / null deviance "Hosmer-Lemeshow R²_L"; `report_logistic()` now
   labels it McFadden. Fix: use McFadden's name.
 - Line 83 says the fitted curve of `pc2` rises more steeply than that of `pc1`. Both curves fall,
@@ -2787,9 +2700,6 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   gives 0.61 at p = .05 (the formula gives 0.607; 0.517 for two groups, 0.748 for six groups of
   20), so its dashed lines at p = .05 and power 0.5 don't meet on the curve. Fix: "about 0.5
   with two groups, and more with more groups", and draw the line at the power for df 2, 57.
-- The built page is older than the code: the `method` column reads "Assuming homoscedasticity"
-  and "Assuming heteroscedasticity", now "Assuming homoscedasticity (Fisher)" and "Not assuming
-  homoscedasticity (Welch)". Fix: rebuild the page.
 
 ### [GLM_PLOT_ANOVA.rmd](rwf/vignettes/articles/GLM_PLOT_ANOVA.rmd)
 

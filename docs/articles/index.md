@@ -27,14 +27,14 @@
   models](https://sedzinfo.github.io/rwf/articles/FUNCTIONS_TRAIN_TEST.md):
 
   Evaluate classification models with rwf: ROC curves, confusion
-  matrices, separability plots, performance at different cut-offs, and
-  k-fold and k-sample cross-validation.
+  matrices, separability plots, performance at different cut-offs,
+  k-fold cross-validation, and train-test splits.
 
 - [ANOVA](https://sedzinfo.github.io/rwf/articles/GLM_ANOVA.md):
 
   ANOVA with rwf: Kruskal-Wallis, one-way and factorial ANOVA, MANOVA,
-  effect sizes and post hoc comparisons, next to the results of
-  established packages.
+  effect sizes and post hoc comparisons, with checks against established
+  packages.
 
 - [ANOVA effect
   sizes](https://sedzinfo.github.io/rwf/articles/GLM_COMPUTE_AOV_ES.md):

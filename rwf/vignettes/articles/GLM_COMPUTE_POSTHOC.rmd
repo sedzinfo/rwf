@@ -178,13 +178,13 @@ all.equal(games_howell, result$output$games.howell)
 
 ### stats, emmeans and rstatix
 
-`stats::TukeyHSD`, `emmeans` with `adjust = "tukey"` and `rstatix::tukey_hsd` give the Tukey-Kramer p values, and `emmeans` also gives the t statistics and degrees of freedom. `rstatix::games_howell_test` gives the Games-Howell p values:
+`stats::TukeyHSD`, `emmeans` with `adjust = "tukey"` and `rstatix::tukey_hsd` give the Tukey-Kramer p values, and `emmeans` also gives the t statistics and degrees of freedom. `rstatix::games_howell_test` gives the Games-Howell p values. `agegrp` is a character column, and `rstatix::tukey_hsd` would cut its group names at the "-", so it gets `factor(agegrp)`:
 
 ```{r check_packages}
 model <- stats::aov(bp_before ~ agegrp, data = df_blood_pressure)
 stats::TukeyHSD(model)
 summary(graphics::pairs(emmeans::emmeans(model, ~agegrp), adjust = "tukey"))
-rstatix::tukey_hsd(df_blood_pressure, bp_before ~ agegrp)
+rstatix::tukey_hsd(df_blood_pressure, bp_before ~ factor(agegrp))
 rstatix::games_howell_test(df_blood_pressure, bp_before ~ agegrp)
 ```
 

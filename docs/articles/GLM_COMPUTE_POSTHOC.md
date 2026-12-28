@@ -333,7 +333,9 @@ with `adjust = "tukey"` and
 give the Tukey-Kramer p values, and `emmeans` also gives the t
 statistics and degrees of freedom.
 [`rstatix::games_howell_test`](https://rpkgs.datanovia.com/rstatix/reference/games_howell_test.html)
-gives the Games-Howell p values:
+gives the Games-Howell p values. `agegrp` is a character column, and
+[`rstatix::tukey_hsd`](https://rpkgs.datanovia.com/rstatix/reference/tukey_hsd.html)
+would cut its group names at the “-”, so it gets `factor(agegrp)`:
 
 ``` r
 model <- stats::aov(bp_before ~ agegrp, data = df_blood_pressure)
@@ -363,15 +365,15 @@ summary(graphics::pairs(emmeans::emmeans(model, ~agegrp), adjust = "tukey"))
     ## P value adjustment: tukey method for comparing a family of 3 estimates
 
 ``` r
-rstatix::tukey_hsd(df_blood_pressure, bp_before ~ agegrp)
+rstatix::tukey_hsd(df_blood_pressure, bp_before ~ factor(agegrp))
 ```
 
     ## # A tibble: 3 × 9
-    ##   term   group1 group2 null.value estimate conf.low conf.high     p.adj p.adj.signif
-    ## * <chr>  <chr>  <chr>       <dbl>    <dbl>    <dbl>     <dbl>     <dbl> <chr>       
-    ## 1 agegrp 59     46              0     3.43    -2.16      9.01 0.316     ns          
-    ## 2 agegrp 30     60+             0    10.9      5.31     16.5  0.0000279 ****        
-    ## 3 agegrp 46     60+             0     7.47     1.89     13.1  0.00536   **
+    ##   term           group1 group2 null.value estimate conf.low conf.high     p.adj p.adj.signif
+    ## * <chr>          <chr>  <chr>       <dbl>    <dbl>    <dbl>     <dbl>     <dbl> <chr>       
+    ## 1 factor(agegrp) 30-45  46-59           0     3.43    -2.16      9.01 0.316     ns          
+    ## 2 factor(agegrp) 30-45  60+             0    10.9      5.31     16.5  0.0000279 ****        
+    ## 3 factor(agegrp) 46-59  60+             0     7.47     1.89     13.1  0.00536   **
 
 ``` r
 rstatix::games_howell_test(df_blood_pressure, bp_before ~ agegrp)

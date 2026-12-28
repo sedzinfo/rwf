@@ -6,7 +6,7 @@ description: "Exploratory factor analysis with rwf: loadings and scree plots, mo
 ```{r options,echo=FALSE,warning=FALSE,message=FALSE}
 library(rwf)
 options(width = 200)
-knitr::opts_chunk$set(message = FALSE, warning = FALSE, cache = TRUE,
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, cache = TRUE, autodep = TRUE,
                       fig.width = 7, fig.height = 6, fig.align = "center", out.width = "100%")
 ```
 
@@ -20,7 +20,7 @@ The code can be found [here](https://github.com/sedzinfo/rwf/blob/main/rwf/R/GLM
 
 ## Plot Loadings
 
-`plot_loadings` produces a heatmap of factor loadings, making it easy to see which variables belong to which factor and how strongly they load. Two matrix types are available:
+`plot_loadings` produces a heatmap of the correlations next to bar charts of the loadings, making it easy to see which variables belong to which factor and how strongly they load. Two matrix types are available:
 
 - **Structure matrix**: correlations between each variable and each factor — shows total association including shared variance between factors.
 - **Pattern matrix**: unique contribution of each factor to each variable after accounting for factor intercorrelations — use this to interpret factor meaning in oblique rotation.
@@ -32,7 +32,10 @@ Four datasets are shown to illustrate how the plot looks under different factor 
 3. A simulated dataset where only one factor has strong internal correlations — tests asymmetric structure detection.
 4. A near-identity correlation matrix (all correlations ~0.01) — no real factor structure; loadings should be near zero.
 
-```{r, plot_loadings,fig.width=10,fig.height=5,echo=TRUE,message=FALSE,warning=FALSE,results='hide',fig.alt=c("Heatmap of the correlations of the 11 mtcars variables next to stacked bars of their structure loadings on the two factors, PA1 and PA2.", "Structure loadings of the mtcars variables in one panel for each factor, colored from purple for negative to green for positive loadings.", "The heatmap of the mtcars correlations next to stacked bars of their pattern loadings on PA1 and PA2.", "Pattern loadings of the mtcars variables in one panel for each factor, colored from purple for negative to green for positive loadings.", "Heatmap of simulated correlations with two blocks of 0.8, for X1 to X3 and X4 to X6, next to bars showing that each block loads on its own factor.", "Pattern loadings in one panel for each factor: X1 to X3 load about 0.9 on one factor, X4 to X6 on the other, and the cross-loadings are near 0.", "Heatmap of simulated correlations where only X4 to X6 correlate highly (0.8), next to bars: X4 to X6 load highly on one factor and X1 to X3 weakly on the other.", "Pattern loadings in one panel for each factor: X4 to X6 load about 0.9 on one factor, X1 to X3 about 0.3 on the other.", "Heatmap of simulated correlations that are all near 0, next to bars of loadings that are all small.", "Pattern loadings in one panel for each factor: all are near 0, below about 0.25.")}
+`set.seed()` makes the simulated data repeatable, and the names of the factors too: psych starts the rotation from random positions, so `PA1` and `PA2` can swap from run to run.
+
+```{r, plot_loadings,fig.width=10,fig.height=5,echo=TRUE,message=FALSE,warning=FALSE,results='hide',fig.alt=c("Heatmap of the correlations of the 11 mtcars variables next to stacked bars of their structure loadings on the two factors, PA1 and PA2.", "Structure loadings of the mtcars variables in one panel for each factor, colored from green for negative to purple for positive loadings.", "The heatmap of the mtcars correlations next to stacked bars of their pattern loadings on PA1 and PA2.", "Pattern loadings of the mtcars variables in one panel for each factor, colored from green for negative to purple for positive loadings.", "Heatmap of simulated correlations with two blocks of 0.8, for X1 to X3 and X4 to X6, next to bars showing that each block loads on its own factor.", "Pattern loadings in one panel for each factor: X1 to X3 load about 0.9 on one factor, X4 to X6 on the other, and the cross-loadings are near 0.", "Heatmap of simulated correlations where only X4 to X6 correlate highly (0.8), next to bars: X4 to X6 load highly on one factor and X1 to X3 weakly on the other.", "Pattern loadings in one panel for each factor: X4 to X6 load about 0.9 on one factor, X1 to X3 between 0.27 and 0.36 on the other.", "Heatmap of simulated correlations that are all near 0, next to bars of loadings that are all small.", "Pattern loadings in one panel for each factor: all are small, the largest is 0.18.")}
+set.seed(1)
 model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
 plot_loadings(model=model,matrix_type="structure")
 plot_loadings(model=model,matrix_type="pattern")
@@ -91,6 +94,7 @@ Three calls demonstrate the options:
 Loadings below the cut are `NA`, so the table stays numeric.
 
 ```{r, model_loadings,fig.width=20,fig.height=10,echo=TRUE,message=FALSE,warning=FALSE}
+set.seed(1)
 model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
 model_loadings(model=model,cut=NULL,matrix_type="pattern")
 model_loadings(model=model,cut=0.4,matrix_type="structure")
@@ -116,9 +120,10 @@ compute_residual_stats(model)
 
 `report_efa` reports a model that `psych::fa()` or `psych::principal()` has fitted: it doesn't fit one itself. It takes the model and the data and brings the steps above together with tests of the data, parallel analysis, checks of each item, the reliability of each factor and the fit indices. It returns a list of tables and plots. With `file`, it also writes the tables to an Excel file, with help comments on every sheet, and the plots to a PDF file. The plots are returned in `plots` and are not printed.
 
-The example fits two factors to simulated data with a known two-factor structure (the same 6×6 correlation matrix used in the Plot Loadings section), so the report should find the two factors cleanly. Parallel analysis uses random data, so `set.seed()` makes the results repeatable.
+The example fits two factors to simulated data with a known two-factor structure (the same 6×6 correlation matrix used in the Plot Loadings section), so the report should find the two factors cleanly. Parallel analysis uses random data, so `set.seed()` makes the results repeatable. On Linux and macOS, where psych simulates on several cores, it works only after `RNGkind("L'Ecuyer-CMRG")`; `RNGkind("default")` then goes back to R's usual generator. The random eigenvalues (`fa_random` and `pc_random`) still differ between Windows and the other two systems.
 
 ```{r report_efa}
+RNGkind("L'Ecuyer-CMRG")
 set.seed(12345)
 cm <- matrix(
   c(
@@ -134,6 +139,7 @@ cm <- matrix(
 df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
 model <- psych::fa(r = df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
 result <- report_efa(model = model, df = df1)
+RNGkind("default")
 names(result)
 ```
 

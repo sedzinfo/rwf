@@ -1,6 +1,6 @@
 ---
 title: "Training and testing models"
-description: "Evaluate classification models with rwf: ROC curves, confusion matrices, separability plots, performance at different cut-offs, and k-fold and k-sample cross-validation."
+description: "Evaluate classification models with rwf: ROC curves, confusion matrices, separability plots, performance at different cut-offs, k-fold cross-validation, and train-test splits."
 ---
 
 ```{r options,echo=FALSE,warning=FALSE,message=FALSE}
@@ -12,7 +12,7 @@ knitr::opts_chunk$set(message = FALSE, warning = FALSE, cache = TRUE,
 
 ## Description
 
-This shows the output of useful functions for training and testing from the package rwf. The functions include plotting ROC curves, confusion matrices, separability plots, and evaluating confusion matrix performance at different cut-off points. Additionally, it demonstrates k-fold and k-sample cross-validation procedures, scaling data, and calculating confusion matrix statistics.
+This shows the output of useful functions for training and testing from the package rwf. The functions include plotting ROC curves, confusion matrices, separability plots, and evaluating confusion matrix performance at different cut-off points. Additionally, it demonstrates splitting data for k-fold cross-validation (`k_fold`) and into random train, test and validation sets (`k_sample`), scaling data, and calculating confusion matrix statistics.
 
 Installation instructions for rwf can be found [here](https://github.com/sedzinfo/rwf)
 
@@ -20,6 +20,7 @@ The code can be found [here](https://github.com/sedzinfo/rwf/blob/main/rwf/R/FUN
 
 ## Plot Receiver Operating Characteristic ROC Curve
 ```{r plot_roc,echo=TRUE,message=FALSE,warning=FALSE,results='hide',fig.alt=c("ROC curve of random predictions, sensitivity against specificity, with control level 1: the curve stays close to the diagonal line of chance.", "ROC curve of the same random predictions with control level 0: the curve again stays close to the diagonal.", "ROC curve of strongly related predictions with control level 1: the curve rises straight to the top left corner, far above the diagonal, with an AUC near 100%.", "ROC curve of the same predictions with control level 0: again close to the top left corner, with an AUC near 100%.")}
+set.seed(1)
 # Observed vector binary
 observed <- rbinom(n = 100, size = 1, prob = 0.5)
 # Predicted vector continuous
@@ -49,6 +50,7 @@ plot_confusion(observed=observed,predicted=predicted)
 This function generates a separability plot using ggplot2. It shows the density distribution of predicted probabilities for different observed categories. The plot helps to visualize how well the predicted probabilities separate the different observed categories.
 
 ```{r plot_separability,fig.alt="Density curves of the predicted probabilities for observed 0 and observed 1: the curve for 0 lies mostly below 0.3 and the curve for 1 mostly above it, with little overlap."}
+set.seed(1)
 df1<-data.frame(matrix(.999,ncol=2,nrow=2))
 correlation_matrix<-as.matrix(df1)
 diag(correlation_matrix)<-1
@@ -60,9 +62,14 @@ plot_separability(observed=round(abs(df1$X1),0),predicted=abs(df1$X2))
 ```
 
 ## Plot Confusion Matrix Performance
-This function evaluates the performance of a confusion matrix at different cut-off points. It iterates through a range of cut-off points, calculates the confusion matrix, and evaluates the proportion of correct classifications for each cut-off.
+This function evaluates the performance of a confusion matrix at different cut-off points. It iterates through a range of cut-off points, predicts 1 above the cut-off and 0 otherwise, and calculates the confusion matrix. The observed outcome has to be coded 0 and 1. For each cut-off it gives the proportion of correct classifications (`Overall`), the precision of the predictions 0 and 1 (`Column_Observed.1` and `Column_Observed.2`) and the recall of the outcomes 0 and 1 (`Row_Predicted.1` and `Row_Predicted.2`). It picks the cut-off with the highest `Mean_proportion`, the mean $M$ of these precision and recall values, each rounded to two decimals:
 
-```{r plot_confusion_performance,fig.width=9,fig.alt=c("Proportion correct against cut point from 0 to 1 for the overall rate and for each observed column and predicted row: the overall line peaks near 1 at the cut point marked by a vertical line.", "The same plot for 6 observations in 3 classes with small random predictions, over a short range of cut points.")}
+$$M=\frac{1}{4}\left(\frac{n_{00}}{n_{0+}}+\frac{n_{11}}{n_{1+}}+\frac{n_{00}}{n_{+0}}+\frac{n_{11}}{n_{+1}}\right)$$
+
+where $n_{ij}$ is the number of cases predicted as $i$ and observed as $j$, and $+$ is the sum over both classes.
+
+```{r plot_confusion_performance,fig.width=9,fig.alt=c("Proportion correct against cut point from 0 to 1 for the overall rate and for the precision and recall of each class: the overall line peaks near 1 at the cut point 0.26, marked by a vertical line.", "The same plot for ten cases, over ten cut points from 0.05 to 0.95: the overall rate rises to its peak of 0.9 at the cut point 0.55, marked by a vertical line, and falls after it.")}
+set.seed(1)
 df<-data.frame(matrix(.999,ncol=2,nrow=2))
 correlation_matrix<-as.matrix(df)
 diag(correlation_matrix)<-1
@@ -73,31 +80,42 @@ df$X2<-(df$X2-min(df$X2))/(max(df$X2)-min(df$X2))
 result_confusion_performance(observed=round(abs(df$X1),0),
                              predicted=abs(df$X2),
                              step=.01)
-result_confusion_performance(observed=c(1,2,3,1,2,3),predicted=abs(rnorm(6,0,sd=.1)))
+result_confusion_performance(
+  observed = c(0, 0, 0, 0, 1, 0, 1, 1, 1, 1),
+  predicted = c(0.05, 0.12, 0.28, 0.38, 0.42, 0.52, 0.58, 0.71, 0.83, 0.96)
+)
 ```
 
+The second example has ten cases, so its table can be checked by hand. The best cut-off is 0.55: 9 of the 10 cases are classified correctly, and `Mean_proportion` is (0.83 + 1 + 1 + 0.80) / 4 = 0.9075.
+
 ## KFOLD
-Sample data for train test validation procedures
+`k_fold` puts the rows at random into `k` folds for k-fold cross-validation: each fold is the test set once, and the other folds form the train set.
 
 ```{r kfold}
-infert_formula<-as.formula(factor(case)~age+parity+education+spontaneous+induced)
+set.seed(1)
+infert_formula <- as.formula(case ~ age + parity + education + spontaneous + induced)
 result<-k_fold(infert,k=10,model_formula=infert_formula)
 model_formula<-as.formula(mpg~cyl+disp+hp+drat+wt+qsec+vs+am+gear+carb)
 result<-k_fold(mtcars,k=2,model_formula=model_formula)
 ```
 
 ## KSAMPLE
-Sample data for train test validation procedures
+`k_sample` puts the rows at random into `k` folds, and splits each fold into a train set (half of its rows), a test set (a quarter) and a validation set (the rest). This is not cross-validation: the folds do not take turns as the test set.
 
 ```{r ksample}
-infert_formula<-as.formula(factor(case)~age+parity+education+spontaneous+induced)
+set.seed(1)
+infert_formula <- as.formula(case ~ age + parity + education + spontaneous + induced)
 result<-k_sample(df=infert,k=10,model_formula=infert_formula)
 model_formula<-as.formula(mpg~cyl+disp+hp+drat+wt+qsec+vs+am+gear+carb)
-result<-k_sample(df=mtcars,k=10,model_formula=model_formula)
+result <- k_sample(df = mtcars, k = 2, model_formula = model_formula)
 ```
 
 ## Scaling
-Scale all data between 0 and 1 
+`recode_scale_dummy` scales the numeric variables between 0 and 1:
+
+$$x_i'=\frac{x_i-\min(x)}{\max(x)-\min(x)}$$
+
+It dummy codes factors and text: each category becomes a column of 0s and 1s. Here `education` becomes the first three columns.
 
 ```{r scaling}
 result<-recode_scale_dummy(infert)
@@ -111,12 +129,15 @@ confusion(observed=c(1,2,2,2,2),predicted=c(1,1,2,2,2))
 ```
 
 ## Proportion Accurate
+`compute_proportion_accurate` returns the proportion of correct predictions (`cm_diagonal`), the proportion at most one class away from the observed class (`cm_off_diagonal`), and Cohen's kappa without weights, with linear weights and with squared weights. The weighted kappas depend on the order of the classes, and `irr::kappa2`, which computes them, sorts the classes as text: here 1, 10, 11, 2, 3, 4, 5. In numeric order they would be 0.921 and 0.976. Labels of the same length, such as 01, 02 and 10, sort the same way as text and as numbers.
+
 ```{r compute_proportion_accurate}
 compute_proportion_accurate(observed=c(1,2,3,4,5,10),predicted=c(1,2,3,4,5,11))
 ```
 
 ## Confusion Matrix Percent
 ```{r confusion_percent}
+set.seed(1)
 observed<-factor(round(rnorm(10000,m=10,sd=1)))
 predicted<-factor(round(rnorm(10000,m=10,sd=1)))
 confusion_matrix_percent(observed,predicted)

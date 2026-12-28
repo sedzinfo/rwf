@@ -75,16 +75,15 @@ head(result$power_table)
 
 Power climbs steeply then flattens as it approaches 1 — the sample size at which the curve crosses the conventional 0.80 threshold is the minimum recommended sample for reliably detecting an effect of this size.
 
-`compute_power_r_matrix` applies this to an entire correlation matrix at once, running the power sweep for the matrix's minimum, maximum, mean, and median absolute correlation (off-diagonal), and arranging all four power curves in one multiplot — a quick way to see the range of power your dataset's correlations imply.
+`compute_power_r_matrix` applies this to an entire correlation matrix at once, running the power sweep for the matrix's minimum, maximum, mean, and median absolute correlation (off-diagonal), and drawing all four power curves in one multiplot — a quick way to see the range of power your dataset's correlations imply.
 
 ```{r compute_power_r_matrix,fig.width=10,fig.height=8,dev='png',fig.retina=2,fig.alt="Four power curves, for the smallest, largest, mean and median absolute correlation of mtcars (r = 0.06, 0.9, 0.56 and 0.59): the smallest stays near 0.05 up to 100 observations, the others come close to 1 within 40."}
 result_matrix <- compute_power_r_matrix(m = stats::cor(mtcars, use = "pairwise.complete.obs"), n = 100)
-result_matrix$plot
 ```
 
 ## Full Correlation Report
 
-`report_correlation` wraps `psych::corr.test` and returns every quantity you'd need for a correlation table in a paper: r, r², p (raw and adjusted), t, n, and SE — each as a lower-triangle matrix — plus confidence intervals and (optionally) all pairwise scatterplots.
+`report_correlation` wraps `psych::corr.test` and returns every quantity you'd need for a correlation table in a paper: r, r², p (raw and adjusted), t, n, and SE — each as a lower-triangle matrix (n as a single number when all pairs have the same n, as here) — plus confidence intervals. It also draws the heatmap and, optionally, all pairwise scatterplots.
 
 ```{r report_correlation,fig.width=8,fig.height=8,dev='png',fig.retina=2,results='hide',fig.alt=c("Heatmap of the Pearson correlations of mpg, cyl, disp, hp and drat, one triangle with the coefficients in the cells: mpg correlates negatively with cyl, disp and hp, which correlate positively with each other.", "Scatterplot of cyl against mpg with a regression line, its confidence band and histograms on the margins: r = -0.85.", "The same scatterplot for disp against mpg: r = -0.85.", "The same scatterplot for hp against mpg: r = -0.78.", "The same scatterplot for drat against mpg: r = 0.68.", "The same scatterplot for disp against cyl: r = 0.90.", "The same scatterplot for hp against cyl: r = 0.83.", "The same scatterplot for drat against cyl: r = -0.70.", "The same scatterplot for hp against disp: r = 0.79.", "The same scatterplot for drat against disp: r = -0.71.", "The same scatterplot for drat against hp: r = -0.45.")}
 result <- report_correlation(x = mtcars[, 1:5], scatterplot = TRUE)
@@ -98,7 +97,7 @@ result$n_lower
 head(result$ci)
 ```
 
-The `scatterplot` argument (when `TRUE`) additionally returns a full set of pairwise scatterplots (via `plot_scatterplot`), so you can visually confirm that a Pearson correlation is appropriate (i.e. the relationship looks linear, without strong outliers) before trusting the numeric table.
+The `scatterplot` argument (when `TRUE`) additionally draws a full set of pairwise scatterplots (via `plot_scatterplot`), so you can visually confirm that a Pearson correlation is appropriate (i.e. the relationship looks linear, without strong outliers) before trusting the numeric table.
 
 ## Tetrachoric, Polychoric, Biserial, and Polyserial Correlation
 
@@ -139,9 +138,145 @@ Every tetrachoric and polychoric correlation above is larger in absolute value t
 
 ---
 
+## Formulas
+
+$x_i$ and $y_i$ are the values of two variables in case $i$, and $n$ is the number of cases that have both. $m$ is the number of correlations: $k(k-1)/2$ for $k$ variables. $\alpha$ is `alpha` in `report_correlation` and `sig.level` in `compute_power_r`. $\Phi$ and $\varphi$ are the standard normal CDF and density, and $\Phi^{-1}$ is the normal quantile function. $T_{df}$ follows the t distribution with $df$ degrees of freedom, and $t_{q,\,df}$ is its $q$ quantile.
+
+### report_correlation
+
+**`r_lower`**
+
+Pearson's $r$ (Pearson, 1896) is under [Theoretical Background](#pearson-spearman-and-kendall-correlation). Spearman's $\rho$ is the same formula on the ranks of $x$ and $y$, with ties averaged (Spearman, 1904). Kendall's $\tau$ is $\tau_b$, which compares every pair of cases $i<j$ and corrects for ties (Kendall, 1945):
+
+$$\tau_b=\frac{\sum_{i<j}\operatorname{sign}(x_i-x_j)\,\operatorname{sign}(y_i-y_j)}{\sqrt{\sum_{i<j}\operatorname{sign}(x_i-x_j)^2}\sqrt{\sum_{i<j}\operatorname{sign}(y_i-y_j)^2}}$$
+
+---
+
+**`r_squared_lower`, `se_lower`, `t_lower`**
+
+$$r^2,\qquad se=\sqrt{\frac{1-r^2}{n-2}},\qquad t=\frac{r}{se}=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}}$$
+
+---
+
+**`p_lower`**
+
+$$p=2\,P\left(T_{n-2}\ge\lvert t\rvert\right)$$
+
+---
+
+**`p_lower_adjusted`**
+
+With the $m$ p values in order, $p_{(1)}\le\dots\le p_{(m)}$, the default adjustment is that of Holm (1979):
+
+$$p^{\text{adj}}_{(i)}=\min\left\{1,\ \max_{j\le i}\,(m-j+1)\,p_{(j)}\right\}$$
+
+`adjust` also takes the other methods of `stats::p.adjust()`, such as `"bonferroni"`: $\min\{1,\,m\,p\}$.
+
+---
+
+**`n_lower`**
+
+$n$ for each pair, or a single number when all pairs have the same $n$.
+
+---
+
+**`ci`**
+
+`lower` and `upper` are computed for Fisher's $z$, which is close to normal (Fisher, 1921), and turned back into correlations with $\tanh$:
+
+$$z=\operatorname{atanh}(r)=\frac{1}{2}\ln\frac{1+r}{1-r},\qquad SE_z=\frac{1}{\sqrt{n-3}}$$
+
+$$\left[\tanh\left(z-\Phi^{-1}(1-\alpha/2)\,SE_z\right),\ \ \tanh\left(z+\Phi^{-1}(1-\alpha/2)\,SE_z\right)\right]$$
+
+`lower.adj` and `upper.adj` use $\alpha/R$ in place of $\alpha$. With Holm, $R$ is the rank of $\lvert z\rvert$ among the $m$ correlations, from 1 for the smallest to $m$ for the largest. With any other `adjust`, even `"none"`, $R=m$ (Bonferroni).
+
+---
+
+`se_lower`, `t_lower`, `p_lower` and `ci` use these formulas for every `method`. For Pearson's $r$ they give the test and the interval of `stats::cor.test()`, and for Spearman's $\rho$ they are an approximation. They do not hold for Kendall's $\tau$: for `mpg` and `qsec` of `mtcars` the p value is .079, but `cor.test(method = "kendall")` gives .012.
+
+### compute_power_r
+
+**`power`**
+
+The power is an approximation on the scale of Fisher's $z$ (Cohen, 1988). $r^*$ and the critical value $t_c$ depend on `alternative`, and $r_c$ is the smallest correlation that is significant with $n$ observations:
+
+$$r^*=\begin{cases}\lvert r\rvert & \text{two.sided}\\ r & \text{greater}\\ -r & \text{less}\end{cases}\qquad\quad t_c=\begin{cases}t_{1-\alpha/2,\,n-2} & \text{two.sided}\\ t_{1-\alpha,\,n-2} & \text{greater, less}\end{cases}$$
+
+$$r_c=\sqrt{\frac{t_c^2}{t_c^2+n-2}},\qquad z_c=\operatorname{atanh}(r_c),\qquad z_r=\operatorname{atanh}(r^*)+\frac{r^*}{2(n-1)}$$
+
+$$\text{power}=\begin{cases}\Phi\left((z_r-z_c)\sqrt{n-3}\right)+\Phi\left((-z_r-z_c)\sqrt{n-3}\right) & \text{two.sided}\\ \Phi\left((z_r-z_c)\sqrt{n-3}\right) & \text{greater, less}\end{cases}$$
+
+The last term of $z_r$ corrects the bias of $z$. Cohen (1988) adds it to $z_c$ too; `pwr::pwr.r.test` does not. The column `p` of `power_table` is $\alpha$, not a p value.
+
+### compute_power_r_matrix
+
+The same power, for four summaries of the correlations $r_{ij}$ of the matrix ($i<j$):
+
+$$\min\lvert r_{ij}\rvert,\qquad\max\lvert r_{ij}\rvert,\qquad\frac{1}{m}\sum_{i<j}\lvert r_{ij}\rvert,\qquad\operatorname{median}\lvert r_{ij}\rvert$$
+
+### report_choric_serial
+
+A discrete variable is taken as a normal variable that was cut into categories at the thresholds $\tau_a$. With $P_a$ the proportion of answers in category $a$ or a lower one:
+
+$$\tau_a=\Phi^{-1}(P_a)$$
+
+---
+
+**`tetrachoric`, `polychoric`**
+
+The thresholds (`tau`) come first, and then the correlation (`rho`) that makes the observed table most likely (Olsson, 1979). $n_{ab}$ is the number of cases in category $a$ of $x$ and $b$ of $y$, $\pi_{ab}$ is the probability of that cell, and $\Phi_2$ is the CDF of two standard normal variables with correlation $\rho$:
+
+$$\hat{\rho}=\underset{\rho}{\operatorname{arg\,max}}\ \sum_a\sum_b n_{ab}\ln\pi_{ab}(\rho)$$
+
+$$\pi_{ab}(\rho)=\Phi_2(\tau^x_a,\tau^y_b)-\Phi_2(\tau^x_{a-1},\tau^y_b)-\Phi_2(\tau^x_a,\tau^y_{b-1})+\Phi_2(\tau^x_{a-1},\tau^y_{b-1})$$
+
+The lowest category starts at $-\infty$ and the highest ends at $\infty$. The tetrachoric correlation (Pearson, 1900) is the case of two categories in each variable, and an empty cell of its table counts as 0.5 cases. A matrix that is not positive definite is smoothed.
+
+---
+
+**`biserial`** (Pearson, 1909)
+
+$$r_{bis}=\frac{\bar{x}_1-\bar{x}_0}{s_x}\cdot\frac{p\,(1-p)}{\varphi\left(\Phi^{-1}(p)\right)}$$
+
+$\bar{x}_1$ and $\bar{x}_0$ are the means of $x$ for the higher and the lower value of $y$, $p$ is the proportion of cases with the higher value, and $s_x$ is the standard deviation of $x$.
+
+---
+
+**`polyserial`** (Olsson et al., 1982)
+
+$$r_{ps}=r\,\frac{\sigma_y}{\sum_b\varphi(\tau_b)},\qquad\sigma_y=\sqrt{\frac{1}{n}\sum_i(y_i-\bar{y})^2}$$
+
+$r$ is Pearson's correlation of $x$ with the scores of $y$. $b$ runs over the whole numbers from the lowest score of $y$ to one below its highest, even if no case has them: 4, 5, 6 and 7 for `cyl`.
+
+A biserial or polyserial correlation beyond 1 or -1 is set to 1 or -1.
+
+---
+
 ## Conclusion
 
 `plot_corrplot` gives a quick visual read of a correlation matrix; `compute_power_r`/`compute_power_r_matrix` tell you whether your sample size is adequate to detect the correlations you care about; `report_correlation` produces a full, publication-ready correlation table with multiple-comparison-adjusted significance; and `report_choric_serial` extends correlation analysis to dichotomous and ordinal variables via their appropriate latent-variable estimators.
+
+## References
+
+Cohen, J. (1988). *Statistical power analysis for the behavioral sciences* (2nd ed.). Lawrence Erlbaum Associates.
+
+Fisher, R. A. (1921). On the "probable error" of a coefficient of correlation deduced from a small sample. *Metron, 1*, 3–32. https://hdl.handle.net/2440/15169
+
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2), 65–70. https://www.jstor.org/stable/4615733
+
+Kendall, M. G. (1945). The treatment of ties in ranking problems. *Biometrika, 33*(3), 239–251. https://doi.org/10.1093/biomet/33.3.239
+
+Olsson, U. (1979). Maximum likelihood estimation of the polychoric correlation coefficient. *Psychometrika, 44*(4), 443–460. https://doi.org/10.1007/BF02296207
+
+Olsson, U., Drasgow, F., & Dorans, N. J. (1982). The polyserial correlation coefficient. *Psychometrika, 47*(3), 337–347. https://doi.org/10.1007/BF02294164
+
+Pearson, K. (1896). Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia. *Philosophical Transactions of the Royal Society of London. Series A, 187*, 253–318. https://doi.org/10.1098/rsta.1896.0007
+
+Pearson, K. (1900). Mathematical contributions to the theory of evolution. VII. On the correlation of characters not quantitatively measurable. *Philosophical Transactions of the Royal Society of London. Series A, 195*(262–273), 1–47. https://doi.org/10.1098/rsta.1900.0022
+
+Pearson, K. (1909). On a new method of determining correlation between a measured character A, and a character B, of which only the percentage of cases wherein B exceeds (or falls short of) a given intensity is recorded for each grade of A. *Biometrika, 7*(1–2), 96–105. https://doi.org/10.1093/biomet/7.1-2.96
+
+Spearman, C. (1904). The proof and measurement of association between two things. *The American Journal of Psychology, 15*(1), 72–101. https://doi.org/10.2307/1412159
 
 ---
 

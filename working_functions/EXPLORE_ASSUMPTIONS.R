@@ -567,37 +567,36 @@ outlier_summary <- function(vector) {
   return(result)
 }
 ##########################################################################################
-# OUTLIERS
+# REPLACE OUTLIERS WITH NA USING IQR FENCES
 ##########################################################################################
 #' @title Replace outliers with NA using IQR fences
 #' @description Replaces values outside the boxplot fences with \code{NA}.
-#'   The fences are computed as \eqn{Q1 - 1.5 \times IQR} and
-#'   \eqn{Q3 + 1.5 \times IQR}, where \eqn{Q1} and \eqn{Q3} are the quantiles
-#'   specified by \code{probs}. Designed to be applied across columns with
-#'   \code{sapply}.
-#' @param vector Numeric vector.
-#' @param probs Length-2 numeric vector giving the lower and upper quantile
-#'   probabilities used to define the fence boundaries. Default is
-#'   \code{c(0.25, 0.75)} (standard quartiles).
-#' @param na.rm Logical; whether to remove \code{NA} values when computing
-#'   quantiles and IQR. Default is \code{TRUE}.
-#' @param ... Additional arguments passed to \code{stats::quantile()}.
-#' @return A numeric vector the same length as \code{vector} with outlying
-#'   values replaced by \code{NA}.
+#' @details With \eqn{Q_{p_1}} and \eqn{Q_{p_2}} the quantiles given by \code{probs}, the fences are
+#'   \deqn{lower = Q_{p_1} - 1.5 (Q_{p_2} - Q_{p_1})}
+#'   \deqn{upper = Q_{p_2} + 1.5 (Q_{p_2} - Q_{p_1})}
+#'   The distance \eqn{Q_{p_2} - Q_{p_1}} comes from the same two quantiles as the fences, so
+#'   quantiles further apart give wider fences. With the default \code{probs = c(0.25, 0.75)}
+#'   it is the interquartile range (IQR), and these are the fences of a boxplot.
+#'   To clean several columns, apply the function to each of them with \code{sapply}.
+#' @param vector numeric vector
+#' @param probs probabilities of the lower and the upper quantile that set the fences
+#' @param na.rm if TRUE, missing values are left out when the quantiles are computed
+#' @param ... further arguments passed to \code{stats::quantile()}, such as \code{type}
+#' @return numeric vector as long as \code{vector}, with the outliers replaced by \code{NA}
 #' @importFrom stats quantile IQR
 #' @keywords assumptions
 #' @export
 #' @examples
-#' vector <- generate_missing(rnorm(50), missing = 10)
-#' df <- generate_missing(mtcars[, 1:2], missing = 10)
-#' remove_outliers(vector)
+#' vector <- generate_missing(df = rnorm(50), missing = 10)
+#' df <- generate_missing(df = mtcars[, 1:2], missing = 10)
+#' remove_outliers(vector = vector)
 #' data.frame(sapply(df, remove_outliers))
 remove_outliers <- function(vector, probs = c(.25, .75), na.rm = TRUE, ...) {
   qnt <- stats::quantile(vector, probs = probs, na.rm = na.rm, ...)
   # fence width from the same quantiles as the fences, so probs is respected
-  H <- 1.5 * unname(qnt[2] - qnt[1])
+  width <- 1.5 * unname(qnt[2] - qnt[1])
   y <- vector
-  y[vector < (qnt[1] - H)] <- NA
-  y[vector > (qnt[2] + H)] <- NA
+  y[vector < (qnt[1] - width)] <- NA
+  y[vector > (qnt[2] + width)] <- NA
   return(y)
 }

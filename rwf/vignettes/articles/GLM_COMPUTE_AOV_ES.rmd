@@ -97,7 +97,7 @@ Choosing the type of sums of squares:
 
 Do not use it when:
 
-- **The same participants are measured more than once.** Models with an `Error()` term have several error strata, and the function only reads the first.
+- **The same participants are measured more than once.** The function does not take models with an `Error()` term.
 - **The model has aliased terms**, such as an interaction that is confounded with blocks. Type I still works, but `car::Anova` cannot compute Type II or III ([example below](#aliased-terms)).
 
 ### Assumptions

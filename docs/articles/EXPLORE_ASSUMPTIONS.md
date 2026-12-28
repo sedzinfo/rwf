@@ -115,21 +115,19 @@ bins on the minimum and maximum, so the bin width is:
 
 w=\frac{x\_{(n)}-x\_{(1)}}{\text{bins}-1}
 
+`plot_histogram` prints each plot as it makes it, and so do `plot_qq`
+and `plot_outlier` below. This page shows only the grid that
+`plot_multiplot` makes of them.
+
 ``` r
 invisible(plot_multiplot(plotlist = plot_histogram(df = df, bins = 30), cols = 3))
 ```
 
-![Histogram of the normal variable: roughly bell-shaped around 50, from
-about 20 to
-77.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-1.png)![Histogram
-of the skewed variable: most values lie below 20, with a long right tail
-up to about
-66.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-2.png)![Histogram
-of the heavy-tailed variable: peaked around 50, with a few values far
-out on both sides, from about 5 to
-112.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-3.png)![The
-three histograms side by side: normal, skewed and
-heavy_tails.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-4.png)
+![Three histograms side by side: normal is roughly bell-shaped around
+50, from about 20 to 77; skewed has most values below 20 and a long
+right tail up to about 66; heavy_tails is peaked around 50, with a few
+values far out on both sides, from about 5 to
+112.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-1.png)
 
 `xlims` fixes the x-axis range, `fill` and `color` set the bar colors:
 
@@ -137,12 +135,9 @@ heavy_tails.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram-4.png)
 plot_histogram(df = df$skewed, bins = 20, xlims = c(0, 60), fill = "steelblue", color = "white")[[1]]
 ```
 
-![Histogram of the skewed variable with 20 steel blue bars with white
+![Histogram of the skewed variable with steel blue bars and white
 borders, on an x axis from 0 to 60: most values lie below
-20.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-1.png)![Histogram
-of the skewed variable with 20 steel blue bars with white borders, on an
-x axis from 0 to 60: most values lie below
-20.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-2.png)
+20.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_histogram_options-1.png)
 
 ## plot_qq
 
@@ -154,14 +149,10 @@ positions p_i and quartile reference line as in
 invisible(plot_multiplot(plotlist = plot_qq(df = df[, c("skewed", "heavy_tails")]), cols = 2))
 ```
 
-![Normal Q-Q plot of the skewed variable: the points curve away above
-the reference line at the right
-end.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-1.png)![Normal Q-Q
-plot of the heavy-tailed variable: an S shape, with points below the
-line on the left and above it on the
-right.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-2.png)![The two
-Q-Q plots side by side: skewed and
-heavy_tails.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-3.png)
+![Two normal Q-Q plots side by side: the points of skewed curve away
+above the reference line at both ends, most at the right; those of
+heavy_tails form an S shape, below the line on the left and above it on
+the right.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_qq-1.png)
 
 The right-skewed variable bends away from the line at the top; the
 heavy-tailed variable forms an S shape, with points below the line on
@@ -346,19 +337,12 @@ invisible(plot_multiplot(plotlist = c(plot_outlier(df = skewed, method = "mean",
                          cols = 3))
 ```
 
-![Dot plot of the first 100 skewed values by observation ID, with dashed
-lines at the mean and 2 SD on each side: the 5 values above the upper
-line are colored and labeled as
-outliers.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-1.png)![The
-same values with the median rule: the lines lie closer together, and 14
-values above the upper line are colored and labeled as
-outliers.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-2.png)![The
-same values with the boxplot rule: the 5 values above the upper fence
-are colored and labeled as
-outliers.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-3.png)![The
-three dot plots side by side: mean (5 outliers), median (14 outliers)
-and boxplot (5
-outliers).](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-4.png)
+![Three dot plots of the first 100 skewed values by observation ID, side
+by side, one for each rule, with dashed lines at the center and the two
+cut-offs. The values above the upper line are colored and labeled as
+outliers: 5 with the mean rule, 14 with the median rule, whose lines lie
+closer together, and 5 with the boxplot
+rule.](EXPLORE_ASSUMPTIONS_files/figure-html/plot_outlier-1.png)
 
 ## outlier_summary
 
@@ -385,11 +369,14 @@ data.frame(t(sapply(df, outlier_summary)))
 
 Replaces values outside the fences with `NA`. With `probs` =(p_1,p_2):
 
-x_i'=\begin{cases}\text{NA} & x_i\<Q\_{p_1}-1.5\\IQR\\ \text{ or }\\
-x_i\>Q\_{p_2}+1.5\\IQR\\ x_i & \text{otherwise}\end{cases}
+x_i'=\begin{cases}\text{NA} & x_i\<Q\_{p_1}-1.5\\(Q\_{p_2}-Q\_{p_1})\\
+\text{ or }\\ x_i\>Q\_{p_2}+1.5\\(Q\_{p_2}-Q\_{p_1})\\ x_i &
+\text{otherwise}\end{cases}
 
-IQR is always Q\_{0.75}-Q\_{0.25}, whatever `probs` is; with the default
-`probs = c(0.25, 0.75)` these are the boxplot fences (Tukey, 1977).
+The distance Q\_{p_2}-Q\_{p_1} comes from the same two quantiles as the
+fences, so quantiles further apart give wider fences. With the default
+`probs = c(0.25, 0.75)` it is the IQR, and these are the boxplot fences
+(Tukey, 1977).
 
 ``` r
 cleaned <- data.frame(sapply(df, remove_outliers))

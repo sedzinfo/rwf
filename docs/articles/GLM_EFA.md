@@ -17,9 +17,9 @@ The code can be found
 
 ## Plot Loadings
 
-`plot_loadings` produces a heatmap of factor loadings, making it easy to
-see which variables belong to which factor and how strongly they load.
-Two matrix types are available:
+`plot_loadings` produces a heatmap of the correlations next to bar
+charts of the loadings, making it easy to see which variables belong to
+which factor and how strongly they load. Two matrix types are available:
 
 - **Structure matrix**: correlations between each variable and each
   factor — shows total association including shared variance between
@@ -40,7 +40,13 @@ factor structures:
 4.  A near-identity correlation matrix (all correlations ~0.01) — no
     real factor structure; loadings should be near zero.
 
+[`set.seed()`](https://rdrr.io/r/base/Random.html) makes the simulated
+data repeatable, and the names of the factors too: psych starts the
+rotation from random positions, so `PA1` and `PA2` can swap from run to
+run.
+
 ``` r
+set.seed(1)
 model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
 plot_loadings(model=model,matrix_type="structure")
 ```
@@ -48,8 +54,8 @@ plot_loadings(model=model,matrix_type="structure")
 ![Heatmap of the correlations of the 11 mtcars variables next to stacked
 bars of their structure loadings on the two factors, PA1 and
 PA2.](GLM_EFA_files/figure-html/plot_loadings-1.png)![Structure loadings
-of the mtcars variables in one panel for each factor, colored from
-purple for negative to green for positive
+of the mtcars variables in one panel for each factor, colored from green
+for negative to purple for positive
 loadings.](GLM_EFA_files/figure-html/plot_loadings-2.png)
 
 ``` r
@@ -59,8 +65,8 @@ plot_loadings(model=model,matrix_type="pattern")
 ![The heatmap of the mtcars correlations next to stacked bars of their
 pattern loadings on PA1 and
 PA2.](GLM_EFA_files/figure-html/plot_loadings-3.png)![Pattern loadings
-of the mtcars variables in one panel for each factor, colored from
-purple for negative to green for positive
+of the mtcars variables in one panel for each factor, colored from green
+for negative to purple for positive
 loadings.](GLM_EFA_files/figure-html/plot_loadings-4.png)
 
 ``` r
@@ -101,7 +107,7 @@ plot_loadings(model=model2,matrix_type="pattern",base_size=10)
 weakly on the
 other.](GLM_EFA_files/figure-html/plot_loadings-7.png)![Pattern loadings
 in one panel for each factor: X4 to X6 load about 0.9 on one factor, X1
-to X3 about 0.3 on the
+to X3 between 0.27 and 0.36 on the
 other.](GLM_EFA_files/figure-html/plot_loadings-8.png)
 
 ``` r
@@ -120,8 +126,8 @@ plot_loadings(model=model3,matrix_type="pattern",base_size=10)
 ![Heatmap of simulated correlations that are all near 0, next to bars of
 loadings that are all
 small.](GLM_EFA_files/figure-html/plot_loadings-9.png)![Pattern loadings
-in one panel for each factor: all are near 0, below about
-0.25.](GLM_EFA_files/figure-html/plot_loadings-10.png)
+in one panel for each factor: all are small, the largest is
+0.18.](GLM_EFA_files/figure-html/plot_loadings-10.png)
 
 ## Plot Scree
 
@@ -168,6 +174,7 @@ Three calls demonstrate the options:
 Loadings below the cut are `NA`, so the table stays numeric.
 
 ``` r
+set.seed(1)
 model<-psych::fa(mtcars,nfactors=2,rotate="oblimin",fm="pa",oblique.scores=TRUE)
 model_loadings(model=model,cut=NULL,matrix_type="pattern")
 ```
@@ -279,9 +286,14 @@ structure (the same 6×6 correlation matrix used in the Plot Loadings
 section), so the report should find the two factors cleanly. Parallel
 analysis uses random data, so
 [`set.seed()`](https://rdrr.io/r/base/Random.html) makes the results
-repeatable.
+repeatable. On Linux and macOS, where psych simulates on several cores,
+it works only after `RNGkind("L'Ecuyer-CMRG")`; `RNGkind("default")`
+then goes back to R’s usual generator. The random eigenvalues
+(`fa_random` and `pc_random`) still differ between Windows and the other
+two systems.
 
 ``` r
+RNGkind("L'Ecuyer-CMRG")
 set.seed(12345)
 cm <- matrix(
   c(
@@ -297,6 +309,7 @@ cm <- matrix(
 df1 <- generate_correlation_matrix(correlation_matrix = cm, nrows = 10000)
 model <- psych::fa(r = df1, nfactors = 2, rotate = "oblimin", fm = "pa", oblique.scores = TRUE)
 result <- report_efa(model = model, df = df1)
+RNGkind("default")
 names(result)
 ```
 
@@ -313,33 +326,33 @@ result$sample_size
 ```
 
     ##       n complete_cases harmonic_n items factors n_per_item missing_percent mean_communality
-    ## 1 10000          10000      10000     6       2   1666.667               0        0.7973412
+    ## 1 10000          10000      10000     6       2   1666.667               0        0.8006473
 
 ``` r
 result$determinant_test
 ```
 
     ##   determinant above_critical
-    ## 1  0.01119993           TRUE
+    ## 1  0.01053605           TRUE
 
 ``` r
 result$bartlett_test
 ```
 
     ##   x_squared[bartlett] df[bartlett] p[bartlett]
-    ## 1            44901.26           15           0
+    ## 1            45512.07           15           0
 
 ``` r
 result$kmo_test
 ```
 
     ##    Overall_MSA       MSA Kaiser_1974
-    ## X1   0.7680817 0.7694398    Middling
-    ## X2   0.7680817 0.7692829    Middling
-    ## X3   0.7680817 0.7653098    Middling
-    ## X4   0.7680817 0.7732105    Middling
-    ## X5   0.7680817 0.7656733    Middling
-    ## X6   0.7680817 0.7656827    Middling
+    ## X1   0.7684726 0.7629995    Middling
+    ## X2   0.7684726 0.7710683    Middling
+    ## X3   0.7684726 0.7710355    Middling
+    ## X4   0.7684726 0.7692520    Middling
+    ## X5   0.7684726 0.7698987    Middling
+    ## X6   0.7684726 0.7666846    Middling
 
 - **`sample_size`**: the number of cases, the cases per item and the
   mean communality; the higher the communalities, the smaller the sample
@@ -358,13 +371,13 @@ result$kmo_test
 result$eigenvalues
 ```
 
-    ##   number  e.values proportion cumulative        values
-    ## 1      1 2.8870686 0.48117810  0.4811781  2.6843458697
-    ## 2      2 2.3024339 0.38373898  0.8649171  2.0997012992
-    ## 3      3 0.2057256 0.03428760  0.8992047  0.0003841490
-    ## 4      4 0.2052980 0.03421633  0.9334210  0.0002072667
-    ## 5      5 0.2010499 0.03350831  0.9669293 -0.0003306415
-    ## 6      6 0.1984241 0.03307069  1.0000000 -0.0007545502
+    ##   number  e.values proportion cumulative       values
+    ## 1      1 2.8927285 0.48212141  0.4821214  2.693305765
+    ## 2      2 2.3099962 0.38499937  0.8671208  2.110577966
+    ## 3      3 0.2054390 0.03423983  0.9013606  0.004413883
+    ## 4      4 0.2002377 0.03337295  0.9347336  0.001356974
+    ## 5      5 0.1986497 0.03310828  0.9678418 -0.001558261
+    ## 6      6 0.1929489 0.03215815  1.0000000 -0.004699082
 
 ``` r
 result$parallel_analysis
@@ -372,12 +385,12 @@ result$parallel_analysis
 
     ## $eigenvalues
     ##   number fa_observed    fa_random pc_observed pc_random
-    ## 1      1   2.2651406  0.450840728   2.8870686 1.0393716
-    ## 2      2   1.6793897  0.027235245   2.3024339 1.0227691
-    ## 3      3  -0.4003329  0.017107928   0.2057256 1.0103771
-    ## 4      4  -0.4066925  0.005899709   0.2052980 1.0019180
-    ## 5      5  -0.4355337 -0.003129356   0.2010499 0.9864319
-    ## 6      6  -0.4369059 -0.014734099   0.1984241 0.9751688
+    ## 1      1   2.2718660  0.465955091   2.8927285 1.0454742
+    ## 2      2   1.6881325  0.028273639   2.3099962 1.0239055
+    ## 3      3  -0.4047505  0.016333856   0.2054390 1.0084901
+    ## 4      4  -0.4075276  0.005811692   0.2002377 0.9978736
+    ## 5      5  -0.4344909 -0.004466996   0.1986497 0.9897355
+    ## 6      6  -0.4414130 -0.013806904   0.1929489 0.9816307
     ## 
     ## $factors
     ## [1] 2
@@ -421,31 +434,31 @@ result$loadings
 ```
 
     ##       Matrix variable       PA2       PA1               type row.names.model.Vaccounted.
-    ## 1    Pattern       X5 0.9000000 0.0000000               <NA>                        <NA>
-    ## 2    Pattern       X6 0.9000000 0.0000000               <NA>                        <NA>
-    ## 3    Pattern       X4 0.8900000 0.0000000               <NA>                        <NA>
-    ## 4    Pattern       X1 0.0000000 0.8900000               <NA>                        <NA>
+    ## 1    Pattern       X6 0.9000000 0.0000000               <NA>                        <NA>
+    ## 2    Pattern       X4 0.8900000 0.0000000               <NA>                        <NA>
+    ## 3    Pattern       X5 0.8900000 0.0000000               <NA>                        <NA>
+    ## 4    Pattern       X1 0.0000000 0.9000000               <NA>                        <NA>
     ## 5    Pattern       X2 0.0000000 0.8900000               <NA>                        <NA>
     ## 6    Pattern       X3 0.0000000 0.8900000               <NA>                        <NA>
-    ## 7  Structure       X5 0.9000000 0.1100000               <NA>                        <NA>
-    ## 8  Structure       X6 0.9000000 0.1100000               <NA>                        <NA>
-    ## 9  Structure       X4 0.8900000 0.1100000               <NA>                        <NA>
-    ## 10 Structure       X1 0.1100000 0.8900000               <NA>                        <NA>
+    ## 7  Structure       X6 0.9000000 0.1100000               <NA>                        <NA>
+    ## 8  Structure       X4 0.8900000 0.1100000               <NA>                        <NA>
+    ## 9  Structure       X5 0.8900000 0.1100000               <NA>                        <NA>
+    ## 10 Structure       X1 0.1100000 0.9000000               <NA>                        <NA>
     ## 11 Structure       X2 0.1100000 0.8900000               <NA>                        <NA>
     ## 12 Structure       X3 0.1100000 0.8900000               <NA>                        <NA>
-    ## 13      <NA>     <NA> 2.3937010 2.3903462 variance accounted                 SS loadings
-    ## 14      <NA>     <NA> 0.3989502 0.3983910 variance accounted              Proportion Var
-    ## 15      <NA>     <NA> 0.3989502 0.7973412 variance accounted              Cumulative Var
-    ## 16      <NA>     <NA> 0.5003506 0.4996494 variance accounted        Proportion Explained
-    ## 17      <NA>     <NA> 0.5003506 1.0000000 variance accounted       Cumulative Proportion
+    ## 13      <NA>     <NA> 2.4034998 2.4003839 variance accounted                 SS loadings
+    ## 14      <NA>     <NA> 0.4005833 0.4000640 variance accounted              Proportion Var
+    ## 15      <NA>     <NA> 0.4005833 0.8006473 variance accounted              Cumulative Var
+    ## 16      <NA>     <NA> 0.5003243 0.4996757 variance accounted        Proportion Explained
+    ## 17      <NA>     <NA> 0.5003243 1.0000000 variance accounted       Cumulative Proportion
 
 ``` r
 result$factor_correlations
 ```
 
     ##           PA2       PA1
-    ## PA2 1.0000000 0.1222026
-    ## PA1 0.1222026 1.0000000
+    ## PA2 1.0000000 0.1212948
+    ## PA1 0.1212948 1.0000000
 
 ``` r
 result$plots$plot_loadings_pattern
@@ -461,12 +474,12 @@ result$item_checks
 ```
 
     ##    primary_factor primary_loading secondary_factor secondary_loading salient_loadings cross_loading no_salient_loading communality heywood largest_residual largest_residual_with
-    ## X1            PA1       0.8914849              PA2     -2.351459e-04                1         FALSE              FALSE   0.7946941   FALSE    -0.0002647011                    X6
-    ## X2            PA1       0.8916939              PA2     -2.222655e-03                1         FALSE              FALSE   0.7946386   FALSE     0.0001970933                    X4
-    ## X3            PA1       0.8946952              PA2      2.442187e-03                1         FALSE              FALSE   0.8010196   FALSE     0.0003551711                    X6
-    ## X4            PA2       0.8892194              PA1      1.151665e-03                1         FALSE              FALSE   0.7909627   FALSE    -0.0002246705                    X3
-    ## X5            PA2       0.8952422              PA1     -2.137686e-05                1         FALSE              FALSE   0.8014539   FALSE     0.0002363479                    X1
-    ## X6            PA2       0.8952763              PA1     -1.108457e-03                1         FALSE              FALSE   0.8012783   FALSE     0.0003551711                    X3
+    ## X1            PA1       0.8987482              PA2     -0.0010704548                1         FALSE              FALSE   0.8075161   FALSE    -0.0023665768                    X4
+    ## X2            PA1       0.8924883              PA2      0.0005322182                1         FALSE              FALSE   0.7966509   FALSE     0.0009860426                    X5
+    ## X3            PA1       0.8922430              PA2      0.0005612715                1         FALSE              FALSE   0.7962194   FALSE     0.0027656398                    X4
+    ## X4            PA2       0.8943949              PA1      0.0004654934                1         FALSE              FALSE   0.8000435   FALSE     0.0027656398                    X3
+    ## X5            PA2       0.8941953              PA1      0.0001352121                1         FALSE              FALSE   0.7996145   FALSE    -0.0012994575                    X3
+    ## X6            PA2       0.8966429              PA1     -0.0005955253                1         FALSE              FALSE   0.8038393   FALSE     0.0020502294                    X1
 
 ``` r
 result$residual_pairs
@@ -480,8 +493,8 @@ result$reliability
 ```
 
     ##   factor items     alpha     omega item_names
-    ## 1    PA2     3 0.9221554 0.9221109 X4, X5, X6
-    ## 2    PA1     3 0.9216603 0.9216177 X1, X2, X3
+    ## 1    PA2     3 0.9236108 0.9235646 X4, X5, X6
+    ## 2    PA1     3 0.9231461 0.9231024 X1, X2, X3
 
 - **`loadings`**: the pattern and structure loadings, and below them the
   variance each factor accounts for. `cut` (0 by default) leaves smaller
@@ -505,25 +518,25 @@ result$reliability
 result$residual_stats
 ```
 
-    ##                       residual_statistics        value critical                              formula
-    ## 1              Root Mean Squared Residual 0.0001644781       NA              sqrt(mean(residuals^2))
-    ## 2     Number of absolute residuals > 0.05 0.0000000000       NA                  abs(residuals)>0.05
-    ## 3 Proportion of absolute residuals > 0.05 0.0000000000      0.5 numberLargeResiduals/nrow(residuals)
+    ##                       residual_statistics       value critical                              formula
+    ## 1              Root Mean Squared Residual 0.001235258       NA              sqrt(mean(residuals^2))
+    ## 2     Number of absolute residuals > 0.05 0.000000000       NA                  abs(residuals)>0.05
+    ## 3 Proportion of absolute residuals > 0.05 0.000000000      0.5 numberLargeResiduals/nrow(residuals)
 
 ``` r
 result$fit_index
 ```
 
-    ##       n x_squared[model] df[model]  p[model] RMSEA lower upper confidence          RMS         CRMS      TLI CFI       BIC     SABIC     EBIC    ESABIC       fit   fit.off
-    ## 1 10000       0.09699726         4 0.9988613     0     0     0        0.9 0.0001644781 0.0003185104 1.000326   1 -36.74436 -24.03295 -36.8373 -24.12589 0.9821367 0.9999999
+    ##       n x_squared[model] df[model]  p[model]       RMSEA lower      upper confidence         RMS        CRMS       TLI       CFI       BIC     SABIC      EBIC    ESABIC       fit   fit.off
+    ## 1 10000         5.787979         4 0.2155515 0.006685019     0 0.01763766        0.9 0.001235258 0.002392067 0.9998526 0.9999607 -31.05338 -18.34197 -36.61248 -23.90107 0.9827894 0.9999942
 
 ``` r
 result$score_adequacy
 ```
 
     ##   factor correlation        r2 minimum_correlation adequate
-    ## 1    PA2   0.9587798 0.9192587           0.8385173     TRUE
-    ## 2    PA1   0.9584974 0.9187172           0.8374345     TRUE
+    ## 1    PA2   0.9595575 0.9207505           0.8415011     TRUE
+    ## 2    PA1   0.9593456 0.9203439           0.8406878     TRUE
 
 - **`residual_stats`**: the output of
   [`compute_residual_stats()`](https://sedzinfo.github.io/rwf/reference/compute_residual_stats.md).

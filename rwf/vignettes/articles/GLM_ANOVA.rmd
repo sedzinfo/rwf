@@ -1,19 +1,21 @@
 ---
 title: "ANOVA"
-description: "ANOVA with rwf: Kruskal-Wallis, one-way and factorial ANOVA, MANOVA, effect sizes and post hoc comparisons, next to the results of established packages."
+description: "ANOVA with rwf: Kruskal-Wallis, one-way and factorial ANOVA, MANOVA, effect sizes and post hoc comparisons, with checks against established packages."
 ---
 
 ```{r options,echo=FALSE,warning=FALSE,message=FALSE}
 library(rwf)
 options(width = 200)
-knitr::opts_chunk$set(message = FALSE, warning = FALSE, cache = TRUE,
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, cache = TRUE, autodep = TRUE,
                       fig.width = 7, fig.height = 6, fig.align = "center", out.width = "100%")
 library(ggfortify)
 ```
 
 ## Description
 
-This shows the output of ANOVA-related functions from the package rwf. The functions cover non-parametric alternatives (Kruskal-Wallis), one-way and factorial ANOVA, MANOVA, effect size estimation, and post hoc comparisons. Each section shows rwf output alongside equivalent results from established packages so you can verify the numbers.
+This shows the output of ANOVA-related functions from the package rwf. The functions cover non-parametric alternatives (Kruskal-Wallis), one-way and factorial ANOVA, MANOVA, effect size estimation, and post hoc comparisons.
+
+The sections Kruskal-Wallis Test, One-Way ANOVA and Effect Size show rwf output next to the results of established packages, so you can verify the numbers. The other sections show rwf output only. `report_oneway` runs the functions checked here for several variables at once. `report_factorial_anova` takes its tests from `ez::ezANOVA`, and `report_manova` from `manova` and `car::Anova`. `compute_posthoc` is checked in the article [Post hoc comparisons](GLM_COMPUTE_POSTHOC.html#checks-against-other-packages).
 
 Installation instructions for rwf can be found [here](https://github.com/sedzinfo/rwf)
 
@@ -38,6 +40,7 @@ The effect sizes reported here are **epsilon-squared (ε²)** and **eta-squared 
 `compute_kruskal_wallis_test` is verified against `stats::kruskal.test` (test statistic and p-value), `rcompanion::epsilonSquared` (effect size with confidence intervals), and `rstatix::kruskal_effsize` (effect size via bootstrap CI). Its H, df and p should equal those of `stats::kruskal.test`. Its `epsilonsq` should equal the ε² of `rcompanion`, $\varepsilon^2=H/(n-1)$, and its `etasq` the η²[H] of `rstatix`, $\eta^2_H=(H-k+1)/(n-k)$ for $k$ groups: a different measure, which comes out smaller.
 
 ```{r Kruskal-Wallis2,echo=TRUE}
+set.seed(12345)
 stats::kruskal.test(formula=form,data=df_cars)
 rcompanion::epsilonSquared(x=df_cars$qsec,g=df_cars$cyl,group="row",ci=TRUE,conf=0.95,type="perc",R=1000,digits=3)
 rstatix::kruskal_effsize(df_cars,form,ci=TRUE,conf.level=0.95,ci.type="perc",nboot=100)
@@ -48,7 +51,9 @@ compute_kruskal_wallis_test(formula=form,df=df_cars)
 
 `compute_one_way_test` runs a one-way ANOVA and returns the full table including **Sum of Squares (SS)**, **Mean Squares (MS)**, **effect size** (η²), and **observed power**. It supports both equal-variance (`var.equal = TRUE`, classic Fisher ANOVA) and unequal-variance (`var.equal = FALSE`, Welch ANOVA) versions.
 
-Results are verified against `oneway.test` (F and p), `car::Anova` (type II SS), `lsr::etaSquared` (η²), and `sjstats::anova_stats` (full table). All should agree.
+The Fisher ANOVA is verified against `oneway.test` (F and p), `car::Anova` (type II SS), `lsr::etaSquared` (η²), and `sjstats::anova_stats` (full table). All should agree.
+
+The Welch ANOVA agrees with `oneway.test` in F, degrees of freedom and p. Its SS, effect sizes and power differ from those of the Fisher ANOVA and of the other packages. Welch's test has no sums of squares of its own: the SS shown only reproduce its F, and the effect sizes and power are converted from that F and its degrees of freedom. The article [One-way ANOVA](GLM_ONE_WAY.html#welch-effect-sizes) has the formulas and checks the effect sizes.
 
 ```{r one-way,echo=TRUE}
 compute_one_way_test(formula=form,df=df_cars,var.equal=TRUE)
@@ -82,15 +87,17 @@ result1
 
 ## Report Factorial ANOVA
 
-`report_factorial_anova` handles designs with multiple factors, both within-subjects (repeated measures) and between-subjects, including mixed designs, and can adjust for covariates. It returns effect sizes and optionally post hoc comparisons. Covariates are handled as `ez::ezANOVA()` handles them: the dependent variable is adjusted for each covariate before the ANOVA, $y_{adjusted}=y-b(x-\bar{x})$ with $b$ the slope of $y$ on the covariate $x$. Unlike an ANCOVA, the covariates then take no degrees of freedom; the help page of `report_factorial_anova` explains this.
+`report_factorial_anova` handles designs with multiple factors, both within-subjects (repeated measures) and between-subjects, including mixed designs, and can adjust for covariates. It returns the ANOVA table, effect sizes and post hoc comparisons. Covariates are handled as `ez::ezANOVA()` handles them: the dependent variable is adjusted for each covariate before the ANOVA, $y_{adjusted}=y-b(x-\bar{x})$ with $b$ the slope of $y$ on the covariate $x$. Unlike an ANCOVA, the covariates then take no degrees of freedom; the help page of `report_factorial_anova` explains this.
 
 ### Define models
 
 A synthetic dataset is generated here with 80 subjects (`id`), four independent variables (`IV1`–`IV4`), and four dependent variables (`DV1`–`DV4`). The DVs are drawn from a correlated multivariate distribution (near-zero inter-correlations) and shifted so that `IV1` groups differ on `DV1` — this ensures at least one meaningful effect to detect.
 
+In `df`, every subject is measured in all combinations of the independent variables, which makes these within-subjects factors. In a between-subjects design each subject has one combination only. `df_between` is such a dataset: 72 of the subjects, each with the rows of one of the nine IV1 × IV2 cells, 8 subjects per cell.
+
 - **r1**: Fully within-subjects design (IV1 × IV2 repeated, with post hocs)
-- **r2**: Fully between-subjects design (IV1 × IV2, with post hocs)
-- **r3**: Between-subjects design without post hocs
+- **r2**: Fully between-subjects design (IV1 × IV2 in `df_between`, with post hocs)
+- **r3**: The design of r2 with `post_hoc_test = FALSE`, which leaves the post hoc comparisons out of the Excel file (`file`), not out of the result
 - **r4**: The within-subjects design of r1, adjusted for the within-subjects covariates DV3 and DV4
 
 ```{r report_factorial0,echo=TRUE,warning=FALSE}
@@ -123,7 +130,10 @@ r1<-report_factorial_anova(df=df,
                            within_covariates=NULL,
                            between_covariates=NULL,
                            post_hoc_test=TRUE)
-r2<-report_factorial_anova(df=df,
+# between-subjects designs: 72 subjects, each in one IV1 x IV2 cell
+cell <- as.integer(interaction(df$IV1, df$IV2))
+df_between <- df[df$id <= 72 & cell == df$id %% 9 + 1, ]
+r2<-report_factorial_anova(df=df_between,
                            wid="id",
                            dv=c("DV1","DV2"),
                            within=NULL,
@@ -132,7 +142,7 @@ r2<-report_factorial_anova(df=df,
                            within_covariates=NULL,
                            between_covariates=NULL,
                            post_hoc_test=TRUE)
-r3<-report_factorial_anova(df=df,
+r3<-report_factorial_anova(df=df_between,
                            wid="id",
                            dv=c("DV1","DV2"),
                            # within=c("IV3","IV4"),
@@ -164,13 +174,21 @@ r1
 r2
 ```
 
-### Between-subjects without post hocs
+### Between-subjects with `post_hoc_test = FALSE`
+
+No Excel file is written here, so r3 has the same tables as r2.
 
 ```{r report_factorial3,echo=TRUE,warning=FALSE}
 r3
 ```
 
 ### Within-subjects with covariates
+
+DV3 and DV4 are unrelated to DV1 (r = .000 and .012), so adjusting for them should change little. Yet for DV1 the sum of squares of IV1 falls from 500.7 in r1 to 296.7, its error sum of squares rises from 17.9 to 52.0, and the difference A - B shrinks from -1.04 to -0.80.
+
+The reason is that `ez::ezANOVA()` fits the slope $b$ of a within-subjects covariate for each subject, on the cell means of that subject. The nine means differ mainly because of IV1, so the slope picks up a part of this effect by chance, and the adjustment removes it. With $k$ cells per subject, each covariate removes $1/(k-1)$ of the effects on average, here 1/8, whether or not it is related to the outcome.
+
+The effects in r4 are therefore too small. Use within-subjects covariates only when they explain much of the outcome, and compare the results with those without covariates. A mixed model with one slope for all subjects, `lme4::lmer(DV1 ~ IV1 * IV2 + DV3 + DV4 + (1 | id), data = df)`, keeps the difference A - B at -1.04.
 
 ```{r report_factorial4,echo=TRUE,warning=FALSE}
 r4
@@ -185,13 +203,24 @@ MANOVA (Multivariate Analysis of Variance) extends ANOVA to situations where you
 Two models are demonstrated:
 
 - `model_factorial`: a 2 × 2 × 2 between-subjects factorial design on the `npk` dataset (nitrogen, phosphate and potassium, each applied or not, and their effects on crop yield), with two dependent variables: the yield and `foo`, an added column of random noise.
-- `model_between`: a fully between-subjects design with randomly generated variables, serving as a baseline showing near-null results.
+- `model_between`: a 2 × 2 between-subjects design in which the two dependent variables are random numbers, unrelated to the two groupings, serving as a baseline showing near-null results.
 
-```{r report_manova,echo=TRUE}
+```{r contrasts,echo=TRUE,cache=FALSE}
 ## Set orthogonal contrasts.
 op<-options(contrasts=c("contr.helmert","contr.poly"))
+```
+
+```{r report_manova,echo=TRUE}
+set.seed(12345)
 model_factorial<-manova(cbind(yield,foo)~N*P*K,within(npk,foo<-rnorm(24)))
-model_between<-manova(cbind(rnorm(24),rnorm(24))~round(rnorm(24),0)*round(rnorm(24),0))
+df_random <- data.frame(
+  outcome_1 = rnorm(24), outcome_2 = rnorm(24),
+  group_1 = gl(2, 12), group_2 = gl(2, 6, 24)
+)
+model_between <- manova(
+  cbind(outcome_1, outcome_2) ~ group_1 * group_2,
+  data = df_random
+)
 report_manova(model=model_factorial)
 report_manova(model=model_between)
 ```
