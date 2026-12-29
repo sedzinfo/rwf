@@ -184,11 +184,6 @@ Severity 5 and 4, worst first (severity 3 to 1 are only in the parts of their fi
   (renamed `compute_proportion_accurate()`), but `sitemap.xml` and `search.json` still list the
   page. Fix: delete the two files (your call); the next site build, for example by
   `generate_package.R`, takes the page out of both lists.
-- **Article caches**: knitr re-runs a cached chunk only when its own code changes, so after a change
-  in an early chunk, the later chunks that use its objects keep their old output at the next local
-  build. Most of the 23 articles have such chunks. Fix: `autodep = TRUE` after `cache = TRUE` in
-  the options chunk, as in GLM_EFA.rmd and GLM_ANOVA.rmd (tested in both); it also makes every
-  chunk run once more.
 - **Help pages**: `rwf/R` and `rwf/man` still have the old examples of 77 help pages, whose long
   lines were broken in `working_functions` on 2026-12-26, and the old help page of
   `remove_outliers()`, rewritten there on 2026-12-28. Fix: run `generate_package.R`.

@@ -6,7 +6,7 @@ description: "Hierarchical linear regression of nested data with rwf's report_hl
 ```{r options,echo=FALSE,warning=FALSE,message=FALSE}
 library(rwf)
 options(width = 200)
-knitr::opts_chunk$set(message = FALSE, warning = FALSE, cache = TRUE,
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, cache = TRUE, autodep = TRUE,
                       fig.width = 7, fig.height = 6, fig.align = "center", out.width = "100%")
 ```
 
